@@ -1164,8 +1164,8 @@
 
               ${vendorMailHtml}
 
-              <div style="margin-top:0.95rem;padding-top:0.85rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.7rem;">
-                <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;min-width:0;">
+              <div class="task-card-footer">
+                <div class="task-card-details-wrap">
                   ${jumpLinkHtml}
                   <details style="font-size:0.8rem;width:100%;">
                     <summary style="cursor:pointer;color:var(--text-sub);font-weight:700;padding:0.25rem 0;">
@@ -1174,7 +1174,7 @@
                     <div style="margin-top:0.55rem;">${subCriteriaHtml}</div>
                   </details>
                 </div>
-                <button type="button" class="btn ${isComplete ? "" : "btn-primary"}"
+                <button type="button" class="btn ${isComplete ? "" : "btn-primary"} task-complete-action-btn"
                   data-task-complete="${cl.clusterId}" data-task-val="${isComplete ? "0" : "1"}">
                   ${isComplete ? "未完了に戻す" : "この項目の対策を「完了」にする"}
                 </button>
