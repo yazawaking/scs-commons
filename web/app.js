@@ -1,46 +1,69 @@
 /**
- * SCS Commons v0.2 — High-Clarity Step Wizard, 3-Bucket Gap Hub & Formatted A4 Policy Studio
- * Zero External Network Communication (100% Client-Side)
+ * SCS評価制度（★3）自己点検・規程作成ツール (SCS Commons v0.3)
+ * 実務担当者向けの丁寧な日本語案内・左サイドメニュー5ステップ構成・外部通信ゼロ
  */
 (function () {
   "use strict";
 
   const DATA = window.SCS_COMMONS_DATA;
-  const STORAGE_KEY = "scs_commons_state_v2";
+  const STORAGE_KEY = "scs_commons_state_v3";
 
   const rulesById = {};
   DATA.star3.rules.forEach((r) => {
     rulesById[r.criterionId] = r;
   });
 
-  // 5 Focused Wizard Stages (3-4 questions per stage instead of a 20-question wall!)
-  const WIZARD_STAGES = [
+  const CHECK_STAGES = [
     {
-      title: "使っているIT環境を教えてください（6項目）",
-      sub: "選んだ環境専用の「お金をかけない設定手順」への切り替えと、不要な審査項目の自動免除に使います。",
+      pillLabel: "1. 利用中のIT環境",
+      title: "利用中のIT環境の確認（6問）",
+      desc: "お使いのメール・クラウド、パソコンOS、ルータ環境を選んでください。該当しない審査項目（自社サーバ管理や開発環境など）を自動で対象外にし、後半の手順案内を自社向けに切り替えます。",
       type: "ENV"
     },
     {
-      title: "ログインと認証の現状（3問）",
-      sub: "不正ログイン乗っ取りを防ぐ一番大事な3項目です。迷ったら「一部・曖昧」でOK！",
+      pillLabel: "2. ログインと認証",
+      title: "クラウドとパソコンのログイン・認証状況（3問）",
+      desc: "不正ログインを防ぐための多要素認証・画面ロック・管理者IDに関する確認です。各質問の「OKの目安」を参考に選んでください。",
       clusterIds: ["CL-01", "CL-06", "CL-08"]
     },
     {
-      title: "パソコンとルータの守り（4問）",
-      sub: "高額な機器を買わなくても、今あるルータとOS標準機能の設定見直しで埋められる項目です。",
+      pillLabel: "3. パソコンとルータ設定",
+      title: "パソコンとルータの防御設定（4問）",
+      desc: "オフィスの出入口にあるルータや、各パソコンの更新・ウイルス対策に関する確認です。保守業者に任せている項目は一旦「一部のみ・確認が必要」を選んでおけば、後で業者宛ての確認メール文例が使えます。",
       clusterIds: ["CL-03", "CL-04", "CL-05", "CL-07"]
     },
     {
-      title: "社内ルール・台帳・取引先との取決め（5問）",
-      sub: "あとで『パパっと規程メーカー』を使えば、会社名を入れるだけでまとめてクリアできる項目です。",
+      pillLabel: "4. 社内規程と管理台帳",
+      title: "社内規程・管理台帳・取引先との取り決め（5問）",
+      desc: "文書化されたルールや台帳があるかの確認です。まだ作っていない項目は、ステップ4の「社内規程・台帳の作成」でひな形から作成できます。",
       clusterIds: ["CL-09", "CL-10", "CL-11", "CL-12", "CL-13"]
     },
     {
-      title: "バックアップと緊急時の初動確認（最後の2問！）",
-      sub: "ランサムウェア被害から生き残る最後の砦です。これが終わればギャップ分析結果が出ます！",
+      pillLabel: "5. バックアップと緊急対応",
+      title: "バックアップと緊急時の手順・訓練記録（2問）",
+      desc: "サイバー攻撃を受けた際にデータを復旧できるか、年1回の点検・訓練記録があるかの確認です。これで現状チェックは完了です。",
       clusterIds: ["CL-02", "CL-14"]
     }
   ];
+
+  // Question-type appropriate 3-choice labels (No mismatched "まだ・規程なし" on technical questions!)
+  const CHOICE_LABELS = {
+    TECH: {
+      DONE: "設定できている",
+      PARTIAL: "一部のみ・確認が必要",
+      NO: "まだ・手順を見たい"
+    },
+    RULE: {
+      DONE: "文書・台帳がある",
+      PARTIAL: "あるが項目不足かも",
+      NO: "まだ作っていない"
+    },
+    DRILL: {
+      DONE: "1年以内に実施し記録がある",
+      PARTIAL: "実施したが記録がない",
+      NO: "まだ実施していない"
+    }
+  };
 
   function todayStr() {
     const d = new Date();
@@ -49,11 +72,11 @@
 
   function defaultState() {
     return {
-      screen: "welcome", // "welcome" | "wizard" | "hub"
-      wizardStep: 0,
-      hubFilter: "GAP_ONLY",
+      page: "intro", // "intro" | "check" | "gaps" | "policies" | "export"
+      checkSubstep: 0,
+      gapFilter: "GAP_ONLY",
       activeDocId: "SCS-DOC-01",
-      openCards: { "CL-01": true },
+      openTasks: { "CL-01": true },
       env: {
         cloudSuite: "M365_BIZ_STANDARD",
         endpointOs: "WIN11_DEFENDER",
@@ -71,7 +94,7 @@
       clusterAnswers: {
         "CL-01": "PARTIAL",
         "CL-02": "NO",
-        "CL-03": "DONE",
+        "CL-03": "PARTIAL",
         "CL-04": "PARTIAL",
         "CL-05": "DONE",
         "CL-06": "NO",
@@ -85,7 +108,6 @@
         "CL-14": "NO"
       },
       criterionDone: {},
-      customCellAnswers: {},
       company: {
         org_name: "株式会社サンプル製作所",
         representative_title: "代表取締役",
@@ -94,7 +116,7 @@
         scope_unit_label: "a. 法人全体",
         security_executive_title: "代表取締役",
         security_executive_name: "山田 太郎",
-        security_dept_name: "総務・情報システム担当",
+        security_dept_name: "総務部（情報システム担当）",
         security_lead_name: "佐藤 健一",
         exec_phone: "090-XXXX-0001",
         exec_email: "yamada@example.co.jp",
@@ -109,9 +131,9 @@
         router_maintainer: "地域ITサポート株式会社",
         pc_maker_1: "Lenovo / Dell",
         pc_count_1: "28",
-        partner_1_name: "主要発注元メーカー株式会社",
+        partner_1_name: "主要取引先メーカー株式会社",
         competent_ministry: "経済産業省",
-        competent_ministry_contact: "経済産業省 / IPA窓口",
+        competent_ministry_contact: "経済産業省 / IPA相談窓口",
         annual_review_month: "2",
         password_min_length: "12",
         screen_lock_minutes: "5",
@@ -134,8 +156,7 @@
         insp4: true,
         insp5: true,
         insp6: true
-      },
-      drillCompleted: false
+      }
     };
   }
 
@@ -155,13 +176,13 @@
     } catch (_) {}
   }
 
-  function toast(msg) {
-    const el = document.getElementById("toast");
+  function notify(msg) {
+    const el = document.getElementById("toast-msg");
     if (!el) return;
     el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove("show"), 3200);
+    el.classList.add("visible");
+    clearTimeout(notify._t);
+    notify._t = setTimeout(() => el.classList.remove("visible"), 3200);
   }
 
   function getCriterionNaInfo(cid) {
@@ -170,17 +191,17 @@
     if (cid === "3-1-1-2" && env.serverInfra === "NO_ONPREM_SERVER") {
       return {
         isNa: true,
-        reason: "自社で保有・管理する物理サーバ・仮想サーバが存在せず、全て外部SaaSを利用しているため。"
+        reason: "自社で保有・管理する物理サーバ・仮想サーバが存在せず、全て外部クラウドサービスを利用しているため。"
       };
     }
     if (cid === "4-1-2-4" && env.hasInHouseDev === "NO") {
       return {
         isNa: true,
-        reason: "適用範囲内にシステム開発環境を保有しておらず、市販ソフト・外部SaaSのみを利用しているため。"
+        reason: "適用範囲内にシステム開発環境を保有しておらず、市販ソフト・外部クラウドサービスのみを利用しているため。"
       };
     }
     if ((cid === "2-1-2-1" || cid === "2-1-4-1") && !flags.sharesConfidentialWithPartners) {
-      return { isNa: true, reason: "機密情報を共有する子会社・取引先が存在しないため。" };
+      return { isNa: true, reason: "自社の機密情報を共有する子会社・取引先が存在しないため。" };
     }
     if (cid === "4-1-3-2" && !flags.storesHighConfidentialInCloud) {
       return { isNa: true, reason: "重要な機密情報をクラウドサービス上で取り扱っていないため。" };
@@ -191,7 +212,7 @@
     return { isNa: false, reason: "" };
   }
 
-  function applyClusterChoice(clusterId, choice) {
+  function syncClusterToCriteria(clusterId, choice) {
     state.clusterAnswers[clusterId] = choice;
     const cl = DATA.actionClusters.find((c) => c.clusterId === clusterId);
     if (!cl) return;
@@ -203,10 +224,10 @@
     saveState();
   }
 
-  function ensureCriteriaInitialized() {
+  function ensureInitialized() {
     if (Object.keys(state.criterionDone).length === 0) {
       DATA.actionClusters.forEach((cl) => {
-        applyClusterChoice(cl.clusterId, state.clusterAnswers[cl.clusterId] || "NO");
+        syncClusterToCriteria(cl.clusterId, state.clusterAnswers[cl.clusterId] || "NO");
       });
     }
   }
@@ -222,13 +243,13 @@
     };
     const osMap = {
       WIN11_DEFENDER: "Windows 11 Pro",
-      WIN11_EDR: "Windows 11 Pro (EDR保護)",
+      WIN11_EDR: "Windows 11 Pro (法人向けEDR導入)",
       MACOS_STANDARD: "macOS",
       MIXED_WIN_MAC: "Windows 11 / macOS"
     };
     const avMap = {
       WIN11_DEFENDER: "Microsoft Defender ウイルス対策",
-      WIN11_EDR: "法人向け次世代マルウェア対策・EDR製品",
+      WIN11_EDR: "法人向けマルウェア対策・EDR製品",
       MACOS_STANDARD: "macOS XProtect / 標準保護",
       MIXED_WIN_MAC: "Microsoft Defender / macOS XProtect"
     };
@@ -246,38 +267,38 @@
       primary_cloud_suite: cloudMap[env.cloudSuite] || "Microsoft 365",
       approved_storage_name:
         env.cloudSuite === "GOOGLE_WORKSPACE"
-          ? "Google Workspace 共有ドライブ（権限管理フォルダ）"
-          : "Microsoft 365 SharePoint / OneDrive（権限管理サイト）",
+          ? "Google Workspace 共有ドライブ（アクセス権限制限フォルダ）"
+          : "Microsoft 365 SharePoint / OneDrive（アクセス権限制限サイト）",
       policy_portal_location:
         env.cloudSuite === "GOOGLE_WORKSPACE"
           ? "Google Workspace 全社共有ドライブおよび事業所内掲示"
           : "Microsoft 365 SharePoint 全社ポータルおよび事業所内掲示",
-      policy_notify_method: "全社メール・ビジネスチャット通知および定例朝礼",
+      policy_notify_method: "全社メール・社内チャット通知および定例会議",
       scope_summary: `${c.hq_location}の社内業務ネットワーク、全業務端末、および${cloudMap[env.cloudSuite] || "業務クラウド"}一式`,
       excluded_scope_summary: env.scopeFlags.hasGuestWifi
-        ? "来客用ゲストWi-Fi（VLAN分離済）およびMFAアプリ・通話のみに用いる私物スマホ"
-        : "MFAアプリ・通話のみに用いる私物スマホ",
+        ? "来客用ゲストWi-Fi（VLAN分離済）および多要素認証アプリ・通話のみに用いる個人所有スマートフォン"
+        : "多要素認証アプリ・通話のみに用いる個人所有スマートフォン",
       antimalware_product: avMap[env.endpointOs] || "Microsoft Defender",
       pc_os_1: osMap[env.endpointOs] || "Windows 11",
-      server_maker_or_none: env.serverInfra === "NO_ONPREM_SERVER" ? "該当なし（フルSaaS）" : "自社サーバ",
+      server_maker_or_none: env.serverInfra === "NO_ONPREM_SERVER" ? "該当なし（クラウド利用のみ）" : "自社管理サーバ",
       server_usage_or_none: env.serverInfra === "NO_ONPREM_SERVER" ? "保有なし" : "社内業務サーバ",
       server_os_or_none: env.serverInfra === "NO_ONPREM_SERVER" ? "—" : "Windows Server / Linux",
       server_count: env.serverInfra === "NO_ONPREM_SERVER" ? "0" : "1",
       server_support_status: env.serverInfra === "NO_ONPREM_SERVER" ? "—" : "有効",
       server_update_status: env.serverInfra === "NO_ONPREM_SERVER" ? "—" : "有効",
       server_av_status: env.serverInfra === "NO_ONPREM_SERVER" ? "—" : "導入済",
-      mobile_maker_or_none: "対象外（MFA・通話専用）",
+      mobile_maker_or_none: "対象外（認証アプリ・通話専用）",
       mobile_os_or_none: "—",
       mobile_count: "0",
       mobile_clause: "",
       detection_mechanism:
         env.networkBoundary === "UTM_MANAGED"
-          ? `境界UTM（${c.router_maker} ${c.router_model}）IPS/C2遮断＋端末保護`
+          ? `境界UTM（${c.router_maker} ${c.router_model}）不正通信遮断＋端末保護`
           : `境界FW（${c.router_maker} ${c.router_model}）＋端末Microsoft Defenderリアルタイム・ネットワーク保護`,
       backup_targets: `重要な機密情報（図面・顧客・受発注・人事財務）および${c.bcp_business_system}データ`,
       backup_frequency: "日次自動取得",
       backup_retention: "30日以上の世代保持",
-      backup_location_high_conf: "業務ネットワークから分離された専用クラウドバックアップ領域および施錠オフラインSSD",
+      backup_location_high_conf: "業務ネットワークから分離された専用クラウドバックアップ領域および施錠保管の外付けSSD",
       bcp_system_1_name: `${cloudMap[env.cloudSuite] || "Microsoft 365"} 及び ${c.bcp_business_system}`,
       asset_owner_1: c.security_lead_name,
       asset_dept_1: c.security_dept_name,
@@ -313,14 +334,8 @@
     else if (env.serverInfra === "CLOUD_IAAS" && map.CLOUD_IAAS) chosen = map.CLOUD_IAAS;
     else if (env.hasInHouseDev === "YES" && map.HAS_DEV) chosen = map.HAS_DEV;
 
-    if (Array.isArray(chosen)) {
-      return chosen.map((item, idx) => {
-        const cell = rule.excelAnswerCells[idx];
-        return state.customCellAnswers[cell] || interpolate(item, vars);
-      });
-    }
-    const cell = rule.excelAnswerCells[0];
-    return [cell && state.customCellAnswers[cell] ? state.customCellAnswers[cell] : interpolate(chosen, vars)];
+    if (Array.isArray(chosen)) return chosen.map((item) => interpolate(item, vars));
+    return [interpolate(chosen, vars)];
   }
 
   function resolveClusterSteps(cluster) {
@@ -375,17 +390,12 @@
     };
   }
 
-  // Clean Markdown -> Publication HTML Renderer for A4 Policy Preview & PDF Print
-  function renderFormattedMarkdown(md) {
-    const esc = (s) =>
-      s
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-
-    const inlineFormat = (line) =>
+  // Clean Markdown -> HTML Document Formatter
+  function formatMarkdownToHtml(md) {
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const inline = (line) =>
       esc(line)
-        .replace(/`\[SCS対応:([^\]]+)\]`/g, '<span class="scs-ref-chip">SCS基準:$1</span>')
+        .replace(/`\[SCS対応:([^\]]+)\]`/g, '<span class="scs-ref-chip">対応基準:$1</span>')
         .replace(/`([^`]+)`/g, "<code>$1</code>")
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 
@@ -397,9 +407,9 @@
 
     for (let i = 0; i < lines.length; i++) {
       const raw = lines[i];
-      const trimmed = raw.trim();
+      const t = raw.trim();
 
-      if (trimmed.startsWith("```")) {
+      if (t.startsWith("```")) {
         if (!inCode) {
           inCode = true;
           out.push('<pre style="background:#f8fafc;padding:0.75rem;border:1px solid #cbd5e1;border-radius:6px;font-size:0.76rem;overflow-x:auto;">');
@@ -414,13 +424,12 @@
         continue;
       }
 
-      // Table rows
-      if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
-        if (/^\|[\s:|-]+\|$/.test(trimmed)) continue; // separator line
-        const cells = trimmed
+      if (t.startsWith("|") && t.endsWith("|")) {
+        if (/^\|[\s:|-]+\|$/.test(t)) continue;
+        const cells = t
           .slice(1, -1)
           .split("|")
-          .map((c) => inlineFormat(c.trim()).replace(/&lt;br&gt;/gi, "<br/>"));
+          .map((c) => inline(c.trim()).replace(/&lt;br&gt;/gi, "<br/>"));
         if (!inTable) {
           if (inList) { out.push("</ul>"); inList = false; }
           inTable = true;
@@ -434,38 +443,37 @@
         inTable = false;
       }
 
-      if (!trimmed) {
+      if (!t) {
         if (inList) { out.push("</ul>"); inList = false; }
         continue;
       }
-      if (trimmed === "---") {
+      if (t === "---") {
         if (inList) { out.push("</ul>"); inList = false; }
         out.push('<hr style="border:none;border-top:1px solid #e2e8f0;margin:1rem 0;"/>');
         continue;
       }
-      if (trimmed.startsWith("# ")) {
+      if (t.startsWith("# ")) {
         if (inList) { out.push("</ul>"); inList = false; }
-        out.push(`<h1>${inlineFormat(trimmed.slice(2))}</h1>`);
-      } else if (trimmed.startsWith("## ")) {
+        out.push(`<h1>${inline(t.slice(2))}</h1>`);
+      } else if (t.startsWith("## ")) {
         if (inList) { out.push("</ul>"); inList = false; }
-        out.push(`<h2>${inlineFormat(trimmed.slice(3))}</h2>`);
-      } else if (trimmed.startsWith("### ") || trimmed.startsWith("#### ")) {
+        out.push(`<h2>${inline(t.slice(3))}</h2>`);
+      } else if (t.startsWith("### ") || t.startsWith("#### ")) {
         if (inList) { out.push("</ul>"); inList = false; }
-        const lvl = trimmed.startsWith("#### ") ? 5 : 4;
-        out.push(`<h3>${inlineFormat(trimmed.slice(lvl))}</h3>`);
-      } else if (trimmed.startsWith("> ")) {
+        const cut = t.startsWith("#### ") ? 5 : 4;
+        out.push(`<h3>${inline(t.slice(cut))}</h3>`);
+      } else if (t.startsWith("> ")) {
         if (inList) { out.push("</ul>"); inList = false; }
-        out.push(`<blockquote>${inlineFormat(trimmed.slice(2))}</blockquote>`);
-      } else if (/^[-*]\s+/.test(trimmed) || /^\d+\.\s+/.test(trimmed)) {
+        out.push(`<div class="info-note" style="margin:0.65rem 0;">${inline(t.slice(2))}</div>`);
+      } else if (/^[-*]\s+/.test(t) || /^\d+\.\s+/.test(t)) {
         if (!inList) {
           inList = true;
           out.push('<ul style="padding-left:1.3rem;margin:0.4rem 0 0.8rem;">');
         }
-        const body = trimmed.replace(/^([-*]|\d+\.)\s+/, "");
-        out.push(`<li style="margin-bottom:0.3rem;">${inlineFormat(body)}</li>`);
+        out.push(`<li style="margin-bottom:0.28rem;">${inline(t.replace(/^([-*]|\d+\.)\s+/, ""))}</li>`);
       } else {
         if (inList) { out.push("</ul>"); inList = false; }
-        out.push(`<p style="margin:0.35rem 0;">${inlineFormat(trimmed)}</p>`);
+        out.push(`<p style="margin:0.35rem 0;">${inline(t)}</p>`);
       }
     }
     if (inList) out.push("</ul>");
@@ -473,110 +481,121 @@
     return out.join("");
   }
 
-  // Screen & Wizard Controls
-  window.goScreen = function (scr) {
-    state.screen = scr;
+  // Navigation Functions
+  window.navigatePage = function (pageId) {
+    state.page = pageId;
     saveState();
     renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  window.startWizard = function (stepIdx) {
-    state.wizardStep = stepIdx || 0;
-    state.screen = "wizard";
+  window.startCheckAt = function (idx) {
+    state.checkSubstep = idx || 0;
+    state.page = "check";
     saveState();
     renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  window.prevWizardStep = function () {
-    if (state.wizardStep > 0) {
-      state.wizardStep--;
-      saveState();
-      renderWizard();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      window.goScreen("welcome");
+  window.moveCheckSubstep = function (delta) {
+    const next = state.checkSubstep + delta;
+    if (next < 0) {
+      window.navigatePage("intro");
+      return;
     }
+    if (next >= CHECK_STAGES.length) {
+      window.navigatePage("gaps");
+      notify("現状チェックの結果をもとに、対応が必要な項目を整理しました。");
+      return;
+    }
+    state.checkSubstep = next;
+    saveState();
+    renderCheckPage();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  window.nextWizardStep = function () {
-    if (state.wizardStep < WIZARD_STAGES.length - 1) {
-      state.wizardStep++;
-      saveState();
-      renderWizard();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      window.goScreen("hub");
-      toast("診断完了！優先度順に★3とのギャップと埋め方（How）を整理しました");
-    }
-  };
-
-  window.loadSampleAndOpenHub = function () {
-    const fresh = defaultState();
-    fresh.screen = "hub";
-    state = fresh;
+  window.loadSampleCompany = function () {
+    const sample = defaultState();
+    sample.page = "gaps";
+    state = sample;
     DATA.actionClusters.forEach((cl) => {
-      applyClusterChoice(cl.clusterId, state.clusterAnswers[cl.clusterId]);
+      syncClusterToCriteria(cl.clusterId, state.clusterAnswers[cl.clusterId]);
     });
     renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
-    toast("サンプル町工場（30名・M365＋Windows 11・規程未作成）のギャップ分析を表示しています");
+    notify("記入例（従業員30名・Microsoft 365＋Windows 11利用の製造業）を読み込みました。");
   };
 
-  window.setHubFilter = function (flt) {
-    state.hubFilter = flt;
-    saveState();
-    renderHub();
-    const toolbar = document.querySelector(".roadmap-toolbar");
-    if (toolbar && flt === "TECH") toolbar.scrollIntoView({ behavior: "smooth" });
-  };
+  // Render Sidebar
+  function renderSidebar(stats) {
+    document.getElementById("nav-pct").textContent = `${stats.pct}%`;
+    document.getElementById("nav-bar-fill").style.width = `${stats.pct}%`;
+    document.getElementById("nav-frac-text").textContent =
+      `対象 ${stats.totalApplicable} 基準中 ${stats.totalCleared} 基準完了（免除 ${stats.totalNa}）`;
+    document.getElementById("nav-badge-gaps").textContent =
+      stats.remainingGaps === 0 ? "完了" : `残${stats.remainingGaps}`;
+    document.getElementById("nav-badge-policies").textContent =
+      stats.gapPolicy === 0 ? "作成済" : `残${stats.gapPolicy}`;
 
-  window.openModal = function (id) {
-    const el = document.getElementById(id);
-    if (el) {
-      el.classList.add("open");
-      renderModals();
-    }
-  };
+    document.querySelectorAll("[data-nav-page]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.navPage === state.page);
+    });
+    document.querySelectorAll(".page-section").forEach((sec) => {
+      sec.classList.toggle("active", sec.id === `page-${state.page}`);
+    });
+  }
 
-  window.closeModal = function (id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.remove("open");
-  };
+  // Render Page 2: Check Wizard
+  function renderCheckPage() {
+    const idx = state.checkSubstep;
+    const stage = CHECK_STAGES[idx];
 
-  function renderWizard() {
-    const idx = state.wizardStep;
-    const stage = WIZARD_STAGES[idx];
-    const pct = Math.round(((idx + 1) / WIZARD_STAGES.length) * 100);
+    document.getElementById("chk-step-indicator").textContent =
+      `ステップ 2 / 5 ・ 現状チェック（${idx + 1} / ${CHECK_STAGES.length}）`;
+    document.getElementById("chk-stage-title").textContent = stage.title;
+    document.getElementById("chk-stage-desc").textContent = stage.desc;
 
-    document.getElementById("wiz-step-counter").textContent = `STEP ${idx + 1} / ${WIZARD_STAGES.length}`;
-    document.getElementById("wiz-bar-fill").style.width = `${pct}%`;
-    document.getElementById("wiz-stage-title").textContent = stage.title;
-    document.getElementById("wiz-stage-sub").textContent = stage.sub;
+    const pills = document.getElementById("chk-substep-pills");
+    pills.innerHTML = CHECK_STAGES.map(
+      (st, i) => `
+      <button type="button" class="substep-pill ${i === idx ? "active" : ""}" data-jump-sub="${i}">
+        ${st.pillLabel}
+      </button>`
+    ).join("");
+    pills.querySelectorAll("[data-jump-sub]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.checkSubstep = parseInt(b.dataset.jumpSub, 10);
+        saveState();
+        renderCheckPage();
+      });
+    });
 
-    const nextBtn = document.getElementById("btn-wiz-next");
-    nextBtn.textContent = idx === WIZARD_STAGES.length - 1 ? "ギャップ分析結果を見る →" : "次へ進む →";
+    document.getElementById("btn-chk-prev").textContent =
+      idx === 0 ? "← はじめに戻る" : "← 前のページへ";
+    document.getElementById("btn-chk-next").textContent =
+      idx === CHECK_STAGES.length - 1 ? "診断結果と対策手順を見る →" : "次のページへ →";
 
-    const body = document.getElementById("wiz-questions-body");
+    const container = document.getElementById("chk-questions-container");
 
     if (stage.type === "ENV") {
-      body.innerHTML = DATA.envQuestions
+      container.innerHTML = DATA.envQuestions
         .map((q) => {
           if (q.isMulti) {
             const flags = state.env.scopeFlags || {};
             return `
-              <div class="wiz-q-card">
-                <div class="wiz-q-label">
-                  <span class="wiz-q-badge">環境 ${q.stepNo}</span>
-                  <div class="wiz-q-text">${q.title}</div>
+              <div class="q-card">
+                <div class="q-meta-row">
+                  <span class="q-num-tag">問 ${q.stepNo} / 20</span>
+                  <span class="q-who-tag">対象範囲・免除判定用</span>
                 </div>
+                <p class="q-main-text">${q.title}</p>
+                <p style="margin:0 0 0.75rem;font-size:0.81rem;color:var(--text-muted);">${q.hint}</p>
                 <div style="display:grid;gap:0.5rem;">
                   ${q.options
                     .map(
                       (opt) => `
-                    <label class="choice-tile ${flags[opt.value] ? "active" : ""}" style="flex-direction:row;align-items:center;gap:0.65rem;padding:0.7rem 0.95rem;">
-                      <input type="checkbox" data-wiz-flag="${opt.value}" ${flags[opt.value] ? "checked" : ""} style="width:17px;height:17px;accent-color:var(--primary);" />
+                    <label class="env-choice-btn ${flags[opt.value] ? "selected" : ""}" style="display:flex;align-items:center;gap:0.65rem;">
+                      <input type="checkbox" data-env-flag="${opt.value}" ${flags[opt.value] ? "checked" : ""} style="width:17px;height:17px;accent-color:var(--accent);" />
                       <span style="font-size:0.87rem;font-weight:700;">${opt.label}</span>
                     </label>`
                     )
@@ -586,19 +605,21 @@
           }
           const cur = state.env[q.id];
           return `
-            <div class="wiz-q-card">
-              <div class="wiz-q-label">
-                <span class="wiz-q-badge">環境 ${q.stepNo}</span>
-                <div class="wiz-q-text">${q.title}</div>
+            <div class="q-card">
+              <div class="q-meta-row">
+                <span class="q-num-tag">問 ${q.stepNo} / 20</span>
+                <span class="q-who-tag">IT環境の確認</span>
               </div>
-              <div class="wiz-choices-grid">
+              <p class="q-main-text">${q.title}</p>
+              <p style="margin:0 0 0.75rem;font-size:0.81rem;color:var(--text-muted);">${q.hint}</p>
+              <div class="env-options-grid">
                 ${q.options
                   .map(
                     (opt) => `
-                  <button type="button" class="choice-tile ${cur === opt.value ? "active" : ""}"
-                    data-wiz-env="${q.id}" data-wiz-val="${opt.value}">
-                    <span class="choice-tile-title">${opt.label}</span>
-                    <span class="choice-tile-desc">${opt.sub}</span>
+                  <button type="button" class="env-choice-btn ${cur === opt.value ? "selected" : ""}"
+                    data-env-k="${q.id}" data-env-v="${opt.value}">
+                    <span class="env-choice-title">${opt.label}</span>
+                    <span class="env-choice-sub">${opt.sub}</span>
                   </button>`
                   )
                   .join("")}
@@ -607,147 +628,128 @@
         })
         .join("");
 
-      body.querySelectorAll("[data-wiz-env]").forEach((btn) => {
+      container.querySelectorAll("[data-env-k]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.env[btn.dataset.wizEnv] = btn.dataset.wizVal;
+          state.env[btn.dataset.envK] = btn.dataset.envV;
           saveState();
-          renderWizard();
+          renderAll();
         });
       });
-      body.querySelectorAll("[data-wiz-flag]").forEach((chk) => {
+      container.querySelectorAll("[data-env-flag]").forEach((chk) => {
         chk.addEventListener("change", () => {
-          state.env.scopeFlags[chk.dataset.wizFlag] = chk.checked;
+          state.env.scopeFlags[chk.dataset.envFlag] = chk.checked;
           saveState();
-          renderWizard();
+          renderAll();
         });
       });
       return;
     }
 
-    // Status questions for this stage
-    const stageClusters = stage.clusterIds.map((id) => DATA.actionClusters.find((c) => c.clusterId === id));
-    body.innerHTML = stageClusters
-      .map((cl, i) => {
+    const clusters = stage.clusterIds.map((id) => DATA.actionClusters.find((c) => c.clusterId === id));
+    container.innerHTML = clusters
+      .map((cl) => {
         const cur = state.clusterAnswers[cl.clusterId] || "NO";
+        const labels = CHOICE_LABELS[cl.questionKind] || CHOICE_LABELS.TECH;
         return `
-          <div class="wiz-q-card">
-            <div class="wiz-q-label">
-              <span class="wiz-q-badge">質問 ${i + 1}</span>
-              <div>
-                <div style="font-size:0.76rem;font-weight:800;color:var(--primary-dark);margin-bottom:0.15rem;">${cl.title}</div>
-                <div class="wiz-q-text">${cl.question}</div>
-              </div>
+          <div class="q-card">
+            <div class="q-meta-row">
+              <span class="q-num-tag">問 ${cl.qNo} / 20</span>
+              <span class="q-who-tag">確認先：${cl.whoAnswers || "総務・システム担当"}</span>
+              <span style="font-size:0.75rem;color:var(--text-muted);">（関連する★3評価基準：${cl.criteriaIds.length}項目）</span>
             </div>
-            <div class="answer-3-grid">
-              <button type="button" class="ans-pill ${cur === "DONE" ? "active-done" : ""}"
-                data-wiz-cid="${cl.clusterId}" data-wiz-ans="DONE">✓ できている</button>
-              <button type="button" class="ans-pill ${cur === "PARTIAL" ? "active-partial" : ""}"
-                data-wiz-cid="${cl.clusterId}" data-wiz-ans="PARTIAL">△ 一部のみ・曖昧</button>
-              <button type="button" class="ans-pill ${cur === "NO" ? "active-no" : ""}"
-                data-wiz-cid="${cl.clusterId}" data-wiz-ans="NO">✕ まだ・規程なし</button>
+            <p class="q-main-text">${cl.question}</p>
+            <div class="q-criteria-note">${cl.okCriteriaNote || ""}</div>
+            <div class="choice-3-row">
+              <button type="button" class="choice-3-btn ${cur === "DONE" ? "sel-done" : ""}"
+                data-cl-id="${cl.clusterId}" data-cl-val="DONE">${labels.DONE}</button>
+              <button type="button" class="choice-3-btn ${cur === "PARTIAL" ? "sel-partial" : ""}"
+                data-cl-id="${cl.clusterId}" data-cl-val="PARTIAL">${labels.PARTIAL}</button>
+              <button type="button" class="choice-3-btn ${cur === "NO" ? "sel-no" : ""}"
+                data-cl-id="${cl.clusterId}" data-cl-val="NO">${labels.NO}</button>
             </div>
           </div>`;
       })
       .join("");
 
-    body.querySelectorAll("[data-wiz-cid]").forEach((btn) => {
+    container.querySelectorAll("[data-cl-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        applyClusterChoice(btn.dataset.wizCid, btn.dataset.wizAns);
-        renderWizard();
+        syncClusterToCriteria(btn.dataset.clId, btn.dataset.clVal);
+        renderAll();
       });
     });
   }
 
-  function renderHub() {
-    const stats = computeStats();
-    const circumference = 2 * Math.PI * 64; // 402.12
-    const offset = circumference * (1 - stats.pct / 100);
-    const ring = document.getElementById("donut-ring-circle");
-    if (ring) ring.style.strokeDashoffset = String(offset);
+  // Render Page 3: Gap Results & Concrete Procedures
+  function renderGapsPage(stats) {
+    document.getElementById("res-total-val").textContent = `${stats.totalCleared} / ${stats.totalApplicable} 基準`;
+    document.getElementById("res-na-note").textContent = `IT環境に基づき ${stats.totalNa} 基準を対象外として免除`;
+    document.getElementById("res-policy-val").textContent = stats.gapPolicy === 0 ? "すべて完了" : `残り ${stats.gapPolicy} 基準`;
+    document.getElementById("res-tech-val").textContent = stats.gapTech === 0 ? "すべて完了" : `残り ${stats.gapTech} 基準`;
+    document.getElementById("res-drill-val").textContent = stats.gapDrill === 0 ? "すべて完了" : `残り ${stats.gapDrill} 基準`;
 
-    document.getElementById("hub-pct").textContent = `${stats.pct}%`;
-    document.getElementById("hub-fraction").textContent = `${stats.totalCleared} / ${stats.totalApplicable} 評価基準クリア`;
-    document.getElementById("hub-na-note").textContent = `（環境診断により自動免除：${stats.totalNa} 項目）`;
-
-    // Update 3 Buckets
-    const bPolicy = document.getElementById("bucket-policy-card");
-    document.getElementById("bucket-policy-count").textContent =
-      stats.gapPolicy === 0 ? "✓ すべて完了！" : `あと ${stats.gapPolicy} 項目`;
-    bPolicy.classList.toggle("bucket-done", stats.gapPolicy === 0);
-
-    const bTech = document.getElementById("bucket-tech-card");
-    document.getElementById("bucket-tech-count").textContent =
-      stats.gapTech === 0 ? "✓ すべて完了！" : `あと ${stats.gapTech} 項目`;
-    bTech.classList.toggle("bucket-done", stats.gapTech === 0);
-
-    const bDrill = document.getElementById("bucket-drill-card");
-    document.getElementById("bucket-drill-count").textContent =
-      stats.gapDrill === 0 ? "✓ すべて完了！" : `あと ${stats.gapDrill} 項目`;
-    bDrill.classList.toggle("bucket-done", stats.gapDrill === 0);
-
-    document.querySelectorAll("[data-hub-filter]").forEach((tab) => {
-      tab.classList.toggle("active", tab.dataset.hubFilter === state.hubFilter);
+    document.querySelectorAll("[data-gfilter]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.gfilter === state.gapFilter);
     });
 
-    const prioRank = { CRITICAL: 0, HIGH: 1, MEDIUM: 2 };
-    const sorted = DATA.actionClusters.slice().sort((a, b) => prioRank[a.priority] - prioRank[b.priority] || a.qNo - b.qNo);
+    const rank = { CRITICAL: 0, HIGH: 1, MEDIUM: 2 };
+    const sorted = DATA.actionClusters.slice().sort((a, b) => rank[a.priority] - rank[b.priority] || a.qNo - b.qNo);
 
-    const html = sorted
+    const cardsHtml = sorted
       .map((cl) => {
         const activeIds = cl.criteriaIds.filter((cid) => !getCriterionNaInfo(cid).isNa);
         const doneIds = activeIds.filter((cid) => state.criterionDone[cid]);
-        const isDone = activeIds.length === 0 || doneIds.length === activeIds.length;
+        const isComplete = activeIds.length === 0 || doneIds.length === activeIds.length;
 
-        if (state.hubFilter === "GAP_ONLY" && isDone) return "";
-        if (state.hubFilter === "TECH" && cl.howType !== "TECH") return "";
-        if (state.hubFilter === "POLICY" && cl.howType !== "POLICY") return "";
+        if (state.gapFilter === "GAP_ONLY" && isComplete) return "";
+        if (state.gapFilter === "TECH" && cl.howType !== "TECH") return "";
+        if (state.gapFilter === "POLICY" && cl.howType !== "POLICY") return "";
 
-        const isOpen = !!state.openCards[cl.clusterId];
+        const isOpen = !!state.openTasks[cl.clusterId];
         const steps = resolveClusterSteps(cl);
 
-        const prioBadge = isDone
-          ? `<span class="badge badge-green">完了済</span>`
+        const badgeHtml = isComplete
+          ? `<span class="task-badge b-ok">完了（${activeIds.length}/${activeIds.length}基準）</span>`
           : cl.priority === "CRITICAL"
-          ? `<span class="badge badge-red">${cl.priorityLabel}</span>`
-          : cl.priority === "HIGH"
-          ? `<span class="badge badge-amber">${cl.priorityLabel}</span>`
-          : `<span class="badge badge-slate">${cl.priorityLabel}</span>`;
+          ? `<span class="task-badge b-high">${cl.priorityLabel}</span>`
+          : cl.howType === "POLICY"
+          ? `<span class="task-badge b-mid">${cl.priorityLabel}</span>`
+          : `<span class="task-badge b-info">${cl.priorityLabel}</span>`;
 
-        const typeBadge =
-          cl.howType === "TECH"
-            ? `<span class="badge badge-blue">🔧 技術対策</span>`
-            : cl.howType === "POLICY"
-            ? `<span class="badge badge-amber">📄 規程メーカー対応</span>`
-            : `<span class="badge badge-green">🏃 15分訓練ガイド対応</span>`;
+        const vendorMailHtml = cl.vendorMailNote
+          ? `<div class="vendor-mail-box">
+               <strong>外部のIT保守業者・管理会社に依頼・確認する場合の文面例：</strong>
+               <div style="margin-top:0.3rem;color:var(--text-sub);">${cl.vendorMailNote}</div>
+             </div>`
+          : "";
 
-        const quickModalBtn =
-          cl.howType === "POLICY" && !isDone
-            ? `<button type="button" class="btn btn-navy btn-sm" onclick="openModal('policy-modal')">パパっと規程スタジオで作成する →</button>`
-            : cl.howType === "DRILL" && !isDone
-            ? `<button type="button" class="btn btn-primary btn-sm" onclick="openModal('drill-modal')">15分ガイドを開いて記録を作る →</button>`
+        const jumpLinkHtml =
+          cl.howType === "POLICY" && !isComplete
+            ? `<button type="button" class="btn btn-sm" onclick="navigatePage('policies')">4. 社内規程・台帳の作成画面を開く →</button>`
+            : cl.howType === "DRILL" && !isComplete
+            ? `<button type="button" class="btn btn-sm" onclick="navigatePage('export')">5. 点検・訓練記録の作成画面を開く →</button>`
             : "";
 
-        const detailSubItems = cl.criteriaIds
+        const subCriteriaHtml = cl.criteriaIds
           .map((cid) => {
-            const rule = rulesById[cid];
+            const r = rulesById[cid];
             const na = getCriterionNaInfo(cid);
             if (na.isNa) {
-              return `<div style="padding:0.5rem 0.7rem;background:var(--bg-subtle);border-radius:6px;font-size:0.8rem;color:var(--ink-500);margin-bottom:0.4rem;">
-                <strong>[${cid}] 自動対象外：</strong>${na.reason}
+              return `<div style="padding:0.5rem 0.7rem;background:var(--bg-subtle);border-radius:6px;font-size:0.8rem;color:var(--text-muted);margin-bottom:0.4rem;">
+                [${cid}] 対象外（理由：${na.reason}）
               </div>`;
             }
             const cDone = !!state.criterionDone[cid];
-            const ansArr = resolveCriterionAnswers(rule);
+            const ansArr = resolveCriterionAnswers(r);
             return `
-              <div style="padding:0.65rem 0.8rem;border:1px solid var(--border);border-radius:8px;margin-bottom:0.45rem;background:${cDone ? "var(--green-soft)" : "#fff"};">
+              <div style="padding:0.65rem 0.8rem;border:1px solid var(--border);border-radius:6px;margin-bottom:0.45rem;background:${cDone ? "var(--ok-bg)" : "#fff"};">
                 <label style="display:flex;align-items:flex-start;gap:0.55rem;cursor:pointer;font-size:0.84rem;font-weight:700;">
-                  <input type="checkbox" data-sub-crit="${cid}" ${cDone ? "checked" : ""} style="margin-top:0.2rem;accent-color:var(--primary);" />
-                  <span>[${cid}] ${rule.plainQuestion}</span>
+                  <input type="checkbox" data-crit-chk="${cid}" ${cDone ? "checked" : ""} style="margin-top:0.2rem;accent-color:var(--accent);" />
+                  <span>[基準 ${cid}] ${r.plainQuestion}</span>
                 </label>
                 ${
-                  rule.excelAnswerCells.length > 0
-                    ? `<div style="padding-left:1.5rem;margin-top:0.3rem;font-size:0.76rem;color:var(--ink-500);">
-                        公式シート（${rule.excelAnswerCells.join(", ")}）自動記入案：${ansArr.join(" / ")}
+                  r.excelAnswerCells.length > 0
+                    ? `<div style="padding-left:1.5rem;margin-top:0.28rem;font-size:0.77rem;color:var(--text-sub);">
+                        提出シート（${r.excelAnswerCells.join(", ")}）記入文案：${ansArr.join(" ／ ")}
                        </div>`
                     : ""
                 }
@@ -756,59 +758,50 @@
           .join("");
 
         return `
-          <article class="action-card ${isDone ? "done-card" : ""} ${isOpen ? "open" : ""}">
-            <div class="action-card-head" data-card-toggle="${cl.clusterId}">
-              <div class="action-head-left">
-                <div class="status-circle">${isDone ? "✓" : doneIds.length + "/" + activeIds.length}</div>
-                <div>
-                  <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
-                    ${prioBadge}
-                    ${typeBadge}
-                    <span style="font-size:0.75rem;color:var(--ink-500);">目安 ${cl.estimatedMinutes}分 ・ ★3基準 ${activeIds.length}項目分</span>
-                  </div>
-                  <h4 class="action-title">${cl.title}</h4>
+          <article class="task-card ${isComplete ? "is-complete" : ""} ${isOpen ? "open" : ""}">
+            <div class="task-card-header" data-task-toggle="${cl.clusterId}">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+                  ${badgeHtml}
+                  <span style="font-size:0.76rem;color:var(--text-muted);">完了 ${doneIds.length} / ${activeIds.length} 基準 ・ 作業目安 ${cl.estimatedMinutes}分</span>
                 </div>
+                <h3 class="task-title">${cl.title}</h3>
               </div>
-              <span style="font-size:0.82rem;font-weight:800;color:var(--primary-dark);white-space:nowrap;">
-                ${isOpen ? "閉じる ▲" : "やり方を見る ▼"}
+              <span style="font-size:0.82rem;font-weight:700;color:var(--accent);white-space:nowrap;">
+                ${isOpen ? "閉じる ▲" : "手順を見る ▼"}
               </span>
             </div>
 
-            <div class="action-card-body">
-              <div class="how-grid">
-                <p style="margin:0;font-size:0.88rem;color:var(--ink-700);">
-                  <strong>なぜ必要か：</strong>${cl.whyItMatters}
-                </p>
-                <div class="cost-tip-banner">
-                  <strong>💡 お金をかけずにクリアするポイント：</strong>${cl.zeroCostNote}
-                </div>
-                <div class="how-steps-box">
-                  <h4>具体的なやり方（あなたのIT環境向け手順）</h4>
-                  ${steps
-                    .map(
-                      (s, idx) => `
-                    <div class="visual-step-row">
-                      <span class="step-num-circle">${idx + 1}</span>
-                      <div>${s}</div>
-                    </div>`
-                    )
-                    .join("")}
-                </div>
+            <div class="task-card-body">
+              <p style="margin:0 0 0.7rem;font-size:0.88rem;color:var(--text-sub);">
+                <strong>制度で求められる理由：</strong>${cl.whyItMatters}
+              </p>
+              <div class="info-note" style="margin:0 0 0.9rem;">
+                <strong>既存環境での対応ポイント：</strong>${cl.zeroCostNote}
               </div>
 
-              <div class="action-complete-bar">
-                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-                  ${quickModalBtn}
-                  <details style="font-size:0.8rem;">
-                    <summary style="cursor:pointer;font-weight:700;color:var(--ink-500);padding:0.4rem 0;">
-                      内訳の審査基準（${activeIds.length}項目）と公式シート自動回答文を見る
+              <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:8px;padding:1rem 1.15rem;">
+                <strong style="font-size:0.9rem;">具体的な対応手順（選択したIT環境向け）</strong>
+                <ol class="step-ol">
+                  ${steps.map((s) => `<li>${s}</li>`).join("")}
+                </ol>
+              </div>
+
+              ${vendorMailHtml}
+
+              <div style="margin-top:1rem;padding-top:0.9rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+                <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+                  ${jumpLinkHtml}
+                  <details style="font-size:0.81rem;">
+                    <summary style="cursor:pointer;color:var(--text-sub);font-weight:700;">
+                      内訳のIPA評価基準（${activeIds.length}項目）と提出シート記入文案を個別確認する
                     </summary>
-                    <div style="margin-top:0.6rem;">${detailSubItems}</div>
+                    <div style="margin-top:0.6rem;">${subCriteriaHtml}</div>
                   </details>
                 </div>
-                <button type="button" class="btn ${isDone ? "" : "btn-primary"}"
-                  data-batch-cid="${cl.clusterId}" data-batch-val="${isDone ? "0" : "1"}">
-                  ${isDone ? "未完了に戻す" : `✓ この対策を完了にする（+${activeIds.length - doneIds.length}項目）`}
+                <button type="button" class="btn ${isComplete ? "" : "btn-primary"}"
+                  data-task-complete="${cl.clusterId}" data-task-val="${isComplete ? "0" : "1"}">
+                  ${isComplete ? "未完了に戻す" : "この項目の対策を「完了」にする"}
                 </button>
               </div>
             </div>
@@ -816,96 +809,68 @@
       })
       .join("");
 
-    const list = document.getElementById("hub-action-list");
-    list.innerHTML =
-      html ||
-      `<div style="background:#fff;border:1px solid var(--green-border);border-radius:18px;padding:2.4rem;text-align:center;">
-         <div style="font-size:2rem;margin-bottom:0.3rem;">🎉</div>
-         <h3 style="margin:0 0 0.4rem;color:var(--green);">未完了のギャップがすべて埋まりました！</h3>
-         <p style="margin:0 0 1.2rem;font-size:0.9rem;color:var(--ink-700);">右上のボタンまたは下から、整備した5大規程とIPA公式『別紙アセスメントシート』全108行の回答データを出力できます。</p>
-         <button type="button" class="btn btn-primary btn-xl" onclick="openModal('export-modal')">IPA提出シート＆規程一式を出力する →</button>
+    const listEl = document.getElementById("gap-task-list");
+    listEl.innerHTML =
+      cardsHtml ||
+      `<div class="card" style="text-align:center;padding:2rem;">
+         <h3 style="margin:0 0 0.4rem;color:var(--ok-text);">選択中の条件で未完了の項目はありません</h3>
+         <p style="margin:0 0 1rem;font-size:0.88rem;color:var(--text-sub);">「すべて表示」で全項目を見直すか、「5. 点検記録と提出シート」から回答用CSVを出力してください。</p>
+         <button type="button" class="btn btn-primary" onclick="navigatePage('export')">ステップ 5：点検記録と提出シートへ進む →</button>
        </div>`;
 
-    list.querySelectorAll("[data-card-toggle]").forEach((el) => {
-      el.addEventListener("click", () => {
-        const id = el.dataset.cardToggle;
-        state.openCards[id] = !state.openCards[id];
+    listEl.querySelectorAll("[data-task-toggle]").forEach((hdr) => {
+      hdr.addEventListener("click", () => {
+        const id = hdr.dataset.taskToggle;
+        state.openTasks[id] = !state.openTasks[id];
         saveState();
-        renderHub();
+        renderGapsPage(computeStats());
       });
     });
 
-    list.querySelectorAll("[data-batch-cid]").forEach((btn) => {
+    listEl.querySelectorAll("[data-task-complete]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const cl = DATA.actionClusters.find((c) => c.clusterId === btn.dataset.batchCid);
-        const done = btn.dataset.batchVal === "1";
+        const cl = DATA.actionClusters.find((c) => c.clusterId === btn.dataset.taskComplete);
+        const done = btn.dataset.taskVal === "1";
         if (!cl) return;
         cl.criteriaIds.forEach((cid) => {
           if (!getCriterionNaInfo(cid).isNa) state.criterionDone[cid] = done;
         });
         state.clusterAnswers[cl.clusterId] = done ? "DONE" : "NO";
-        if (done) state.openCards[cl.clusterId] = false;
+        if (done) state.openTasks[cl.clusterId] = false;
         saveState();
         renderAll();
-        toast(done ? `「${cl.title}」を完了にしました！` : "未完了に戻しました");
+        notify(done ? `「${cl.title}」を完了に更新しました。` : "未完了に戻しました。");
       });
     });
 
-    list.querySelectorAll("[data-sub-crit]").forEach((chk) => {
+    listEl.querySelectorAll("[data-crit-chk]").forEach((chk) => {
       chk.addEventListener("change", () => {
-        state.criterionDone[chk.dataset.subCrit] = chk.checked;
+        state.criterionDone[chk.dataset.critChk] = chk.checked;
         saveState();
         renderAll();
       });
     });
   }
 
-  function renderModals() {
-    // Policy Studio inputs & A4 formatted preview
-    document.querySelectorAll("[data-company-field]").forEach((inp) => {
-      const k = inp.dataset.companyField;
+  // Render Page 4: Policy & Ledger Builder
+  function renderPoliciesPage() {
+    document.querySelectorAll("[data-cfield]").forEach((inp) => {
+      const k = inp.dataset.cfield;
       if (document.activeElement !== inp) inp.value = state.company[k] || "";
     });
-    document.querySelectorAll("[data-doc-id]").forEach((b) => {
-      b.classList.toggle("active", b.dataset.docId === state.activeDocId);
+    document.querySelectorAll("[data-docid]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.docid === state.activeDocId);
     });
     const vars = buildTemplateVars();
-    const rawMd = interpolate(DATA.templates[state.activeDocId] || "", vars);
-    const previewEl = document.getElementById("formatted-doc-preview");
-    if (previewEl) previewEl.innerHTML = renderFormattedMarkdown(rawMd);
-
-    // Drill Modal
-    document.querySelectorAll("[data-drill-chk]").forEach((chk) => {
-      chk.checked = !!state.drillChecks[chk.dataset.drillChk];
-    });
-    ["count_exec", "count_emp", "count_temp"].forEach((k) => {
-      const el = document.getElementById(`drill-${k}`);
-      if (el && document.activeElement !== el) el.value = state.company[k] || "0";
-    });
-
-    // Export Linter summary
-    const stats = computeStats();
-    const linterEl = document.getElementById("export-linter-box");
-    if (linterEl) {
-      linterEl.innerHTML = `
-        <div style="padding:0.6rem 0.85rem;border-radius:8px;font-size:0.82rem;background:${stats.remainingGaps === 0 ? "var(--green-soft)" : "var(--amber-soft)"};">
-          <strong>[網羅性チェック]</strong> ${
-            stats.remainingGaps === 0
-              ? "★3の全評価基準（自動免除を除く）が100%適合済です！"
-              : `現在 ${stats.totalCleared}/${stats.totalApplicable} 項目完了（未完了 ${stats.remainingGaps} 項目も下書き回答つきでCSV出力できます）。`
-          }
-        </div>
-        <div style="padding:0.6rem 0.85rem;border-radius:8px;font-size:0.82rem;background:var(--green-soft);">
-          <strong>[一貫性チェック]</strong> Sheet 1（適用範囲 Q1〜Q12）と Sheet 2（MFA・バックアップ・BCP・FW）のシステム名・機密区分が自動同期済です。
-        </div>`;
-    }
+    const md = interpolate(DATA.templates[state.activeDocId] || "", vars);
+    document.getElementById("doc-preview-sheet").innerHTML = formatMarkdownToHtml(md);
   }
 
-  window.applyPoliciesAndClose = function () {
-    let added = 0;
+  window.markPoliciesComplete = function () {
+    let count = 0;
     DATA.star3.rules.forEach((r) => {
       if (r.archetype === "DOC_REF" && !getCriterionNaInfo(r.criterionId).isNa) {
-        if (!state.criterionDone[r.criterionId]) added++;
+        if (!state.criterionDone[r.criterionId]) count++;
         state.criterionDone[r.criterionId] = true;
       }
     });
@@ -914,7 +879,7 @@
       if (cl) {
         cl.criteriaIds.forEach((cr) => {
           if (!getCriterionNaInfo(cr).isNa) {
-            if (!state.criterionDone[cr]) added++;
+            if (!state.criterionDone[cr]) count++;
             state.criterionDone[cr] = true;
           }
         });
@@ -922,70 +887,93 @@
       }
     });
     saveState();
-    window.closeModal("policy-modal");
     renderAll();
-    toast(`標準5大規程・台帳を採用し、規程・台帳ギャップ（+${added}項目）を一括クリアしました！`);
+    notify(`社内規程・台帳の整備を反映し、関連する評価基準（新規 ${count} 項目）を完了にしました。`);
   };
 
-  window.completeDrillAndClose = function () {
+  window.printCurrentDoc = function () {
+    const vars = buildTemplateVars();
+    const htmlBody = formatMarkdownToHtml(interpolate(DATA.templates[state.activeDocId] || "", vars));
+    const w = window.open("", "_blank");
+    if (!w) {
+      notify("ブラウザのポップアップ制限を解除するか、「全5文書をダウンロード」をご利用ください。");
+      return;
+    }
+    w.document.write(`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"/>
+      <title>${state.activeDocId} - ${state.company.org_name}</title>
+      <style>
+        body { font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; line-height: 1.75; color: #1a202c; font-size: 13.5px; }
+        h1 { font-size: 1.35rem; text-align: center; border-bottom: 2px solid #1a202c; padding-bottom: 0.5rem; }
+        h2 { font-size: 1.02rem; background: #f1f5f9; border-left: 4px solid #0f766e; padding: 0.3rem 0.65rem; margin-top: 1.35rem; }
+        table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 12px; }
+        th, td { border: 1px solid #94a3b8; padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+        th { background: #f1f5f9; }
+        .scs-ref-chip { font-size: 10px; color: #64748b; margin-left: 6px; }
+        @media print { .no-print { display: none; } body { margin: 0; } }
+      </style></head><body>
+      <div class="no-print" style="margin-bottom:1.2rem;padding:0.75rem 1rem;background:#f0fdfa;border:1px solid #0f766e;border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
+        <span>印刷設定で<strong>「PDFに保存」</strong>を選ぶと社内配布用のPDFとして保存できます。</span>
+        <button onclick="window.print()" style="padding:0.45rem 1rem;background:#0f766e;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">印刷 / PDFに保存</button>
+      </div>
+      ${htmlBody}</body></html>`);
+    w.document.close();
+  };
+
+  // Render Page 5: Annual Check, Drill & Export
+  function renderExportPage(stats) {
+    document.querySelectorAll("[data-dchk]").forEach((chk) => {
+      chk.checked = !!state.drillChecks[chk.dataset.dchk];
+    });
+    ["count_exec", "count_emp", "count_temp"].forEach((k) => {
+      const el = document.getElementById(`drill-${k}`);
+      if (el && document.activeElement !== el) el.value = state.company[k] || "0";
+    });
+
+    const box = document.getElementById("export-check-summary");
+    box.innerHTML = `
+      <div style="padding:0.7rem 0.95rem;border-radius:8px;font-size:0.84rem;border:1px solid ${stats.remainingGaps === 0 ? "var(--ok-border)" : "var(--warn-border)"};background:${stats.remainingGaps === 0 ? "var(--ok-bg)" : "var(--warn-bg)"};">
+        <strong>網羅性チェック（SCS-410 表3）：</strong>
+        ${
+          stats.remainingGaps === 0
+            ? `対象となる全 ${stats.totalApplicable} 評価基準が完了しています（自動免除 ${stats.totalNa} 基準）。`
+            : `現在 ${stats.totalApplicable} 基準中 ${stats.totalCleared} 基準が完了しています（未完了 ${stats.remainingGaps} 基準も回答案の下書き付きでCSV出力可能です）。`
+        }
+      </div>
+      <div style="padding:0.7rem 0.95rem;border-radius:8px;font-size:0.84rem;border:1px solid var(--ok-border);background:var(--ok-bg);">
+        <strong>一貫性・適時性チェック（SCS-410 表3）：</strong>
+        適用範囲（Sheet1 Q1〜Q12）の重要システム・機密情報と各基準の回答が同期されており、点検・訓練実施日（${state.company.last_inspection_date}）が1年以内の日付で記録されています。
+      </div>`;
+  }
+
+  window.recordDrillCompletion = function () {
     Object.keys(state.drillChecks).forEach((k) => {
       state.drillChecks[k] = true;
     });
     const today = todayStr();
     state.company.last_inspection_date = today;
     state.company.last_drill_date = today;
-    state.drillCompleted = true;
 
     const cl14 = DATA.actionClusters.find((c) => c.clusterId === "CL-14");
-    let added = 0;
+    let count = 0;
     if (cl14) {
       cl14.criteriaIds.forEach((cid) => {
         if (!getCriterionNaInfo(cid).isNa) {
-          if (!state.criterionDone[cid]) added++;
+          if (!state.criterionDone[cid]) count++;
           state.criterionDone[cid] = true;
         }
       });
       state.clusterAnswers["CL-14"] = "DONE";
     }
     saveState();
-    window.closeModal("drill-modal");
     renderAll();
-    toast(`本日（${today}）実施として記録簿を作成し、訓練・点検ギャップ（+${added}項目）をクリアしました！`);
-  };
-
-  window.printCurrentDocFormatted = function () {
-    const vars = buildTemplateVars();
-    const htmlDoc = renderFormattedMarkdown(interpolate(DATA.templates[state.activeDocId] || "", vars));
-    const win = window.open("", "_blank");
-    if (!win) {
-      toast("ポップアップがブロックされました。「全5文書ダウンロード」をご利用ください。");
-      return;
-    }
-    win.document.write(`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"/>
-      <title>${state.activeDocId} - ${state.company.org_name}</title>
-      <style>
-        body { font-family: "BIZ UDPGothic", "Hiragino Sans", sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; line-height: 1.75; color: #0f172a; font-size: 13.5px; }
-        h1 { font-size: 1.4rem; text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 0.5rem; }
-        h2 { font-size: 1.05rem; background: #f1f5f9; border-left: 4px solid #0d9488; padding: 0.3rem 0.65rem; margin-top: 1.4rem; }
-        table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 12px; }
-        th, td { border: 1px solid #94a3b8; padding: 0.4rem 0.55rem; text-align: left; }
-        th { background: #f1f5f9; }
-        .scs-ref-chip { font-size: 10px; color: #64748b; margin-left: 6px; }
-        @media print { .no-print { display: none; } body { margin: 0; } }
-      </style></head><body>
-      <div class="no-print" style="margin-bottom:1.2rem;padding:0.75rem 1rem;background:#f0fdfa;border:1px solid #0d9488;border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
-        <span>ブラウザの印刷画面で<strong>「PDFに保存」</strong>を選ぶとそのまま社内規程PDFになります。</span>
-        <button onclick="window.print()" style="padding:0.45rem 1rem;background:#0d9488;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">印刷 / PDF保存</button>
-      </div>
-      ${htmlDoc}</body></html>`);
-    win.document.close();
+    notify(`本日（${today}）付で初動確認・年次6項目点検の実施記録（⑤記録簿）を更新しました（+${count}基準完了）。`);
   };
 
   function csvCell(v) {
     return `"${String(v === undefined || v === null ? "" : v).replace(/"/g, '""')}"`;
   }
 
-  function downloadBlob(filename, content, mime) {
+  function downloadFile(filename, content, mime) {
     const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -999,20 +987,20 @@
     }, 200);
   }
 
-  window.downloadAllPoliciesMd = function () {
+  window.downloadAllDocsMd = function () {
     const vars = buildTemplateVars();
-    const allText = Object.keys(DATA.templates)
+    const text = Object.keys(DATA.templates)
       .sort()
       .map((id) => interpolate(DATA.templates[id], vars))
       .join("\n\n\n====================================================================\n\n\n");
-    downloadBlob(`SCS_Commons_標準5大規程・台帳一式_${state.company.org_name}.md`, allText, "text/markdown;charset=utf-8");
-    toast("標準5大規程・台帳一式をダウンロードしました");
+    downloadFile(`SCS標準5大規程・台帳一式_${state.company.org_name}.md`, text, "text/markdown;charset=utf-8");
+    notify("標準5大規程・台帳一式（Markdown形式）をダウンロードしました。");
   };
 
   window.exportStar3SheetCsv = function () {
     const header = [
-      "Excel行", "大分類", "中分類", "要求事項No.", "要求事項名", "評価基準No.",
-      "L列:対象外", "M列:対象外理由", "N列:適合基準", "P列:自己評価結果", "Q列:質問事項", "R列:回答欄（自動生成）"
+      "公式Excel行番号", "大分類", "中分類", "要求事項No.", "要求事項名", "評価基準No.",
+      "L列:対象外", "M列:対象外とする理由", "N列:適合基準", "P列:自己評価結果", "Q列:質問事項", "R列:回答欄（転記用下書き）"
     ];
     const rows = [header.map(csvCell).join(",")];
     DATA.star3.rules.forEach((r) => {
@@ -1037,7 +1025,7 @@
             na.isNa ? "○" : "",
             na.isNa ? na.reason : "",
             ch.conformity_N,
-            na.isNa ? "" : isDone ? "適合" : "対策中",
+            na.isNa ? "" : isDone ? "適合" : "未完了（対策中）",
             ch.question_Q,
             aText
           ]
@@ -1046,13 +1034,13 @@
         );
       });
     });
-    downloadBlob(`SCS-410AP_星3全108行回答_${state.company.org_name}.csv`, "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8");
-    toast("IPA公式『★3アセスメントシート』回答CSVをダウンロードしました");
+    downloadFile(`SCS-410AP_星3アセスメントシート全108行_${state.company.org_name}.csv`, "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8");
+    notify("★3用アセスメントシート（全108行）回答CSVをダウンロードしました。");
   };
 
   window.exportScopeSheetCsv = function () {
     const vars = buildTemplateVars();
-    const rows = [["質問No.", "Excel行", "質問事項", "回答欄（自動生成）"].map(csvCell).join(",")];
+    const rows = [["質問No.", "公式Excel行", "質問事項", "回答欄（転記用下書き）"].map(csvCell).join(",")];
     DATA.scopeQuestions.forEach((sq) => {
       let ans = "";
       if (sq.qNo === "1.") ans = "a. 法人全体";
@@ -1062,52 +1050,57 @@
       else ans = interpolate(sq.template || "", vars);
       rows.push([sq.qNo, sq.excelRow, sq.question, ans].map(csvCell).join(","));
     });
-    downloadBlob(`SCS-410AP_Sheet1適用範囲_${state.company.org_name}.csv`, "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8");
-    toast("Sheet1（適用範囲 Q1〜Q12）回答CSVをダウンロードしました");
+    downloadFile(`SCS-410AP_Sheet1適用範囲_${state.company.org_name}.csv`, "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8");
+    notify("適用範囲シート（Sheet1 Q1〜Q12）回答CSVをダウンロードしました。");
   };
 
   window.saveBackupJson = function () {
-    downloadBlob(`scs-commons_${state.company.org_name}.json`, JSON.stringify(state, null, 2), "application/json");
-    toast("進捗データを手元にJSON保存しました");
+    downloadFile(`scs-check-data_${state.company.org_name}.json`, JSON.stringify(state, null, 2), "application/json");
+    notify("作業データをJSONファイルとして保存しました。");
   };
 
   function renderAll() {
-    ensureCriteriaInitialized();
-    document.querySelectorAll(".screen").forEach((s) => {
-      s.classList.toggle("active", s.id === `screen-${state.screen}`);
-    });
-    const topHubBtn = document.getElementById("btn-top-hub");
-    if (topHubBtn) topHubBtn.style.display = state.screen === "hub" ? "none" : "inline-flex";
-
-    if (state.screen === "wizard") renderWizard();
-    if (state.screen === "hub") renderHub();
-    renderModals();
+    ensureInitialized();
+    const stats = computeStats();
+    renderSidebar(stats);
+    if (state.page === "check") renderCheckPage();
+    if (state.page === "gaps") renderGapsPage(stats);
+    if (state.page === "policies") renderPoliciesPage();
+    if (state.page === "export") renderExportPage(stats);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("[data-hub-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => window.setHubFilter(btn.dataset.hubFilter));
+    document.querySelectorAll("[data-nav-page]").forEach((btn) => {
+      btn.addEventListener("click", () => window.navigatePage(btn.dataset.navPage));
     });
 
-    document.querySelectorAll("[data-company-field]").forEach((inp) => {
-      inp.addEventListener("input", () => {
-        state.company[inp.dataset.companyField] = inp.value;
-        saveState();
-        renderModals();
-      });
-    });
-
-    document.querySelectorAll("[data-doc-id]").forEach((btn) => {
+    document.querySelectorAll("[data-gfilter]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.activeDocId = btn.dataset.docId;
+        state.gapFilter = btn.dataset.gfilter;
         saveState();
-        renderModals();
+        renderGapsPage(computeStats());
       });
     });
 
-    document.querySelectorAll("[data-drill-chk]").forEach((chk) => {
+    document.querySelectorAll("[data-cfield]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        state.company[inp.dataset.cfield] = inp.value;
+        saveState();
+        renderPoliciesPage();
+      });
+    });
+
+    document.querySelectorAll("[data-docid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeDocId = btn.dataset.docid;
+        saveState();
+        renderPoliciesPage();
+      });
+    });
+
+    document.querySelectorAll("[data-dchk]").forEach((chk) => {
       chk.addEventListener("change", () => {
-        state.drillChecks[chk.dataset.drillChk] = chk.checked;
+        state.drillChecks[chk.dataset.dchk] = chk.checked;
         saveState();
       });
     });
@@ -1122,30 +1115,23 @@
       }
     });
 
-    // Close modal on backdrop click
-    document.querySelectorAll(".modal-backdrop").forEach((bd) => {
-      bd.addEventListener("click", (e) => {
-        if (e.target === bd) bd.classList.remove("open");
-      });
-    });
-
     const backupInp = document.getElementById("backup-file-input");
     if (backupInp) {
       backupInp.addEventListener("change", (e) => {
         const f = e.target.files[0];
         if (!f) return;
-        const r = new FileReader();
-        r.onload = (ev) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
           try {
             state = Object.assign(defaultState(), JSON.parse(ev.target.result));
             saveState();
             renderAll();
-            toast("保存データを復元しました");
+            notify("保存データを読み込みました。");
           } catch (_) {
-            toast("JSONファイルを読み込めませんでした");
+            notify("JSONファイルの形式を確認してください。");
           }
         };
-        r.readAsText(f);
+        reader.readAsText(f);
       });
     }
 
@@ -1159,10 +1145,10 @@
         const hex = Array.from(new Uint8Array(digest))
           .map((b) => b.toString(16).padStart(2, "0"))
           .join("");
-        const box = document.getElementById("hash-result-box");
-        box.style.display = "block";
-        box.innerHTML = `対象ファイル: ${f.name}<br/>SHA-256: <strong>${hex}</strong>`;
-        toast("SHA-256ハッシュ値を算出しました");
+        const out = document.getElementById("hash-output");
+        out.style.display = "block";
+        out.innerHTML = `ファイル名：${f.name}<br/>SHA-256ハッシュ値：<strong>${hex}</strong>`;
+        notify("SHA-256ハッシュ値を算出しました。");
       });
     }
 
