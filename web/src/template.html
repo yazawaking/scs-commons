@@ -258,7 +258,7 @@
                 <label for="inp-org_name">会社名（法人名）</label>
                 <input id="inp-org_name" type="text" data-cfield="org_name" />
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <div class="form-grid-2">
                 <div class="form-row">
                   <label for="inp-representative_title">代表者役職</label>
                   <input id="inp-representative_title" type="text" data-cfield="representative_title" />
@@ -272,7 +272,7 @@
                 <label for="inp-hq_location">主な事業所の所在地</label>
                 <input id="inp-hq_location" type="text" data-cfield="hq_location" />
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <div class="form-grid-2">
                 <div class="form-row">
                   <label for="inp-security_executive_title">統括役員（役職）</label>
                   <input id="inp-security_executive_title" type="text" data-cfield="security_executive_title" />
@@ -282,7 +282,7 @@
                   <input id="inp-security_executive_name" type="text" data-cfield="security_executive_name" />
                 </div>
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <div class="form-grid-2">
                 <div class="form-row">
                   <label for="inp-security_dept_name">担当部署</label>
                   <input id="inp-security_dept_name" type="text" data-cfield="security_dept_name" />
@@ -292,7 +292,7 @@
                   <input id="inp-security_lead_name" type="text" data-cfield="security_lead_name" />
                 </div>
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <div class="form-grid-2">
                 <div class="form-row">
                   <label for="inp-dept_email">担当窓口メール</label>
                   <input id="inp-dept_email" type="email" data-cfield="dept_email" />
@@ -306,7 +306,7 @@
                 <label for="inp-bcp_business_system">事業継続上重要なシステム名</label>
                 <input id="inp-bcp_business_system" type="text" data-cfield="bcp_business_system" />
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr 78px;gap:0.45rem;">
+              <div class="form-grid-3">
                 <div class="form-row">
                   <label for="inp-router_maker">ルータメーカー</label>
                   <input id="inp-router_maker" type="text" data-cfield="router_maker" />
@@ -324,6 +324,9 @@
                 <label for="inp-router_maintainer">ネットワーク機器の保守事業者名</label>
                 <input id="inp-router_maintainer" type="text" data-cfield="router_maintainer" />
               </div>
+              <button type="button" class="btn btn-primary mobile-only-preview-btn" onclick="setMobilePolicyMode('preview'); document.getElementById('policy-grid-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });">
+                入力内容をプレビューで確認・保存する →
+              </button>
             </div>
 
             <!-- 右：プレビュー＆Word/PDFダウンロードペイン -->
@@ -359,7 +362,7 @@
 
           <div class="page-footer-nav">
             <button type="button" class="btn" onclick="navigatePage('gaps')">← 3. 診断結果と対策手順へ戻る</button>
-            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;width:100%;max-width:560px;justify-content:flex-end;">
+            <div class="footer-action-group">
               <button type="button" class="btn btn-primary" onclick="markPoliciesComplete()">
                 この規程・台帳を採用し、規程系の未完了項目を「完了」にする
               </button>
@@ -404,7 +407,7 @@
           </div>
 
           <h3 style="font-size:0.93rem;margin:0 0 0.5rem;">2. 年次セキュリティ統合点検（6項目）</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.5rem;margin-bottom:1.05rem;">
+          <div class="inspection-grid-6">
             <label class="env-choice-btn" style="display:flex;gap:0.55rem;align-items:center;padding:0.65rem 0.8rem;">
               <input type="checkbox" data-dchk="insp1" style="width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;" />
               <span style="font-size:0.83rem;font-weight:700;">平時の統括役員・担当窓口連絡先が最新 (1-2-1-3)</span>
@@ -431,14 +434,14 @@
             </label>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.8rem;padding:0.9rem 1rem;background:var(--bg-subtle);border-radius:10px;border:1px solid var(--border);">
-            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;font-size:0.83rem;">
+          <div class="drill-record-bar">
+            <div class="drill-counts-group">
               <strong>参加人数：</strong>
               <label>役員 <input id="drill-count_exec" class="num-input-mobile" type="number" min="0" style="width:64px;display:inline-block;" /> 名</label>
               <label>従業員 <input id="drill-count_emp" class="num-input-mobile" type="number" min="0" style="width:70px;display:inline-block;" /> 名</label>
               <label>派遣等 <input id="drill-count_temp" class="num-input-mobile" type="number" min="0" style="width:64px;display:inline-block;" /> 名</label>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <div class="drill-actions-group">
               <button type="button" class="btn btn-primary" onclick="recordDrillCompletion()">
                 本日の日付で実施記録を確定する
               </button>
@@ -460,7 +463,7 @@
 
           <div id="export-check-summary" style="display:grid;gap:0.45rem;margin-bottom:1.1rem;"></div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1.35rem;">
+          <div class="export-actions-stack">
             <button type="button" class="btn btn-primary btn-lg" onclick="exportStar3SheetCsv()">
               ★3アセスメントシート（全108行）回答CSVを保存
             </button>
