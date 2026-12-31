@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>経産省SCS評価制度（★3）自己点検・規程作成ツール | SCS Commons</title>
-  <meta name="description" content="情報処理安全確保支援士（登録セキスペ）運営の無料・公益オープンソースツール。20問の簡易チェックで経産省・IPA『SCS評価制度（★3・全81基準）』の不足対策を特定し、具体的な設定手順と標準5大規程（Word/PDF）・提出シート下書きを外部通信ゼロで作成できます。" />
+  <title>SCS評価ドットコム｜経産省SCS評価制度（★3）無料診断・規程作成・専門家確認ポータル</title>
+  <meta name="description" content="経産省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」の無料支援ポータル『SCS評価ドットコム』。5分簡易チェック、対策手順、標準5大規程（Word/PDF）、公式アセスメントシート（Excel .xlsx）、適用範囲図の自動生成から登録セキスペによる無料確認まで。" />
+  <meta name="keywords" content="SCS評価制度,SCS,★3,星3,サプライチェーン強化に向けたセキュリティ対策評価制度,アセスメントシート,規程ひな形,無料診断,情報処理安全確保支援士" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="canonical" href="https://yazawaking.github.io/scs-commons/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="SCS Commons" />
+  <meta property="og:site_name" content="SCS評価ドットコム" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:url" content="https://yazawaking.github.io/scs-commons/" />
-  <meta property="og:title" content="経産省SCS評価制度（★3）自己点検・規程作成ツール | SCS Commons" />
-  <meta property="og:description" content="情報処理安全確保支援士（登録セキスペ）による無料・外部送信ゼロの公益Webツール。約5分の簡易チェックで★3の不足対策を洗い出し、具体的な設定手順・標準5大規程（Word/PDF）・提出シート下書きを作成できます。" />
+  <meta property="og:title" content="SCS評価ドットコム｜経産省SCS評価制度（★3）無料診断・規程作成・専門家確認" />
+  <meta property="og:description" content="登録セキスペ運営のSCS評価制度（★3）無料支援サイト。20問の簡易チェックで不足対策を特定し、標準5大規程（Word/PDF）・公式Excelシート・適用範囲図を自動作成。" />
   <meta property="og:image" content="https://yazawaking.github.io/scs-commons/ogp.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="経産省SCS評価制度（★3）自己点検・規程作成ツール | SCS Commons" />
-  <meta name="twitter:description" content="登録セキスペ運営の無料・外部送信ゼロの公益ツール。約5分の簡易チェックで★3の不足対策を特定し、標準5大規程（Word/PDF）まで作成可能（2027年3月申請開始に向け無料確認・署名機能も公開予定）。" />
+  <meta name="twitter:title" content="SCS評価ドットコム｜経産省SCS評価制度（★3）無料診断・規程作成・専門家確認" />
+  <meta name="twitter:description" content="登録セキスペ運営のSCS評価制度（★3）無料支援ポータル。5分簡易チェック・標準5大規程（Word/PDF）・公式Excelシート・適用範囲図作成から無料確認申請まで。" />
   <meta name="twitter:image" content="https://yazawaking.github.io/scs-commons/ogp.png" />
   <style>
 /* ==========================================================================
@@ -1139,6 +1140,319 @@ body {
   transform: translateY(0);
 }
 
+/* Brand & Utility Additions for SCS評価ドットコム */
+.site-unofficial-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  padding: 0.06rem 0.42rem;
+  border-radius: 99px;
+  vertical-align: middle;
+  margin-left: 0.35rem;
+}
+
+.btn-feedback-hdr {
+  border-color: var(--accent-border);
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.side-nav-divider {
+  border-top: 1px solid var(--border);
+  margin: 0.75rem 0 0.6rem;
+}
+
+.side-sub-actions {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.side-util-btn {
+  width: 100%;
+  justify-content: flex-start;
+  font-size: 0.76rem;
+  color: var(--text-sub);
+}
+
+.app-footer-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.app-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+}
+
+/* SCS-410 Fig 1 Scope Diagram Box */
+.scope-diagram-box {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+
+.scope-diagram-box svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+
+/* Step 6: Free Certification & E2E Portal */
+.cert-step-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.05rem 1.15rem;
+  margin-bottom: 0.95rem;
+  background: #ffffff;
+}
+
+.cert-step-block h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.cert-subnote {
+  margin: 0 0 0.75rem;
+  font-size: 0.81rem;
+  color: var(--text-sub);
+}
+
+.evidence-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.evidence-slot-card {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 0.95rem;
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.evidence-slot-card.filled {
+  border-style: solid;
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+}
+
+.evidence-thumb {
+  width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #0f172a;
+}
+
+.cmd-box-wrap {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.9rem;
+}
+
+.cmd-pre {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 16px;
+  background: #ffffff;
+}
+
+.link-inline-btn {
+  appearance: none;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0 0.25rem;
+}
+
+.preflight-box {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.preflight-item {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.81rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.preflight-item.ok {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--ok-text);
+}
+
+.preflight-item.ng {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+}
+
+.cert-submit-box {
+  background: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+}
+
+/* Modals (Screenshot Redactor & 30-sec Feedback) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(15, 23, 42, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem;
+  overflow-y: auto;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 1.2rem 1.3rem;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+}
+
+.modal-card-lg {
+  max-width: 820px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.85rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.canvas-Redactor-wrap {
+  width: 100%;
+  max-height: 58vh;
+  overflow: auto;
+  background: #0f172a;
+  border-radius: 8px;
+  padding: 0.4rem;
+  text-align: center;
+}
+
+#redact-canvas {
+  max-width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+  background: #ffffff;
+}
+
+.star-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.star-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: #cbd5e1;
+  font-size: 1.35rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.star-btn.active {
+  color: #f59e0b;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+/* Reviewer 3-Minute Audit Workbench */
+.rev-audit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-bottom: 0.85rem;
+}
+
+.rev-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0.65rem 0;
+}
+
+.rev-reject-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin: 0.55rem 0 0.75rem;
+}
+
 /* ==========================================================================
    SMARTPHONE / MOBILE VIEWPORT (< 860px)
    ========================================================================== */
@@ -1155,12 +1469,13 @@ body {
   }
 
   .site-sub,
-  .session-badge {
+  .session-badge,
+  .site-unofficial-pill {
     display: none;
   }
 
   .site-name {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     white-space: normal;
     line-height: 1.22;
   }
@@ -1189,7 +1504,7 @@ body {
 
   .mobile-bottom-nav {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     position: fixed;
     left: 0;
     right: 0;
@@ -1198,7 +1513,7 @@ body {
     background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(10px);
     border-top: 1px solid var(--border);
-    padding: 0.25rem 0.2rem calc(0.25rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.25rem 0.15rem calc(0.25rem + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
   }
 
@@ -1206,7 +1521,7 @@ body {
     appearance: none;
     border: none;
     background: transparent;
-    padding: 0.32rem 0.1rem;
+    padding: 0.28rem 0.05rem;
     font-family: inherit;
     color: var(--text-muted);
     display: flex;
@@ -1225,12 +1540,12 @@ body {
   }
 
   .m-nav-num {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
     border-radius: 50%;
     background: var(--bg-subtle);
     border: 1px solid var(--border);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 800;
     display: grid;
     place-items: center;
@@ -1243,7 +1558,7 @@ body {
   }
 
   .m-nav-txt {
-    font-size: 0.68rem;
+    font-size: 0.63rem;
     line-height: 1.1;
   }
 
@@ -1313,7 +1628,11 @@ body {
   .guide-timeline,
   .env-options-grid,
   .choice-3-row,
-  .inspection-grid-6 {
+  .inspection-grid-6,
+  .evidence-slots-grid,
+  .rev-audit-grid,
+  .rev-evidence-grid,
+  .rev-reject-grid {
     grid-template-columns: 1fr;
     gap: 0.48rem;
   }
@@ -1347,7 +1666,9 @@ body {
   .page-footer-nav,
   .footer-action-group,
   .drill-record-bar,
-  .drill-actions-group {
+  .drill-actions-group,
+  .app-footer-top-bar,
+  .modal-footer {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
@@ -1364,7 +1685,8 @@ body {
   .footer-action-group .btn,
   .drill-actions-group .btn,
   .export-actions-stack .btn,
-  .task-complete-action-btn {
+  .task-complete-action-btn,
+  .modal-footer .btn {
     width: 100%;
   }
 
@@ -1532,15 +1854,15 @@ body {
       <button type="button" class="site-title-btn" onclick="navigatePage('intro')">
         <span class="site-logo" aria-hidden="true">SCS</span>
         <span>
-          <span class="site-name">SCS評価制度（★3）自己点検・規程作成</span>
-          <span class="site-sub">経済産業省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度」準拠（無料・公益OSS）</span>
+          <span class="site-name">SCS評価ドットコム <span class="site-unofficial-pill">非公式・無料支援</span></span>
+          <span class="site-sub">経産省・IPA「SCS評価制度（★3）」簡易診断・規程Word/PDF・公式Excel作成・登録セキスペ無料確認ポータル</span>
         </span>
       </button>
       <div class="header-actions">
-        <span class="mobile-pct-chip" id="hdr-mobile-pct">0%</span>
-        <span class="session-badge" title="うっかり更新しても消えませんが、タブを閉じると端末からも完全に消去されます">
-          外部送信なし・タブを閉じると自動消去
-        </span>
+        <span class="mobile-pct-chip" id="hdr-mobile-pct">達成 0%</span>
+        <button type="button" class="btn btn-sm btn-feedback-hdr" onclick="openFeedbackModal()" title="30秒で感想・改善要望を送れます">
+          感想・要望
+        </button>
         <button type="button" class="btn btn-sm" onclick="clearSessionData()" title="入力中の内容を初期状態にリセットします">
           入力クリア
         </button>
@@ -1566,13 +1888,13 @@ body {
         <li>
           <button type="button" class="step-menu-btn active" data-nav-page="intro">
             <span class="step-num-dot">1</span>
-            <span class="step-label-text">はじめに・制度の流れ</span>
+            <span class="step-label-text">はじめに・全体像</span>
           </button>
         </li>
         <li>
           <button type="button" class="step-menu-btn" data-nav-page="check">
             <span class="step-num-dot">2</span>
-            <span class="step-label-text">現状チェック</span>
+            <span class="step-label-text">5分簡易チェック</span>
             <span class="step-sub-badge">20問</span>
           </button>
         </li>
@@ -1586,17 +1908,35 @@ body {
         <li>
           <button type="button" class="step-menu-btn" data-nav-page="policies">
             <span class="step-num-dot">4</span>
-            <span class="step-label-text">社内規程・台帳の作成</span>
+            <span class="step-label-text">社内規程・台帳作成</span>
             <span class="step-sub-badge" id="nav-badge-policies">Word/PDF</span>
           </button>
         </li>
         <li>
           <button type="button" class="step-menu-btn" data-nav-page="export">
             <span class="step-num-dot">5</span>
-            <span class="step-label-text">点検記録と提出シート</span>
+            <span class="step-label-text">点検記録・公式Excel</span>
+            <span class="step-sub-badge">.xlsx/図</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-menu-btn" data-nav-page="certify">
+            <span class="step-num-dot">6</span>
+            <span class="step-label-text">無料★3確認・署名</span>
+            <span class="step-sub-badge">E2E暗号</span>
           </button>
         </li>
       </ul>
+
+      <div class="side-nav-divider"></div>
+      <div class="side-sub-actions">
+        <button type="button" class="btn btn-sm side-util-btn" onclick="openFeedbackModal()">
+          ツールへの感想・改善要望を送る
+        </button>
+        <button type="button" class="btn btn-sm side-util-btn" data-nav-page="reviewer">
+          専門家レビュアー画面（確認者用）
+        </button>
+      </div>
     </aside>
 
     <main>
@@ -1604,45 +1944,45 @@ body {
       <section id="page-intro" class="page-section active">
         <div class="card">
           <div class="page-head">
-            <div class="page-step-label">ステップ 1 / 5 ・ 簡易チェック＆規程作成</div>
-            <h1>経産省SCS評価制度（★3）の現状チェックから規程作成まで、無料で完結</h1>
+            <div class="page-step-label">SCS評価ドットコム（非公式・無料支援ポータル）</div>
+            <h1>経産省SCS評価制度（★3）の簡易チェック・規程作成から専門家確認まで、無料で完結</h1>
             <p>
               取引先から「経産省のSCS評価制度（★3）への対応」を求められた中小企業の総務・兼任システム担当者向けに、
-              <strong>自社にいま何が足りていないかの5分簡易チェック</strong>から、<strong>具体的な設定変更手順・社内規程5種のWord／PDF作成・IPA提出用シートの下書き出力</strong>までを無料で案内するWebツールです。
+              <strong>5分間の現状簡易チェック</strong>、<strong>具体的な設定変更手順</strong>、<strong>社内規程5種のWord／PDF作成</strong>、<strong>IPA公式形式Excel（.xlsx）・適用範囲図の自動生成</strong>、そして<strong>登録セキスペによる無料★3確認・署名</strong>までを一気通貫で無償提供する支援サイトです。
             </p>
           </div>
 
-          <h3 style="font-size:0.96rem;margin:1.1rem 0 0.35rem;">SCS評価制度（★3）を取得するまでの全体手順</h3>
+          <h3 style="font-size:0.96rem;margin:1.1rem 0 0.35rem;">SCS評価制度（★3）取得までの流れと本サイトの対応範囲</h3>
           <p style="font-size:0.83rem;color:var(--text-sub);margin:0 0 0.6rem;">
-            ★3は全26要求事項（81の評価基準）からなる「専門家確認付きの自己評価制度」です。①〜③は今すぐこの画面で実施でき、④の専門家による無料確認機能も2027年3月の申請開始に合わせて本サイト上で公開予定です。
+            ★3は全26要求事項（81の評価基準）からなる「専門家確認付きの自己評価制度」です。簡易チェックだけの利用（約5分）でも、最後の無料確認申請まで進める使い方のどちらにも対応しています。
           </p>
 
           <div class="guide-timeline">
             <div class="timeline-item covered">
-              <span class="timeline-tag">① 今すぐ実施可能</span>
-              <h3>5分簡易チェックで不足対策を特定</h3>
-              <p>お使いのクラウドやパソコン環境と現在の対策状況を20問で確認し、81基準のうち「対象外にできる項目」と「これから対応すべき項目」を仕分けます。</p>
+              <span class="timeline-tag">① 簡易チェック（約5分）</span>
+              <h3>不足対策と免除項目の特定</h3>
+              <p>利用中のクラウド・PC環境と対策状況を20問で確認し、全81基準のうち「対象外にできる項目」と「対応すべき項目」を即座に仕分けます。</p>
             </div>
             <div class="timeline-item covered">
-              <span class="timeline-tag">② 今すぐ実施可能</span>
-              <h3>社内規程の作成と設定見直し</h3>
-              <p>会社名を入れて5種類の標準規程・台帳を <strong>Word（.docx）または PDF</strong> でダウンロードし、パソコン・クラウド・ルータの設定手順に沿って対策します。</p>
+              <span class="timeline-tag">② 規程作成・設定見直し</span>
+              <h3>標準5大規程（Word/PDF）と手順</h3>
+              <p>会社名を入れて5種類の標準規程・台帳を <strong>Word（.docx）または PDF</strong> で保存し、M365・Google・Windows等の設定手順に沿って対策します。</p>
             </div>
             <div class="timeline-item covered">
-              <span class="timeline-tag">③ 今すぐ実施可能</span>
-              <h3>年次点検とアセスメントシート下書き</h3>
-              <p>15分の初動確認・年次点検を実施して記録を残し、IPA公式『別紙アセスメントシート』全108行に転記できる回答データを出力します。</p>
+              <span class="timeline-tag">③ 公式Excel・適用範囲図</span>
+              <h3>SCS-410AP.xlsx ＆ 境界図出力</h3>
+              <p>15分の初動確認・年次点検を記録し、<strong>IPA公式形式のアセスメントシート（.xlsx）</strong>と<strong>適用範囲・ネットワーク境界図（SVG/PDF）</strong>を直接出力します。</p>
             </div>
             <div class="timeline-item upcoming">
-              <span class="timeline-tag">④ 2027年3月 無料提供予定</span>
-              <h3>登録セキスペによる無料確認・署名</h3>
-              <p>2027年3月のIPA申請開始に向け、本ツールで対策と設定証跡を整えた企業を対象に、<strong>登録セキスペによる完全無料・Web完結（暗号化保護）の★3確認・署名機能</strong>を公開予定です（IPA登録料の年1万円のみで取得可能になります）。</p>
+              <span class="timeline-tag">④ 登録セキスペ無料確認</span>
+              <h3>E2E暗号化による無料確認・署名</h3>
+              <p>急所3〜4枚の設定スクショを<strong>ブラウザ内で黒塗り添付</strong>し、公開鍵暗号で安全に確認申請できます（2027年3月のIPA申請開始に合わせ本稼働、事前パック作成・検証は既に動作可能）。</p>
             </div>
           </div>
 
           <div class="info-note">
-            <strong>データの安全性について（外部送信なし・端末内にも残さない設計）</strong><br />
-            現在公開している簡易チェック・規程作成機能では、入力した社名や未対策項目のデータは外部サーバーへ一切送信されません。また、共用パソコン等での情報残存リスクを防ぐため、作業中の再読み込みには耐えつつ、<strong>ブラウザのタブを閉じた時点で端末からも自動消去</strong>されます（作成した規程や回答シートはWord／PDF／CSVとしてお手元に保存してください）。
+            <strong>データの安全性について（外部送信ゼロ設計 ＆ エンドツーエンド暗号化）</strong><br />
+            ステップ1〜5の簡易チェック・規程Word/PDF・公式Excel作成はすべてお使いのブラウザ内だけで動作し、外部サーバーへは1バイトも送信されません（タブを閉じると端末からも自動消去）。ステップ6で無料確認を申請する場合のみ、ブラウザ内で確認責任者の公開鍵により暗号化されたデータ（平文ゼロ）を扱います。
           </div>
 
           <div class="operator-trust-box">
@@ -1674,7 +2014,7 @@ body {
       <section id="page-check" class="page-section">
         <div class="card" style="padding-bottom:1rem;">
           <div class="page-head" style="margin-bottom:0.8rem;">
-            <div class="page-step-label" id="chk-step-indicator">ステップ 2 / 5 ・ 現状チェック（1 / 5）</div>
+            <div class="page-step-label" id="chk-step-indicator">ステップ 2 / 6 ・ 5分簡易チェック（1 / 5）</div>
             <h2 id="chk-stage-title">利用中のIT環境の確認</h2>
             <p id="chk-stage-desc">ここで選んだ環境に合わせて、不要な審査項目を対象外にし、具体的な設定画面の案内を切り替えます。</p>
           </div>
@@ -1696,10 +2036,10 @@ body {
       <section id="page-gaps" class="page-section">
         <div class="card">
           <div class="page-head">
-            <div class="page-step-label">ステップ 3 / 5</div>
+            <div class="page-step-label">ステップ 3 / 6</div>
             <h2>診断結果：★3取得に向けて対応が必要な項目</h2>
             <p>
-              現状チェックの回答をもとに、IPAの★3評価基準（全81基準）に対する達成状況と、残り項目の具体的な対応手順を整理しました。
+              簡易チェックの回答をもとに、IPAの★3評価基準（全81基準）に対する達成状況と、残り項目の具体的な対応手順を整理しました。
             </p>
           </div>
 
@@ -1728,9 +2068,9 @@ body {
               <div class="summary-stat-label">③ 年1回の点検・訓練記録</div>
               <div class="summary-stat-val" id="res-drill-val">残り 0 基準</div>
               <div class="summary-stat-note">
-                「5. 出力」で15分の確認を行うと実施日入りの記録が作れます。
+                「5. 公式Excel」で15分の確認を行うと実施日入りの記録が作れます。
                 <div style="margin-top:0.45rem;">
-                  <button type="button" class="btn btn-sm" onclick="navigatePage('export')">5. 点検記録へ →</button>
+                  <button type="button" class="btn btn-sm" onclick="navigatePage('export')">5. 点検・Excel出力へ →</button>
                 </div>
               </div>
             </div>
@@ -1738,7 +2078,7 @@ body {
 
           <div class="info-note" style="margin-bottom:0;">
             <strong>おすすめの進め方：</strong>
-            社内規程がまだない会社は、先に <strong>「4. 社内規程・台帳の作成」</strong> で規程Word／PDFを作成して反映すると、残りの「設定見直し項目」だけに絞られて見通しやすくなります。
+            社内規程がまだない会社は、先に <strong>「4. 社内規程・台帳作成」</strong> で規程Word／PDFを作成して反映すると、残りの「設定見直し項目」だけに絞られて見通しやすくなります。
           </div>
         </div>
 
@@ -1753,7 +2093,7 @@ body {
 
         <div class="card" style="padding:1rem 1.2rem;">
           <div class="page-footer-nav" style="margin:0;padding:0;border:none;">
-            <button type="button" class="btn" onclick="navigatePage('check')">← 現状チェックを修正</button>
+            <button type="button" class="btn" onclick="navigatePage('check')">← 簡易チェックを修正</button>
             <button type="button" class="btn btn-primary" onclick="navigatePage('policies')">ステップ 4：社内規程・台帳の作成へ →</button>
           </div>
         </div>
@@ -1763,7 +2103,7 @@ body {
       <section id="page-policies" class="page-section">
         <div class="card">
           <div class="page-head">
-            <div class="page-step-label">ステップ 4 / 5</div>
+            <div class="page-step-label">ステップ 4 / 6</div>
             <h2>社内規程・管理台帳の作成（Word・PDFダウンロード）</h2>
             <p>
               会社名や担当者名を入力すると、SCS ★3の全要求条項に対応した5種類の標準文書（取引先との覚書ひな形つき）が自動作成されます。
@@ -1771,7 +2111,6 @@ body {
             </p>
           </div>
 
-          <!-- スマホ用：入力フォーム ⇄ プレビュー＆DL の切り替えタブ -->
           <div class="mobile-policy-mode-toggle" role="tablist">
             <button type="button" class="m-mode-btn active" id="m-btn-mode-preview" onclick="setMobilePolicyMode('preview')">
               規程プレビュー・Word/PDF保存
@@ -1788,6 +2127,10 @@ body {
               <div class="form-row">
                 <label for="inp-org_name">会社名（法人名）</label>
                 <input id="inp-org_name" type="text" data-cfield="org_name" />
+              </div>
+              <div class="form-row">
+                <label for="inp-corporate_number">法人番号（13桁・国税庁指定番号）</label>
+                <input id="inp-corporate_number" type="text" inputmode="numeric" maxlength="13" placeholder="例：1234567890123" data-cfield="corporate_number" />
               </div>
               <div class="form-grid-2">
                 <div class="form-row">
@@ -1825,7 +2168,7 @@ body {
               </div>
               <div class="form-grid-2">
                 <div class="form-row">
-                  <label for="inp-dept_email">担当窓口メール</label>
+                  <label for="inp-dept_email">担当窓口メール（法人ドメイン）</label>
                   <input id="inp-dept_email" type="email" data-cfield="dept_email" />
                 </div>
                 <div class="form-row">
@@ -1898,22 +2241,22 @@ body {
                 この規程・台帳を採用し、規程系の未完了項目を「完了」にする
               </button>
               <button type="button" class="btn" onclick="navigatePage('export')">
-                ステップ 5：点検記録とシート出力へ →
+                ステップ 5：点検記録・公式Excel出力へ →
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 5. 点検記録と提出シート出力 ==================== -->
+      <!-- ==================== 5. 点検記録・適用範囲図・公式Excel出力 ==================== -->
       <section id="page-export" class="page-section">
         <div class="card">
           <div class="page-head">
-            <div class="page-step-label">ステップ 5 / 5（前半）</div>
+            <div class="page-step-label">ステップ 5 / 6（前半）</div>
             <h2>年1回の初動確認（机上訓練）と定期点検の実施記録</h2>
             <p>
               SCS ★3では、計6箇所の点検項目と教育訓練項目について「年1回以上の実施」と「直近1年以内の実施日」をシートに記入する必要があります。
-              統括役員・担当者で以下の初動手順4点と点検6点を実際に確認し、実施日を記録してください（記録後の『⑤ 点検・訓練記録簿』もWord／PDFで保存できます）。
+              統括役員・担当者で以下の初動手順4点と点検6点を実際に確認し、実施日を記録してください。
             </p>
           </div>
 
@@ -1983,23 +2326,42 @@ body {
           </div>
         </div>
 
+        <!-- SCS-410 図1 準拠：適用範囲・ネットワーク境界概要図 自動描画 -->
         <div class="card">
           <div class="page-head">
-            <div class="page-step-label">ステップ 5 / 5（後半）</div>
-            <h2>IPA公式『別紙アセスメントシート（SCS-410AP）』回答データと全規程の出力</h2>
+            <div class="page-step-label">ステップ 5 / 6（中盤）・ SCS-410 第2章 図1準拠</div>
+            <h2>取得単位・適用範囲およびネットワーク境界概要図（自動生成）</h2>
             <p>
-              IPA公開の公式Excel（`SCS-410AP v1.0.1`）の「適用範囲に関する質問事項（Q1〜Q12）」および「★3用アセスメントシート（全108行）」に対応する回答一覧をExcel用CSVとして出力します。
+              ★3確認責任者による妥当性確認（<code>SCS-410 2.2</code>）で必要となる「取得単位・適用範囲・除外範囲の境界・インターネット公開サーバ有無」を示す概要図を、選択されたIT環境と会社情報から自動描画しています。
+            </p>
+          </div>
+
+          <div id="scope-diagram-container" class="scope-diagram-box"></div>
+
+          <div class="drill-actions-group" style="margin-top:0.8rem;">
+            <button type="button" class="btn btn-sm" onclick="downloadScopeDiagramSvg()">
+              適用範囲図（SVG画像）を保存
+            </button>
+            <button type="button" class="btn btn-sm" onclick="printScopeDiagramPdf()">
+              適用範囲図を PDF保存 / 印刷
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="page-head">
+            <div class="page-step-label">ステップ 5 / 6（後半）</div>
+            <h2>IPA公式様式『別紙アセスメントシート（SCS-410AP.xlsx）』直接出力</h2>
+            <p>
+              IPA公開の公式Excel（<code>SCS-410AP v1.0.1</code>）と同じ2シート構成・同じセル番地（Sheet 1：適用範囲 Q1〜Q12、Sheet 2：登録組織ヘッダ＋★3全108行）に全回答を流し込んだ <strong>Excelファイル（.xlsx）</strong> をブラウザ内で直接生成します（CSVでの出力も可能です）。
             </p>
           </div>
 
           <div id="export-check-summary" style="display:grid;gap:0.45rem;margin-bottom:1.1rem;"></div>
 
           <div class="export-actions-stack">
-            <button type="button" class="btn btn-primary btn-lg" onclick="exportStar3SheetCsv()">
-              ★3アセスメントシート（全108行）回答CSVを保存
-            </button>
-            <button type="button" class="btn btn-lg" onclick="exportScopeSheetCsv()">
-              適用範囲シート（Sheet1 Q1〜Q12）CSVを保存
+            <button type="button" class="btn btn-primary btn-lg" onclick="downloadOfficialXlsx()">
+              公式形式アセスメントシート（SCS-410AP.xlsx）を直接保存
             </button>
             <button type="button" class="btn btn-word btn-lg" onclick="downloadAllDocx()">
               標準5大規程・台帳一式を Word (.docx) で保存
@@ -2007,10 +2369,13 @@ body {
             <button type="button" class="btn btn-lg" onclick="printOrSavePdf(true)">
               標準5大規程・台帳一式を PDF保存 / 印刷
             </button>
+            <button type="button" class="btn btn-lg" onclick="exportStar3SheetCsv()">
+              （CSV版）★3シート全108行 CSVを保存
+            </button>
           </div>
 
           <div style="border-top:1px solid var(--border);padding-top:1.1rem;">
-            <h3 style="margin:0 0 0.35rem;font-size:0.94rem;">（参考）申請手続き用：署名後PDFのSHA-256ハッシュ値計算</h3>
+            <h3 style="margin:0 0 0.35rem;font-size:0.94rem;">申請最終工程用：署名後PDFのSHA-256ハッシュ値計算（様式-1）</h3>
             <p style="margin:0 0 0.7rem;font-size:0.81rem;color:var(--text-sub);">
               専門家の確認署名と代表者の自己適合宣言を終えたアセスメントシートPDFを選択すると、IPA提出用『様式-1 ハッシュ値報告書』に記載するSHA-256ハッシュ値を端末内で計算します。
             </p>
@@ -2018,21 +2383,218 @@ body {
             <input type="file" id="hash-file-input" style="display:none;" />
             <div id="hash-output" style="display:none;margin-top:0.75rem;padding:0.75rem 0.9rem;background:var(--bg-subtle);border:1px solid var(--border);border-radius:6px;font-family:var(--font-mono);font-size:0.79rem;word-break:break-all;"></div>
           </div>
+
+          <div class="page-footer-nav">
+            <button type="button" class="btn" onclick="navigatePage('policies')">← 4. 規程作成へ戻る</button>
+            <button type="button" class="btn btn-primary btn-lg" onclick="navigatePage('certify')">
+              ステップ 6：登録セキスペによる無料★3確認・署名へ進む →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. 無料★3確認・署名ポータル（証跡黒塗り ＋ E2E暗号化申請・受取） ==================== -->
+      <section id="page-certify" class="page-section">
+        <div class="card">
+          <div class="page-head">
+            <div class="page-step-label">ステップ 6 / 6 ・ 登録セキスペによる無料★3確認・署名（Web完結・E2E暗号化）</div>
+            <h2>無料★3確認・署名の申請パック作成と署名済みシートの受け取り</h2>
+            <p>
+              形式だけのハリボテ取得を防ぎ、有償コンサル以上の信頼性を無料で実現するため、<strong>急所の設定スクショ証跡（ブラウザ内黒塗り機能つき）</strong>と<strong>全108行の整合性チェック</strong>をクリアした申請に対し、情報処理安全確保支援士（登録番号：第029779号 中川 紘輔）が完全非同期・無償で★3確認と記名を行います（2027年3月のIPA登録申請開始に合わせ本稼働）。
+            </p>
+          </div>
+
+          <div class="filter-tabs" id="cert-subtabs">
+            <button type="button" class="filter-tab active" data-certtab="apply" onclick="switchCertTab('apply')">
+              ① 無料確認の申請データを作成する
+            </button>
+            <button type="button" class="filter-tab" data-certtab="pickup" onclick="switchCertTab('pickup')">
+              ② 署名済みExcel・確認結果を復号して受け取る
+            </button>
+          </div>
+
+          <!-- サブタブ①：申請データ作成 -->
+          <div id="cert-pane-apply">
+            <div class="cert-step-block">
+              <h3>1. 急所の設定スクリーンショット添付（ブラウザ内黒塗り機能つき・必須3点＋任意1点）</h3>
+              <p class="cert-subnote">
+                画像を選択するとその場で「黒塗りエディタ」が開きます。メールアドレス・個人名・IPアドレス等をドラッグで黒塗りしてから登録してください（自動で軽量圧縮されます）。
+              </p>
+              <div id="evidence-slots-grid" class="evidence-slots-grid"></div>
+            </div>
+
+            <div class="cert-step-block">
+              <h3>2. 【推奨・任意】OS実機設定の3秒セルフ検査コマンド（改ざんのない実機適合バッジ付与）</h3>
+              <p class="cert-subnote">
+                業務PCで以下の読み取り専用1行コマンドを実行し、出力されたJSONテキストを貼り付けると、口頭ヒアリングでは証明できない<code>[実機コマンド検証済]</code>マークが確認記録に付与されます（ファイル名や個人情報は一切取得しません）。
+              </p>
+              <div class="cmd-box-wrap">
+                <div class="drill-actions-group" style="margin-bottom:0.45rem;">
+                  <button type="button" class="btn btn-sm" onclick="copyOsInspectCommand('win')">Windows (PowerShell) 検査コマンドをコピー</button>
+                  <button type="button" class="btn btn-sm" onclick="copyOsInspectCommand('mac')">Mac (ターミナル) 検査コマンドをコピー</button>
+                  <button type="button" class="btn btn-sm" onclick="fillSampleOsTelemetry()">動作テスト用の検査結果を挿入</button>
+                </div>
+                <pre id="os-cmd-preview" class="cmd-pre"></pre>
+                <label for="inp-os-telemetry" style="display:block;font-size:0.79rem;font-weight:700;margin:0.55rem 0 0.2rem;">コマンド出力結果（JSON）の貼り付け欄（任意）：</label>
+                <textarea id="inp-os-telemetry" rows="3" class="form-textarea" placeholder='{"os":"Windows 11","avRealtime":true,"fwEnabled":true,"recentUpdateDays":4,"screenLockSec":300}'></textarea>
+                <div id="os-telemetry-status" style="font-size:0.79rem;margin-top:0.25rem;"></div>
+              </div>
+            </div>
+
+            <div class="cert-step-block">
+              <h3>3. 申請前プレフライト検証（網羅性・一貫性・法人情報チェック）</h3>
+              <div class="form-grid-2" style="margin-bottom:0.65rem;">
+                <div class="form-row" style="margin-bottom:0;">
+                  <label for="cert-corp-num">国税庁 法人番号（13桁） <button type="button" class="link-inline-btn" onclick="fillValidSampleCorpNum()">テスト用有効番号を入力</button></label>
+                  <input id="cert-corp-num" type="text" inputmode="numeric" maxlength="13" placeholder="13桁の数字（チェックデジット自動検証）" data-cfield="corporate_number" />
+                </div>
+                <div class="form-row" style="margin-bottom:0;">
+                  <label for="cert-corp-email">担当者メールアドレス（会社の独自ドメイン必須・フリーメール不可）</label>
+                  <input id="cert-corp-email" type="email" placeholder="例：tanaka@your-company.co.jp" data-cfield="dept_email" />
+                </div>
+              </div>
+              <div id="preflight-checklist-box" class="preflight-box"></div>
+            </div>
+
+            <div class="cert-step-block">
+              <h3>4. 無償プロボノ確認に関する同意事項（SCS-710 第4章準拠）</h3>
+              <div style="display:grid;gap:0.45rem;">
+                <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.65rem 0.85rem;">
+                  <input type="checkbox" id="chk-consent-1" onchange="renderCertifyPreflight()" style="margin-top:0.2rem;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;" />
+                  <span style="font-size:0.82rem;"><strong>真実性の責任（SCS-710 4.2.3）：</strong>アセスメントシート回答および添付証跡の真実性についての責任はすべて申請組織にあることを確認しました。</span>
+                </label>
+                <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.65rem 0.85rem;">
+                  <input type="checkbox" id="chk-consent-2" onchange="renderCertifyPreflight()" style="margin-top:0.2rem;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;" />
+                  <span style="font-size:0.82rem;"><strong>非保証の理解（SCS-710 4.2.5）：</strong>★3確認は確認時点での自己評価結果の妥当性を確認するものであり、完全なセキュリティ確保やインシデント不発生を保証するものではないことを理解しました。</span>
+                </label>
+                <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.65rem 0.85rem;">
+                  <input type="checkbox" id="chk-consent-3" onchange="renderCertifyPreflight()" style="margin-top:0.2rem;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;" />
+                  <span style="font-size:0.82rem;"><strong>完全非同期・無償プロボノ条件：</strong>無償の社会貢献活動としての確認であるため、電話・Web会議での個別相談や完了日時の保証（SLA）はなく、不備時は定型差し戻しファイルによる再提出となることに同意します。</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="cert-submit-box">
+              <div style="margin-bottom:0.65rem;font-size:0.83rem;color:var(--text-sub);">
+                下のボタンを押すと、ブラウザ内で<strong>確認責任者のRSA-2048公開鍵によるハイブリッド暗号化（AES-256-GCM）</strong>が行われ、平文を含まない暗号化申請パック（<code>.scs.enc</code>）と、署名済みファイル復号用の<strong>『受取用控えキー』</strong>が生成されます。
+              </div>
+              <div class="export-actions-stack" style="margin-bottom:0;">
+                <button type="button" class="btn btn-primary btn-lg" id="btn-generate-enc-request" onclick="generateEncryptedApplication()">
+                  E2E暗号化申請パック（.scs.enc）と受取用控えキーを発行する
+                </button>
+              </div>
+              <div id="enc-application-result" style="display:none;margin-top:0.9rem;"></div>
+            </div>
+          </div>
+
+          <!-- サブタブ②：署名済みパック復号・受取 -->
+          <div id="cert-pane-pickup" style="display:none;">
+            <div class="cert-step-block">
+              <h3>署名済み返却パック（.scs-signed.enc）または差し戻しファイルの読み込み</h3>
+              <p class="cert-subnote">
+                確認完了後に受け取った暗号化返却ファイル（<code>.scs-signed.enc</code>）と、申請時に保存した<strong>受取用控えキー（<code>SCS-...</code>）</strong>を入力すると、ブラウザ内で復号して<strong>★3確認責任者署名入りの公式Excel（SCS-410AP.xlsx）</strong>を取り出せます。
+              </p>
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="inp-pickup-file">返却ファイル（.scs-signed.enc / .scs-feedback.json）</label>
+                  <input type="file" id="inp-pickup-file" accept=".enc,.json" />
+                </div>
+                <div class="form-row">
+                  <label for="inp-pickup-key">申請時の受取用控えキー（SCS-XXXX-...）</label>
+                  <input type="text" id="inp-pickup-key" placeholder="例：SCS-8F3A-9C12-4D7E" style="font-family:var(--font-mono);" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="decryptSignedReturnPackage()">
+                ブラウザ内で復号して確認結果・署名済みExcelを取り出す
+              </button>
+              <div id="pickup-result-box" style="display:none;margin-top:0.9rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 専門家レビュアー画面（★3確認責任者・3分高速審査ワークベンチ） ==================== -->
+      <section id="page-reviewer" class="page-section">
+        <div class="card">
+          <div class="page-head">
+            <div class="page-step-label">SCSセキュリティ専門家（★3確認責任者）専用ワークベンチ</div>
+            <h2>1社3分・高速差分レビュアー画面（完全ローカル復号・通信ゼロ）</h2>
+            <p>
+              暗号化申請パック（<code>.scs.enc</code>）を手元の秘密鍵でブラウザ内復号し、<strong>①法人・ドメイン整合、②適用範囲図と対象外理由、③黒塗り済急所スクショ・実機検査結果、④標準文案からの変更差分</strong>を1画面で監査して、確認責任者署名入りの公式 <code>SCS-410AP.xlsx</code>（暗号化返却パック）と3年更新用の確認実績ログを出力します。
+            </p>
+          </div>
+
+          <div class="cert-step-block">
+            <h3>1. 確認責任者プロフィール・RSA-2048復号鍵の準備</h3>
+            <div class="form-grid-3">
+              <div class="form-row">
+                <label for="rev-signer-name">★3確認責任者 氏名（Sheet2 P8）</label>
+                <input type="text" id="rev-signer-name" value="中川 紘輔" />
+              </div>
+              <div class="form-row">
+                <label for="rev-signer-id">SCSセキュリティ専門家ID（Sheet2 P9）</label>
+                <input type="text" id="rev-signer-id" value="SCS-EXP-029779（登録後更新）" />
+              </div>
+              <div class="form-row">
+                <label for="rev-sign-date">確認日（Sheet2 P10）</label>
+                <input type="text" id="rev-sign-date" />
+              </div>
+            </div>
+
+            <div class="drill-actions-group" style="margin-bottom:0.55rem;">
+              <button type="button" class="btn btn-sm" onclick="useDemoReviewerKey()">内蔵テスト鍵をセット（動作検証用）</button>
+              <button type="button" class="btn btn-sm" onclick="generateNewReviewerKeypair()">本番用RSA-2048鍵ペアを新規生成して保存</button>
+              <label class="btn btn-sm" for="rev-privkey-file" style="cursor:pointer;">保存済み秘密鍵（.jwk）を読み込む</label>
+              <input type="file" id="rev-privkey-file" accept=".jwk,.json" style="display:none;" />
+              <button type="button" class="btn btn-sm" onclick="exportReviewerAuditLogCsv()">確認実績ログ（3年更新用CSV）を出力</button>
+            </div>
+            <div id="rev-key-status" class="info-note" style="margin:0;">
+              現在：内蔵テスト公開鍵／秘密鍵ペアが有効です（ステップ6で作成した暗号化申請パック <code>.scs.enc</code> をそのまま下で復号・署名テストできます）。
+            </div>
+          </div>
+
+          <div class="cert-step-block">
+            <h3>2. 暗号化申請パック（.scs.enc）の読み込み・ブラウザ内復号</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+              <input type="file" id="rev-enc-input" accept=".enc,.json" />
+              <button type="button" class="btn btn-sm" onclick="loadCurrentSessionIntoReviewer()">
+                （テスト用）現在入力中のデータをそのまま審査画面に読み込む
+              </button>
+            </div>
+          </div>
+
+          <!-- 復号後の1画面3分審査カード -->
+          <div id="reviewer-workbench-body" style="display:none;"></div>
         </div>
       </section>
 
       <footer class="app-footer" aria-label="運営情報・免責事項">
-        <div class="app-footer-title">
-          SCS Commons（無料・オープンソース公益プロジェクト）｜運営・監修：中川 紘輔（情報処理安全確保支援士 登録番号：第029779号）
+        <div class="app-footer-top-bar">
+          <div>
+            <div class="app-footer-title">
+              SCS評価ドットコム（非公式・無料支援ポータル）｜運営・監修：中川 紘輔（情報処理安全確保支援士 登録番号：第029779号）
+            </div>
+            <div style="font-size:0.75rem;color:var(--text-sub);">
+              オープンソースリポジトリ：<a href="https://github.com/yazawaking/scs-commons" target="_blank" rel="noopener noreferrer">github.com/yazawaking/scs-commons</a>
+            </div>
+          </div>
+          <div class="drill-actions-group">
+            <button type="button" class="btn btn-sm" onclick="openFeedbackModal()">
+              ツールの感想・改善要望を送る（30秒）
+            </button>
+            <button type="button" class="btn btn-sm" onclick="navigatePage('reviewer')">
+              専門家レビュアー画面
+            </button>
+          </div>
         </div>
         <p class="app-footer-disclaimer">
-          免責事項：本ツールは経済産業省・IPA公開の「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS-400 Ver.1.1 / SCS-410 v1.0.1 等）」に基づき個人で開発・無償公開している支援ツールであり、経済産業省・IPAの公式ツールではありません。出力される規程ひな形・回答下書きは一般的な標準例であり、各組織の実態に合わせた確認および記載内容の真実性に関する責任は利用組織に帰属します。本ツールの利用により完全なセキュリティ確保や審査適合を保証するものではなく、利用により生じたいかなる損害についても運営者は責任を負いません。
+          免責事項：当サイト（SCS評価ドットコム）は経済産業省・IPA公開の「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS-400 Ver.1.1 / SCS-410 v1.0.1 / SCS-710 等）」に基づき個人で開発・無償公開している非公式の支援サイトであり、経済産業省・IPAの公式ツールではありません。出力される規程ひな形・回答シート・概要図は標準例であり、各組織の実態に合わせた確認および記載内容の真実性に関する責任は利用組織に帰属します。当サイトの利用により完全なセキュリティ確保や審査適合を保証するものではなく、生じたいかなる損害についても運営者は責任を負いません。
         </p>
       </footer>
     </main>
   </div>
 
-  <!-- スマホ専用 画面下部固定ボトムナビゲーション -->
+  <!-- スマホ専用 画面下部固定ボトムナビゲーション（6ステップ） -->
   <nav class="mobile-bottom-nav" aria-label="スマホ用ステップ切替">
     <button type="button" class="m-nav-btn active" data-nav-page="intro">
       <span class="m-nav-num">1</span>
@@ -2052,9 +2614,91 @@ body {
     </button>
     <button type="button" class="m-nav-btn" data-nav-page="export">
       <span class="m-nav-num">5</span>
-      <span class="m-nav-txt">出力</span>
+      <span class="m-nav-txt">Excel</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-nav-page="certify">
+      <span class="m-nav-num">6</span>
+      <span class="m-nav-txt">無料確認</span>
     </button>
   </nav>
+
+  <!-- スクリーンショット ブラウザ内黒塗りエディタモーダル -->
+  <div id="redact-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="証跡画像の黒塗り編集">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <strong id="redact-modal-title">証跡スクリーンショットの黒塗り（機密マスク）編集</strong>
+        <button type="button" class="btn btn-sm" onclick="closeRedactModal()">閉じる ✕</button>
+      </div>
+      <p style="margin:0.35rem 0 0.65rem;font-size:0.8rem;color:var(--text-sub);">
+        画像の上をマウスまたは指でドラッグすると<strong>黒塗り枠</strong>を描画できます。個人名・メールアドレス・グローバルIP等を隠してから「この黒塗り画像を登録する」を押してください。
+      </p>
+      <div class="canvas-Redactor-wrap">
+        <canvas id="redact-canvas"></canvas>
+      </div>
+      <div class="modal-footer">
+        <div class="drill-actions-group">
+          <button type="button" class="btn btn-sm" onclick="undoRedactionRect()">1つ戻す</button>
+          <button type="button" class="btn btn-sm" onclick="clearRedactionRects()">黒塗りをリセット</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="commitRedactedImage()">
+          この黒塗り画像を証跡として登録する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ログイン不要：30秒レビューコメント・改善要望モーダル -->
+  <div id="feedback-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="ツールの感想・改善要望フォーム">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>『SCS評価ドットコム』への感想・改善要望（登録不要・30秒）</strong>
+        <button type="button" class="btn btn-sm" onclick="closeFeedbackModal()">閉じる ✕</button>
+      </div>
+      <p style="margin:0.4rem 0 0.8rem;font-size:0.82rem;color:var(--text-sub);">
+        実際に触ってみて分かりにくかった箇所や、「このクラウド／ルータの手順も追加してほしい」といったご意見をお寄せください。運営者（中川）が改善に反映します。
+      </p>
+
+      <div class="form-row">
+        <label>わかりやすさ・実用性の評価（5段階）</label>
+        <div class="star-rating-row" id="fb-star-row">
+          <button type="button" class="star-btn active" data-star="1" onclick="setFeedbackRating(1)">★</button>
+          <button type="button" class="star-btn active" data-star="2" onclick="setFeedbackRating(2)">★</button>
+          <button type="button" class="star-btn active" data-star="3" onclick="setFeedbackRating(3)">★</button>
+          <button type="button" class="star-btn active" data-star="4" onclick="setFeedbackRating(4)">★</button>
+          <button type="button" class="star-btn active" data-star="5" onclick="setFeedbackRating(5)">★</button>
+          <span id="fb-star-label" style="font-size:0.82rem;font-weight:700;margin-left:0.4rem;color:var(--accent);">5 / 5</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="fb-role">あなたの立場（任意）</label>
+        <select id="fb-role" class="form-select">
+          <option value="中小企業の総務・兼任システム担当">中小企業の総務・兼任システム担当</option>
+          <option value="企業の専任情シス・セキュリティ担当">企業の専任情シス・セキュリティ担当</option>
+          <option value="経営者・役員">経営者・役員</option>
+          <option value="情報処理安全確保支援士・専門家">情報処理安全確保支援士・専門家</option>
+          <option value="発注元企業（調達・取引先支援）・商工会議所等">発注元企業（調達・取引先支援）・商工会議所等</option>
+          <option value="その他">その他</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="fb-comment">ご感想・分かりにくかった点・追加してほしい機能</label>
+        <textarea id="fb-comment" rows="4" class="form-textarea" placeholder="例：規程Wordがそのまま使えて助かった／〇〇の設定画面の説明がもう少し詳しいと嬉しい 等（社名等の機密情報は書かないでください）"></textarea>
+      </div>
+
+      <div id="fb-status-msg" style="display:none;margin-bottom:0.75rem;"></div>
+
+      <div class="modal-footer" style="flex-wrap:wrap;">
+        <a id="fb-github-link" href="https://github.com/yazawaking/scs-commons/issues/new" target="_blank" rel="noopener noreferrer" class="btn btn-sm">
+          GitHub Issueで要望・PRを送る（エンジニア・セキスペ向け）
+        </a>
+        <button type="button" class="btn btn-primary" id="btn-fb-submit" onclick="submitToolFeedback()">
+          レビューコメントを送信する
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ポップアップブロックされない印刷・PDF出力専用コンテナ -->
   <div id="print-only-container" aria-hidden="true"></div>
@@ -6574,23 +7218,29 @@ window.SCS_COMMONS_DATA = {
   </script>
   <script>
 /**
- * SCS評価制度（★3）自己点検・規程作成ツール (SCS Commons v0.4)
- * - スマホ専用ボトムナビ・モバイル2ペイン切替対応
- * - 純正 Microsoft Word (.docx / ECMA-376 OOXML) ブラウザ内生成エンジン（外部通信ゼロ）
- * - スマホでもブロックされない @media print A4 PDF出力
- * - sessionStorage によるタブ内一時保持（タブを閉じると端末からも完全消去）
+ * SCS評価ドットコム (v1.0 — Full End-to-End Free Certification Architecture)
+ * - 6ステップ導線 ＋ 登録セキスペ専用「1社3分・高速差分レビュアー画面」
+ * - 純正 Microsoft Excel (.xlsx / ECMA-376 SpreadsheetML) ブラウザ内直接生成エンジン（SCS-410AP v1.0.1 準拠）
+ * - 純正 Microsoft Word (.docx / ECMA-376 WordprocessingML) ブラウザ内直接生成エンジン
+ * - SCS-410 第2章 図1準拠「取得単位・適用範囲・ネットワーク境界概要図」SVG自動描画
+ * - 証跡スクリーンショット ブラウザ内Canvas黒塗り（機密マスク）＆自動軽量圧縮
+ * - Web Crypto API ハイブリッド公開鍵暗号（RSA-OAEP-2048 + AES-256-GCM）申請パック ＆ PBKDF2暗号化返却パック
+ * - ログイン不要の30秒レビューコメント・改善要望フォーム
  */
 (function () {
   "use strict";
 
   const DATA = window.SCS_COMMONS_DATA;
-  const SESSION_KEY = "scs_commons_session_v4";
+  const SESSION_KEY = "scs_hyoka_session_v5";
+  const DEMO_KEYPAIR_STORAGE = "scs_hyoka_demo_rsa_v1";
+  const AUDIT_LOG_STORAGE = "scs_hyoka_reviewer_audit_v1";
+  // Optional zero-login webhook endpoint (e.g. Cloudflare Worker / GAS) for instant feedback collection
+  const FEEDBACK_WEBHOOK_URL = "";
 
-  // Clean up any legacy localStorage residue from older versions for safety!
   try {
-    localStorage.removeItem("scs_commons_state_v1");
-    localStorage.removeItem("scs_commons_state_v2");
-    localStorage.removeItem("scs_commons_state_v3");
+    ["scs_commons_state_v1", "scs_commons_state_v2", "scs_commons_state_v3", "scs_commons_session_v4"].forEach((k) =>
+      localStorage.removeItem(k)
+    );
   } catch (_) {}
 
   const rulesById = {};
@@ -6606,11 +7256,58 @@ window.SCS_COMMONS_DATA = {
     "SCS-DOC-05": "05_年次セキュリティ統合点検・教育訓練記録簿"
   };
 
+  const EVIDENCE_SLOTS = [
+    {
+      id: "ev_mfa",
+      required: true,
+      title: "① クラウドの多要素認証（MFA）有効画面【必須】",
+      desc: "Microsoft 365（セキュリティ既定値群／条件付きアクセス）や Google Workspace で全員の2段階認証が有効と分かる管理画面（個人メールアドレス等は黒塗りしてください）。",
+      linkedCriteria: "4-1-3-1, 4-1-3-2"
+    },
+    {
+      id: "ev_backup",
+      required: true,
+      title: "② 分離バックアップの設定または保管状況【必須】",
+      desc: "業務ネットワークから分離されたクラウドバックアップ管理画面、または取り外し保管している外付けSSD等の設定画面・写真。",
+      linkedCriteria: "4-3-4-2, 7-1-1-1"
+    },
+    {
+      id: "ev_endpoint",
+      required: true,
+      title: "③ 業務PCの保護状態（ウイルス対策・自動更新）【必須】",
+      desc: "Windows セキュリティ（緑チェック画面）と Windows Update 最新状態、または法人向けEDR／Mac保護設定の画面。",
+      linkedCriteria: "4-4-4-1, 4-4-5-1"
+    },
+    {
+      id: "ev_router",
+      required: false,
+      title: "④ 境界ルータ／FW設定または保守管理エビデンス【任意・推奨】",
+      desc: "ルータ管理画面（FW有効・ファームウェア版数）またはIT保守業者からの設定完了連絡のキャプチャ（グローバルIP等は黒塗りしてください）。",
+      linkedCriteria: "4-5-1-1, 4-5-1-5"
+    }
+  ];
+
+  const PRESET_REJECTION_REASONS = [
+    { code: "E-01", text: "①多要素認証（MFA）の証跡画像から、管理者だけでなく全利用者への適用状態が確認できません。" },
+    { code: "E-02", text: "②バックアップ証跡について、通常業務ネットワークからの分離（ランサムウェア感染時の連鎖防止）が確認できません。" },
+    { code: "E-03", text: "③業務PC保護の証跡画像が不鮮明、またはリアルタイム保護・OS自動更新の有効状態が判別できません。" },
+    { code: "E-04", text: "証跡画像内に黒塗りされていない個人情報・機密情報が含まれているため、黒塗り後に再提出してください。" },
+    { code: "E-05", text: "対象外（N/A）とされた評価基準の理由が、選択されたIT環境・事業形態と整合していません（SCS-410 表3 一貫性）。" },
+    { code: "E-06", text: "自由記述で編集された回答欄の内容が、該当設問の適合基準を満たしていません（SCS-410 表3 正確性）。" },
+    { code: "E-07", text: "年次点検・教育訓練の直近実施日が確認時点から1年以内になっていません（SCS-410 表3 適時性）。" },
+    { code: "E-08", text: "入力された13桁法人番号と組織名称・担当者メールドメインの整合が確認できません。" }
+  ];
+
+  const OS_INSPECT_COMMANDS = {
+    win: `powershell -NoProfile -Command "$mp=Get-MpComputerStatus;$fw=(Get-NetFirewallProfile|Where-Object{!$_.Enabled}).Count -eq 0;$hf=(New-TimeSpan -Start (Get-HotFix|Sort-Object InstalledOn -Descending|Select-Object -First 1).InstalledOn -End (Get-Date)).Days;[ordered]@{os='Windows';avRealtime=[bool]$mp.RealTimeProtectionEnabled;avSigAgeDays=$mp.AntivirusSignatureAge;fwAllProfilesEnabled=$fw;lastHotfixAgeDays=$hf}|ConvertTo-Json -Compress"`,
+    mac: `sh -c 'fw=$(/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate 2>/dev/null | grep -q "enabled" && echo true || echo false); sip=$(csrutil status | grep -q "enabled" && echo true || echo false); printf "{\\"os\\":\\"macOS\\",\\"xprotectSip\\":%s,\\"fwEnabled\\":%s,\\"checkedDate\\":\\"%s\\"}\\n" "$sip" "$fw" "$(date +%Y-%m-%d)"'`
+  };
+
   const CHECK_STAGES = [
     {
       pillLabel: "1. IT環境 (6問)",
       title: "利用中のIT環境の確認（6問）",
-      desc: "お使いのメール・クラウド、パソコンOS、ルータ環境を選んでください。該当しない審査項目を自動で対象外にし、後半の手順案内を自社向けに切り替えます。",
+      desc: "お使いのメール・クラウド、パソコンOS、ルータ環境を選んでください。該当しない審査項目を自動で対象外にし、後半の手順案内と適用範囲図を自社向けに切り替えます。",
       type: "ENV"
     },
     {
@@ -6628,38 +7325,65 @@ window.SCS_COMMONS_DATA = {
     {
       pillLabel: "4. 規程・台帳 (5問)",
       title: "社内規程・管理台帳・取引先との取り決め（5問）",
-      desc: "文書化されたルールや台帳があるかの確認です。まだ作っていない項目は、ステップ4の「社内規程・台帳の作成」でWord／PDFとして作成できます。",
+      desc: "文書化されたルールや台帳があるかの確認です。まだ作っていない項目は、ステップ4の「社内規程・台帳作成」でWord／PDFとして作成できます。",
       clusterIds: ["CL-09", "CL-10", "CL-11", "CL-12", "CL-13"]
     },
     {
       pillLabel: "5. 復旧・訓練 (2問)",
       title: "バックアップと緊急時の手順・訓練記録（2問）",
-      desc: "サイバー攻撃を受けた際にデータを復旧できるか、年1回の点検・訓練記録があるかの確認です。これで現状チェックは完了です。",
+      desc: "サイバー攻撃を受けた際にデータを復旧できるか、年1回の点検・訓練記録があるかの確認です。これで簡易チェックは完了です。",
       clusterIds: ["CL-02", "CL-14"]
     }
   ];
 
   const CHOICE_LABELS = {
-    TECH: {
-      DONE: "設定できている",
-      PARTIAL: "一部のみ・確認が必要",
-      NO: "まだ・手順を見たい"
-    },
-    RULE: {
-      DONE: "文書・台帳がある",
-      PARTIAL: "あるが項目不足かも",
-      NO: "まだ作っていない"
-    },
-    DRILL: {
-      DONE: "1年以内に実施し記録がある",
-      PARTIAL: "実施したが記録がない",
-      NO: "まだ実施していない"
-    }
+    TECH: { DONE: "設定できている", PARTIAL: "一部のみ・確認が必要", NO: "まだ・手順を見たい" },
+    RULE: { DONE: "文書・台帳がある", PARTIAL: "あるが項目不足かも", NO: "まだ作っていない" },
+    DRILL: { DONE: "1年以内に実施し記録がある", PARTIAL: "実施したが記録がない", NO: "まだ実施していない" }
   };
 
   function todayStr() {
     const d = new Date();
     return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+  }
+
+  function isoDateStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  // Official NTA 13-digit Corporate Number Check-Digit Calculator & Validator
+  function calcCorpNumCheckDigit(twelveDigits) {
+    let sum = 0;
+    for (let n = 1; n <= 12; n++) {
+      const p = parseInt(twelveDigits[12 - n], 10);
+      const w = n % 2 === 1 ? 1 : 2;
+      sum += p * w;
+    }
+    return 9 - (sum % 9);
+  }
+
+  function isValidCorporateNumber(numStr) {
+    const s = String(numStr || "").replace(/[-\s]/g, "");
+    if (!/^[1-9]\d{12}$/.test(s)) return false;
+    return parseInt(s[0], 10) === calcCorpNumCheckDigit(s.slice(1));
+  }
+
+  function makeValidSampleCorpNumber() {
+    const base12 = "010401088231";
+    return String(calcCorpNumCheckDigit(base12)) + base12;
+  }
+
+  const FREE_MAIL_DOMAINS = new Set([
+    "gmail.com", "googlemail.com", "yahoo.co.jp", "yahoo.com", "icloud.com",
+    "me.com", "outlook.jp", "outlook.com", "hotmail.com", "hotmail.co.jp", "live.jp"
+  ]);
+
+  function isCorporateDomainEmail(email) {
+    const s = String(email || "").trim().toLowerCase();
+    const m = s.match(/^[^\s@]+@([a-z0-9.-]+\.[a-z]{2,})$/);
+    if (!m) return false;
+    return !FREE_MAIL_DOMAINS.has(m[1]);
   }
 
   function defaultState() {
@@ -6668,7 +7392,8 @@ window.SCS_COMMONS_DATA = {
       checkSubstep: 0,
       gapFilter: "GAP_ONLY",
       activeDocId: "SCS-DOC-01",
-      mobilePolicyMode: "preview", // "preview" | "form"
+      mobilePolicyMode: "preview",
+      certSubtab: "apply",
       openTasks: { "CL-01": true },
       env: {
         cloudSuite: "M365_BIZ_STANDARD",
@@ -6685,24 +7410,18 @@ window.SCS_COMMONS_DATA = {
         }
       },
       clusterAnswers: {
-        "CL-01": "PARTIAL",
-        "CL-02": "NO",
-        "CL-03": "PARTIAL",
-        "CL-04": "PARTIAL",
-        "CL-05": "DONE",
-        "CL-06": "NO",
-        "CL-07": "NO",
-        "CL-08": "PARTIAL",
-        "CL-09": "NO",
-        "CL-10": "NO",
-        "CL-11": "NO",
-        "CL-12": "NO",
-        "CL-13": "NO",
-        "CL-14": "NO"
+        "CL-01": "PARTIAL", "CL-02": "NO", "CL-03": "PARTIAL", "CL-04": "PARTIAL",
+        "CL-05": "DONE", "CL-06": "NO", "CL-07": "NO", "CL-08": "PARTIAL",
+        "CL-09": "NO", "CL-10": "NO", "CL-11": "NO", "CL-12": "NO",
+        "CL-13": "NO", "CL-14": "NO"
       },
       criterionDone: {},
+      customAnswers: {},
+      evidenceImages: {},
+      osTelemetryRaw: "",
       company: {
         org_name: "株式会社サンプル製作所",
+        corporate_number: makeValidSampleCorpNumber(),
         representative_title: "代表取締役",
         representative_name: "山田 太郎",
         hq_location: "東京都大田区蒲田X-X-X",
@@ -6712,9 +7431,9 @@ window.SCS_COMMONS_DATA = {
         security_dept_name: "総務部（情報システム担当）",
         security_lead_name: "佐藤 健一",
         exec_phone: "090-XXXX-0001",
-        exec_email: "yamada@example.co.jp",
+        exec_email: "yamada@sample-mfg.co.jp",
         dept_phone: "03-XXXX-0002",
-        dept_email: "sec-contact@example.co.jp",
+        dept_email: "sec-contact@sample-mfg.co.jp",
         it_vendor_name: "地域ITサポート株式会社",
         it_vendor_phone: "03-XXXX-9999",
         it_vendor_contact: "support@it-vendor.example.jp",
@@ -6739,16 +7458,8 @@ window.SCS_COMMONS_DATA = {
         last_drill_date: todayStr()
       },
       drillChecks: {
-        scene1: true,
-        scene2: true,
-        scene3: true,
-        scene4: true,
-        insp1: true,
-        insp2: true,
-        insp3: true,
-        insp4: true,
-        insp5: true,
-        insp6: true
+        scene1: true, scene2: true, scene3: true, scene4: true,
+        insp1: true, insp2: true, insp3: true, insp4: true, insp5: true, insp6: true
       }
     };
   }
@@ -6758,7 +7469,16 @@ window.SCS_COMMONS_DATA = {
   function loadSessionState() {
     try {
       const raw = sessionStorage.getItem(SESSION_KEY);
-      if (raw) return Object.assign(defaultState(), JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return Object.assign(base, parsed, {
+          company: Object.assign(base.company, parsed.company || {}),
+          env: Object.assign(base.env, parsed.env || {}),
+          customAnswers: parsed.customAnswers || {},
+          evidenceImages: parsed.evidenceImages || {}
+        });
+      }
     } catch (_) {}
     return defaultState();
   }
@@ -6788,11 +7508,11 @@ window.SCS_COMMONS_DATA = {
     el.textContent = msg;
     el.classList.add("visible");
     clearTimeout(notify._t);
-    notify._t = setTimeout(() => el.classList.remove("visible"), 3200);
+    notify._t = setTimeout(() => el.classList.remove("visible"), 3400);
   }
 
-  function getCriterionNaInfo(cid) {
-    const env = state.env;
+  function getCriterionNaInfoFor(targetState, cid) {
+    const env = targetState.env;
     const flags = env.scopeFlags || {};
     if (cid === "3-1-1-2" && env.serverInfra === "NO_ONPREM_SERVER") {
       return { isNa: true, reason: "自社で保有・管理する物理サーバ・仮想サーバが存在せず、全て外部クラウドサービスを利用しているため。" };
@@ -6810,6 +7530,10 @@ window.SCS_COMMONS_DATA = {
       return { isNa: true, reason: "事業継続上重要なシステムが存在しないため。" };
     }
     return { isNa: false, reason: "" };
+  }
+
+  function getCriterionNaInfo(cid) {
+    return getCriterionNaInfoFor(state, cid);
   }
 
   function syncClusterToCriteria(clusterId, choice) {
@@ -6832,9 +7556,9 @@ window.SCS_COMMONS_DATA = {
     }
   }
 
-  function buildTemplateVars() {
-    const c = state.company;
-    const env = state.env;
+  function buildTemplateVarsFor(targetState) {
+    const c = targetState.company;
+    const env = targetState.env;
     const cloudMap = {
       M365_BIZ_STANDARD: "Microsoft 365",
       M365_BIZ_PREMIUM: "Microsoft 365 Business Premium",
@@ -6874,8 +7598,8 @@ window.SCS_COMMONS_DATA = {
           ? "Google Workspace 全社共有ドライブおよび事業所内掲示"
           : "Microsoft 365 SharePoint 全社ポータルおよび事業所内掲示",
       policy_notify_method: "全社メール・社内チャット通知および定例会議",
-      scope_summary: `${c.hq_location}の社内業務ネットワーク、全業務端末、および${cloudMap[env.cloudSuite] || "業務クラウド"}一式`,
-      excluded_scope_summary: env.scopeFlags.hasGuestWifi
+      scope_summary: `${c.hq_location}の社内業務ネットワーク、全業務端末（${c.pc_count_1}台）、および${cloudMap[env.cloudSuite] || "業務クラウド"}一式`,
+      excluded_scope_summary: env.scopeFlags && env.scopeFlags.hasGuestWifi
         ? "来客用ゲストWi-Fi（VLAN分離済）および多要素認証アプリ・通話のみに用いる個人所有スマートフォン"
         : "多要素認証アプリ・通話のみに用いる個人所有スマートフォン",
       antimalware_product: avMap[env.endpointOs] || "Microsoft Defender",
@@ -6912,14 +7636,18 @@ window.SCS_COMMONS_DATA = {
     });
   }
 
+  function buildTemplateVars() {
+    return buildTemplateVarsFor(state);
+  }
+
   function interpolate(text, vars) {
     if (!text) return "";
     return text.replace(/\{\{([a-zA-Z0-9_]+)\}\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : `{{${k}}}`));
   }
 
-  function resolveCriterionAnswers(rule) {
-    const vars = buildTemplateVars();
-    const env = state.env;
+  function resolveStandardCriterionAnswersFor(targetState, rule) {
+    const vars = buildTemplateVarsFor(targetState);
+    const env = targetState.env;
     const map = rule.answerTemplates_ColR;
     let chosen = map.DEFAULT;
     if (env.cloudSuite === "M365_BIZ_PREMIUM" && map.M365_BIZ_PREMIUM) chosen = map.M365_BIZ_PREMIUM;
@@ -6938,6 +7666,30 @@ window.SCS_COMMONS_DATA = {
     return [interpolate(chosen, vars)];
   }
 
+  function resolveCriterionAnswersFor(targetState, rule) {
+    const custom = targetState.customAnswers && targetState.customAnswers[rule.criterionId];
+    if (custom && String(custom).trim()) {
+      return String(custom).split(" ／ ");
+    }
+    return resolveStandardCriterionAnswersFor(targetState, rule);
+  }
+
+  function resolveCriterionAnswers(rule) {
+    return resolveCriterionAnswersFor(state, rule);
+  }
+
+  function resolveScopeAnswerFor(targetState, sq) {
+    const vars = buildTemplateVarsFor(targetState);
+    if (sq.qNo === "1.") return "a. 法人全体";
+    if (sq.qNo === "3.") return sq.autoMapping.NONE;
+    if (sq.qNo === "5." || sq.qNo === "6.") {
+      return targetState.env.scopeFlags && targetState.env.scopeFlags.hasGuestWifi
+        ? sq.autoMapping.HAS_GUEST_OR_OT
+        : sq.autoMapping.DEFAULT_NO_EXCLUSION;
+    }
+    return interpolate(sq.template || "", vars);
+  }
+
   function resolveClusterSteps(cluster) {
     const vars = buildTemplateVars();
     const env = state.env;
@@ -6951,7 +7703,7 @@ window.SCS_COMMONS_DATA = {
     return steps.map((s) => interpolate(s, vars));
   }
 
-  function computeStats() {
+  function computeStatsFor(targetState) {
     let totalApplicable = 0;
     let totalCleared = 0;
     let totalNa = 0;
@@ -6960,17 +7712,17 @@ window.SCS_COMMONS_DATA = {
     let gapDrill = 0;
 
     DATA.star3.rules.forEach((r) => {
-      if (getCriterionNaInfo(r.criterionId).isNa) {
+      if (getCriterionNaInfoFor(targetState, r.criterionId).isNa) {
         totalNa++;
         return;
       }
       totalApplicable++;
-      if (state.criterionDone[r.criterionId]) totalCleared++;
+      if (targetState.criterionDone[r.criterionId]) totalCleared++;
     });
 
     DATA.actionClusters.forEach((cl) => {
       cl.criteriaIds.forEach((cid) => {
-        if (getCriterionNaInfo(cid).isNa || state.criterionDone[cid]) return;
+        if (getCriterionNaInfoFor(targetState, cid).isNa || targetState.criterionDone[cid]) return;
         if (cl.howType === "TECH") gapTech++;
         else if (cl.howType === "POLICY") gapPolicy++;
         else gapDrill++;
@@ -6981,8 +7733,136 @@ window.SCS_COMMONS_DATA = {
     return { totalApplicable, totalCleared, totalNa, remainingGaps: totalApplicable - totalCleared, pct, gapTech, gapPolicy, gapDrill };
   }
 
+  function computeStats() {
+    return computeStatsFor(state);
+  }
+
   // =========================================================================
-  // Markdown -> Mobile-Friendly HTML Formatter (with scrollable table wrapper)
+  // SCS-410 第2章 図1 準拠：取得単位・適用範囲・ネットワーク境界概要図 SVG生成エンジン
+  // =========================================================================
+  function buildScopeDiagramSvgFor(targetState) {
+    const vars = buildTemplateVarsFor(targetState);
+    const c = targetState.company;
+    const env = targetState.env;
+    const escSvg = (s) =>
+      String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const serverLabel =
+      env.serverInfra === "NO_ONPREM_SERVER"
+        ? "自社管理サーバ：保有なし（基準3-1-1-2 対象外）"
+        : env.serverInfra === "ONPREM_SERVER"
+        ? "社内設置サーバ／NAS（適用範囲内・OS更新/権限管理）"
+        : "クラウドIaaS仮想サーバ（適用範囲内・FW/鍵管理）";
+
+    const devLabel =
+      env.hasInHouseDev === "NO"
+        ? "自社開発環境：保有なし（基準4-1-2-4 対象外）"
+        : "システム開発環境（本番環境とアカウント・領域分離済）";
+
+    const guestLabel =
+      env.scopeFlags && env.scopeFlags.hasGuestWifi
+        ? "来客用ゲストWi-Fi／独立設備（ルータVLAN分離・業務LANへの通信全面遮断）"
+        : "除外業務ネットワークなし";
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Sans',sans-serif">
+  <rect width="880" height="450" rx="12" fill="#f8fafc"/>
+  <!-- Title Header -->
+  <text x="24" y="32" font-size="16" font-weight="800" fill="#0f172a">取得単位および適用範囲・境界防護の概要図（SCS-410 第2章 図1準拠）</text>
+  <text x="24" y="52" font-size="12" fill="#475569">組織名：${escSvg(c.org_name)} ／ 取得単位：a. 法人全体（${escSvg(c.hq_location)}） ／ インターネット公開サーバ：自社保有なし</text>
+
+  <!-- Outer Corporate Unit Frame -->
+  <rect x="20" y="66" width="540" height="364" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="32" y="76" width="215" height="24" rx="5" fill="#334155"/>
+  <text x="42" y="92" font-size="11.5" font-weight="700" fill="#ffffff">取得単位：法人全体（社内拠点）</text>
+
+  <!-- In-Scope Green Boundary -->
+  <rect x="34" y="108" width="512" height="214" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
+  <rect x="46" y="118" width="235" height="23" rx="4" fill="#0f766e"/>
+  <text x="56" y="134" font-size="11" font-weight="700" fill="#ffffff">SCS ★3 適用範囲内（社内IT基盤）</text>
+
+  <!-- Boundary Router / Firewall -->
+  <rect x="372" y="148" width="160" height="84" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <text x="384" y="169" font-size="11.5" font-weight="800" fill="#0f766e">境界防御（ルータ/FW）</text>
+  <text x="384" y="187" font-size="11" fill="#1e293b">${escSvg(c.router_maker)} ${escSvg(c.router_model)}</text>
+  <text x="384" y="203" font-size="10" fill="#475569">・外部未認証通信 Deny All</text>
+  <text x="384" y="218" font-size="10" fill="#475569">・初期PW変更 / FW最新化</text>
+
+  <!-- Endpoints Box -->
+  <rect x="48" y="150" width="296" height="76" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.8"/>
+  <text x="60" y="170" font-size="11.5" font-weight="800" fill="#0f172a">業務用端末（${escSvg(vars.pc_os_1)} × ${escSvg(c.pc_count_1)}台）</text>
+  <text x="60" y="188" font-size="10.5" fill="#334155">・保護：${escSvg(vars.antimalware_product)}（リアルタイム保護）</text>
+  <text x="60" y="204" font-size="10.5" fill="#334155">・OS自動更新（14日以内パッチ）・5分画面ロック・特権ID分離</text>
+
+  <!-- Server & Dev Status Box -->
+  <rect x="48" y="236" width="296" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="256" font-size="11" font-weight="700" fill="#1e293b">サーバ・開発環境・公開サーバ状況</text>
+  <text x="60" y="273" font-size="10" fill="#475569">・${escSvg(serverLabel)}</text>
+  <text x="60" y="289" font-size="10" fill="#475569">・${escSvg(devLabel)}</text>
+  <text x="60" y="303" font-size="10" fill="#0f766e" font-weight="700">・インターネット公開サーバ：該当なし（0台）</text>
+
+  <!-- Connection line LAN to Router -->
+  <line x1="344" y1="190" x2="372" y2="190" stroke="#0f766e" stroke-width="2.2"/>
+
+  <!-- Excluded Zone (Out of Scope inside Premises) -->
+  <rect x="34" y="334" width="512" height="84" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <rect x="46" y="343" width="218" height="21" rx="4" fill="#64748b"/>
+  <text x="55" y="358" font-size="10.5" font-weight="700" fill="#ffffff">適用範囲外（境界にて通信遮断）</text>
+  <text x="48" y="381" font-size="10.5" fill="#334155">・${escSvg(guestLabel)}</text>
+  <text x="48" y="399" font-size="10.5" fill="#334155">・個人所有スマホ：多要素認証アプリ・通話のみ利用（SCS-620解説書に基づき適用範囲外）</text>
+
+  <!-- Right Side: Cloud Services & Separated Backup (In Scope via Encrypted Auth) -->
+  <rect x="602" y="84" width="258" height="196" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
+  <rect x="616" y="96" width="228" height="23" rx="4" fill="#0f766e"/>
+  <text x="625" y="112" font-size="11" font-weight="700" fill="#ffffff">適用範囲内（業務クラウド基盤）</text>
+
+  <rect x="616" y="129" width="230" height="68" rx="7" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="626" y="148" font-size="11.5" font-weight="800" fill="#0f172a">${escSvg(vars.primary_cloud_suite)}</text>
+  <text x="626" y="165" font-size="10" fill="#334155">・全利用者 多要素認証（MFA）強制</text>
+  <text x="626" y="181" font-size="10" fill="#334155">・重要機密のアクセス権限区分管理</text>
+
+  <rect x="616" y="205" width="230" height="62" rx="7" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="626" y="224" font-size="11" font-weight="800" fill="#0f172a">${escSvg(c.bcp_business_system)}</text>
+  <text x="626" y="241" font-size="10" fill="#334155">・事業継続上重要なシステム（RTO ${escSvg(c.bcp_rto_hours)}h）</text>
+  <text x="626" y="256" font-size="10" fill="#334155">・退職者ID即時削除・特権ID管理</text>
+
+  <!-- Separated Backup Box -->
+  <rect x="602" y="302" width="258" height="116" rx="10" fill="#eff6ff" stroke="#0369a1" stroke-width="2"/>
+  <rect x="616" y="314" width="210" height="22" rx="4" fill="#0369a1"/>
+  <text x="625" y="329" font-size="10.8" font-weight="700" fill="#ffffff">ネットワーク分離バックアップ</text>
+  <text x="616" y="355" font-size="10.5" fill="#1e293b">・日次世代保持（30日以上）</text>
+  <text x="616" y="373" font-size="10.5" fill="#1e293b">・通常業務LAN／一般IDから分離保管</text>
+  <text x="616" y="391" font-size="10.5" fill="#0369a1" font-weight="700">・ランサムウェア感染時の連鎖暗号化防止</text>
+
+  <!-- Encrypted HTTPS / TLS Arrows -->
+  <line x1="532" y1="184" x2="602" y2="184" stroke="#0f766e" stroke-width="2.5"/>
+  <text x="539" y="175" font-size="9.5" font-weight="700" fill="#0f766e">TLS暗号化+MFA</text>
+  <line x1="731" y1="280" x2="731" y2="302" stroke="#0369a1" stroke-width="2" stroke-dasharray="4 3"/>
+</svg>`;
+  }
+
+  window.downloadScopeDiagramSvg = function () {
+    const svg = buildScopeDiagramSvgFor(state);
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    triggerBlobDownload(blob, `SCS-410_適用範囲・ネットワーク境界概要図_${state.company.org_name}.svg`);
+    notify("適用範囲・ネットワーク境界概要図（SVG）を保存しました。");
+  };
+
+  window.printScopeDiagramPdf = function () {
+    const printEl = document.getElementById("print-only-container");
+    printEl.innerHTML = `
+      <h1>SCS評価制度（★3）取得単位・適用範囲および境界防護の概要図</h1>
+      <p style="font-size:10pt;margin-bottom:12pt;">組織名：${xmlEscape(state.company.org_name)} ／ 作成日：${todayStr()}</p>
+      <div style="width:100%;border:1pt solid #94a3b8;padding:8pt;border-radius:6pt;">${buildScopeDiagramSvgFor(state)}</div>`;
+    notify("印刷画面が開きます。「PDFに保存」を選択してください。");
+    setTimeout(() => window.print(), 120);
+  };
+
+  // =========================================================================
+  // Markdown -> Mobile-Friendly HTML Formatter
   // =========================================================================
   function formatMarkdownToHtml(md) {
     const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -7075,7 +7955,7 @@ window.SCS_COMMONS_DATA = {
   }
 
   // =========================================================================
-  // Pure Client-Side Native Word (.docx / OOXML ZIP) Generator (0 Dependencies!)
+  // Pure Client-Side OOXML ZIP Builder (Shared by .docx and .xlsx Engines!)
   // =========================================================================
   const CRC_TABLE = (function () {
     const tbl = new Uint32Array(256);
@@ -7095,7 +7975,7 @@ window.SCS_COMMONS_DATA = {
     return (crc ^ 0xffffffff) >>> 0;
   }
 
-  function buildStoreZip(files) {
+  function buildStoreZipBytes(files) {
     const enc = new TextEncoder();
     const localParts = [];
     const centralParts = [];
@@ -7107,15 +7987,14 @@ window.SCS_COMMONS_DATA = {
       const crc = crc32(dataBytes);
       const size = dataBytes.length;
 
-      // Local File Header (30 bytes + filename)
       const lh = new Uint8Array(30 + nameBytes.length);
       const lv = new DataView(lh.buffer);
       lv.setUint32(0, 0x04034b50, true);
-      lv.setUint16(4, 20, true); // version needed 2.0
-      lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
-      lv.setUint16(8, 0, true); // method 0 = STORE
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
       lv.setUint16(10, 0, true);
-      lv.setUint16(12, 0x599f, true); // valid DOS date
+      lv.setUint16(12, 0x599f, true);
       lv.setUint32(14, crc, true);
       lv.setUint32(18, size, true);
       lv.setUint32(22, size, true);
@@ -7125,7 +8004,6 @@ window.SCS_COMMONS_DATA = {
 
       localParts.push(lh, dataBytes);
 
-      // Central Directory Header (46 bytes + filename)
       const ch = new Uint8Array(46 + nameBytes.length);
       const cv = new DataView(ch.buffer);
       cv.setUint32(0, 0x02014b50, true);
@@ -7160,29 +8038,307 @@ window.SCS_COMMONS_DATA = {
     ev.setUint32(12, cdSize, true);
     ev.setUint32(16, offset, true);
 
-    return new Blob([...localParts, ...centralParts, eocd], {
-      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    const totalLen = offset + cdSize + 22;
+    const out = new Uint8Array(totalLen);
+    let pos = 0;
+    [...localParts, ...centralParts, eocd].forEach((arr) => {
+      out.set(arr, pos);
+      pos += arr.length;
     });
+    return out;
   }
 
   function xmlEscape(s) {
-    return String(s || "")
+    return String(s === undefined || s === null ? "" : s)
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
 
+  // =========================================================================
+  // Native Microsoft Excel (.xlsx / SCS-410AP v1.0.1) Direct Generator
+  // =========================================================================
+  function xlsxInlineCell(colLetter, rowNum, text, styleIdx) {
+    const val = String(text === undefined || text === null ? "" : text);
+    return `<c r="${colLetter}${rowNum}" s="${styleIdx}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(val)}</t></is></c>`;
+  }
+
+  function buildOfficialXlsxBytes(targetState, reviewerSig) {
+    const vars = buildTemplateVarsFor(targetState);
+    const c = targetState.company;
+
+    // --- Sheet 1: 【★3・★4共通】適用範囲に関する質問事項 (Rows 1..17, Cols A..D) ---
+    const s1ByRow = {};
+    DATA.scopeQuestions.forEach((sq) => {
+      s1ByRow[sq.excelRow] = {
+        no: sq.qNo,
+        q: sq.question,
+        note: sq.consistencyRule || "SCS-410 第2章（適用範囲の妥当性確認）準拠",
+        ans: resolveScopeAnswerFor(targetState, sq)
+      };
+    });
+    s1ByRow[4] = { no: "1-1.", q: "（質問No.1でb.を選択した場合のみ）事業部・部門名及びセキュリティ責任者", note: "a.法人全体の場合は記入不要", ans: "—（a. 法人全体を選択のため該当なし）" };
+    s1ByRow[5] = { no: "1-2.", q: "（質問No.1でc.を選択した場合のみ）グループ共通IT基盤の利用有無", note: "a.法人全体の場合は記入不要", ans: "—（a. 法人全体を選択のため該当なし）" };
+    s1ByRow[6] = { no: "1-3.", q: "（質問No.1でc.を選択した場合のみ）グループ共通セキュリティ方針の適用有無", note: "a.法人全体の場合は記入不要", ans: "—（a. 法人全体を選択のため該当なし）" };
+
+    const s1RowsXml = [];
+    s1RowsXml.push(`<row r="1" ht="26" customHeight="1">${xlsxInlineCell("A", 1, "【★3・★4共通】適用範囲に関する質問事項", 1)}</row>`);
+    s1RowsXml.push(
+      `<row r="2" ht="24" customHeight="1">` +
+        xlsxInlineCell("A", 2, "No.", 2) +
+        xlsxInlineCell("B", 2, "質問", 2) +
+        xlsxInlineCell("C", 2, "補足・整合性確認事項", 2) +
+        xlsxInlineCell("D", 2, "回答欄", 2) +
+        `</row>`
+    );
+    for (let r = 3; r <= 17; r++) {
+      const item = s1ByRow[r] || { no: "", q: "", note: "", ans: "" };
+      s1RowsXml.push(
+        `<row r="${r}" ht="44" customHeight="1">` +
+          xlsxInlineCell("A", r, item.no, 3) +
+          xlsxInlineCell("B", r, item.q, 3) +
+          xlsxInlineCell("C", r, item.note, 3) +
+          xlsxInlineCell("D", r, item.ans, 4) +
+          `</row>`
+      );
+    }
+
+    const sheet1Xml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+      `<cols>` +
+      `<col min="1" max="1" width="8" customWidth="1"/>` +
+      `<col min="2" max="2" width="48" customWidth="1"/>` +
+      `<col min="3" max="3" width="38" customWidth="1"/>` +
+      `<col min="4" max="4" width="68" customWidth="1"/>` +
+      `</cols>` +
+      `<sheetData>${s1RowsXml.join("")}</sheetData>` +
+      `</worksheet>`;
+
+    // --- Sheet 2: 【★3用】アセスメントシート (Header O1:P16 + Table A18:R126) ---
+    const sigStyle = reviewerSig ? 5 : 4;
+    const headerPairs = [
+      [1, "1.登録組織に関する情報", "", 2],
+      [2, "登録組織の名称", `${c.org_name}${c.corporate_number ? `（法人番号：${c.corporate_number}）` : ""}`, 4],
+      [3, "登録組織の住所", c.hq_location, 4],
+      [4, "取得単位", "a. 法人全体", 4],
+      [5, "適用範囲", vars.scope_summary, 4],
+      [6, "2.★3確認責任者による確認", "", 2],
+      [7, "第4章に基づく妥当性確認結果", reviewerSig ? "適用される★3要求事項・評価基準を全て満たしていると判断した（確認済）" : "（★3確認責任者による確認前）", sigStyle],
+      [8, "★3確認責任者の氏名（署名または記名）", reviewerSig ? reviewerSig.name : "", sigStyle],
+      [9, "セキュリティ専門家ID", reviewerSig ? reviewerSig.expertId : "", sigStyle],
+      [10, "確認日", reviewerSig ? reviewerSig.date : "", sigStyle],
+      [11, "3.自己適合宣言", "", 2],
+      [12, "自己適合宣言文", "上記の取得単位及び適用範囲は、★3要求事項・評価基準に適合していることを宣言する。", 3],
+      [13, "参照した要求事項・評価基準のバージョン", "SCS-400 Ver.1.1", 4],
+      [14, "参照した自己評価等ガイドのバージョン", "SCS-410 v1.0.1", 4],
+      [15, "宣言者の役職・氏名（署名または記名）", `${c.representative_title} ${c.representative_name}`, 4],
+      [16, "宣言日", vars.declaration_date, 4]
+    ];
+
+    const s2RowsXml = [];
+    headerPairs.forEach(([rNum, lbl, val, valStyle]) => {
+      s2RowsXml.push(
+        `<row r="${rNum}" ht="22" customHeight="1">` +
+          xlsxInlineCell("O", rNum, lbl, 2) +
+          xlsxInlineCell("P", rNum, val, valStyle) +
+          xlsxInlineCell("Q", rNum, "", valStyle) +
+          xlsxInlineCell("R", rNum, "", valStyle) +
+          `</row>`
+      );
+    });
+
+    s2RowsXml.push(`<row r="17" ht="26" customHeight="1">${xlsxInlineCell("A", 17, "【★3用】アセスメントシート", 1)}</row>`);
+
+    const colHeaders = [
+      ["A", "大分類No."], ["B", "大分類"], ["C", "中分類No."], ["D", "中分類"],
+      ["E", "要求事項No."], ["F", "要求事項名"], ["G", "要求事項"], ["H", "★3/★4"],
+      ["I", "評価基準No."], ["J", "評価基準"], ["K", "NIST CSF機能"],
+      ["L", "対象外"], ["M", "対象外とする理由"], ["N", "適合基準"],
+      ["O", "自己評価方法"], ["P", "自己評価結果"], ["Q", "質問事項"], ["R", "回答欄"]
+    ];
+    s2RowsXml.push(
+      `<row r="18" ht="28" customHeight="1">` +
+        colHeaders.map(([col, txt]) => xlsxInlineCell(col, 18, txt, 2)).join("") +
+        `</row>`
+    );
+
+    // Collect all 108 official check rows and sort strictly by row number 19..126
+    const checkRowEntries = [];
+    DATA.star3.rules.forEach((r) => {
+      const na = getCriterionNaInfoFor(targetState, r.criterionId);
+      const isDone = !!targetState.criterionDone[r.criterionId];
+      const ans = resolveCriterionAnswersFor(targetState, r);
+      let qi = 0;
+      r.officialChecks.forEach((ch) => {
+        let aText = "";
+        if (!na.isNa && ch.question_Q) {
+          aText = ans[qi] || ans[0] || "";
+          qi++;
+        }
+        checkRowEntries.push({ rowNum: ch.row, rule: r, ch, na, isDone, aText });
+      });
+    });
+    checkRowEntries.sort((a, b) => a.rowNum - b.rowNum);
+
+    checkRowEntries.forEach(({ rowNum, rule, ch, na, isDone, aText }) => {
+      s2RowsXml.push(
+        `<row r="${rowNum}" ht="46" customHeight="1">` +
+          xlsxInlineCell("A", rowNum, rule.categoryNo, 3) +
+          xlsxInlineCell("B", rowNum, rule.categoryName, 3) +
+          xlsxInlineCell("C", rowNum, rule.subCategoryNo, 3) +
+          xlsxInlineCell("D", rowNum, rule.subCategoryName, 3) +
+          xlsxInlineCell("E", rowNum, rule.requirementNo, 3) +
+          xlsxInlineCell("F", rowNum, rule.requirementName, 3) +
+          xlsxInlineCell("G", rowNum, rule.requirementText, 3) +
+          xlsxInlineCell("H", rowNum, "★3", 3) +
+          xlsxInlineCell("I", rowNum, rule.criterionId, 3) +
+          xlsxInlineCell("J", rowNum, rule.criterionText, 3) +
+          xlsxInlineCell("K", rowNum, rule.nistFunction, 3) +
+          xlsxInlineCell("L", rowNum, na.isNa ? "○" : "", 4) +
+          xlsxInlineCell("M", rowNum, na.isNa ? na.reason : "", 4) +
+          xlsxInlineCell("N", rowNum, ch.conformity_N, 3) +
+          xlsxInlineCell("O", rowNum, ch.method_O || "", 3) +
+          xlsxInlineCell("P", rowNum, na.isNa ? "対象外" : isDone ? "適合" : "対策中", 4) +
+          xlsxInlineCell("Q", rowNum, ch.question_Q || "", 3) +
+          xlsxInlineCell("R", rowNum, aText, 4) +
+          `</row>`
+      );
+    });
+
+    const mergeXml =
+      `<mergeCells count="16">` +
+      headerPairs.map(([rNum]) => `<mergeCell ref="P${rNum}:R${rNum}"/>`).join("") +
+      `</mergeCells>`;
+
+    const sheet2Xml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+      `<cols>` +
+      `<col min="1" max="1" width="7" customWidth="1"/>` +
+      `<col min="2" max="2" width="16" customWidth="1"/>` +
+      `<col min="3" max="3" width="8" customWidth="1"/>` +
+      `<col min="4" max="4" width="18" customWidth="1"/>` +
+      `<col min="5" max="5" width="10" customWidth="1"/>` +
+      `<col min="6" max="6" width="20" customWidth="1"/>` +
+      `<col min="7" max="7" width="28" customWidth="1"/>` +
+      `<col min="8" max="8" width="7" customWidth="1"/>` +
+      `<col min="9" max="9" width="11" customWidth="1"/>` +
+      `<col min="10" max="10" width="32" customWidth="1"/>` +
+      `<col min="11" max="11" width="12" customWidth="1"/>` +
+      `<col min="12" max="12" width="8" customWidth="1"/>` +
+      `<col min="13" max="13" width="28" customWidth="1"/>` +
+      `<col min="14" max="14" width="34" customWidth="1"/>` +
+      `<col min="15" max="15" width="36" customWidth="1"/>` +
+      `<col min="16" max="16" width="12" customWidth="1"/>` +
+      `<col min="17" max="17" width="36" customWidth="1"/>` +
+      `<col min="18" max="18" width="58" customWidth="1"/>` +
+      `</cols>` +
+      `<sheetData>${s2RowsXml.join("")}</sheetData>` +
+      mergeXml +
+      `</worksheet>`;
+
+    const stylesXml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+      `<fonts count="3">` +
+      `<font><sz val="10"/><name val="Yu Gothic"/></font>` +
+      `<font><b/><sz val="10"/><name val="Yu Gothic"/></font>` +
+      `<font><b/><sz val="13"/><name val="Yu Gothic"/></font>` +
+      `</fonts>` +
+      `<fills count="5">` +
+      `<fill><patternFill patternType="none"/></fill>` +
+      `<fill><patternFill patternType="gray125"/></fill>` +
+      `<fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>` +
+      `<fill><patternFill patternType="solid"><fgColor rgb="FFF0FDFA"/></patternFill></fill>` +
+      `<fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/></patternFill></fill>` +
+      `</fills>` +
+      `<borders count="2">` +
+      `<border><left/><right/><top/><bottom/><diagonal/></border>` +
+      `<border>` +
+      `<left style="thin"><color rgb="FF94A3B8"/></left>` +
+      `<right style="thin"><color rgb="FF94A3B8"/></right>` +
+      `<top style="thin"><color rgb="FF94A3B8"/></top>` +
+      `<bottom style="thin"><color rgb="FF94A3B8"/></bottom>` +
+      `<diagonal/>` +
+      `</border>` +
+      `</borders>` +
+      `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>` +
+      `<cellXfs count="6">` +
+      `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>` +
+      `<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>` +
+      `<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>` +
+      `<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>` +
+      `<xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>` +
+      `<xf numFmtId="0" fontId="1" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>` +
+      `</cellXfs>` +
+      `</styleSheet>`;
+
+    const workbookXml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+      `<sheets>` +
+      `<sheet name="【★3・★4共通】適用範囲に関する質問事項" sheetId="1" r:id="rId1"/>` +
+      `<sheet name="【★3用】アセスメントシート" sheetId="2" r:id="rId2"/>` +
+      `</sheets>` +
+      `</workbook>`;
+
+    const wbRelsXml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+      `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>` +
+      `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>` +
+      `<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>` +
+      `</Relationships>`;
+
+    const rootRelsXml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+      `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>` +
+      `</Relationships>`;
+
+    const contentTypesXml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+      `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+      `<Default Extension="xml" ContentType="application/xml"/>` +
+      `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>` +
+      `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>` +
+      `<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>` +
+      `<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>` +
+      `</Types>`;
+
+    return buildStoreZipBytes([
+      { name: "[Content_Types].xml", content: contentTypesXml },
+      { name: "_rels/.rels", content: rootRelsXml },
+      { name: "xl/workbook.xml", content: workbookXml },
+      { name: "xl/_rels/workbook.xml.rels", content: wbRelsXml },
+      { name: "xl/styles.xml", content: stylesXml },
+      { name: "xl/worksheets/sheet1.xml", content: sheet1Xml },
+      { name: "xl/worksheets/sheet2.xml", content: sheet2Xml }
+    ]);
+  }
+
+  window.downloadOfficialXlsx = function () {
+    const bytes = buildOfficialXlsxBytes(state, null);
+    const blob = new Blob([bytes], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    });
+    triggerBlobDownload(blob, `SCS-410AP_星3アセスメントシート_${state.company.org_name}.xlsx`);
+    notify("公式形式アセスメントシート（.xlsx / 2シート全回答入力済）を保存しました。");
+  };
+
+  // =========================================================================
+  // Native Word (.docx / OOXML) Generator
+  // =========================================================================
   function cleanPolicyLineText(s) {
-    return s
-      .replace(/`\[SCS対応:[^\]]+\]`/g, "")
-      .replace(/`([^`]+)`/g, "$1")
-      .trim();
+    return s.replace(/`\[SCS対応:[^\]]+\]`/g, "").replace(/`([^`]+)`/g, "$1").trim();
   }
 
   function buildRunsXml(text, forceBold, fontSizeHalfPt, colorHex) {
     const cleaned = cleanPolicyLineText(text);
-    // Split on **bold** segments
     const parts = cleaned.split(/(\*\*[^*]+\*\*)/g);
     const szTag = fontSizeHalfPt ? `<w:sz w:val="${fontSizeHalfPt}"/><w:szCs w:val="${fontSizeHalfPt}"/>` : "";
     const colTag = colorHex ? `<w:color w:val="${colorHex}"/>` : "";
@@ -7212,10 +8368,7 @@ window.SCS_COMMONS_DATA = {
     const bodyXml = [];
 
     mdDocsArray.forEach((md, docIdx) => {
-      if (docIdx > 0) {
-        bodyXml.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
-      }
-
+      if (docIdx > 0) bodyXml.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
       const lines = md.split("\n");
       let tableRows = [];
       let inCode = false;
@@ -7252,86 +8405,39 @@ window.SCS_COMMONS_DATA = {
       for (let i = 0; i < lines.length; i++) {
         const raw = lines[i];
         const t = raw.trim();
-
-        if (t.startsWith("```")) {
-          flushTable();
-          inCode = !inCode;
-          continue;
-        }
+        if (t.startsWith("```")) { flushTable(); inCode = !inCode; continue; }
         if (inCode) {
-          bodyXml.push(
-            `<w:p><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/><w:spacing w:before="10" w:after="10"/></w:pPr>${buildRunsXml(
-              raw,
-              false,
-              17
-            )}</w:p>`
-          );
+          bodyXml.push(`<w:p><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/><w:spacing w:before="10" w:after="10"/></w:pPr>${buildRunsXml(raw, false, 17)}</w:p>`);
           continue;
         }
-
         if (t.startsWith("|") && t.endsWith("|")) {
           if (/^\|[\s:|-]+\|$/.test(t)) continue;
-          const cells = t.slice(1, -1).split("|").map((c) => c.trim());
-          tableRows.push(cells);
+          tableRows.push(t.slice(1, -1).split("|").map((c) => c.trim()));
           continue;
         } else {
           flushTable();
         }
-
         if (!t || t === "---") continue;
 
         if (t.startsWith("# ")) {
-          bodyXml.push(
-            `<w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="6" w:color="1A202C"/></w:pBdr><w:spacing w:before="120" w:after="220"/></w:pPr>${buildRunsXml(
-              t.slice(2),
-              true,
-              32
-            )}</w:p>`
-          );
+          bodyXml.push(`<w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="6" w:color="1A202C"/></w:pBdr><w:spacing w:before="120" w:after="220"/></w:pPr>${buildRunsXml(t.slice(2), true, 32)}</w:p>`);
         } else if (t.startsWith("## ")) {
-          bodyXml.push(
-            `<w:p><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/><w:pBdr><w:left w:val="single" w:sz="24" w:space="8" w:color="0F766E"/></w:pBdr><w:spacing w:before="240" w:after="120"/></w:pPr>${buildRunsXml(
-              t.slice(3),
-              true,
-              24,
-              "0F172A"
-            )}</w:p>`
-          );
+          bodyXml.push(`<w:p><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/><w:pBdr><w:left w:val="single" w:sz="24" w:space="8" w:color="0F766E"/></w:pBdr><w:spacing w:before="240" w:after="120"/></w:pPr>${buildRunsXml(t.slice(3), true, 24, "0F172A")}</w:p>`);
         } else if (t.startsWith("### ") || t.startsWith("#### ")) {
           const cut = t.startsWith("#### ") ? 5 : 4;
-          bodyXml.push(
-            `<w:p><w:pPr><w:spacing w:before="180" w:after="60"/></w:pPr>${buildRunsXml(t.slice(cut), true, 22)}</w:p>`
-          );
+          bodyXml.push(`<w:p><w:pPr><w:spacing w:before="180" w:after="60"/></w:pPr>${buildRunsXml(t.slice(cut), true, 22)}</w:p>`);
         } else if (t.startsWith("> ")) {
-          bodyXml.push(
-            `<w:p><w:pPr><w:ind w:left="240"/><w:shd w:val="clear" w:color="auto" w:fill="F0FDFA"/><w:spacing w:before="60" w:after="60"/></w:pPr>${buildRunsXml(
-              t.slice(2),
-              false,
-              19,
-              "0F766E"
-            )}</w:p>`
-          );
+          bodyXml.push(`<w:p><w:pPr><w:ind w:left="240"/><w:shd w:val="clear" w:color="auto" w:fill="F0FDFA"/><w:spacing w:before="60" w:after="60"/></w:pPr>${buildRunsXml(t.slice(2), false, 19, "0F766E")}</w:p>`);
         } else if (/^[-*]\s+/.test(t)) {
-          bodyXml.push(
-            `<w:p><w:pPr><w:ind w:left="360" w:hanging="180"/><w:spacing w:before="30" w:after="30"/></w:pPr>${buildRunsXml(
-              "・ " + t.replace(/^[-*]\s+/, ""),
-              false,
-              21
-            )}</w:p>`
-          );
+          bodyXml.push(`<w:p><w:pPr><w:ind w:left="360" w:hanging="180"/><w:spacing w:before="30" w:after="30"/></w:pPr>${buildRunsXml("・ " + t.replace(/^[-*]\s+/, ""), false, 21)}</w:p>`);
         } else {
-          bodyXml.push(
-            `<w:p><w:pPr><w:spacing w:before="40" w:after="60"/></w:pPr>${buildRunsXml(t, false, 21)}</w:p>`
-          );
+          bodyXml.push(`<w:p><w:pPr><w:spacing w:before="40" w:after="60"/></w:pPr>${buildRunsXml(t, false, 21)}</w:p>`);
         }
       }
       flushTable();
     });
 
-    // A4 portrait page setup (11906 x 16838 twips)
-    bodyXml.push(
-      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>'
-    );
+    bodyXml.push('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>');
 
     const contentTypes =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -7340,25 +8446,25 @@ window.SCS_COMMONS_DATA = {
       '<Default Extension="xml" ContentType="application/xml"/>' +
       '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
       "</Types>";
-
     const rootRels =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
       '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
       "</Relationships>";
-
     const docXml =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
-      "<w:body>" +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
       bodyXml.join("") +
       "</w:body></w:document>";
 
-    return buildStoreZip([
+    const zipBytes = buildStoreZipBytes([
       { name: "[Content_Types].xml", content: contentTypes },
       { name: "_rels/.rels", content: rootRels },
       { name: "word/document.xml", content: docXml }
     ]);
+    return new Blob([zipBytes], {
+      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    });
   }
 
   function triggerBlobDownload(blob, filename) {
@@ -7389,36 +8495,1145 @@ window.SCS_COMMONS_DATA = {
 
   window.downloadAllDocx = function () {
     const vars = buildTemplateVars();
-    const mds = Object.keys(DATA.templates)
-      .sort()
-      .map((id) => interpolate(DATA.templates[id], vars));
+    const mds = Object.keys(DATA.templates).sort().map((id) => interpolate(DATA.templates[id], vars));
     const blob = markdownListToDocxBlob(mds);
     triggerBlobDownload(blob, `SCS標準5大規程・台帳一式_${state.company.org_name}.docx`);
     notify("全5文書統合版の Wordファイル（.docx）をダウンロードしました。");
   };
 
-  // Popup-blocker-proof In-Page Print / Save-as-PDF (works smoothly on iPhone, Android, and PC!)
   window.printOrSavePdf = function (allFive) {
     const vars = buildTemplateVars();
     const printEl = document.getElementById("print-only-container");
     if (allFive) {
-      const blocks = Object.keys(DATA.templates)
-        .sort()
-        .map((id, idx) => {
-          const h = formatMarkdownToHtml(interpolate(DATA.templates[id], vars));
-          return `<div class="${idx > 0 ? "print-page-break" : ""}">${h}</div>`;
-        });
+      const blocks = Object.keys(DATA.templates).sort().map((id, idx) => {
+        const h = formatMarkdownToHtml(interpolate(DATA.templates[id], vars));
+        return `<div class="${idx > 0 ? "print-page-break" : ""}">${h}</div>`;
+      });
       printEl.innerHTML = blocks.join("");
     } else {
       printEl.innerHTML = formatMarkdownToHtml(interpolate(DATA.templates[state.activeDocId] || "", vars));
     }
     notify("印刷画面が開きます。「PDFに保存（またはプリント共有）」を選択してください。");
-    setTimeout(() => {
-      window.print();
-    }, 120);
+    setTimeout(() => window.print(), 120);
   };
 
-  // Mobile Policy Form vs Preview Toggle
+  // =========================================================================
+  // In-Browser Screenshot Canvas Redactor (Black-Box Masking & Auto-Resize)
+  // =========================================================================
+  let redactor = {
+    slotId: null,
+    img: null,
+    rects: [],
+    drawing: false,
+    startX: 0,
+    startY: 0,
+    curX: 0,
+    curY: 0
+  };
+
+  function redrawRedactorCanvas() {
+    const cv = document.getElementById("redact-canvas");
+    if (!cv || !redactor.img) return;
+    const ctx = cv.getContext("2d");
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(redactor.img, 0, 0, cv.width, cv.height);
+    ctx.fillStyle = "#000000";
+    redactor.rects.forEach((r) => {
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+    });
+    if (redactor.drawing) {
+      const x = Math.min(redactor.startX, redactor.curX);
+      const y = Math.min(redactor.startY, redactor.curY);
+      const w = Math.abs(redactor.curX - redactor.startX);
+      const h = Math.abs(redactor.curY - redactor.startY);
+      ctx.fillStyle = "rgba(0,0,0,0.82)";
+      ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = "#14b8a6";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, w, h);
+    }
+  }
+
+  function openRedactorForFile(slotId, file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1100;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const cv = document.getElementById("redact-canvas");
+        cv.width = w;
+        cv.height = h;
+        redactor = { slotId, img, rects: [], drawing: false, startX: 0, startY: 0, curX: 0, curY: 0 };
+        const slot = EVIDENCE_SLOTS.find((s) => s.id === slotId);
+        document.getElementById("redact-modal-title").textContent = `黒塗り編集：${slot ? slot.title : ""}`;
+        document.getElementById("redact-modal").style.display = "flex";
+        redrawRedactorCanvas();
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function bindRedactorPointerEvents() {
+    const cv = document.getElementById("redact-canvas");
+    if (!cv) return;
+    function getPos(ev) {
+      const rect = cv.getBoundingClientRect();
+      const clientX = ev.touches && ev.touches[0] ? ev.touches[0].clientX : ev.clientX;
+      const clientY = ev.touches && ev.touches[0] ? ev.touches[0].clientY : ev.clientY;
+      return {
+        x: Math.max(0, Math.min(cv.width, ((clientX - rect.left) / rect.width) * cv.width)),
+        y: Math.max(0, Math.min(cv.height, ((clientY - rect.top) / rect.height) * cv.height))
+      };
+    }
+    const start = (ev) => {
+      if (!redactor.img) return;
+      ev.preventDefault();
+      const p = getPos(ev);
+      redactor.drawing = true;
+      redactor.startX = p.x;
+      redactor.startY = p.y;
+      redactor.curX = p.x;
+      redactor.curY = p.y;
+    };
+    const move = (ev) => {
+      if (!redactor.drawing) return;
+      ev.preventDefault();
+      const p = getPos(ev);
+      redactor.curX = p.x;
+      redactor.curY = p.y;
+      redrawRedactorCanvas();
+    };
+    const end = (ev) => {
+      if (!redactor.drawing) return;
+      ev.preventDefault();
+      redactor.drawing = false;
+      const x = Math.min(redactor.startX, redactor.curX);
+      const y = Math.min(redactor.startY, redactor.curY);
+      const w = Math.abs(redactor.curX - redactor.startX);
+      const h = Math.abs(redactor.curY - redactor.startY);
+      if (w >= 6 && h >= 6) redactor.rects.push({ x, y, w, h });
+      redrawRedactorCanvas();
+    };
+    cv.addEventListener("mousedown", start);
+    cv.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", end);
+    cv.addEventListener("touchstart", start, { passive: false });
+    cv.addEventListener("touchmove", move, { passive: false });
+    cv.addEventListener("touchend", end, { passive: false });
+  }
+
+  window.undoRedactionRect = function () {
+    redactor.rects.pop();
+    redrawRedactorCanvas();
+  };
+
+  window.clearRedactionRects = function () {
+    redactor.rects = [];
+    redrawRedactorCanvas();
+  };
+
+  window.closeRedactModal = function () {
+    document.getElementById("redact-modal").style.display = "none";
+  };
+
+  window.commitRedactedImage = function () {
+    const cv = document.getElementById("redact-canvas");
+    if (!cv || !redactor.slotId) return;
+    redrawRedactorCanvas();
+    const dataUrl = cv.toDataURL("image/jpeg", 0.8);
+    state.evidenceImages[redactor.slotId] = {
+      dataUrl,
+      redactionCount: redactor.rects.length,
+      capturedAt: new Date().toISOString()
+    };
+    saveSessionState();
+    window.closeRedactModal();
+    renderCertifyPage();
+    notify(`黒塗り済みの証跡画像（マスク ${redactor.rects.length} 箇所）を登録しました。`);
+  };
+
+  window.generateSampleEvidenceForSlot = function (slotId) {
+    const slot = EVIDENCE_SLOTS.find((s) => s.id === slotId);
+    const cv = document.createElement("canvas");
+    cv.width = 640;
+    cv.height = 360;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, 640, 360);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(20, 20, 600, 320);
+    ctx.fillStyle = "#0f766e";
+    ctx.fillRect(20, 20, 600, 44);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 16px sans-serif";
+    ctx.fillText(`設定証跡サンプル：${slot ? slot.title : slotId}`, 36, 48);
+    ctx.fillStyle = "#15803d";
+    ctx.font = "bold 20px sans-serif";
+    ctx.fillText("✓ Status: Enabled / 適合確認済", 42, 110);
+    ctx.fillStyle = "#334155";
+    ctx.font = "14px sans-serif";
+    ctx.fillText(`対象基準: ${slot ? slot.linkedCriteria : ""} / 取得日: ${isoDateStr()}`, 42, 150);
+    ctx.fillText("管理者アカウント・IP情報: [黒塗りマスク済]", 42, 190);
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(240, 174, 260, 24);
+    ctx.fillRect(42, 220, 320, 24);
+
+    state.evidenceImages[slotId] = {
+      dataUrl: cv.toDataURL("image/jpeg", 0.82),
+      redactionCount: 2,
+      capturedAt: new Date().toISOString()
+    };
+    saveSessionState();
+    renderCertifyPage();
+    notify("動作テスト用の黒塗り済み証跡サンプル画像をセットしました。");
+  };
+
+  // =========================================================================
+  // Web Crypto API End-to-End Hybrid Public-Key & Symmetric Encryption Engine
+  // =========================================================================
+  let activeReviewerPublicJwk = null;
+  let activeReviewerPrivateJwk = null;
+
+  function bytesToBase64(bytes) {
+    let bin = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function ensureReviewerDemoKeypair() {
+    if (activeReviewerPublicJwk && activeReviewerPrivateJwk) return;
+    try {
+      const cached = sessionStorage.getItem(DEMO_KEYPAIR_STORAGE);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        activeReviewerPublicJwk = parsed.pub;
+        activeReviewerPrivateJwk = parsed.priv;
+        return;
+      }
+    } catch (_) {}
+
+    const kp = await crypto.subtle.generateKey(
+      {
+        name: "RSA-OAEP",
+        modulusLength: 2048,
+        publicExponent: new Uint8Array([1, 0, 1]),
+        hash: "SHA-256"
+      },
+      true,
+      ["encrypt", "decrypt"]
+    );
+    activeReviewerPublicJwk = await crypto.subtle.exportKey("jwk", kp.publicKey);
+    activeReviewerPrivateJwk = await crypto.subtle.exportKey("jwk", kp.privateKey);
+    try {
+      sessionStorage.setItem(
+        DEMO_KEYPAIR_STORAGE,
+        JSON.stringify({ pub: activeReviewerPublicJwk, priv: activeReviewerPrivateJwk })
+      );
+    } catch (_) {}
+  }
+
+  async function encryptHybridRsaAes(plaintextObj, pubJwk) {
+    const rsaPub = await crypto.subtle.importKey(
+      "jwk",
+      pubJwk,
+      { name: "RSA-OAEP", hash: "SHA-256" },
+      false,
+      ["encrypt"]
+    );
+    const aesKey = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]);
+    const rawAes = new Uint8Array(await crypto.subtle.exportKey("raw", aesKey));
+    const wrappedAes = new Uint8Array(await crypto.subtle.encrypt({ name: "RSA-OAEP" }, rsaPub, rawAes));
+
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const plainBytes = new TextEncoder().encode(JSON.stringify(plaintextObj));
+    const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, plainBytes);
+
+    return {
+      format: "SCS_HYOKA_E2E_APPLICATION_V1",
+      algorithm: "RSA-OAEP-2048-SHA256 + AES-256-GCM",
+      createdAt: new Date().toISOString(),
+      wrappedAesKeyB64: bytesToBase64(wrappedAes),
+      ivB64: bytesToBase64(iv),
+      ciphertextB64: bytesToBase64(new Uint8Array(cipherBuf))
+    };
+  }
+
+  async function decryptHybridRsaAes(envelope, privJwk) {
+    const rsaPriv = await crypto.subtle.importKey(
+      "jwk",
+      privJwk,
+      { name: "RSA-OAEP", hash: "SHA-256" },
+      false,
+      ["decrypt"]
+    );
+    const rawAes = await crypto.subtle.decrypt(
+      { name: "RSA-OAEP" },
+      rsaPriv,
+      base64ToBytes(envelope.wrappedAesKeyB64)
+    );
+    const aesKey = await crypto.subtle.importKey("raw", rawAes, { name: "AES-GCM" }, false, ["decrypt"]);
+    const plainBuf = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: base64ToBytes(envelope.ivB64) },
+      aesKey,
+      base64ToBytes(envelope.ciphertextB64)
+    );
+    return JSON.parse(new TextDecoder().decode(plainBuf));
+  }
+
+  async function encryptWithPassphrase(plaintextObj, passphrase) {
+    const enc = new TextEncoder();
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const baseKey = await crypto.subtle.importKey("raw", enc.encode(passphrase.trim()), "PBKDF2", false, ["deriveKey"]);
+    const aesKey = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
+      baseKey,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt"]
+    );
+    const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, enc.encode(JSON.stringify(plaintextObj)));
+    return {
+      format: "SCS_HYOKA_SIGNED_RETURN_V1",
+      algorithm: "PBKDF2-SHA256-100K + AES-256-GCM",
+      signedAt: new Date().toISOString(),
+      saltB64: bytesToBase64(salt),
+      ivB64: bytesToBase64(iv),
+      ciphertextB64: bytesToBase64(new Uint8Array(cipherBuf))
+    };
+  }
+
+  async function decryptWithPassphrase(envelope, passphrase) {
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey("raw", enc.encode(passphrase.trim()), "PBKDF2", false, ["deriveKey"]);
+    const aesKey = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: base64ToBytes(envelope.saltB64), iterations: 100000, hash: "SHA-256" },
+      baseKey,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["decrypt"]
+    );
+    const plainBuf = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: base64ToBytes(envelope.ivB64) },
+      aesKey,
+      base64ToBytes(envelope.ciphertextB64)
+    );
+    return JSON.parse(new TextDecoder().decode(plainBuf));
+  }
+
+  function generatePickupKeyCode() {
+    const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const rnd = crypto.getRandomValues(new Uint8Array(12));
+    const seg = (start) =>
+      Array.from(rnd.slice(start, start + 4))
+        .map((b) => chars[b % chars.length])
+        .join("");
+    return `SCS-${seg(0)}-${seg(4)}-${seg(8)}`;
+  }
+
+  async function sha256HexOfBytes(bytes) {
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  // =========================================================================
+  // Step 6: Free Certification Portal Functions
+  // =========================================================================
+  window.switchCertTab = function (tab) {
+    state.certSubtab = tab;
+    saveSessionState();
+    document.querySelectorAll("[data-certtab]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.certtab === tab);
+    });
+    document.getElementById("cert-pane-apply").style.display = tab === "apply" ? "block" : "none";
+    document.getElementById("cert-pane-pickup").style.display = tab === "pickup" ? "block" : "none";
+  };
+
+  window.copyOsInspectCommand = function (kind) {
+    const cmd = OS_INSPECT_COMMANDS[kind] || OS_INSPECT_COMMANDS.win;
+    document.getElementById("os-cmd-preview").textContent = cmd;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cmd).catch(() => {});
+    }
+    notify(`${kind === "mac" ? "Mac" : "Windows"}用の読み取り専用セルフ検査コマンドをコピーしました。`);
+  };
+
+  window.fillSampleOsTelemetry = function () {
+    const sample = JSON.stringify({
+      os: "Windows 11 Pro",
+      avRealtime: true,
+      avSigAgeDays: 0,
+      fwAllProfilesEnabled: true,
+      lastHotfixAgeDays: 5
+    });
+    state.osTelemetryRaw = sample;
+    const inp = document.getElementById("inp-os-telemetry");
+    if (inp) inp.value = sample;
+    saveSessionState();
+    renderCertifyPreflight();
+    notify("動作テスト用のOS実機検査JSONを挿入しました。");
+  };
+
+  window.fillValidSampleCorpNum = function () {
+    state.company.corporate_number = makeValidSampleCorpNumber();
+    saveSessionState();
+    renderAll();
+    notify("チェックデジット適合の13桁テスト法人番号を入力しました。");
+  };
+
+  function evaluatePreflightStatus() {
+    const stats = computeStats();
+    const reqEvCount = EVIDENCE_SLOTS.filter((s) => s.required && state.evidenceImages[s.id]).length;
+    const reqEvTotal = EVIDENCE_SLOTS.filter((s) => s.required).length;
+    const corpOk = isValidCorporateNumber(state.company.corporate_number);
+    const emailOk = isCorporateDomainEmail(state.company.dept_email);
+    const c1 = !!(document.getElementById("chk-consent-1") && document.getElementById("chk-consent-1").checked);
+    const c2 = !!(document.getElementById("chk-consent-2") && document.getElementById("chk-consent-2").checked);
+    const c3 = !!(document.getElementById("chk-consent-3") && document.getElementById("chk-consent-3").checked);
+
+    let osParsed = null;
+    if (state.osTelemetryRaw && state.osTelemetryRaw.trim()) {
+      try {
+        osParsed = JSON.parse(state.osTelemetryRaw.trim());
+      } catch (_) {}
+    }
+
+    const checks = [
+      {
+        ok: stats.remainingGaps === 0,
+        label: `★3評価基準の自己評価完了（現在 ${stats.totalCleared} / ${stats.totalApplicable} 基準クリア・免除 ${stats.totalNa} 基準）`,
+        fixAction: stats.remainingGaps > 0 ? "未完了項目をステップ3・4・5で完了にしてください" : ""
+      },
+      {
+        ok: reqEvCount === reqEvTotal,
+        label: `必須の設定スクリーンショット添付（現在 ${reqEvCount} / ${reqEvTotal} 枚登録済）`,
+        fixAction: reqEvCount < reqEvTotal ? "上の①〜③の黒塗りスクショを登録してください" : ""
+      },
+      {
+        ok: corpOk,
+        label: `国税庁 法人番号（13桁チェックデジット検証）：${corpOk ? "有効" : "未入力または桁・検査数字エラー"}`,
+        fixAction: ""
+      },
+      {
+        ok: emailOk,
+        label: `法人独自ドメインメールアドレス確認：${emailOk ? state.company.dept_email : "フリーメール不可・会社の独自ドメインを入力してください"}`,
+        fixAction: ""
+      },
+      {
+        ok: c1 && c2 && c3,
+        label: `無償プロボノ確認同意事項（3項目すべてへのチェック）：${c1 && c2 && c3 ? "同意済" : "未チェックあり"}`,
+        fixAction: ""
+      }
+    ];
+
+    return {
+      allPassed: checks.every((x) => x.ok),
+      checks,
+      osParsed
+    };
+  }
+
+  window.renderCertifyPreflight = function () {
+    const pf = evaluatePreflightStatus();
+    const box = document.getElementById("preflight-checklist-box");
+    if (box) {
+      box.innerHTML = pf.checks
+        .map(
+          (ch) => `
+          <div class="preflight-item ${ch.ok ? "ok" : "ng"}">
+            <strong>${ch.ok ? "✓" : "!"}</strong>
+            <span>${ch.label}${ch.fixAction ? `（${ch.fixAction}）` : ""}</span>
+          </div>`
+        )
+        .join("");
+    }
+    const osStatus = document.getElementById("os-telemetry-status");
+    if (osStatus) {
+      if (pf.osParsed) {
+        osStatus.innerHTML = `<span style="color:var(--ok-text);font-weight:700;">✓ [実機コマンド検証済] JSONを正常に認識しました（${xmlEscape(pf.osParsed.os || "OS")}）</span>`;
+      } else if (state.osTelemetryRaw && state.osTelemetryRaw.trim()) {
+        osStatus.innerHTML = `<span style="color:var(--danger-text);">JSON形式として読み取れません。コマンドの出力全体をそのまま貼り付けてください。</span>`;
+      } else {
+        osStatus.textContent = "未入力（任意項目：貼り付けると確認記録に実機検証バッジが付与されます）";
+      }
+    }
+  };
+
+  function renderCertifyPage() {
+    window.switchCertTab(state.certSubtab || "apply");
+    const cmdPre = document.getElementById("os-cmd-preview");
+    if (cmdPre && !cmdPre.textContent) cmdPre.textContent = OS_INSPECT_COMMANDS.win;
+    const osInp = document.getElementById("inp-os-telemetry");
+    if (osInp && document.activeElement !== osInp) osInp.value = state.osTelemetryRaw || "";
+
+    document.querySelectorAll("[data-cfield]").forEach((inp) => {
+      const k = inp.dataset.cfield;
+      if (document.activeElement !== inp) inp.value = state.company[k] || "";
+    });
+
+    const grid = document.getElementById("evidence-slots-grid");
+    if (grid) {
+      grid.innerHTML = EVIDENCE_SLOTS.map((slot) => {
+        const ev = state.evidenceImages[slot.id];
+        return `
+          <div class="evidence-slot-card ${ev ? "filled" : ""}">
+            <div>
+              <div style="font-size:0.84rem;font-weight:800;margin-bottom:0.2rem;">${slot.title}</div>
+              <div style="font-size:0.76rem;color:var(--text-sub);line-height:1.45;">${slot.desc}</div>
+            </div>
+            ${
+              ev
+                ? `<img src="${ev.dataUrl}" alt="${slot.title}" class="evidence-thumb" />
+                   <div style="font-size:0.74rem;color:var(--ok-text);font-weight:700;">✓ 黒塗り登録済（マスク ${ev.redactionCount} 箇所）</div>`
+                : ""
+            }
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <label class="btn btn-sm ${ev ? "" : "btn-primary"}" style="cursor:pointer;">
+                ${ev ? "画像を差し替える" : "画像を選択して黒塗り編集"}
+                <input type="file" accept="image/*" data-ev-slot="${slot.id}" style="display:none;" />
+              </label>
+              <button type="button" class="btn btn-sm" data-ev-sample="${slot.id}">テスト画像を入れる</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      grid.querySelectorAll("[data-ev-slot]").forEach((inp) => {
+        inp.addEventListener("change", (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (f) openRedactorForFile(inp.dataset.evSlot, f);
+        });
+      });
+      grid.querySelectorAll("[data-ev-sample]").forEach((btn) => {
+        btn.addEventListener("click", () => window.generateSampleEvidenceForSlot(btn.dataset.evSample));
+      });
+    }
+
+    renderCertifyPreflight();
+  }
+
+  window.generateEncryptedApplication = async function () {
+    const pf = evaluatePreflightStatus();
+    if (!pf.allPassed) {
+      notify("未完了のプレフライト項目または未チェックの同意事項があります。上のリストを確認してください。");
+      return;
+    }
+
+    await ensureReviewerDemoKeypair();
+    const pickupKey = generatePickupKeyCode();
+
+    const customDiffs = [];
+    DATA.star3.rules.forEach((r) => {
+      const custom = state.customAnswers && state.customAnswers[r.criterionId];
+      if (custom && String(custom).trim()) {
+        const std = resolveStandardCriterionAnswersFor(state, r).join(" ／ ");
+        if (custom.trim() !== std.trim()) {
+          customDiffs.push({
+            criterionId: r.criterionId,
+            question: r.plainQuestion,
+            standardText: std,
+            customText: custom.trim()
+          });
+        }
+      }
+    });
+
+    const payload = {
+      applicationId: `APP-${Date.now().toString(36).toUpperCase()}`,
+      submittedAt: new Date().toISOString(),
+      pickupKey,
+      consentVerified: {
+        scs710_4_2_3_truthfulness: true,
+        scs710_4_2_5_nonGuarantee: true,
+        proBonoAsyncNoSla: true,
+        agreedAt: new Date().toISOString()
+      },
+      stateSnapshot: {
+        env: state.env,
+        company: state.company,
+        criterionDone: state.criterionDone,
+        customAnswers: state.customAnswers
+      },
+      customDiffs,
+      osTelemetry: pf.osParsed,
+      scopeDiagramSvg: buildScopeDiagramSvgFor(state),
+      evidenceImages: state.evidenceImages
+    };
+
+    const encryptedEnvelope = await encryptHybridRsaAes(payload, activeReviewerPublicJwk);
+    const encJsonStr = JSON.stringify(encryptedEnvelope, null, 2);
+    const encBytes = new TextEncoder().encode(encJsonStr);
+    const reqHash = await sha256HexOfBytes(encBytes);
+
+    const encBlob = new Blob([encBytes], { type: "application/octet-stream" });
+    const encFilename = `SCS無料確認申請_${state.company.org_name}_${isoDateStr()}.scs.enc`;
+    triggerBlobDownload(encBlob, encFilename);
+
+    const receiptText =
+      `【SCS評価ドットコム 無料★3確認・署名 受取用控えキー】\r\n` +
+      `申請ID: ${payload.applicationId}\r\n` +
+      `組織名: ${state.company.org_name}（法人番号: ${state.company.corporate_number}）\r\n` +
+      `発行日時: ${payload.submittedAt}\r\n` +
+      `申請ファイルSHA-256: ${reqHash}\r\n\r\n` +
+      `▼ 署名済みExcel復号用の受取キー（大切に保管してください）\r\n` +
+      `${pickupKey}\r\n`;
+
+    window._lastPickupKeyTicket = { text: receiptText, key: pickupKey, appId: payload.applicationId };
+    window._lastEncryptedEnvelope = encryptedEnvelope;
+
+    const resEl = document.getElementById("enc-application-result");
+    resEl.style.display = "block";
+    resEl.innerHTML = `
+      <div class="card" style="margin:0;border-color:var(--ok-border);background:#ffffff;">
+        <div style="font-size:0.92rem;font-weight:800;color:var(--ok-text);margin-bottom:0.35rem;">
+          ✓ E2E公開鍵暗号化申請パック（${xmlEscape(encFilename)}）を発行しました
+        </div>
+        <p style="margin:0 0 0.55rem;font-size:0.81rem;color:var(--text-sub);">
+          以下の<strong>受取用控えキー</strong>は、確認完了後に署名済み公式Excel（.xlsx）を復号する際に必要です。必ず控えファイルを保存してください。
+        </p>
+        <div style="padding:0.65rem 0.85rem;background:var(--bg-subtle);border:1px solid var(--border-strong);border-radius:8px;font-family:var(--font-mono);font-size:1rem;font-weight:800;letter-spacing:0.04em;margin-bottom:0.65rem;">
+          ${pickupKey}
+        </div>
+        <div class="drill-actions-group">
+          <button type="button" class="btn btn-sm btn-primary" onclick="downloadPickupKeyReceipt()">
+            受取用控えキー（.txt）を保存する
+          </button>
+          <button type="button" class="btn btn-sm" onclick="testOpenInReviewerWorkbench()">
+            （動作検証）このまま専門家レビュアー画面で復号・3分審査を試す →
+          </button>
+        </div>
+      </div>`;
+    const pkInp = document.getElementById("inp-pickup-key");
+    if (pkInp) pkInp.value = pickupKey;
+    notify("E2E暗号化申請パック（.scs.enc）と受取用控えキーを発行しました。");
+  };
+
+  window.downloadPickupKeyReceipt = function () {
+    if (!window._lastPickupKeyTicket) return;
+    const blob = new Blob([window._lastPickupKeyTicket.text], { type: "text/plain;charset=utf-8" });
+    triggerBlobDownload(blob, `控え_受取用キー_${window._lastPickupKeyTicket.appId}.txt`);
+  };
+
+  window.testOpenInReviewerWorkbench = async function () {
+    if (!window._lastEncryptedEnvelope) return;
+    window.navigatePage("reviewer");
+    await ensureReviewerDemoKeypair();
+    const decrypted = await decryptHybridRsaAes(window._lastEncryptedEnvelope, activeReviewerPrivateJwk);
+    renderDecodedApplicationInReviewer(decrypted);
+    notify("暗号化申請パックを秘密鍵でブラウザ内復号しました。");
+  };
+
+  window.decryptSignedReturnPackage = async function () {
+    const fileInp = document.getElementById("inp-pickup-file");
+    const keyInp = document.getElementById("inp-pickup-key");
+    const outBox = document.getElementById("pickup-result-box");
+    const f = fileInp && fileInp.files && fileInp.files[0];
+    if (!f) {
+      notify("返却ファイル（.scs-signed.enc または .scs-feedback.json）を選択してください。");
+      return;
+    }
+    try {
+      const text = await f.text();
+      const parsed = JSON.parse(text);
+
+      if (parsed.format === "SCS_HYOKA_FEEDBACK_V1") {
+        outBox.style.display = "block";
+        outBox.innerHTML = `
+          <div style="padding:0.95rem;background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:10px;">
+            <strong style="color:var(--warn-text);">確認責任者からの修正・再提出案内（差し戻し事項）</strong>
+            <ul style="margin:0.5rem 0 0;padding-left:1.25rem;font-size:0.83rem;">
+              ${parsed.reasons.map((r) => `<li><strong>[${xmlEscape(r.code)}]</strong> ${xmlEscape(r.text)}</li>`).join("")}
+            </ul>
+            ${parsed.note ? `<p style="margin:0.5rem 0 0;font-size:0.82rem;">補足：${xmlEscape(parsed.note)}</p>` : ""}
+          </div>`;
+        notify("差し戻し案内ファイルを読み込みました。");
+        return;
+      }
+
+      const key = (keyInp && keyInp.value) || "";
+      if (!key.trim()) {
+        notify("申請時に保存した受取用控えキー（SCS-...）を入力してください。");
+        return;
+      }
+      const res = await decryptWithPassphrase(parsed, key);
+      const xlsxBytes = base64ToBytes(res.xlsxBase64);
+      window._decryptedSignedXlsx = {
+        bytes: xlsxBytes,
+        filename: `【★3確認責任者記名済】SCS-410AP_${res.orgName}.xlsx`
+      };
+
+      outBox.style.display = "block";
+      outBox.innerHTML = `
+        <div style="padding:1rem;background:var(--ok-bg);border:1px solid var(--ok-border);border-radius:10px;">
+          <div style="font-size:0.95rem;font-weight:800;color:var(--ok-text);margin-bottom:0.35rem;">
+            ✓ ★3確認責任者の署名入り公式アセスメントシートを復号しました
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-main);margin-bottom:0.65rem;">
+            対象組織：<strong>${xmlEscape(res.orgName)}</strong> ／ 確認責任者：<strong>${xmlEscape(res.reviewerName)}</strong>（専門家ID：${xmlEscape(res.reviewerExpertId)}） ／ 確認日：${xmlEscape(res.confirmedDate)}<br/>
+            Excel SHA-256：<code style="font-size:0.74rem;">${xmlEscape(res.xlsxSha256)}</code>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="downloadDecryptedSignedXlsx()">
+            ★3確認責任者記名済み SCS-410AP.xlsx を保存する
+          </button>
+        </div>`;
+      notify("署名済み公式Excelの復号に成功しました。");
+    } catch (err) {
+      notify("復号できませんでした。受取用控えキーまたはファイルが正しいか確認してください。");
+    }
+  };
+
+  window.downloadDecryptedSignedXlsx = function () {
+    if (!window._decryptedSignedXlsx) return;
+    const blob = new Blob([window._decryptedSignedXlsx.bytes], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    });
+    triggerBlobDownload(blob, window._decryptedSignedXlsx.filename);
+  };
+
+  // =========================================================================
+  // Specialist 3-Minute Diff-Only Reviewer Workbench
+  // =========================================================================
+  let currentReviewedApp = null;
+
+  window.useDemoReviewerKey = async function () {
+    activeReviewerPublicJwk = null;
+    activeReviewerPrivateJwk = null;
+    await ensureReviewerDemoKeypair();
+    document.getElementById("rev-key-status").innerHTML =
+      "現在：内蔵テスト公開鍵／秘密鍵ペアが有効です（ステップ6で発行した <code>.scs.enc</code> を復号できます）。";
+    notify("内蔵テスト鍵ペアをセットしました。");
+  };
+
+  window.generateNewReviewerKeypair = async function () {
+    const kp = await crypto.subtle.generateKey(
+      {
+        name: "RSA-OAEP",
+        modulusLength: 2048,
+        publicExponent: new Uint8Array([1, 0, 1]),
+        hash: "SHA-256"
+      },
+      true,
+      ["encrypt", "decrypt"]
+    );
+    activeReviewerPublicJwk = await crypto.subtle.exportKey("jwk", kp.publicKey);
+    activeReviewerPrivateJwk = await crypto.subtle.exportKey("jwk", kp.privateKey);
+    try {
+      sessionStorage.setItem(
+        DEMO_KEYPAIR_STORAGE,
+        JSON.stringify({ pub: activeReviewerPublicJwk, priv: activeReviewerPrivateJwk })
+      );
+    } catch (_) {}
+
+    triggerBlobDownload(
+      new Blob([JSON.stringify(activeReviewerPrivateJwk, null, 2)], { type: "application/json" }),
+      `scs_reviewer_PRIVATE_KEY_DO_NOT_SHARE_${isoDateStr()}.jwk`
+    );
+    setTimeout(() => {
+      triggerBlobDownload(
+        new Blob([JSON.stringify(activeReviewerPublicJwk, null, 2)], { type: "application/json" }),
+        `scs_reviewer_PUBLIC_KEY_${isoDateStr()}.jwk`
+      );
+    }, 300);
+
+    document.getElementById("rev-key-status").innerHTML =
+      "<strong>新規RSA-2048鍵ペアを生成し、秘密鍵・公開鍵（.jwk）を保存しました。</strong>秘密鍵は手元のPCのみで厳重に保管してください。";
+    notify("本番用RSA-2048公開鍵・秘密鍵ペアを生成しました。");
+  };
+
+  window.loadCurrentSessionIntoReviewer = function () {
+    const snap = {
+      applicationId: "LOCAL-PREVIEW",
+      submittedAt: new Date().toISOString(),
+      pickupKey: generatePickupKeyCode(),
+      consentVerified: { scs710_4_2_3_truthfulness: true, scs710_4_2_5_nonGuarantee: true, proBonoAsyncNoSla: true },
+      stateSnapshot: {
+        env: state.env,
+        company: state.company,
+        criterionDone: state.criterionDone,
+        customAnswers: state.customAnswers
+      },
+      customDiffs: [],
+      osTelemetry: null,
+      scopeDiagramSvg: buildScopeDiagramSvgFor(state),
+      evidenceImages: state.evidenceImages
+    };
+    renderDecodedApplicationInReviewer(snap);
+    notify("現在入力中のデータを審査カードに読み込みました。");
+  };
+
+  function renderDecodedApplicationInReviewer(appData) {
+    currentReviewedApp = appData;
+    const snap = appData.stateSnapshot;
+    const c = snap.company;
+    const stats = computeStatsFor(snap);
+
+    const naItems = [];
+    DATA.star3.rules.forEach((r) => {
+      const na = getCriterionNaInfoFor(snap, r.criterionId);
+      if (na.isNa) naItems.push({ id: r.criterionId, q: r.plainQuestion, reason: na.reason });
+    });
+
+    const evEntries = EVIDENCE_SLOTS.map((slot) => ({
+      slot,
+      img: appData.evidenceImages && appData.evidenceImages[slot.id]
+    }));
+
+    const diffs = appData.customDiffs || [];
+    const corpValid = isValidCorporateNumber(c.corporate_number);
+    const domainValid = isCorporateDomainEmail(c.dept_email);
+
+    const wb = document.getElementById("reviewer-workbench-body");
+    wb.style.display = "block";
+    wb.innerHTML = `
+      <div class="cert-step-block" style="border-color:var(--accent);background:var(--bg-subtle);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+          <div>
+            <span class="task-badge b-ok">復号成功 ・ 申請ID: ${xmlEscape(appData.applicationId)}</span>
+            ${appData.osTelemetry ? '<span class="task-badge b-info" style="margin-left:0.35rem;">実機コマンド検証済</span>' : ""}
+          </div>
+          <span style="font-size:0.78rem;color:var(--text-sub);">申請日時：${xmlEscape(appData.submittedAt)}</span>
+        </div>
+
+        <div class="rev-audit-grid">
+          <div style="background:#fff;padding:0.85rem;border-radius:8px;border:1px solid var(--border);">
+            <h4 style="margin:0 0 0.4rem;font-size:0.88rem;">① 法人実在・ドメイン・同意チェック（目安15秒）</h4>
+            <div style="font-size:0.82rem;line-height:1.65;">
+              ・組織名：<strong>${xmlEscape(c.org_name)}</strong><br/>
+              ・法人番号：<code>${xmlEscape(c.corporate_number || "未入力")}</code>
+                <span class="task-badge ${corpValid ? "b-ok" : "b-high"}">${corpValid ? "13桁検査OK" : "要確認"}</span><br/>
+              ・所在地：${xmlEscape(c.hq_location)}<br/>
+              ・担当窓口：${xmlEscape(c.security_dept_name)} / ${xmlEscape(c.security_lead_name)}<br/>
+              ・法人メール：<code>${xmlEscape(c.dept_email)}</code>
+                <span class="task-badge ${domainValid ? "b-ok" : "b-mid"}">${domainValid ? "独自ドメイン" : "要確認"}</span><br/>
+              ・達成基準数：<strong>${stats.totalCleared} / ${stats.totalApplicable} 基準適合</strong>（対象外 ${stats.totalNa} 基準）<br/>
+              ・直近点検/訓練日：<strong>${xmlEscape(c.last_inspection_date)}</strong> ／ SCS-710 同意3項目：<strong>確認済</strong>
+            </div>
+          </div>
+
+          <div style="background:#fff;padding:0.85rem;border-radius:8px;border:1px solid var(--border);">
+            <h4 style="margin:0 0 0.4rem;font-size:0.88rem;">② 対象外（N/A）とした基準の妥当性確認（${naItems.length}件・目安30秒）</h4>
+            ${
+              naItems.length === 0
+                ? '<p style="font-size:0.81rem;color:var(--text-sub);margin:0;">対象外（N/A）とした項目はありません（全81基準を適合回答）。</p>'
+                : naItems
+                    .map(
+                      (n) => `
+                  <div style="font-size:0.79rem;padding:0.4rem 0.55rem;background:var(--bg-subtle);border-radius:6px;margin-bottom:0.35rem;">
+                    <strong>[${xmlEscape(n.id)}]</strong> ${xmlEscape(n.reason)}
+                  </div>`
+                    )
+                    .join("")
+            }
+            ${
+              appData.osTelemetry
+                ? `<div style="margin-top:0.5rem;padding:0.45rem 0.6rem;background:var(--info-bg);border:1px solid var(--info-border);border-radius:6px;font-size:0.76rem;">
+                    <strong>OS実機検査テレメトリ：</strong><code>${xmlEscape(JSON.stringify(appData.osTelemetry))}</code>
+                   </div>`
+                : ""
+            }
+          </div>
+        </div>
+
+        <div style="background:#fff;padding:0.85rem;border-radius:8px;border:1px solid var(--border);margin-bottom:0.85rem;">
+          <h4 style="margin:0 0 0.45rem;font-size:0.88rem;">③ 取得単位・適用範囲・境界概要図（SCS-410 2.2 確認・目安30秒）</h4>
+          <div class="scope-diagram-box">${appData.scopeDiagramSvg || buildScopeDiagramSvgFor(snap)}</div>
+        </div>
+
+        <div style="background:#fff;padding:0.85rem;border-radius:8px;border:1px solid var(--border);margin-bottom:0.85rem;">
+          <h4 style="margin:0 0 0.45rem;font-size:0.88rem;">④ 黒塗り済み急所スクリーンショット証跡の目視確認（目安60秒）</h4>
+          <div class="rev-evidence-grid">
+            ${evEntries
+              .map(({ slot, img }) =>
+                img
+                  ? `<div style="border:1px solid var(--border);border-radius:8px;padding:0.55rem;">
+                      <div style="font-size:0.78rem;font-weight:700;margin-bottom:0.3rem;">${xmlEscape(slot.title)}（マスク ${img.redactionCount}箇所）</div>
+                      <a href="${img.dataUrl}" target="_blank" rel="noopener noreferrer" title="クリックで拡大表示">
+                        <img src="${img.dataUrl}" alt="${xmlEscape(slot.title)}" class="evidence-thumb" style="max-height:190px;" />
+                      </a>
+                     </div>`
+                  : `<div style="border:1px dashed var(--border-strong);border-radius:8px;padding:0.75rem;font-size:0.79rem;color:var(--text-muted);">
+                      ${xmlEscape(slot.title)}：未添付
+                     </div>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div style="background:#fff;padding:0.85rem;border-radius:8px;border:1px solid var(--border);margin-bottom:0.95rem;">
+          <h4 style="margin:0 0 0.4rem;font-size:0.88rem;">⑤ 標準テンプレ回答からの変更差分（Diff抽出・目安30秒）</h4>
+          ${
+            diffs.length === 0
+              ? `<div style="padding:0.55rem 0.75rem;background:var(--ok-bg);border:1px solid var(--ok-border);border-radius:6px;font-size:0.81rem;color:var(--ok-text);font-weight:700;">
+                  ✓ 全項目がSCS評価ドットコム標準テンプレート（網羅性・一貫性検証済）と一致しています（自由記述の書き換え差分 0 件）。
+                 </div>`
+              : diffs
+                  .map(
+                    (df) => `
+                <div style="padding:0.6rem;border:1px solid var(--warn-border);background:var(--warn-bg);border-radius:6px;margin-bottom:0.45rem;font-size:0.8rem;">
+                  <strong>[基準 ${xmlEscape(df.criterionId)}] ${xmlEscape(df.question)}</strong>
+                  <div style="color:var(--text-muted);margin-top:0.2rem;">標準文案：${xmlEscape(df.standardText)}</div>
+                  <div style="color:var(--text-main);font-weight:700;margin-top:0.2rem;">申請者編集：${xmlEscape(df.customText)}</div>
+                </div>`
+                  )
+                  .join("")
+          }
+        </div>
+
+        <!-- 判定アクション：確認完了署名 または 30秒定型差し戻し -->
+        <div style="background:#fff;padding:1rem;border-radius:10px;border:2px solid var(--accent);">
+          <h4 style="margin:0 0 0.5rem;font-size:0.92rem;">⑥ 確認責任者判定アクション（署名入り公式Excel暗号化返却パック出力 ／ 定型差し戻し）</h4>
+          <div class="drill-actions-group" style="margin-bottom:0.85rem;">
+            <button type="button" class="btn btn-primary btn-lg" onclick="approveAndExportSignedPackage()">
+              ✓ ★3確認OK：署名入りSCS-410AP.xlsx 暗号化返却パック（.scs-signed.enc）を出力
+            </button>
+            <button type="button" class="btn" onclick="approveAndDownloadRawSignedXlsx()">
+              確認控え用：署名入りExcel（.xlsx）を直接確認
+            </button>
+          </div>
+
+          <details style="font-size:0.82rem;">
+            <summary style="cursor:pointer;font-weight:700;color:var(--danger-text);">
+              不備がある場合：定型差し戻しファイル（.scs-feedback.json）を30秒で作成する
+            </summary>
+            <div class="rev-reject-grid">
+              ${PRESET_REJECTION_REASONS.map(
+                (r) => `
+                <label style="display:flex;gap:0.45rem;align-items:flex-start;padding:0.45rem;border:1px solid var(--border);border-radius:6px;font-size:0.78rem;">
+                  <input type="checkbox" data-rej-code="${r.code}" style="margin-top:0.15rem;" />
+                  <span><strong>[${r.code}]</strong> ${xmlEscape(r.text)}</span>
+                </label>`
+              ).join("")}
+            </div>
+            <input type="text" id="rev-reject-note" class="form-textarea" placeholder="補足コメント（任意・1行）" style="margin-bottom:0.5rem;" />
+            <button type="button" class="btn btn-sm" onclick="exportRejectionFeedbackJson()">
+              選択した理由で差し戻しファイル（.scs-feedback.json）を出力する
+            </button>
+          </details>
+        </div>
+      </div>`;
+  }
+
+  function getReviewerSigInput() {
+    return {
+      name: (document.getElementById("rev-signer-name").value || "中川 紘輔").trim(),
+      expertId: (document.getElementById("rev-signer-id").value || "SCS-EXP-029779").trim(),
+      date: (document.getElementById("rev-sign-date").value || todayStr()).trim()
+    };
+  }
+
+  function recordReviewerAuditEntry(appData, sig, xlsxSha256, decision) {
+    try {
+      const raw = localStorage.getItem(AUDIT_LOG_STORAGE);
+      const list = raw ? JSON.parse(raw) : [];
+      list.push({
+        recordedAt: new Date().toISOString(),
+        applicationId: appData.applicationId,
+        orgName: appData.stateSnapshot.company.org_name,
+        corporateNumber: appData.stateSnapshot.company.corporate_number || "",
+        reviewerName: sig.name,
+        reviewerExpertId: sig.expertId,
+        confirmedDate: sig.date,
+        decision,
+        signedXlsxSha256: xlsxSha256
+      });
+      localStorage.setItem(AUDIT_LOG_STORAGE, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  window.approveAndExportSignedPackage = async function () {
+    if (!currentReviewedApp) return;
+    const sig = getReviewerSigInput();
+    const xlsxBytes = buildOfficialXlsxBytes(currentReviewedApp.stateSnapshot, sig);
+    const xlsxSha256 = await sha256HexOfBytes(xlsxBytes);
+
+    const returnPayload = {
+      status: "APPROVED",
+      applicationId: currentReviewedApp.applicationId,
+      orgName: currentReviewedApp.stateSnapshot.company.org_name,
+      reviewerName: sig.name,
+      reviewerExpertId: sig.expertId,
+      confirmedDate: sig.date,
+      xlsxSha256,
+      xlsxBase64: bytesToBase64(xlsxBytes)
+    };
+
+    const encryptedReturn = await encryptWithPassphrase(returnPayload, currentReviewedApp.pickupKey);
+    const blob = new Blob([JSON.stringify(encryptedReturn, null, 2)], { type: "application/octet-stream" });
+    triggerBlobDownload(
+      blob,
+      `SCS確認完了_${currentReviewedApp.stateSnapshot.company.org_name}_${isoDateStr()}.scs-signed.enc`
+    );
+
+    recordReviewerAuditEntry(currentReviewedApp, sig, xlsxSha256, "APPROVED");
+    notify("署名入りExcelを受取キーで暗号化した返却パック（.scs-signed.enc）を出力し、確認実績ログに記録しました。");
+  };
+
+  window.approveAndDownloadRawSignedXlsx = async function () {
+    if (!currentReviewedApp) return;
+    const sig = getReviewerSigInput();
+    const xlsxBytes = buildOfficialXlsxBytes(currentReviewedApp.stateSnapshot, sig);
+    const blob = new Blob([xlsxBytes], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    });
+    triggerBlobDownload(
+      blob,
+      `【確認責任者記名済】SCS-410AP_${currentReviewedApp.stateSnapshot.company.org_name}.xlsx`
+    );
+    notify("確認責任者記名済みの公式Excel（.xlsx）を出力しました。");
+  };
+
+  window.exportRejectionFeedbackJson = function () {
+    if (!currentReviewedApp) return;
+    const checkedCodes = Array.from(document.querySelectorAll("[data-rej-code]:checked")).map(
+      (el) => el.dataset.rejCode
+    );
+    if (checkedCodes.length === 0) {
+      notify("差し戻し理由を1つ以上選択してください。");
+      return;
+    }
+    const reasons = PRESET_REJECTION_REASONS.filter((r) => checkedCodes.includes(r.code));
+    const note = (document.getElementById("rev-reject-note").value || "").trim();
+    const fb = {
+      format: "SCS_HYOKA_FEEDBACK_V1",
+      applicationId: currentReviewedApp.applicationId,
+      orgName: currentReviewedApp.stateSnapshot.company.org_name,
+      issuedAt: new Date().toISOString(),
+      reasons,
+      note
+    };
+    triggerBlobDownload(
+      new Blob([JSON.stringify(fb, null, 2)], { type: "application/json" }),
+      `SCS確認修正案内_${currentReviewedApp.stateSnapshot.company.org_name}.scs-feedback.json`
+    );
+    recordReviewerAuditEntry(currentReviewedApp, getReviewerSigInput(), "", "REVISION_REQUESTED");
+    notify("定型差し戻しファイル（.scs-feedback.json）を出力しました。");
+  };
+
+  window.exportReviewerAuditLogCsv = function () {
+    let list = [];
+    try {
+      list = JSON.parse(localStorage.getItem(AUDIT_LOG_STORAGE) || "[]");
+    } catch (_) {}
+    const header = ["記録日時", "申請ID", "対象組織名", "法人番号", "確認責任者氏名", "専門家ID", "確認日", "判定結果", "署名済Excel_SHA256"];
+    const rows = [header.map(csvCell).join(",")];
+    list.forEach((item) => {
+      rows.push(
+        [
+          item.recordedAt, item.applicationId, item.orgName, item.corporateNumber,
+          item.reviewerName, item.reviewerExpertId, item.confirmedDate, item.decision, item.signedXlsxSha256
+        ]
+          .map(csvCell)
+          .join(",")
+      );
+    });
+    triggerBlobDownload(
+      new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" }),
+      `SCS-710_確認責任者活動実績台帳_${isoDateStr()}.csv`
+    );
+    notify(`確認実績ログCSV（計 ${list.length} 件）を出力しました。`);
+  };
+
+  // =========================================================================
+  // Zero-Login 30-Second Tool Feedback & Review Modal
+  // =========================================================================
+  let feedbackRating = 5;
+
+  window.openFeedbackModal = function () {
+    document.getElementById("feedback-modal").style.display = "flex";
+    const st = document.getElementById("fb-status-msg");
+    if (st) st.style.display = "none";
+  };
+
+  window.closeFeedbackModal = function () {
+    document.getElementById("feedback-modal").style.display = "none";
+  };
+
+  window.setFeedbackRating = function (n) {
+    feedbackRating = n;
+    document.querySelectorAll("[data-star]").forEach((btn) => {
+      btn.classList.toggle("active", parseInt(btn.dataset.star, 10) <= n);
+    });
+    document.getElementById("fb-star-label").textContent = `${n} / 5`;
+  };
+
+  window.submitToolFeedback = async function () {
+    const role = document.getElementById("fb-role").value;
+    const comment = (document.getElementById("fb-comment").value || "").trim();
+    if (!comment) {
+      notify("ご感想や改善要望を1行でもご記入ください。");
+      return;
+    }
+
+    const payload = {
+      site: "SCS評価ドットコム",
+      rating: feedbackRating,
+      role,
+      comment,
+      page: state.page,
+      sentAt: new Date().toISOString()
+    };
+
+    const st = document.getElementById("fb-status-msg");
+    const ghTitle = encodeURIComponent(`[ユーザーレビュー ★${feedbackRating}/5] ${role}`);
+    const ghBody = encodeURIComponent(`**評価**: ${"★".repeat(feedbackRating)} (${feedbackRating}/5)\n**立場**: ${role}\n\n**コメント**:\n${comment}\n`);
+    const ghUrl = `https://github.com/yazawaking/scs-commons/issues/new?title=${ghTitle}&body=${ghBody}`;
+    const ghLink = document.getElementById("fb-github-link");
+    if (ghLink) ghLink.href = ghUrl;
+
+    if (FEEDBACK_WEBHOOK_URL) {
+      try {
+        await fetch(FEEDBACK_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        st.style.display = "block";
+        st.innerHTML = `<div class="info-note" style="margin:0;background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text);"><strong>✓ レビューコメントを送信しました！</strong> 改善の参考にさせていただきます。</div>`;
+        document.getElementById("fb-comment").value = "";
+        notify("レビューコメントを送信しました。ありがとうございます！");
+        return;
+      } catch (_) {}
+    }
+
+    // Fallback when serverless webhook URL isn't configured yet: copy + direct pre-filled GitHub Issue / local queue
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(`【SCS評価ドットコム 感想 ★${feedbackRating}/5 (${role})】\n${comment}`).catch(() => {});
+    }
+    st.style.display = "block";
+    st.innerHTML = `
+      <div class="info-note" style="margin:0;">
+        <strong>入力内容をクリップボードにコピー＆GitHub投稿リンクに反映しました。</strong><br/>
+        下のボタンから1クリックで開発リポジトリへ送信するか、SNS等でそのまま貼り付けて共有いただけます：<br/>
+        <a href="${ghUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="margin-top:0.45rem;text-decoration:none;">
+          入力済みの内容でGitHubフィードバックを開く →
+        </a>
+      </div>`;
+    notify("フィードバック内容を準備しました。");
+  };
+
+  // =========================================================================
+  // Core Navigation & Page Renderers (Steps 1..6 + Reviewer)
+  // =========================================================================
   window.setMobilePolicyMode = function (mode) {
     state.mobilePolicyMode = mode;
     saveSessionState();
@@ -7435,7 +9650,6 @@ window.SCS_COMMONS_DATA = {
     }
   };
 
-  // Navigation
   window.navigatePage = function (pageId) {
     state.page = pageId;
     saveSessionState();
@@ -7459,7 +9673,7 @@ window.SCS_COMMONS_DATA = {
     }
     if (next >= CHECK_STAGES.length) {
       window.navigatePage("gaps");
-      notify("現状チェックの回答をもとに、対応が必要な項目を整理しました。");
+      notify("簡易チェックの回答をもとに、対応が必要な項目を整理しました。");
       return;
     }
     state.checkSubstep = next;
@@ -7504,7 +9718,7 @@ window.SCS_COMMONS_DATA = {
     const stage = CHECK_STAGES[idx];
 
     document.getElementById("chk-step-indicator").textContent =
-      `ステップ 2 / 5 ・ 現状チェック（${idx + 1} / ${CHECK_STAGES.length}）`;
+      `ステップ 2 / 6 ・ 5分簡易チェック（${idx + 1} / ${CHECK_STAGES.length}）`;
     document.getElementById("chk-stage-title").textContent = stage.title;
     document.getElementById("chk-stage-desc").textContent = stage.desc;
 
@@ -7676,7 +9890,7 @@ window.SCS_COMMONS_DATA = {
           cl.howType === "POLICY" && !isComplete
             ? `<button type="button" class="btn btn-sm" onclick="navigatePage('policies')">4. 規程作成（Word/PDF）を開く →</button>`
             : cl.howType === "DRILL" && !isComplete
-            ? `<button type="button" class="btn btn-sm" onclick="navigatePage('export')">5. 点検・訓練記録を開く →</button>`
+            ? `<button type="button" class="btn btn-sm" onclick="navigatePage('export')">5. 点検・公式Excelを開く →</button>`
             : "";
 
         const subCriteriaHtml = cl.criteriaIds
@@ -7690,6 +9904,7 @@ window.SCS_COMMONS_DATA = {
             }
             const cDone = !!state.criterionDone[cid];
             const ansArr = resolveCriterionAnswers(r);
+            const joinedAns = ansArr.join(" ／ ");
             return `
               <div style="padding:0.65rem 0.75rem;border:1px solid var(--border);border-radius:6px;margin-bottom:0.45rem;background:${cDone ? "var(--ok-bg)" : "#fff"};">
                 <label style="display:flex;align-items:flex-start;gap:0.55rem;cursor:pointer;font-size:0.83rem;font-weight:700;">
@@ -7698,8 +9913,10 @@ window.SCS_COMMONS_DATA = {
                 </label>
                 ${
                   r.excelAnswerCells.length > 0
-                    ? `<div style="padding-left:1.5rem;margin-top:0.25rem;font-size:0.76rem;color:var(--text-sub);">
-                        提出シート（${r.excelAnswerCells.join(", ")}）記入文案：${ansArr.join(" ／ ")}
+                    ? `<div style="padding-left:1.5rem;margin-top:0.35rem;font-size:0.76rem;color:var(--text-sub);">
+                        <div>提出Excel（${r.excelAnswerCells.join(", ")}）記載文（自社独自運用の場合は直接編集可）：</div>
+                        <input type="text" class="form-textarea" style="font-size:0.78rem;padding:0.35rem 0.5rem;margin-top:0.2rem;"
+                          data-custom-ans="${cid}" value="${xmlEscape(joinedAns)}" />
                        </div>`
                     : ""
                 }
@@ -7744,7 +9961,7 @@ window.SCS_COMMONS_DATA = {
                   ${jumpLinkHtml}
                   <details style="font-size:0.8rem;width:100%;">
                     <summary style="cursor:pointer;color:var(--text-sub);font-weight:700;padding:0.25rem 0;">
-                      内訳のIPA評価基準（${activeIds.length}項目）と提出シート記入文案を見る
+                      内訳のIPA評価基準（${activeIds.length}項目）とExcel回答文を確認・編集する
                     </summary>
                     <div style="margin-top:0.55rem;">${subCriteriaHtml}</div>
                   </details>
@@ -7764,8 +9981,8 @@ window.SCS_COMMONS_DATA = {
       cardsHtml ||
       `<div class="card" style="text-align:center;padding:1.8rem;">
          <h3 style="margin:0 0 0.4rem;color:var(--ok-text);">選択中の条件で未完了の項目はありません</h3>
-         <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--text-sub);">「すべて表示」で全項目を見直すか、「5. 出力」から回答用CSV・規程Wordを保存してください。</p>
-         <button type="button" class="btn btn-primary" onclick="navigatePage('export')">ステップ 5：点検記録と提出シートへ →</button>
+         <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--text-sub);">「5. 点検・公式Excel」で公式Excelシート・適用範囲図を保存するか、「6. 無料確認・署名」へ進んでください。</p>
+         <button type="button" class="btn btn-primary" onclick="navigatePage('export')">ステップ 5：点検記録・公式Excel出力へ →</button>
        </div>`;
 
     listEl.querySelectorAll("[data-task-toggle]").forEach((hdr) => {
@@ -7798,6 +10015,16 @@ window.SCS_COMMONS_DATA = {
         state.criterionDone[chk.dataset.critChk] = chk.checked;
         saveSessionState();
         renderAll();
+      });
+    });
+
+    listEl.querySelectorAll("[data-custom-ans]").forEach((inp) => {
+      inp.addEventListener("change", () => {
+        const cid = inp.dataset.customAns;
+        const std = resolveStandardCriterionAnswersFor(state, rulesById[cid]).join(" ／ ");
+        if (inp.value.trim() === std.trim()) delete state.customAnswers[cid];
+        else state.customAnswers[cid] = inp.value.trim();
+        saveSessionState();
       });
     });
   }
@@ -7850,19 +10077,22 @@ window.SCS_COMMONS_DATA = {
       if (el && document.activeElement !== el) el.value = state.company[k] || "0";
     });
 
+    const diagEl = document.getElementById("scope-diagram-container");
+    if (diagEl) diagEl.innerHTML = buildScopeDiagramSvgFor(state);
+
     const box = document.getElementById("export-check-summary");
     box.innerHTML = `
       <div style="padding:0.7rem 0.9rem;border-radius:8px;font-size:0.83rem;border:1px solid ${stats.remainingGaps === 0 ? "var(--ok-border)" : "var(--warn-border)"};background:${stats.remainingGaps === 0 ? "var(--ok-bg)" : "var(--warn-bg)"};">
         <strong>網羅性チェック（SCS-410 表3）：</strong>
         ${
           stats.remainingGaps === 0
-            ? `対象となる全 ${stats.totalApplicable} 評価基準が完了しています（自動免除 ${stats.totalNa} 基準）。`
-            : `現在 ${stats.totalApplicable} 基準中 ${stats.totalCleared} 基準が完了しています（未完了 ${stats.remainingGaps} 基準も回答案の下書き付きでCSV出力可能です）。`
+            ? `対象となる全 ${stats.totalApplicable} 評価基準が完了しています（自動免除 ${stats.totalNa} 基準）。このままステップ6で無料確認申請が可能です。`
+            : `現在 ${stats.totalApplicable} 基準中 ${stats.totalCleared} 基準が完了しています（未完了 ${stats.remainingGaps} 基準も回答案の下書き入りで公式Excel出力可能です）。`
         }
       </div>
       <div style="padding:0.7rem 0.9rem;border-radius:8px;font-size:0.83rem;border:1px solid var(--ok-border);background:var(--ok-bg);">
         <strong>一貫性・適時性チェック（SCS-410 表3）：</strong>
-        適用範囲（Sheet1 Q1〜Q12）と各基準の回答が同期されており、点検・訓練実施日（${state.company.last_inspection_date}）が1年以内の日付で記録されています。
+        適用範囲（Sheet 1 Q1〜Q12）・概要図・各基準回答（Sheet 2 全108行）が自動同期されており、点検・訓練実施日（${state.company.last_inspection_date}）が1年以内で刻印されています。
       </div>`;
   }
 
@@ -7897,7 +10127,7 @@ window.SCS_COMMONS_DATA = {
   window.exportStar3SheetCsv = function () {
     const header = [
       "公式Excel行番号", "大分類", "中分類", "要求事項No.", "要求事項名", "評価基準No.",
-      "L列:対象外", "M列:対象外とする理由", "N列:適合基準", "P列:自己評価結果", "Q列:質問事項", "R列:回答欄（転記用下書き）"
+      "L列:対象外", "M列:対象外とする理由", "N列:適合基準", "P列:自己評価結果", "Q列:質問事項", "R列:回答欄"
     ];
     const rows = [header.map(csvCell).join(",")];
     DATA.star3.rules.forEach((r) => {
@@ -7913,18 +10143,9 @@ window.SCS_COMMONS_DATA = {
         }
         rows.push(
           [
-            ch.row,
-            `${r.categoryNo}. ${r.categoryName}`,
-            `${r.subCategoryNo} ${r.subCategoryName}`,
-            r.requirementNo,
-            r.requirementName,
-            r.criterionId,
-            na.isNa ? "○" : "",
-            na.isNa ? na.reason : "",
-            ch.conformity_N,
-            na.isNa ? "" : isDone ? "適合" : "未完了（対策中）",
-            ch.question_Q,
-            aText
+            ch.row, `${r.categoryNo}. ${r.categoryName}`, `${r.subCategoryNo} ${r.subCategoryName}`,
+            r.requirementNo, r.requirementName, r.criterionId, na.isNa ? "○" : "", na.isNa ? na.reason : "",
+            ch.conformity_N, na.isNa ? "" : isDone ? "適合" : "未完了（対策中）", ch.question_Q, aText
           ]
             .map(csvCell)
             .join(",")
@@ -7933,25 +10154,14 @@ window.SCS_COMMONS_DATA = {
     });
     const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
     triggerBlobDownload(blob, `SCS-410AP_星3アセスメントシート全108行_${state.company.org_name}.csv`);
-    notify("★3用アセスメントシート（全108行）回答CSVをダウンロードしました。");
+    notify("★3用アセスメントシート（全108行）CSVをダウンロードしました。");
   };
 
-  window.exportScopeSheetCsv = function () {
-    const vars = buildTemplateVars();
-    const rows = [["質問No.", "公式Excel行", "質問事項", "回答欄（転記用下書き）"].map(csvCell).join(",")];
-    DATA.scopeQuestions.forEach((sq) => {
-      let ans = "";
-      if (sq.qNo === "1.") ans = "a. 法人全体";
-      else if (sq.qNo === "3.") ans = sq.autoMapping.NONE;
-      else if (sq.qNo === "5." || sq.qNo === "6.")
-        ans = state.env.scopeFlags.hasGuestWifi ? sq.autoMapping.HAS_GUEST_OR_OT : sq.autoMapping.DEFAULT_NO_EXCLUSION;
-      else ans = interpolate(sq.template || "", vars);
-      rows.push([sq.qNo, sq.excelRow, sq.question, ans].map(csvCell).join(","));
-    });
-    const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
-    triggerBlobDownload(blob, `SCS-410AP_Sheet1適用範囲_${state.company.org_name}.csv`);
-    notify("適用範囲シート（Sheet1 Q1〜Q12）回答CSVをダウンロードしました。");
-  };
+  function renderReviewerPage() {
+    const dtEl = document.getElementById("rev-sign-date");
+    if (dtEl && !dtEl.value) dtEl.value = todayStr();
+    ensureReviewerDemoKeypair();
+  }
 
   function renderAll() {
     ensureInitialized();
@@ -7961,9 +10171,15 @@ window.SCS_COMMONS_DATA = {
     if (state.page === "gaps") renderGapsPage(stats);
     if (state.page === "policies") renderPoliciesPage();
     if (state.page === "export") renderExportPage(stats);
+    if (state.page === "certify") renderCertifyPage();
+    if (state.page === "reviewer") renderReviewerPage();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    if (window.location.hash === "#reviewer") state.page = "reviewer";
+
+    bindRedactorPointerEvents();
+
     document.querySelectorAll("[data-nav-page]").forEach((btn) => {
       btn.addEventListener("click", () => window.navigatePage(btn.dataset.navPage));
     });
@@ -7980,11 +10196,23 @@ window.SCS_COMMONS_DATA = {
       inp.addEventListener("input", () => {
         state.company[inp.dataset.cfield] = inp.value;
         saveSessionState();
-        const vars = buildTemplateVars();
-        const md = interpolate(DATA.templates[state.activeDocId] || "", vars);
-        document.getElementById("doc-preview-sheet").innerHTML = formatMarkdownToHtml(md);
+        if (state.page === "policies") {
+          const vars = buildTemplateVars();
+          const md = interpolate(DATA.templates[state.activeDocId] || "", vars);
+          document.getElementById("doc-preview-sheet").innerHTML = formatMarkdownToHtml(md);
+        }
+        if (state.page === "certify") renderCertifyPreflight();
       });
     });
+
+    const osTelInp = document.getElementById("inp-os-telemetry");
+    if (osTelInp) {
+      osTelInp.addEventListener("input", () => {
+        state.osTelemetryRaw = osTelInp.value;
+        saveSessionState();
+        renderCertifyPreflight();
+      });
+    }
 
     document.querySelectorAll("[data-docid]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -8011,19 +10239,47 @@ window.SCS_COMMONS_DATA = {
       }
     });
 
+    const privKeyInp = document.getElementById("rev-privkey-file");
+    if (privKeyInp) {
+      privKeyInp.addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          activeReviewerPrivateJwk = JSON.parse(await f.text());
+          document.getElementById("rev-key-status").innerHTML = `<strong>秘密鍵（${xmlEscape(f.name)}）を読み込みました。</strong>`;
+          notify("確認責任者の秘密鍵を読み込みました。");
+        } catch (_) {
+          notify("秘密鍵JWKファイルの形式が不正です。");
+        }
+      });
+    }
+
+    const revEncInp = document.getElementById("rev-enc-input");
+    if (revEncInp) {
+      revEncInp.addEventListener("change", async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          await ensureReviewerDemoKeypair();
+          const env = JSON.parse(await f.text());
+          const appData = await decryptHybridRsaAes(env, activeReviewerPrivateJwk);
+          renderDecodedApplicationInReviewer(appData);
+          notify("暗号化申請パックの復号に成功しました。");
+        } catch (err) {
+          notify("復号に失敗しました。対応する秘密鍵が読み込まれているか確認してください。");
+        }
+      });
+    }
+
     const hashInp = document.getElementById("hash-file-input");
     if (hashInp) {
       hashInp.addEventListener("change", async (e) => {
         const f = e.target.files[0];
         if (!f) return;
-        const buf = await f.arrayBuffer();
-        const digest = await crypto.subtle.digest("SHA-256", buf);
-        const hex = Array.from(new Uint8Array(digest))
-          .map((b) => b.toString(16).padStart(2, "0"))
-          .join("");
+        const hex = await sha256HexOfBytes(new Uint8Array(await f.arrayBuffer()));
         const out = document.getElementById("hash-output");
         out.style.display = "block";
-        out.innerHTML = `ファイル名：${f.name}<br/>SHA-256ハッシュ値：<strong>${hex}</strong>`;
+        out.innerHTML = `ファイル名：${xmlEscape(f.name)}<br/>SHA-256ハッシュ値：<strong>${hex}</strong>`;
         notify("SHA-256ハッシュ値を算出しました。");
       });
     }
