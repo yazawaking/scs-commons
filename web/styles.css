@@ -532,6 +532,11 @@ body {
   border-color: var(--accent-border);
 }
 
+.timeline-item.upcoming {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+}
+
 .timeline-tag {
   display: inline-block;
   font-size: 0.7rem;
@@ -545,6 +550,11 @@ body {
 
 .timeline-item.covered .timeline-tag {
   background: var(--accent);
+  color: #ffffff;
+}
+
+.timeline-item.upcoming .timeline-tag {
+  background: var(--info-text);
   color: #ffffff;
 }
 
@@ -568,6 +578,87 @@ body {
   padding: 0.85rem 1rem;
   font-size: 0.85rem;
   margin: 0.85rem 0;
+}
+
+/* Operator Credibility & Public-Good Pledge Card */
+.operator-trust-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.1rem;
+  margin: 0.95rem 0 0.2rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.operator-badge {
+  display: inline-block;
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  padding: 0.1rem 0.52rem;
+  border-radius: 4px;
+  margin-bottom: 0.38rem;
+}
+
+.operator-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.55rem;
+  margin-bottom: 0.38rem;
+}
+
+.operator-name-row strong {
+  font-size: 0.98rem;
+  color: var(--text-main);
+}
+
+.operator-kana {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.operator-license {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+}
+
+.operator-bio {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-sub);
+  line-height: 1.62;
+}
+
+/* Global Disclaimer Footer */
+.app-footer {
+  margin-top: 1.25rem;
+  padding: 0.95rem 1.1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.app-footer-title {
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 0.3rem;
+}
+
+.app-footer-disclaimer {
+  margin: 0;
 }
 
 /* Substep Pills */

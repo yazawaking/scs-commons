@@ -4,7 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>経産省SCS評価制度（★3）自己点検・規程作成ツール | SCS Commons</title>
-  <meta name="description" content="経済産業省・IPAのサプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）に向けた、中小企業のための無料現状点検・対策手順・社内規程Word/PDF作成ツール。" />
+  <meta name="description" content="情報処理安全確保支援士（登録セキスペ）運営の無料・公益オープンソースツール。20問の簡易チェックで経産省・IPA『SCS評価制度（★3・全81基準）』の不足対策を特定し、具体的な設定手順と標準5大規程（Word/PDF）・提出シート下書きを外部通信ゼロで作成できます。" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://yazawaking.github.io/scs-commons/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SCS Commons" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://yazawaking.github.io/scs-commons/" />
+  <meta property="og:title" content="経産省SCS評価制度（★3）自己点検・規程作成ツール | SCS Commons" />
+  <meta property="og:description" content="情報処理安全確保支援士（登録セキスペ）による無料・外部送信ゼロの公益Webツール。約5分の簡易チェックで★3の不足対策を洗い出し、具体的な設定手順・標準5大規程（Word/PDF）・提出シート下書きを作成できます。" />
+  <meta property="og:image" content="https://yazawaking.github.io/scs-commons/ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="経産省SCS評価制度（★3）自己点検・規程作成ツール | SCS Commons" />
+  <meta name="twitter:description" content="登録セキスペ運営の無料・外部送信ゼロの公益ツール。約5分の簡易チェックで★3の不足対策を特定し、標準5大規程（Word/PDF）まで作成可能（2027年3月申請開始に向け無料確認・署名機能も公開予定）。" />
+  <meta name="twitter:image" content="https://yazawaking.github.io/scs-commons/ogp.png" />
   <style>
 /*__INLINE_CSS__*/
   </style>
@@ -16,7 +31,7 @@
         <span class="site-logo" aria-hidden="true">SCS</span>
         <span>
           <span class="site-name">SCS評価制度（★3）自己点検・規程作成</span>
-          <span class="site-sub">経済産業省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度」準拠（無料・オープンソース）</span>
+          <span class="site-sub">経済産業省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度」準拠（無料・公益OSS）</span>
         </span>
       </button>
       <div class="header-actions">
@@ -87,45 +102,59 @@
       <section id="page-intro" class="page-section active">
         <div class="card">
           <div class="page-head">
-            <div class="page-step-label">ステップ 1 / 5</div>
-            <h1>このツールでできること・★3取得までの流れ</h1>
+            <div class="page-step-label">ステップ 1 / 5 ・ 簡易チェック＆規程作成</div>
+            <h1>経産省SCS評価制度（★3）の現状チェックから規程作成まで、無料で完結</h1>
             <p>
               取引先から「経産省のSCS評価制度（★3）への対応」を求められた中小企業の総務・兼任システム担当者向けに、
-              <strong>自社にいま何が足りていないかの確認</strong>から、<strong>設定変更の手順案内・社内規程のWord／PDF作成・IPA提出用シートの下書き出力</strong>までを無料で案内するWebツールです。
+              <strong>自社にいま何が足りていないかの5分簡易チェック</strong>から、<strong>具体的な設定変更手順・社内規程5種のWord／PDF作成・IPA提出用シートの下書き出力</strong>までを無料で案内するWebツールです。
             </p>
           </div>
 
           <h3 style="font-size:0.96rem;margin:1.1rem 0 0.35rem;">SCS評価制度（★3）を取得するまでの全体手順</h3>
           <p style="font-size:0.83rem;color:var(--text-sub);margin:0 0 0.6rem;">
-            ★3は全26要求事項（81の評価基準）からなる「専門家確認付きの自己評価制度」です。緑色の①〜③がこのツールでカバーできる範囲です。
+            ★3は全26要求事項（81の評価基準）からなる「専門家確認付きの自己評価制度」です。①〜③は今すぐこの画面で実施でき、④の専門家による無料確認機能も2027年3月の申請開始に合わせて本サイト上で公開予定です。
           </p>
 
           <div class="guide-timeline">
             <div class="timeline-item covered">
-              <span class="timeline-tag">① このツールで実施</span>
-              <h3>現状と基準のギャップ確認</h3>
+              <span class="timeline-tag">① 今すぐ実施可能</span>
+              <h3>5分簡易チェックで不足対策を特定</h3>
               <p>お使いのクラウドやパソコン環境と現在の対策状況を20問で確認し、81基準のうち「対象外にできる項目」と「これから対応すべき項目」を仕分けます。</p>
             </div>
             <div class="timeline-item covered">
-              <span class="timeline-tag">② このツールで実施</span>
+              <span class="timeline-tag">② 今すぐ実施可能</span>
               <h3>社内規程の作成と設定見直し</h3>
               <p>会社名を入れて5種類の標準規程・台帳を <strong>Word（.docx）または PDF</strong> でダウンロードし、パソコン・クラウド・ルータの設定手順に沿って対策します。</p>
             </div>
             <div class="timeline-item covered">
-              <span class="timeline-tag">③ このツールで実施</span>
-              <h3>年次点検とアセスメントシート記入</h3>
+              <span class="timeline-tag">③ 今すぐ実施可能</span>
+              <h3>年次点検とアセスメントシート下書き</h3>
               <p>15分の初動確認・年次点検を実施して記録を残し、IPA公式『別紙アセスメントシート』全108行に転記できる回答データを出力します。</p>
             </div>
-            <div class="timeline-item">
-              <span class="timeline-tag">④ 外部手続き（最終段階）</span>
-              <h3>専門家の確認署名とIPA申請</h3>
-              <p>IPAに登録された「SCSセキュリティ専門家」にシートの確認・署名を受けた後、代表者が自己適合宣言を行い、IPAへ登録申請します（IPA登録料：年1万円）。</p>
+            <div class="timeline-item upcoming">
+              <span class="timeline-tag">④ 2027年3月 無料提供予定</span>
+              <h3>登録セキスペによる無料確認・署名</h3>
+              <p>2027年3月のIPA申請開始に向け、本ツールで対策と設定証跡を整えた企業を対象に、<strong>登録セキスペによる完全無料・Web完結（暗号化保護）の★3確認・署名機能</strong>を公開予定です（IPA登録料の年1万円のみで取得可能になります）。</p>
             </div>
           </div>
 
           <div class="info-note">
-            <strong>データの安全性について（サーバー送信なし・端末内にも残さない設計）</strong><br />
-            入力した社名や未対策項目のデータは外部サーバーへ一切送信されません。また、共用パソコン等での情報残存リスクを防ぐため、作業中の再読み込みには耐えつつ、<strong>ブラウザのタブを閉じた時点で端末からも自動消去</strong>されます（作成した規程や回答シートはWord／PDF／CSVとしてお手元にダウンロードして保管してください）。
+            <strong>データの安全性について（外部送信なし・端末内にも残さない設計）</strong><br />
+            現在公開している簡易チェック・規程作成機能では、入力した社名や未対策項目のデータは外部サーバーへ一切送信されません。また、共用パソコン等での情報残存リスクを防ぐため、作業中の再読み込みには耐えつつ、<strong>ブラウザのタブを閉じた時点で端末からも自動消去</strong>されます（作成した規程や回答シートはWord／PDF／CSVとしてお手元に保存してください）。
+          </div>
+
+          <div class="operator-trust-box">
+            <div class="operator-trust-header">
+              <span class="operator-badge">運営・監修者（公益プロジェクト・営業勧誘一切なし）</span>
+              <div class="operator-name-row">
+                <strong>中川 紘輔</strong>
+                <span class="operator-kana">（ナカガワ コウスケ）</span>
+                <span class="operator-license">情報処理安全確保支援士（登録セキスペ） 登録番号：第029779号</span>
+              </div>
+            </div>
+            <p class="operator-bio">
+              2021年東京大学工学部卒、2023年東京大学大学院情報理工学系研究科電子情報学専攻修了、修士（情報理工学）。日系大手企業の情報システム部門でセキュリティ対策業務に従事。「日本のサイバーセキュリティを向上させたい」という志から、営業電話・製品販売・有償コンサル勧誘を一切行わない個人発の公益オープンソースプロジェクトとして無償公開しています。
+            </p>
           </div>
 
           <div class="page-footer-nav">
@@ -133,7 +162,7 @@
               記入例（従業員30名の製造業）で結果画面を見る
             </button>
             <button type="button" class="btn btn-primary btn-lg" onclick="startCheckAt(0)">
-              ステップ 2：現状チェックをはじめる（約5分） →
+              ステップ 2：5分簡易チェックをはじめる（全20問） →
             </button>
           </div>
         </div>
@@ -489,6 +518,15 @@
           </div>
         </div>
       </section>
+
+      <footer class="app-footer" aria-label="運営情報・免責事項">
+        <div class="app-footer-title">
+          SCS Commons（無料・オープンソース公益プロジェクト）｜運営・監修：中川 紘輔（情報処理安全確保支援士 登録番号：第029779号）
+        </div>
+        <p class="app-footer-disclaimer">
+          免責事項：本ツールは経済産業省・IPA公開の「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS-400 Ver.1.1 / SCS-410 v1.0.1 等）」に基づき個人で開発・無償公開している支援ツールであり、経済産業省・IPAの公式ツールではありません。出力される規程ひな形・回答下書きは一般的な標準例であり、各組織の実態に合わせた確認および記載内容の真実性に関する責任は利用組織に帰属します。本ツールの利用により完全なセキュリティ確保や審査適合を保証するものではなく、利用により生じたいかなる損害についても運営者は責任を負いません。
+        </p>
+      </footer>
     </main>
   </div>
 
