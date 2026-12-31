@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SCS Commons Ethical Specialist & Peer-Review Guild Registry",
+  "description": "GitHub PRベースのサーバーレス良心的SCSセキュリティ専門家名鑑・企業間0円相互確認ギルドのスキーマ（仲介手数料0円・SCS-710準拠）",
+  "type": "object",
+  "required": ["schemaVersion", "experts"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "experts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "expertId",
+          "displayName",
+          "ipaScsRegistrationNo",
+          "baseQualification",
+          "participationModes",
+          "noUpsellPledge",
+          "contactUrlOrEmail"
+        ],
+        "properties": {
+          "expertId": { "type": "string" },
+          "displayName": { "type": "string" },
+          "ipaScsRegistrationNo": {
+            "type": "string",
+            "description": "IPA公開台帳と照合可能なSCSセキュリティ専門家ID（SCS-710）"
+          },
+          "baseQualification": {
+            "type": "string",
+            "enum": ["RISS_情報処理安全確保支援士", "CISSP", "CISA", "CISM", "CAIS_公認情報セキュリティ監査人", "ISMS主任審査員"]
+          },
+          "participationModes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ETHICAL_FLAT_FEE",
+                "PEER_REVIEW_0YEN",
+                "CIVIC_PRO_BONO"
+              ]
+            }
+          },
+          "flatFeeMaxYenExclTax": {
+            "type": "integer",
+            "maximum": 50000,
+            "description": "SCS Commons Linter通過済み標準証跡パッケージ提出企業に対する明朗上限確認料金（税抜）"
+          },
+          "regions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "specialties": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "noUpsellPledge": {
+            "type": "boolean",
+            "const": true,
+            "description": "不安を煽る高額コンサルや特定セキュリティ製品の抱き合わせ営業を一切行わない誓約"
+          },
+          "contactUrlOrEmail": { "type": "string" }
+        }
+      }
+    }
+  }
+}
