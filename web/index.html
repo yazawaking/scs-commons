@@ -3,371 +3,454 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SCS Commons — 経産省・IPA SCS評価制度（★3）5分ギャップ診断＆対策・規程メーカー</title>
-  <meta name="description" content="高額コンサル不要・外部通信0バイト・完全無料。5分（20問）で経産省SCS評価制度★3（全81基準）とのギャップを可視化し、環境別の具体的な技術手順と標準5大規程・台帳をその場で作成できる日本のサプライチェーン共有財（コモンズ）。" />
+  <title>SCS Commons — 経産省SCS対策（★3）ギャップ診断＆パパっと規程・対策ナビ</title>
+  <meta name="description" content="高額コンサル不要・外部通信0バイト・完全無料。5分のステップ診断で経産省SCS評価制度（★3）とのギャップを可視化し、お金をかけない技術手順と自社専用の規程一式をその場で作成できます。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand-block">
-        <div class="brand-mark" aria-hidden="true">SC</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-link" id="btn-brand-home" onclick="goScreen('welcome')">
+        <div class="brand-icon" aria-hidden="true">SC</div>
         <div>
-          <h1 class="brand-title">SCS Commons</h1>
-          <p class="brand-sub">経産省・IPA SCS評価制度（★3）ギャップ分析＆対策コモンズ</p>
+          <span class="brand-name">SCS Commons</span>
+          <span class="brand-tagline">経産省SCS評価制度（★3）無料ギャップ診断＆対策コモンズ</span>
         </div>
-      </div>
-      <div class="header-metrics">
-        <span class="zero-comm-tag" title="入力データはブラウザ内にのみ保持され外部サーバへ1バイトも送信されません">外部通信 0 Byte（端末内完結）</span>
-        <div class="score-chip" aria-live="polite">
-          <span>★3 適合度</span>
-          <strong id="hdr-pct">0%</strong>
-          <span id="hdr-frac" style="font-size:0.76rem;color:var(--ink-muted);">(0/79)</span>
+      </button>
+      <div class="topbar-right">
+        <div class="trust-pill" title="入力内容はブラウザ内だけで処理され、外部サーバへは1バイトも送信されません">
+          <span>🔒</span>
+          <span>データ送信ゼロ<span class="hide-sm">（端末内完結）</span></span>
         </div>
-        <button type="button" class="btn btn-sm" id="btn-save-json" onclick="saveBackupJson()">保存</button>
-        <label class="btn btn-sm" for="backup-file-input" style="cursor:pointer;">読込</label>
-        <input type="file" id="backup-file-input" accept=".json" style="display:none;" />
+        <button type="button" class="btn btn-sm" id="btn-top-hub" style="display:none;" onclick="goScreen('hub')">
+          ギャップ分析画面
+        </button>
+        <button type="button" class="btn btn-sm" onclick="openModal('export-modal')">
+          保存 / シート出力
+        </button>
       </div>
-    </div>
-
-    <div class="nav-tabs-wrap">
-      <nav class="nav-tabs" aria-label="メインステップ">
-        <button type="button" class="nav-tab active" data-tab="diag" id="nav-tab-diag">
-          ① 5分ライト診断 <span class="tab-count">20問</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="gap" id="nav-tab-gap">
-          ② ★3ギャップ分析＆技術助言 <span class="tab-count" id="tab-badge-gap">残0</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="policy" id="nav-tab-policy">
-          ③ パパっと規程・台帳メーカー <span class="tab-count" id="tab-badge-policy">0件</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="drill" id="nav-tab-drill">
-          ④ 15分訓練・公式シート出力 <span class="tab-count" id="tab-badge-drill">0%</span>
-        </button>
-      </nav>
     </div>
   </header>
 
-  <main class="main-container">
-    <!-- ==================== PANEL 1: 5-MIN LIGHT DIAGNOSIS ==================== -->
-    <section id="panel-diag" class="view-panel active" aria-labelledby="nav-tab-diag">
-      <div class="hero-banner">
-        <div class="hero-copy">
-          <h2>5分（20問）で「現状と★3のギャップ」を特定し、具体的な埋め方（How）を出します</h2>
-          <p>
-            難解な81項目のガイドラインを最初から読む必要はありません。使っているIT環境（6問）と今の状況（14問）を選ぶだけで、
-            <strong>①高額製品を買わずに標準機能でできる技術手順</strong> と <strong>②会社名を入れるだけのパパっと規程ひな形</strong> に変換します。
-          </p>
+  <main class="app-shell">
+    <!-- ==================== SCREEN 1: WELCOME (3-SECOND CLARITY) ==================== -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-hero">
+        <span class="welcome-eyebrow">経産省・IPA「SCS評価制度（★3）」対応 ・ 完全無料OSS</span>
+        <h1>いまの自社と「★3」のギャップを5分で診断。<br />具体的な埋め方と規程づくりまで、その場で完結。</h1>
+        <p class="welcome-lead">
+          100万円のコンサルや難解な81項目のガイドライン読解は不要です。<br />
+          使っているIT環境を選ぶだけで、<strong>「お金をかけずにやる具体的な技術手順」</strong>と<strong>「会社名を入れるだけの規程ひな形」</strong>に変換します。
+        </p>
+
+        <div class="flow-steps-3">
+          <div class="flow-step-box">
+            <div class="flow-step-num">Step 1 ・ 約5分</div>
+            <h3>かんたん現状チェック</h3>
+            <p>1画面3〜4問ずつ、使っているクラウド（M365 / Google等）と今の状況を3択で選ぶだけ。不要な審査項目は自動で免除されます。</p>
+          </div>
+          <div class="flow-step-box">
+            <div class="flow-step-num">Step 2 ・ 一目でわかる</div>
+            <h3>★3とのギャップ可視化</h3>
+            <p>「あと何をやれば★3に届くのか」を、①規程づくり、②技術設定、③15分訓練の3つに整理して優先度順に表示します。</p>
+          </div>
+          <div class="flow-step-box">
+            <div class="flow-step-num">Step 3 ・ その場で解決</div>
+            <h3>技術ガイド＆パパっと規程作成</h3>
+            <p>標準機能での設定手順を見ながらチェックし、足りない規程はボタン1つでA4組版生成。最後にIPA公式回答シートも自動出力できます。</p>
+          </div>
         </div>
-        <div class="preset-bar">
-          <button type="button" class="btn btn-soft" id="btn-preset-sme" onclick="loadSamplePreset('SME_M365')">
-            サンプル企業（30名・M365）で試す
+
+        <div class="welcome-actions">
+          <button type="button" class="btn btn-primary btn-xl" id="btn-start-wizard" onclick="startWizard(0)">
+            5分診断をはじめる →
           </button>
-          <button type="button" class="btn" id="btn-preset-zero" onclick="loadSamplePreset('RESET_ZERO')">
-            すべて未着手から始める
+          <button type="button" class="btn btn-xl" id="btn-demo-sme" onclick="loadSampleAndOpenHub()">
+            サンプル企業（30名・町工場）の結果画面を見る
           </button>
-          <button type="button" class="btn btn-primary" id="btn-hero-to-gap" onclick="switchTab('gap')">
-            ギャップ分析結果を見る →
-          </button>
-        </div>
-      </div>
-
-      <div class="section-heading">
-        <h3>ステップA：使っているIT環境を選ぶ（Q1〜Q6・約1分）</h3>
-        <span>ここで選んだ環境に合わせて「対象外の自動除外」と「具体的な操作手順」が最適化されます</span>
-      </div>
-      <div id="diag-env-container"></div>
-
-      <div class="section-heading">
-        <h3>ステップB：いまの対策状況をざっくり選ぶ（Q7〜Q20・約4分）</h3>
-        <span>迷ったら「一部・曖昧」または「まだ」を選んでください。次の画面で具体的なやり方を見ながら潰せます</span>
-      </div>
-      <div id="diag-status-container"></div>
-
-      <div style="text-align:center;margin-top:1.75rem;">
-        <button type="button" class="btn btn-primary btn-lg" id="btn-finish-diag" onclick="switchTab('gap')">
-          ★3 ギャップ分析と具体的な対策（How）を見る →
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== PANEL 2: GAP ANALYSIS & CONCRETE HOW ==================== -->
-    <section id="panel-gap" class="view-panel" aria-labelledby="nav-tab-gap">
-      <div class="gap-overview-grid">
-        <div class="surface-card" style="margin-bottom:0;">
-          <div style="font-size:0.82rem;font-weight:700;color:var(--ink-muted);">現在の SCS ★3 到達度（リアルタイム更新）</div>
-          <div class="big-score-row">
-            <span class="big-pct" id="gap-big-pct">0%</span>
-            <span class="big-fraction" id="gap-big-frac">対象 79 基準中 0 基準クリア</span>
-          </div>
-          <div class="lane-shortcuts">
-            <div class="lane-row">
-              <span><strong>🔧 技術的対策（環境別の設定助言）</strong></span>
-              <span><strong id="gap-lane-tech">残り 0 基準</strong></span>
-            </div>
-            <div class="lane-row">
-              <span><strong>📄 規程・台帳整備（ひな形で一発作成可）</strong></span>
-              <span style="display:flex;align-items:center;gap:0.5rem;">
-                <strong id="gap-lane-policy">残り 0 基準</strong>
-                <button type="button" class="btn btn-soft btn-sm" onclick="switchTab('policy')">パパっと作る →</button>
-              </span>
-            </div>
-            <div class="lane-row">
-              <span><strong>🏃 年1回の訓練・点検記録（15分で作成可）</strong></span>
-              <span style="display:flex;align-items:center;gap:0.5rem;">
-                <strong id="gap-lane-drill">残り 0 基準</strong>
-                <button type="button" class="btn btn-soft btn-sm" onclick="switchTab('drill')">記録を作る →</button>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div class="surface-card" style="margin-bottom:0;">
-          <div style="font-size:0.85rem;font-weight:800;margin-bottom:0.75rem;">IPA 7大分類別の適合バランス</div>
-          <div class="cat-bar-list" id="gap-cat-bars"></div>
-        </div>
-      </div>
-
-      <div class="section-heading">
-        <h3>ギャップを埋める具体的なアクション一覧（リスク優先度順）</h3>
-        <span>カードを開くと「具体的な設定How」と「個別評価基準チェック＆公式シート記入文」を確認できます</span>
-      </div>
-
-      <div class="filter-strip" role="tablist" aria-label="ギャップ絞り込み">
-        <button type="button" class="filter-chip active" data-filter="GAP_ONLY">未達のギャップのみ（優先順）</button>
-        <button type="button" class="filter-chip" data-filter="ALL">すべて表示（全14テーマ・81基準）</button>
-        <button type="button" class="filter-chip" data-filter="TECH">🔧 技術的対策のみ</button>
-        <button type="button" class="filter-chip" data-filter="POLICY">📄 規程・台帳のみ</button>
-        <button type="button" class="filter-chip" data-filter="DRILL">🏃 訓練・点検のみ</button>
-        <button type="button" class="filter-chip" data-filter="CLEARED">クリア済</button>
-      </div>
-
-      <div id="gap-cards-list"></div>
-    </section>
-
-    <!-- ==================== PANEL 3: QUICK POLICY & LEDGER MAKER ==================== -->
-    <section id="panel-policy" class="view-panel" aria-labelledby="nav-tab-policy">
-      <div class="hero-banner">
-        <div class="hero-copy">
-          <h2>パパっと規程・台帳メーカー（規程がない会社でも2分で完成）</h2>
-          <p>
-            会社名・責任者・利用機器を左に入力するだけで、IPA『中小企業の情報セキュリティ対策ガイドライン第4.0版 付録5』とSCS★3全条項に完全準拠した
-            <strong>標準5大規程・台帳（取引先とのインシデント役割1枚覚書つき）</strong> を即座に生成し、約40項目の規程系ギャップを一気に解消します。
-          </p>
-        </div>
-        <div class="preset-bar">
-          <button type="button" class="btn btn-primary" id="btn-generate-apply-policies" onclick="generateAndApplyPolicies()">
-            この内容で規程一式を確定し、規程系ギャップを一括クリア反映
-          </button>
-        </div>
-      </div>
-
-      <div class="two-col-layout">
-        <div class="surface-card">
-          <h3 style="margin:0 0 0.85rem;font-size:1rem;">会社・体制の基本情報（リアルタイム反映）</h3>
-          <div class="form-field">
-            <label for="inp-org_name">会社名（法人名）</label>
-            <input id="inp-org_name" type="text" data-company-field="org_name" />
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;">
-            <div class="form-field">
-              <label for="inp-representative_title">代表者役職</label>
-              <input id="inp-representative_title" type="text" data-company-field="representative_title" />
-            </div>
-            <div class="form-field">
-              <label for="inp-representative_name">代表者氏名</label>
-              <input id="inp-representative_name" type="text" data-company-field="representative_name" />
-            </div>
-          </div>
-          <div class="form-field">
-            <label for="inp-hq_location">主な事業所所在地</label>
-            <input id="inp-hq_location" type="text" data-company-field="hq_location" />
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;">
-            <div class="form-field">
-              <label for="inp-security_executive_title">セキュリティ統括役員（役職）</label>
-              <input id="inp-security_executive_title" type="text" data-company-field="security_executive_title" />
-            </div>
-            <div class="form-field">
-              <label for="inp-security_executive_name">統括役員 氏名</label>
-              <input id="inp-security_executive_name" type="text" data-company-field="security_executive_name" />
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;">
-            <div class="form-field">
-              <label for="inp-security_dept_name">セキュリティ担当部署名</label>
-              <input id="inp-security_dept_name" type="text" data-company-field="security_dept_name" />
-            </div>
-            <div class="form-field">
-              <label for="inp-security_lead_name">実務担当者 氏名</label>
-              <input id="inp-security_lead_name" type="text" data-company-field="security_lead_name" />
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;">
-            <div class="form-field">
-              <label for="inp-dept_email">窓口・アラート受信メール</label>
-              <input id="inp-dept_email" type="email" data-company-field="dept_email" />
-            </div>
-            <div class="form-field">
-              <label for="inp-dept_phone">緊急連絡電話番号</label>
-              <input id="inp-dept_phone" type="text" data-company-field="dept_phone" />
-            </div>
-          </div>
-          <div class="form-field">
-            <label for="inp-bcp_business_system">事業継続上重要な業務システム名</label>
-            <input id="inp-bcp_business_system" type="text" data-company-field="bcp_business_system" />
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;">
-            <div class="form-field">
-              <label for="inp-router_maker">ルータ製造元</label>
-              <input id="inp-router_maker" type="text" data-company-field="router_maker" />
-            </div>
-            <div class="form-field">
-              <label for="inp-router_model">ルータ型番</label>
-              <input id="inp-router_model" type="text" data-company-field="router_model" />
-            </div>
-            <div class="form-field">
-              <label for="inp-pc_count_1">業務PC台数</label>
-              <input id="inp-pc_count_1" type="text" data-company-field="pc_count_1" />
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;">
-            <div class="form-field">
-              <label for="inp-router_maintainer">NW保守会社名</label>
-              <input id="inp-router_maintainer" type="text" data-company-field="router_maintainer" />
-            </div>
-            <div class="form-field">
-              <label for="inp-pc_maker_1">主なPCメーカー</label>
-              <input id="inp-pc_maker_1" type="text" data-company-field="pc_maker_1" />
-            </div>
-            <div class="form-field">
-              <label for="inp-annual_review_month">年次点検月</label>
-              <input id="inp-annual_review_month" type="number" min="1" max="12" data-company-field="annual_review_month" />
-            </div>
-          </div>
-          <div class="form-field">
-            <label for="inp-partner_1_name">主な機密情報共有取引先名（台帳例示用）</label>
-            <input id="inp-partner_1_name" type="text" data-company-field="partner_1_name" />
-          </div>
-        </div>
-
-        <div class="surface-card">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.75rem;">
-            <h3 style="margin:0;font-size:1rem;">生成プレビュー（そのまま社内制定・印刷PDF化できます）</h3>
-            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
-              <button type="button" class="btn btn-sm" onclick="printCurrentPolicy()">表示中の文書を印刷 / PDF化</button>
-              <button type="button" class="btn btn-sm" onclick="downloadCurrentPolicyMd()">表示中のMDを保存</button>
-              <button type="button" class="btn btn-soft btn-sm" onclick="downloadAllPoliciesMd()">全5文書一式をダウンロード</button>
-            </div>
-          </div>
-
-          <div class="doc-tab-strip">
-            <button type="button" class="filter-chip active" data-doc-tab="SCS-DOC-01">① 基本方針</button>
-            <button type="button" class="filter-chip" data-doc-tab="SCS-DOC-02">② 管理規程＋取引先覚書</button>
-            <button type="button" class="filter-chip" data-doc-tab="SCS-DOC-03">③ インシデント・BCP手順</button>
-            <button type="button" class="filter-chip" data-doc-tab="SCS-DOC-04">④ 統合管理台帳</button>
-            <button type="button" class="filter-chip" data-doc-tab="SCS-DOC-05">⑤ 年次点検・訓練記録簿</button>
-          </div>
-
-          <div id="doc-preview-content" class="doc-preview-frame"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PANEL 4: 15-MIN DRILL & OFFICIAL IPA EXPORT ==================== -->
-    <section id="panel-drill" class="view-panel" aria-labelledby="nav-tab-drill">
-      <div class="surface-card">
-        <h2 style="margin:0 0 0.4rem;font-size:1.22rem;">Step A：15分ランサムウェア机上訓練 ＆ 年次6項目統合点検ランナー</h2>
-        <p style="margin:0 0 1rem;font-size:0.88rem;color:var(--ink-secondary);">
-          SCS★3で残りがちな「年1回以上の教育訓練・点検の実施日記録（計13基準）」を今日その場で実効的に完了させます。
-          担当者・経営層（およびメンバー）で以下の初動4シーンと6つの点検項目を確認し、チェックを入れて完了ボタンを押してください。
-        </p>
-
-        <div class="option-grid" style="margin-bottom:1rem;">
-          <label class="check-item">
-            <input type="checkbox" data-drill-chk="scene1" />
-            <span><strong>【訓練1：感染発覚・即時隔離】</strong>PCに不審な暗号化・警告が出たら「電源は切らずにLAN抜線・Wi-Fi切断」して拡大を防ぐ手順を確認した</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" data-drill-chk="scene2" />
-            <span><strong>【訓練2：第一報・PW漏洩対処】</strong>感染疑いPCのメールは使わず電話等で担当部署へ即連絡し、PW漏洩疑い時は即時PW変更・セッション強制失効する手順を確認した</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" data-drill-chk="scene3" />
-            <span><strong>【訓練3：対外・取引先報告】</strong>統括役員へエスカレーションし、主要取引先（24h以内目安）・警察・IPA・個人情報保護委員会への連絡網（SCS-DOC-03 別表2）を確認した</span>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" data-drill-chk="scene4" />
-            <span><strong>【訓練4：分離リストア復旧】</strong>感染PCには絶対にバックアップ媒体を挿さず、クリーン端末へ分離バックアップから復元する手順（SCS-DOC-03 第5章）を確認した</span>
-          </label>
+    <!-- ==================== SCREEN 2: 5-STEP GUIDED WIZARD ==================== -->
+    <section id="screen-wizard" class="screen">
+      <div class="wizard-shell">
+        <div class="wizard-progress-header">
+          <div class="wizard-step-meta">
+            <span id="wiz-step-counter">STEP 1 / 5</span>
+            <button type="button" class="btn btn-sm" onclick="goScreen('hub')" style="padding:0.2rem 0.6rem;">
+              スキップして結果画面へ →
+            </button>
+          </div>
+          <div class="wizard-bar-bg">
+            <div class="wizard-bar-fill" id="wiz-bar-fill" style="width:20%;"></div>
+          </div>
+          <h2 class="wizard-stage-title" id="wiz-stage-title">使っているIT環境を教えてください</h2>
+          <p class="wizard-stage-sub" id="wiz-stage-sub">選んだ環境専用の具体的な設定手順と、対象外項目の自動免除に使います。</p>
         </div>
 
-        <h4 style="margin:0.8rem 0 0.5rem;font-size:0.92rem;">あわせて年1回の統合点検（全6項目）を実施確認</h4>
-        <div class="checkbox-list" style="margin-bottom:1rem;">
-          <label class="check-item"><input type="checkbox" data-drill-chk="insp1" /><span>① 平時の統括役員・担当部署の役割と連絡先リストは最新である (1-2-1-3)</span></label>
-          <label class="check-item"><input type="checkbox" data-drill-chk="insp2" /><span>② 取引先接続システム・外部クラウド一覧（台帳4）に漏れはない (2-1-1-2)</span></label>
-          <label class="check-item"><input type="checkbox" data-drill-chk="insp3" /><span>③ PC台数・サポート期限・自動更新・不要ID削除の遵守を確認した (3-1-1-4)</span></label>
-          <label class="check-item"><input type="checkbox" data-drill-chk="insp4" /><span>④ 重要機密の区分・保管場所・分離バックアップを確認した (3-1-4-2)</span></label>
-          <label class="check-item"><input type="checkbox" data-drill-chk="insp5" /><span>⑤ 全スタッフ（派遣・出向含む）への教育資料配布・受講を確認した (4-2-2-3)</span></label>
-          <label class="check-item"><input type="checkbox" data-drill-chk="insp6" /><span>⑥ 緊急時インシデント連絡網・当局報告ルートが最新である (6-1-1-4)</span></label>
+        <div id="wiz-questions-body"></div>
+
+        <div class="wizard-nav-footer">
+          <button type="button" class="btn" id="btn-wiz-prev" onclick="prevWizardStep()">
+            ← 前へ戻る
+          </button>
+          <button type="button" class="btn btn-primary btn-xl" id="btn-wiz-next" onclick="nextWizardStep()">
+            次へ進む →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: UNIFIED GAP ANALYSIS & HOW HUB ==================== -->
+    <section id="screen-hub" class="screen">
+      <div class="dashboard-top">
+        <div class="donut-box">
+          <div class="donut-svg-wrap">
+            <svg width="156" height="156" viewBox="0 0 156 156" aria-hidden="true">
+              <circle cx="78" cy="78" r="64" fill="none" stroke="#e2e8f0" stroke-width="14"></circle>
+              <circle
+                id="donut-ring-circle"
+                cx="78"
+                cy="78"
+                r="64"
+                fill="none"
+                stroke="#0d9488"
+                stroke-width="14"
+                stroke-linecap="round"
+                stroke-dasharray="402.12"
+                stroke-dashoffset="402.12"
+                transform="rotate(-90 78 78)"
+                style="transition: stroke-dashoffset 0.45s ease;"
+              ></circle>
+            </svg>
+            <div class="donut-center-label">
+              <span class="donut-pct" id="hub-pct">0%</span>
+              <span class="donut-caption">★3 到達度</span>
+            </div>
+          </div>
+          <div style="font-size:0.8rem;font-weight:700;color:var(--ink-700);margin-top:0.5rem;" id="hub-fraction">
+            0 / 79 項目クリア
+          </div>
+          <div style="font-size:0.73rem;color:var(--ink-500);" id="hub-na-note">
+            （対象外として自動免除：2項目）
+          </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:0.85rem;">
-          <div class="form-field" style="margin:0;width:110px;">
-            <label for="drill-count_exec">役員受講数</label>
-            <input id="drill-count_exec" type="number" min="0" />
+        <div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.5rem;margin-bottom:0.8rem;">
+            <h2 style="margin:0;font-size:1.2rem;">★3ゴールまでに埋めるギャップの内訳（3つのHow）</h2>
+            <button type="button" class="btn btn-sm" onclick="startWizard(0)">診断をやり直す</button>
           </div>
-          <div class="form-field" style="margin:0;width:120px;">
-            <label for="drill-count_emp">従業員受講数</label>
-            <input id="drill-count_emp" type="number" min="0" />
+
+          <div class="buckets-3">
+            <!-- Bucket 1: Policy Maker -->
+            <div class="bucket-card highlight-policy" id="bucket-policy-card">
+              <div>
+                <div class="bucket-eyebrow">① 規程・台帳の整備</div>
+                <div class="bucket-count" id="bucket-policy-count">あと 32 項目</div>
+                <div class="bucket-desc">会社名と担当者を入れるだけで、不足している社内規程・台帳5点セットを自動作成して一気に埋められます。</div>
+              </div>
+              <button type="button" class="btn btn-navy btn-sm" onclick="openModal('policy-modal')" style="width:100%;">
+                パパっと規程を作る（2分） →
+              </button>
+            </div>
+
+            <!-- Bucket 2: Technical Settings -->
+            <div class="bucket-card highlight-tech" id="bucket-tech-card">
+              <div>
+                <div class="bucket-eyebrow">② 技術設定の見直し</div>
+                <div class="bucket-count" id="bucket-tech-count">あと 24 項目</div>
+                <div class="bucket-desc">高いセキュリティ製品を買わずに、今のクラウド・OS・ルータの標準機能で達成する手順です。</div>
+              </div>
+              <button type="button" class="btn btn-sm" onclick="setHubFilter('TECH')" style="width:100%;">
+                下の技術手順カードを見る ↓
+              </button>
+            </div>
+
+            <!-- Bucket 3: 15-min Drill & Annual Record -->
+            <div class="bucket-card highlight-drill" id="bucket-drill-card">
+              <div>
+                <div class="bucket-eyebrow">③ 訓練・年次点検の記録</div>
+                <div class="bucket-count" id="bucket-drill-count">あと 13 項目</div>
+                <div class="bucket-desc">画面の4ステップ初動ガイドと点検チェックを進めるだけで、今日実施した記録簿がその場で完成します。</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openModal('drill-modal')" style="width:100%;">
+                15分ガイドで記録を作る →
+              </button>
+            </div>
           </div>
-          <div class="form-field" style="margin:0;width:150px;">
-            <label for="drill-count_temp">派遣・出向者受講数</label>
-            <input id="drill-count_temp" type="number" min="0" />
+        </div>
+      </div>
+
+      <!-- Action List Toolbar -->
+      <div class="roadmap-toolbar">
+        <div>
+          <h3 style="margin:0;font-size:1.1rem;">やることリスト（優先度順の具体的なHow）</h3>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+          <div class="seg-tabs" role="tablist">
+            <button type="button" class="seg-tab active" data-hub-filter="GAP_ONLY">未完了のみ</button>
+            <button type="button" class="seg-tab" data-hub-filter="TECH">技術設定</button>
+            <button type="button" class="seg-tab" data-hub-filter="POLICY">規程・台帳</button>
+            <button type="button" class="seg-tab" data-hub-filter="ALL">すべて (14)</button>
           </div>
-          <button type="button" class="btn btn-primary" id="btn-complete-drill" onclick="completeDrillAndInspection()">
-            本日日付で訓練・年次統合点検を完了記録する（記録簿＆13基準に反映）
+          <button type="button" class="btn btn-primary btn-sm" onclick="openModal('export-modal')">
+            IPA提出シート出力 →
           </button>
         </div>
       </div>
 
-      <div class="surface-card">
-        <h2 style="margin:0 0 0.4rem;font-size:1.22rem;">Step B：IPA公式『別紙アセスメントシート（SCS-410AP）』回答出力 ＆ 表3チェック</h2>
-        <p style="margin:0 0 0.9rem;font-size:0.88rem;color:var(--ink-secondary);">
-          ギャップを埋めた結果から、IPA公式『自己評価等ガイド（SCS-410 v1.0.1）』表3の4観点チェックを実行し、そのまま公式Excelへ転記・確認依頼できる全回答データを出力します。
-        </p>
-
-        <div class="lane-shortcuts" id="linter-results" style="margin-bottom:1.15rem;"></div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-          <button type="button" class="btn btn-primary" id="btn-export-star3-csv" onclick="exportStar3SheetCsv()">
-            ★3用アセスメントシート全108行 回答CSVを出力（Excel対応）
-          </button>
-          <button type="button" class="btn btn-soft" id="btn-export-scope-csv" onclick="exportScopeSheetCsv()">
-            Sheet1 適用範囲（Q1〜Q12）回答CSVを出力
-          </button>
-          <button type="button" class="btn" onclick="downloadAllPoliciesMd()">
-            標準5大規程・台帳一式（MD）を出力
-          </button>
-        </div>
-      </div>
-
-      <div class="surface-card">
-        <h3 style="margin:0 0 0.4rem;font-size:1.05rem;">申請最終ステップ用：PDFのSHA-256ハッシュ値計算（SCS-610 様式-1 対応）</h3>
-        <p style="margin:0 0 0.85rem;font-size:0.84rem;color:var(--ink-secondary);">
-          SCSセキュリティ専門家の確認署名と代表者の自己適合宣言を終えてPDF化したアセスメントシートをここにドロップすると、外部送信一切なしでIPA提出用『ハッシュ値報告書』のSHA-256値を算出します。
-        </p>
-        <div class="hash-dropzone" id="hash-dropzone">
-          <strong>ここにPDF（または任意の証跡ファイル）をドロップ、またはクリックして選択</strong>
-          <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:0.25rem;">ブラウザ内蔵 Web Crypto API でローカル計算（サーバ通信 0 Byte）</div>
-          <input type="file" id="hash-file-input" style="display:none;" />
-        </div>
-        <div id="hash-result-box" style="display:none;margin-top:0.9rem;"></div>
-      </div>
+      <div id="hub-action-list"></div>
     </section>
   </main>
 
-  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+  <!-- ==================== MODAL 1: POLICY STUDIO (FORMATTED A4 PREVIEW) ==================== -->
+  <div class="modal-backdrop" id="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div>
+          <h3 id="policy-modal-title">パパっと規程・台帳スタジオ（標準5大文書＋取引先覚書）</h3>
+          <div style="font-size:0.78rem;color:var(--ink-500);">左の空欄を埋めるだけで右側の規程書がリアルタイムに完成し、そのまま印刷・PDF保存できます。</div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('policy-modal')">✕ 閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div class="studio-grid">
+          <div style="background:var(--bg-subtle);padding:1rem;border-radius:12px;border:1px solid var(--border);">
+            <div style="font-weight:800;font-size:0.88rem;margin-bottom:0.75rem;">1. 会社の基本情報を入力</div>
+            <div class="field-group">
+              <label for="inp-org_name">会社名</label>
+              <input id="inp-org_name" type="text" data-company-field="org_name" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <div class="field-group">
+                <label for="inp-representative_title">代表者役職</label>
+                <input id="inp-representative_title" type="text" data-company-field="representative_title" />
+              </div>
+              <div class="field-group">
+                <label for="inp-representative_name">代表者氏名</label>
+                <input id="inp-representative_name" type="text" data-company-field="representative_name" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="inp-hq_location">本社・主な事業所所在地</label>
+              <input id="inp-hq_location" type="text" data-company-field="hq_location" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <div class="field-group">
+                <label for="inp-security_executive_title">統括役員（役職）</label>
+                <input id="inp-security_executive_title" type="text" data-company-field="security_executive_title" />
+              </div>
+              <div class="field-group">
+                <label for="inp-security_executive_name">統括役員（氏名）</label>
+                <input id="inp-security_executive_name" type="text" data-company-field="security_executive_name" />
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <div class="field-group">
+                <label for="inp-security_dept_name">担当部署名</label>
+                <input id="inp-security_dept_name" type="text" data-company-field="security_dept_name" />
+              </div>
+              <div class="field-group">
+                <label for="inp-security_lead_name">実務担当者名</label>
+                <input id="inp-security_lead_name" type="text" data-company-field="security_lead_name" />
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <div class="field-group">
+                <label for="inp-dept_email">連絡・アラート用メール</label>
+                <input id="inp-dept_email" type="email" data-company-field="dept_email" />
+              </div>
+              <div class="field-group">
+                <label for="inp-dept_phone">緊急電話番号</label>
+                <input id="inp-dept_phone" type="text" data-company-field="dept_phone" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="inp-bcp_business_system">止まると困る主要業務システム名</label>
+              <input id="inp-bcp_business_system" type="text" data-company-field="bcp_business_system" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 75px;gap:0.45rem;">
+              <div class="field-group">
+                <label for="inp-router_maker">ルータメーカー</label>
+                <input id="inp-router_maker" type="text" data-company-field="router_maker" />
+              </div>
+              <div class="field-group">
+                <label for="inp-router_model">型番</label>
+                <input id="inp-router_model" type="text" data-company-field="router_model" />
+              </div>
+              <div class="field-group">
+                <label for="inp-pc_count_1">PC台数</label>
+                <input id="inp-pc_count_1" type="text" data-company-field="pc_count_1" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;">
+              <div class="seg-tabs" id="doc-switcher-tabs">
+                <button type="button" class="seg-tab active" data-doc-id="SCS-DOC-01">① 基本方針</button>
+                <button type="button" class="seg-tab" data-doc-id="SCS-DOC-02">② 管理規程＋覚書</button>
+                <button type="button" class="seg-tab" data-doc-id="SCS-DOC-03">③ 緊急・BCP手順</button>
+                <button type="button" class="seg-tab" data-doc-id="SCS-DOC-04">④ 統合台帳</button>
+                <button type="button" class="seg-tab" data-doc-id="SCS-DOC-05">⑤ 点検・訓練記録</button>
+              </div>
+              <div style="display:flex;gap:0.4rem;">
+                <button type="button" class="btn btn-sm" onclick="printCurrentDocFormatted()">印刷 / PDF保存</button>
+                <button type="button" class="btn btn-sm" onclick="downloadAllPoliciesMd()">全5文書ダウンロード</button>
+              </div>
+            </div>
+            <div class="a4-paper" id="formatted-doc-preview"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span style="font-size:0.82rem;color:var(--ink-700);">社内ポータルや共有ドライブに配置すれば、規程・台帳系の評価基準が一括で適合になります。</span>
+        <button type="button" class="btn btn-primary" onclick="applyPoliciesAndClose()">
+          ✓ この規程一式を採用して、規程・台帳ギャップを一括クリアする
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: 15-MIN DRILL & ANNUAL CHECK ==================== -->
+  <div class="modal-backdrop" id="drill-modal" role="dialog" aria-modal="true" aria-labelledby="drill-modal-title">
+    <div class="modal-window" style="max-width:780px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="drill-modal-title">15分ランサムウェア初動訓練 ＆ 年次6項目点検ガイド</h3>
+          <div style="font-size:0.78rem;color:var(--ink-500);">担当者・経営層で以下の手順を声に出して確認しチェックを入れると、本日実施分の公式記録簿（SCS-DOC-05）が完成します。</div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('drill-modal')">✕ 閉じる</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin:0 0 0.6rem;font-size:0.95rem;color:var(--primary-dark);">Part 1：もし社員のPCに「ファイルが暗号化された」と出たら？（初動4ステップ確認）</h4>
+        <div style="display:grid;gap:0.55rem;margin-bottom:1.25rem;">
+          <label class="choice-tile" style="flex-direction:row;align-items:flex-start;gap:0.7rem;">
+            <input type="checkbox" data-drill-chk="scene1" style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--primary);" />
+            <div>
+              <div class="choice-tile-title">① 電源は切らずに「LANケーブルを抜く・Wi-Fiを切る」</div>
+              <div class="choice-tile-desc">社内ネットワークやクラウド同期への感染拡大を即座に止め、調査用のメモリ痕跡を残します。</div>
+            </div>
+          </label>
+          <label class="choice-tile" style="flex-direction:row;align-items:flex-start;gap:0.7rem;">
+            <input type="checkbox" data-drill-chk="scene2" style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--primary);" />
+            <div>
+              <div class="choice-tile-title">② 電話・別端末で担当窓口へ即連絡（PW漏洩時は即PW変更・強制ログアウト）</div>
+              <div class="choice-tile-desc">感染疑いPCのメールやチャットは使わず連絡し、該当アカウントを一時停止します。</div>
+            </div>
+          </label>
+          <label class="choice-tile" style="flex-direction:row;align-items:flex-start;gap:0.7rem;">
+            <input type="checkbox" data-drill-chk="scene3" style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--primary);" />
+            <div>
+              <div class="choice-tile-title">③ 統括役員へ報告し、主要取引先・警察・IPA・個人情報保護委員会の連絡先を確認</div>
+              <div class="choice-tile-desc">SCS-DOC-03 別表2の社外報告ルートがすぐに開ける状態であることを確認しました。</div>
+            </div>
+          </label>
+          <label class="choice-tile" style="flex-direction:row;align-items:flex-start;gap:0.7rem;">
+            <input type="checkbox" data-drill-chk="scene4" style="margin-top:0.25rem;width:18px;height:18px;accent-color:var(--primary);" />
+            <div>
+              <div class="choice-tile-title">④ 感染PCには絶対にバックアップ媒体を挿さず、クリーン端末へ復元する</div>
+              <div class="choice-tile-desc">バックアップまで道連れで暗号化される二次被害を防ぐ鉄則を確認しました。</div>
+            </div>
+          </label>
+        </div>
+
+        <h4 style="margin:0 0 0.6rem;font-size:0.95rem;color:var(--primary-dark);">Part 2：年1回の統合セキュリティ点検（6項目一括チェック）</h4>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.5rem;margin-bottom:1.1rem;">
+          <label class="choice-tile" style="flex-direction:row;gap:0.55rem;padding:0.65rem 0.8rem;">
+            <input type="checkbox" data-drill-chk="insp1" style="accent-color:var(--primary);" />
+            <span style="font-size:0.83rem;font-weight:700;">平時の体制・連絡先リストは最新 (1-2-1-3)</span>
+          </label>
+          <label class="choice-tile" style="flex-direction:row;gap:0.55rem;padding:0.65rem 0.8rem;">
+            <input type="checkbox" data-drill-chk="insp2" style="accent-color:var(--primary);" />
+            <span style="font-size:0.83rem;font-weight:700;">取引先接続・利用クラウド台帳を確認 (2-1-1-2)</span>
+          </label>
+          <label class="choice-tile" style="flex-direction:row;gap:0.55rem;padding:0.65rem 0.8rem;">
+            <input type="checkbox" data-drill-chk="insp3" style="accent-color:var(--primary);" />
+            <span style="font-size:0.83rem;font-weight:700;">PC台数・サポート期限・不要ID削除を確認 (3-1-1-4)</span>
+          </label>
+          <label class="choice-tile" style="flex-direction:row;gap:0.55rem;padding:0.65rem 0.8rem;">
+            <input type="checkbox" data-drill-chk="insp4" style="accent-color:var(--primary);" />
+            <span style="font-size:0.83rem;font-weight:700;">重要機密の保管と分離バックアップを確認 (3-1-4-2)</span>
+          </label>
+          <label class="choice-tile" style="flex-direction:row;gap:0.55rem;padding:0.65rem 0.8rem;">
+            <input type="checkbox" data-drill-chk="insp5" style="accent-color:var(--primary);" />
+            <span style="font-size:0.83rem;font-weight:700;">派遣・出向含む全員への資料共有・受講確認 (4-2-2-3)</span>
+          </label>
+          <label class="choice-tile" style="flex-direction:row;gap:0.55rem;padding:0.65rem 0.8rem;">
+            <input type="checkbox" data-drill-chk="insp6" style="accent-color:var(--primary);" />
+            <span style="font-size:0.83rem;font-weight:700;">緊急連絡網・当局報告ルートが最新 (6-1-1-4)</span>
+          </label>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.8rem;align-items:center;background:var(--bg-subtle);padding:0.85rem 1rem;border-radius:10px;">
+          <span style="font-size:0.83rem;font-weight:800;">受講・参加人数：</span>
+          <label style="font-size:0.8rem;">役員 <input id="drill-count_exec" type="number" min="0" style="width:58px;padding:0.3rem;" /> 名</label>
+          <label style="font-size:0.8rem;">従業員 <input id="drill-count_emp" type="number" min="0" style="width:64px;padding:0.3rem;" /> 名</label>
+          <label style="font-size:0.8rem;">派遣・出向 <input id="drill-count_temp" type="number" min="0" style="width:58px;padding:0.3rem;" /> 名</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span style="font-size:0.8rem;color:var(--ink-500);">本日の日付で訓練・点検実施記録（SCS-DOC-05）が作成されます</span>
+        <button type="button" class="btn btn-primary" onclick="completeDrillAndClose()">
+          ✓ 本日実施として記録し、訓練・点検ギャップ（13項目）をクリアする
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: EXPORT & SHA-256 HASH ==================== -->
+  <div class="modal-backdrop" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-window" style="max-width:740px;">
+      <div class="modal-header">
+        <h3 id="export-modal-title">データ保存・IPA公式『別紙アセスメントシート』回答出力</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('export-modal')">✕ 閉じる</button>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom:1.25rem;">
+          <h4 style="margin:0 0 0.5rem;font-size:0.95rem;">1. IPA提出用 アセスメントシート自動記入データの出力</h4>
+          <p style="margin:0 0 0.75rem;font-size:0.83rem;color:var(--ink-700);">
+            対策状況と規程情報から、IPA公式Excel（SCS-410AP v1.0.1）の全108行の回答文・対象外理由を自動生成して出力します（文字化けしないExcel対応CSV）。
+          </p>
+          <div id="export-linter-box" style="display:grid;gap:0.4rem;margin-bottom:0.85rem;"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+            <button type="button" class="btn btn-primary" onclick="exportStar3SheetCsv()">
+              📊 ★3アセスメントシート（全108行）回答CSVをダウンロード
+            </button>
+            <button type="button" class="btn" onclick="exportScopeSheetCsv()">
+              📋 Sheet1 適用範囲（Q1〜Q12）CSVをダウンロード
+            </button>
+            <button type="button" class="btn" onclick="downloadAllPoliciesMd()">
+              📄 標準5大規程・台帳一式をダウンロード
+            </button>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--border);padding-top:1.1rem;margin-bottom:1.1rem;">
+          <h4 style="margin:0 0 0.4rem;font-size:0.95rem;">2. 作業データの端末保存・再開（サーバ保存ゼロ）</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+            <button type="button" class="btn btn-sm" onclick="saveBackupJson()">💾 現在の進捗をJSONファイルに保存</button>
+            <label class="btn btn-sm" for="backup-file-input" style="cursor:pointer;">📂 保存したJSONを読み込んで再開</label>
+            <input type="file" id="backup-file-input" accept=".json" style="display:none;" />
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--border);padding-top:1.1rem;">
+          <h4 style="margin:0 0 0.35rem;font-size:0.95rem;">3. 申請最終工程用：PDFのSHA-256ハッシュ値計算（SCS-610 様式-1）</h4>
+          <p style="margin:0 0 0.65rem;font-size:0.8rem;color:var(--ink-500);">
+            専門家の確認署名後にPDF化したシートを選択すると、ブラウザ内だけでハッシュ値（データの指紋）を計算します。
+          </p>
+          <label class="btn btn-sm" for="hash-file-input" style="cursor:pointer;">🔐 PDFファイルを選択してSHA-256を計算</label>
+          <input type="file" id="hash-file-input" style="display:none;" />
+          <div id="hash-result-box" style="display:none;margin-top:0.75rem;font-size:0.8rem;background:var(--bg-subtle);padding:0.75rem;border-radius:8px;border:1px solid var(--border);font-family:var(--font-mono);word-break:break-all;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./scs_bundle_data.js"></script>
   <script src="./app.js"></script>
