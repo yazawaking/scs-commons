@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>経産省SCS評価制度（★3）自己点検・規程作成ツール | SCS Commons</title>
-  <meta name="description" content="情報処理安全確保支援士（登録セキスペ）運営の無料・公益オープンソースツール。20問の簡易チェックで経産省・IPA『SCS評価制度（★3・全81基準）』の不足対策を特定し、具体的な設定手順と標準5大規程（Word/PDF）・提出シート下書きを外部通信ゼロで作成できます。" />
+  <title>SCS評価ドットコム｜経産省SCS評価制度（★3）無料診断・規程作成・専門家確認ポータル</title>
+  <meta name="description" content="経産省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」の無料支援ポータル『SCS評価ドットコム』。5分簡易チェック、対策手順、標準5大規程（Word/PDF）、公式アセスメントシート（Excel .xlsx）、適用範囲図の自動生成から登録セキスペによる無料確認まで。" />
+  <meta name="keywords" content="SCS評価制度,SCS,★3,星3,サプライチェーン強化に向けたセキュリティ対策評価制度,アセスメントシート,規程ひな形,無料診断,情報処理安全確保支援士" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="canonical" href="https://yazawaking.github.io/scs-commons/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="SCS Commons" />
+  <meta property="og:site_name" content="SCS評価ドットコム" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:url" content="https://yazawaking.github.io/scs-commons/" />
-  <meta property="og:title" content="経産省SCS評価制度（★3）自己点検・規程作成ツール | SCS Commons" />
-  <meta property="og:description" content="情報処理安全確保支援士（登録セキスペ）による無料・外部送信ゼロの公益Webツール。約5分の簡易チェックで★3の不足対策を洗い出し、具体的な設定手順・標準5大規程（Word/PDF）・提出シート下書きを作成できます。" />
+  <meta property="og:title" content="SCS評価ドットコム｜経産省SCS評価制度（★3）無料診断・規程作成・専門家確認" />
+  <meta property="og:description" content="登録セキスペ運営のSCS評価制度（★3）無料支援サイト。20問の簡易チェックで不足対策を特定し、標準5大規程（Word/PDF）・公式Excelシート・適用範囲図を自動作成。" />
   <meta property="og:image" content="https://yazawaking.github.io/scs-commons/ogp.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="経産省SCS評価制度（★3）自己点検・規程作成ツール | SCS Commons" />
-  <meta name="twitter:description" content="登録セキスペ運営の無料・外部送信ゼロの公益ツール。約5分の簡易チェックで★3の不足対策を特定し、標準5大規程（Word/PDF）まで作成可能（2027年3月申請開始に向け無料確認・署名機能も公開予定）。" />
+  <meta name="twitter:title" content="SCS評価ドットコム｜経産省SCS評価制度（★3）無料診断・規程作成・専門家確認" />
+  <meta name="twitter:description" content="登録セキスペ運営のSCS評価制度（★3）無料支援ポータル。5分簡易チェック・標準5大規程（Word/PDF）・公式Excelシート・適用範囲図作成から無料確認申請まで。" />
   <meta name="twitter:image" content="https://yazawaking.github.io/scs-commons/ogp.png" />
   <style>
 /*__INLINE_CSS__*/
@@ -30,15 +31,15 @@
       <button type="button" class="site-title-btn" onclick="navigatePage('intro')">
         <span class="site-logo" aria-hidden="true">SCS</span>
         <span>
-          <span class="site-name">SCS評価制度（★3）自己点検・規程作成</span>
-          <span class="site-sub">経済産業省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度」準拠（無料・公益OSS）</span>
+          <span class="site-name">SCS評価ドットコム <span class="site-unofficial-pill">非公式・無料支援</span></span>
+          <span class="site-sub">経産省・IPA「SCS評価制度（★3）」簡易診断・規程Word/PDF・公式Excel作成・登録セキスペ無料確認ポータル</span>
         </span>
       </button>
       <div class="header-actions">
-        <span class="mobile-pct-chip" id="hdr-mobile-pct">0%</span>
-        <span class="session-badge" title="うっかり更新しても消えませんが、タブを閉じると端末からも完全に消去されます">
-          外部送信なし・タブを閉じると自動消去
-        </span>
+        <span class="mobile-pct-chip" id="hdr-mobile-pct">達成 0%</span>
+        <button type="button" class="btn btn-sm btn-feedback-hdr" onclick="openFeedbackModal()" title="30秒で感想・改善要望を送れます">
+          感想・要望
+        </button>
         <button type="button" class="btn btn-sm" onclick="clearSessionData()" title="入力中の内容を初期状態にリセットします">
           入力クリア
         </button>
@@ -64,13 +65,13 @@
         <li>
           <button type="button" class="step-menu-btn active" data-nav-page="intro">
             <span class="step-num-dot">1</span>
-            <span class="step-label-text">はじめに・制度の流れ</span>
+            <span class="step-label-text">はじめに・全体像</span>
           </button>
         </li>
         <li>
           <button type="button" class="step-menu-btn" data-nav-page="check">
             <span class="step-num-dot">2</span>
-            <span class="step-label-text">現状チェック</span>
+            <span class="step-label-text">5分簡易チェック</span>
             <span class="step-sub-badge">20問</span>
           </button>
         </li>
@@ -84,17 +85,35 @@
         <li>
           <button type="button" class="step-menu-btn" data-nav-page="policies">
             <span class="step-num-dot">4</span>
-            <span class="step-label-text">社内規程・台帳の作成</span>
+            <span class="step-label-text">社内規程・台帳作成</span>
             <span class="step-sub-badge" id="nav-badge-policies">Word/PDF</span>
           </button>
         </li>
         <li>
           <button type="button" class="step-menu-btn" data-nav-page="export">
             <span class="step-num-dot">5</span>
-            <span class="step-label-text">点検記録と提出シート</span>
+            <span class="step-label-text">点検記録・公式Excel</span>
+            <span class="step-sub-badge">.xlsx/図</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-menu-btn" data-nav-page="certify">
+            <span class="step-num-dot">6</span>
+            <span class="step-label-text">無料★3確認・署名</span>
+            <span class="step-sub-badge">E2E暗号</span>
           </button>
         </li>
       </ul>
+
+      <div class="side-nav-divider"></div>
+      <div class="side-sub-actions">
+        <button type="button" class="btn btn-sm side-util-btn" onclick="openFeedbackModal()">
+          ツールへの感想・改善要望を送る
+        </button>
+        <button type="button" class="btn btn-sm side-util-btn" data-nav-page="reviewer">
+          専門家レビュアー画面（確認者用）
+        </button>
+      </div>
     </aside>
 
     <main>
@@ -102,45 +121,45 @@
       <section id="page-intro" class="page-section active">
         <div class="card">
           <div class="page-head">
-            <div class="page-step-label">ステップ 1 / 5 ・ 簡易チェック＆規程作成</div>
-            <h1>経産省SCS評価制度（★3）の現状チェックから規程作成まで、無料で完結</h1>
+            <div class="page-step-label">SCS評価ドットコム（非公式・無料支援ポータル）</div>
+            <h1>経産省SCS評価制度（★3）の簡易チェック・規程作成から専門家確認まで、無料で完結</h1>
             <p>
               取引先から「経産省のSCS評価制度（★3）への対応」を求められた中小企業の総務・兼任システム担当者向けに、
-              <strong>自社にいま何が足りていないかの5分簡易チェック</strong>から、<strong>具体的な設定変更手順・社内規程5種のWord／PDF作成・IPA提出用シートの下書き出力</strong>までを無料で案内するWebツールです。
+              <strong>5分間の現状簡易チェック</strong>、<strong>具体的な設定変更手順</strong>、<strong>社内規程5種のWord／PDF作成</strong>、<strong>IPA公式形式Excel（.xlsx）・適用範囲図の自動生成</strong>、そして<strong>登録セキスペによる無料★3確認・署名</strong>までを一気通貫で無償提供する支援サイトです。
             </p>
           </div>
 
-          <h3 style="font-size:0.96rem;margin:1.1rem 0 0.35rem;">SCS評価制度（★3）を取得するまでの全体手順</h3>
+          <h3 style="font-size:0.96rem;margin:1.1rem 0 0.35rem;">SCS評価制度（★3）取得までの流れと本サイトの対応範囲</h3>
           <p style="font-size:0.83rem;color:var(--text-sub);margin:0 0 0.6rem;">
-            ★3は全26要求事項（81の評価基準）からなる「専門家確認付きの自己評価制度」です。①〜③は今すぐこの画面で実施でき、④の専門家による無料確認機能も2027年3月の申請開始に合わせて本サイト上で公開予定です。
+            ★3は全26要求事項（81の評価基準）からなる「専門家確認付きの自己評価制度」です。簡易チェックだけの利用（約5分）でも、最後の無料確認申請まで進める使い方のどちらにも対応しています。
           </p>
 
           <div class="guide-timeline">
             <div class="timeline-item covered">
-              <span class="timeline-tag">① 今すぐ実施可能</span>
-              <h3>5分簡易チェックで不足対策を特定</h3>
-              <p>お使いのクラウドやパソコン環境と現在の対策状況を20問で確認し、81基準のうち「対象外にできる項目」と「これから対応すべき項目」を仕分けます。</p>
+              <span class="timeline-tag">① 簡易チェック（約5分）</span>
+              <h3>不足対策と免除項目の特定</h3>
+              <p>利用中のクラウド・PC環境と対策状況を20問で確認し、全81基準のうち「対象外にできる項目」と「対応すべき項目」を即座に仕分けます。</p>
             </div>
             <div class="timeline-item covered">
-              <span class="timeline-tag">② 今すぐ実施可能</span>
-              <h3>社内規程の作成と設定見直し</h3>
-              <p>会社名を入れて5種類の標準規程・台帳を <strong>Word（.docx）または PDF</strong> でダウンロードし、パソコン・クラウド・ルータの設定手順に沿って対策します。</p>
+              <span class="timeline-tag">② 規程作成・設定見直し</span>
+              <h3>標準5大規程（Word/PDF）と手順</h3>
+              <p>会社名を入れて5種類の標準規程・台帳を <strong>Word（.docx）または PDF</strong> で保存し、M365・Google・Windows等の設定手順に沿って対策します。</p>
             </div>
             <div class="timeline-item covered">
-              <span class="timeline-tag">③ 今すぐ実施可能</span>
-              <h3>年次点検とアセスメントシート下書き</h3>
-              <p>15分の初動確認・年次点検を実施して記録を残し、IPA公式『別紙アセスメントシート』全108行に転記できる回答データを出力します。</p>
+              <span class="timeline-tag">③ 公式Excel・適用範囲図</span>
+              <h3>SCS-410AP.xlsx ＆ 境界図出力</h3>
+              <p>15分の初動確認・年次点検を記録し、<strong>IPA公式形式のアセスメントシート（.xlsx）</strong>と<strong>適用範囲・ネットワーク境界図（SVG/PDF）</strong>を直接出力します。</p>
             </div>
             <div class="timeline-item upcoming">
-              <span class="timeline-tag">④ 2027年3月 無料提供予定</span>
-              <h3>登録セキスペによる無料確認・署名</h3>
-              <p>2027年3月のIPA申請開始に向け、本ツールで対策と設定証跡を整えた企業を対象に、<strong>登録セキスペによる完全無料・Web完結（暗号化保護）の★3確認・署名機能</strong>を公開予定です（IPA登録料の年1万円のみで取得可能になります）。</p>
+              <span class="timeline-tag">④ 登録セキスペ無料確認</span>
+              <h3>E2E暗号化による無料確認・署名</h3>
+              <p>急所3〜4枚の設定スクショを<strong>ブラウザ内で黒塗り添付</strong>し、公開鍵暗号で安全に確認申請できます（2027年3月のIPA申請開始に合わせ本稼働、事前パック作成・検証は既に動作可能）。</p>
             </div>
           </div>
 
           <div class="info-note">
-            <strong>データの安全性について（外部送信なし・端末内にも残さない設計）</strong><br />
-            現在公開している簡易チェック・規程作成機能では、入力した社名や未対策項目のデータは外部サーバーへ一切送信されません。また、共用パソコン等での情報残存リスクを防ぐため、作業中の再読み込みには耐えつつ、<strong>ブラウザのタブを閉じた時点で端末からも自動消去</strong>されます（作成した規程や回答シートはWord／PDF／CSVとしてお手元に保存してください）。
+            <strong>データの安全性について（外部送信ゼロ設計 ＆ エンドツーエンド暗号化）</strong><br />
+            ステップ1〜5の簡易チェック・規程Word/PDF・公式Excel作成はすべてお使いのブラウザ内だけで動作し、外部サーバーへは1バイトも送信されません（タブを閉じると端末からも自動消去）。ステップ6で無料確認を申請する場合のみ、ブラウザ内で確認責任者の公開鍵により暗号化されたデータ（平文ゼロ）を扱います。
           </div>
 
           <div class="operator-trust-box">
@@ -172,7 +191,7 @@
       <section id="page-check" class="page-section">
         <div class="card" style="padding-bottom:1rem;">
           <div class="page-head" style="margin-bottom:0.8rem;">
-            <div class="page-step-label" id="chk-step-indicator">ステップ 2 / 5 ・ 現状チェック（1 / 5）</div>
+            <div class="page-step-label" id="chk-step-indicator">ステップ 2 / 6 ・ 5分簡易チェック（1 / 5）</div>
             <h2 id="chk-stage-title">利用中のIT環境の確認</h2>
             <p id="chk-stage-desc">ここで選んだ環境に合わせて、不要な審査項目を対象外にし、具体的な設定画面の案内を切り替えます。</p>
           </div>
@@ -194,10 +213,10 @@
       <section id="page-gaps" class="page-section">
         <div class="card">
           <div class="page-head">
-            <div class="page-step-label">ステップ 3 / 5</div>
+            <div class="page-step-label">ステップ 3 / 6</div>
             <h2>診断結果：★3取得に向けて対応が必要な項目</h2>
             <p>
-              現状チェックの回答をもとに、IPAの★3評価基準（全81基準）に対する達成状況と、残り項目の具体的な対応手順を整理しました。
+              簡易チェックの回答をもとに、IPAの★3評価基準（全81基準）に対する達成状況と、残り項目の具体的な対応手順を整理しました。
             </p>
           </div>
 
@@ -226,9 +245,9 @@
               <div class="summary-stat-label">③ 年1回の点検・訓練記録</div>
               <div class="summary-stat-val" id="res-drill-val">残り 0 基準</div>
               <div class="summary-stat-note">
-                「5. 出力」で15分の確認を行うと実施日入りの記録が作れます。
+                「5. 公式Excel」で15分の確認を行うと実施日入りの記録が作れます。
                 <div style="margin-top:0.45rem;">
-                  <button type="button" class="btn btn-sm" onclick="navigatePage('export')">5. 点検記録へ →</button>
+                  <button type="button" class="btn btn-sm" onclick="navigatePage('export')">5. 点検・Excel出力へ →</button>
                 </div>
               </div>
             </div>
@@ -236,7 +255,7 @@
 
           <div class="info-note" style="margin-bottom:0;">
             <strong>おすすめの進め方：</strong>
-            社内規程がまだない会社は、先に <strong>「4. 社内規程・台帳の作成」</strong> で規程Word／PDFを作成して反映すると、残りの「設定見直し項目」だけに絞られて見通しやすくなります。
+            社内規程がまだない会社は、先に <strong>「4. 社内規程・台帳作成」</strong> で規程Word／PDFを作成して反映すると、残りの「設定見直し項目」だけに絞られて見通しやすくなります。
           </div>
         </div>
 
@@ -251,7 +270,7 @@
 
         <div class="card" style="padding:1rem 1.2rem;">
           <div class="page-footer-nav" style="margin:0;padding:0;border:none;">
-            <button type="button" class="btn" onclick="navigatePage('check')">← 現状チェックを修正</button>
+            <button type="button" class="btn" onclick="navigatePage('check')">← 簡易チェックを修正</button>
             <button type="button" class="btn btn-primary" onclick="navigatePage('policies')">ステップ 4：社内規程・台帳の作成へ →</button>
           </div>
         </div>
@@ -261,7 +280,7 @@
       <section id="page-policies" class="page-section">
         <div class="card">
           <div class="page-head">
-            <div class="page-step-label">ステップ 4 / 5</div>
+            <div class="page-step-label">ステップ 4 / 6</div>
             <h2>社内規程・管理台帳の作成（Word・PDFダウンロード）</h2>
             <p>
               会社名や担当者名を入力すると、SCS ★3の全要求条項に対応した5種類の標準文書（取引先との覚書ひな形つき）が自動作成されます。
@@ -269,7 +288,6 @@
             </p>
           </div>
 
-          <!-- スマホ用：入力フォーム ⇄ プレビュー＆DL の切り替えタブ -->
           <div class="mobile-policy-mode-toggle" role="tablist">
             <button type="button" class="m-mode-btn active" id="m-btn-mode-preview" onclick="setMobilePolicyMode('preview')">
               規程プレビュー・Word/PDF保存
@@ -286,6 +304,10 @@
               <div class="form-row">
                 <label for="inp-org_name">会社名（法人名）</label>
                 <input id="inp-org_name" type="text" data-cfield="org_name" />
+              </div>
+              <div class="form-row">
+                <label for="inp-corporate_number">法人番号（13桁・国税庁指定番号）</label>
+                <input id="inp-corporate_number" type="text" inputmode="numeric" maxlength="13" placeholder="例：1234567890123" data-cfield="corporate_number" />
               </div>
               <div class="form-grid-2">
                 <div class="form-row">
@@ -323,7 +345,7 @@
               </div>
               <div class="form-grid-2">
                 <div class="form-row">
-                  <label for="inp-dept_email">担当窓口メール</label>
+                  <label for="inp-dept_email">担当窓口メール（法人ドメイン）</label>
                   <input id="inp-dept_email" type="email" data-cfield="dept_email" />
                 </div>
                 <div class="form-row">
@@ -396,22 +418,22 @@
                 この規程・台帳を採用し、規程系の未完了項目を「完了」にする
               </button>
               <button type="button" class="btn" onclick="navigatePage('export')">
-                ステップ 5：点検記録とシート出力へ →
+                ステップ 5：点検記録・公式Excel出力へ →
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 5. 点検記録と提出シート出力 ==================== -->
+      <!-- ==================== 5. 点検記録・適用範囲図・公式Excel出力 ==================== -->
       <section id="page-export" class="page-section">
         <div class="card">
           <div class="page-head">
-            <div class="page-step-label">ステップ 5 / 5（前半）</div>
+            <div class="page-step-label">ステップ 5 / 6（前半）</div>
             <h2>年1回の初動確認（机上訓練）と定期点検の実施記録</h2>
             <p>
               SCS ★3では、計6箇所の点検項目と教育訓練項目について「年1回以上の実施」と「直近1年以内の実施日」をシートに記入する必要があります。
-              統括役員・担当者で以下の初動手順4点と点検6点を実際に確認し、実施日を記録してください（記録後の『⑤ 点検・訓練記録簿』もWord／PDFで保存できます）。
+              統括役員・担当者で以下の初動手順4点と点検6点を実際に確認し、実施日を記録してください。
             </p>
           </div>
 
@@ -481,23 +503,42 @@
           </div>
         </div>
 
+        <!-- SCS-410 図1 準拠：適用範囲・ネットワーク境界概要図 自動描画 -->
         <div class="card">
           <div class="page-head">
-            <div class="page-step-label">ステップ 5 / 5（後半）</div>
-            <h2>IPA公式『別紙アセスメントシート（SCS-410AP）』回答データと全規程の出力</h2>
+            <div class="page-step-label">ステップ 5 / 6（中盤）・ SCS-410 第2章 図1準拠</div>
+            <h2>取得単位・適用範囲およびネットワーク境界概要図（自動生成）</h2>
             <p>
-              IPA公開の公式Excel（`SCS-410AP v1.0.1`）の「適用範囲に関する質問事項（Q1〜Q12）」および「★3用アセスメントシート（全108行）」に対応する回答一覧をExcel用CSVとして出力します。
+              ★3確認責任者による妥当性確認（<code>SCS-410 2.2</code>）で必要となる「取得単位・適用範囲・除外範囲の境界・インターネット公開サーバ有無」を示す概要図を、選択されたIT環境と会社情報から自動描画しています。
+            </p>
+          </div>
+
+          <div id="scope-diagram-container" class="scope-diagram-box"></div>
+
+          <div class="drill-actions-group" style="margin-top:0.8rem;">
+            <button type="button" class="btn btn-sm" onclick="downloadScopeDiagramSvg()">
+              適用範囲図（SVG画像）を保存
+            </button>
+            <button type="button" class="btn btn-sm" onclick="printScopeDiagramPdf()">
+              適用範囲図を PDF保存 / 印刷
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="page-head">
+            <div class="page-step-label">ステップ 5 / 6（後半）</div>
+            <h2>IPA公式様式『別紙アセスメントシート（SCS-410AP.xlsx）』直接出力</h2>
+            <p>
+              IPA公開の公式Excel（<code>SCS-410AP v1.0.1</code>）と同じ2シート構成・同じセル番地（Sheet 1：適用範囲 Q1〜Q12、Sheet 2：登録組織ヘッダ＋★3全108行）に全回答を流し込んだ <strong>Excelファイル（.xlsx）</strong> をブラウザ内で直接生成します（CSVでの出力も可能です）。
             </p>
           </div>
 
           <div id="export-check-summary" style="display:grid;gap:0.45rem;margin-bottom:1.1rem;"></div>
 
           <div class="export-actions-stack">
-            <button type="button" class="btn btn-primary btn-lg" onclick="exportStar3SheetCsv()">
-              ★3アセスメントシート（全108行）回答CSVを保存
-            </button>
-            <button type="button" class="btn btn-lg" onclick="exportScopeSheetCsv()">
-              適用範囲シート（Sheet1 Q1〜Q12）CSVを保存
+            <button type="button" class="btn btn-primary btn-lg" onclick="downloadOfficialXlsx()">
+              公式形式アセスメントシート（SCS-410AP.xlsx）を直接保存
             </button>
             <button type="button" class="btn btn-word btn-lg" onclick="downloadAllDocx()">
               標準5大規程・台帳一式を Word (.docx) で保存
@@ -505,10 +546,13 @@
             <button type="button" class="btn btn-lg" onclick="printOrSavePdf(true)">
               標準5大規程・台帳一式を PDF保存 / 印刷
             </button>
+            <button type="button" class="btn btn-lg" onclick="exportStar3SheetCsv()">
+              （CSV版）★3シート全108行 CSVを保存
+            </button>
           </div>
 
           <div style="border-top:1px solid var(--border);padding-top:1.1rem;">
-            <h3 style="margin:0 0 0.35rem;font-size:0.94rem;">（参考）申請手続き用：署名後PDFのSHA-256ハッシュ値計算</h3>
+            <h3 style="margin:0 0 0.35rem;font-size:0.94rem;">申請最終工程用：署名後PDFのSHA-256ハッシュ値計算（様式-1）</h3>
             <p style="margin:0 0 0.7rem;font-size:0.81rem;color:var(--text-sub);">
               専門家の確認署名と代表者の自己適合宣言を終えたアセスメントシートPDFを選択すると、IPA提出用『様式-1 ハッシュ値報告書』に記載するSHA-256ハッシュ値を端末内で計算します。
             </p>
@@ -516,21 +560,218 @@
             <input type="file" id="hash-file-input" style="display:none;" />
             <div id="hash-output" style="display:none;margin-top:0.75rem;padding:0.75rem 0.9rem;background:var(--bg-subtle);border:1px solid var(--border);border-radius:6px;font-family:var(--font-mono);font-size:0.79rem;word-break:break-all;"></div>
           </div>
+
+          <div class="page-footer-nav">
+            <button type="button" class="btn" onclick="navigatePage('policies')">← 4. 規程作成へ戻る</button>
+            <button type="button" class="btn btn-primary btn-lg" onclick="navigatePage('certify')">
+              ステップ 6：登録セキスペによる無料★3確認・署名へ進む →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. 無料★3確認・署名ポータル（証跡黒塗り ＋ E2E暗号化申請・受取） ==================== -->
+      <section id="page-certify" class="page-section">
+        <div class="card">
+          <div class="page-head">
+            <div class="page-step-label">ステップ 6 / 6 ・ 登録セキスペによる無料★3確認・署名（Web完結・E2E暗号化）</div>
+            <h2>無料★3確認・署名の申請パック作成と署名済みシートの受け取り</h2>
+            <p>
+              形式だけのハリボテ取得を防ぎ、有償コンサル以上の信頼性を無料で実現するため、<strong>急所の設定スクショ証跡（ブラウザ内黒塗り機能つき）</strong>と<strong>全108行の整合性チェック</strong>をクリアした申請に対し、情報処理安全確保支援士（登録番号：第029779号 中川 紘輔）が完全非同期・無償で★3確認と記名を行います（2027年3月のIPA登録申請開始に合わせ本稼働）。
+            </p>
+          </div>
+
+          <div class="filter-tabs" id="cert-subtabs">
+            <button type="button" class="filter-tab active" data-certtab="apply" onclick="switchCertTab('apply')">
+              ① 無料確認の申請データを作成する
+            </button>
+            <button type="button" class="filter-tab" data-certtab="pickup" onclick="switchCertTab('pickup')">
+              ② 署名済みExcel・確認結果を復号して受け取る
+            </button>
+          </div>
+
+          <!-- サブタブ①：申請データ作成 -->
+          <div id="cert-pane-apply">
+            <div class="cert-step-block">
+              <h3>1. 急所の設定スクリーンショット添付（ブラウザ内黒塗り機能つき・必須3点＋任意1点）</h3>
+              <p class="cert-subnote">
+                画像を選択するとその場で「黒塗りエディタ」が開きます。メールアドレス・個人名・IPアドレス等をドラッグで黒塗りしてから登録してください（自動で軽量圧縮されます）。
+              </p>
+              <div id="evidence-slots-grid" class="evidence-slots-grid"></div>
+            </div>
+
+            <div class="cert-step-block">
+              <h3>2. 【推奨・任意】OS実機設定の3秒セルフ検査コマンド（改ざんのない実機適合バッジ付与）</h3>
+              <p class="cert-subnote">
+                業務PCで以下の読み取り専用1行コマンドを実行し、出力されたJSONテキストを貼り付けると、口頭ヒアリングでは証明できない<code>[実機コマンド検証済]</code>マークが確認記録に付与されます（ファイル名や個人情報は一切取得しません）。
+              </p>
+              <div class="cmd-box-wrap">
+                <div class="drill-actions-group" style="margin-bottom:0.45rem;">
+                  <button type="button" class="btn btn-sm" onclick="copyOsInspectCommand('win')">Windows (PowerShell) 検査コマンドをコピー</button>
+                  <button type="button" class="btn btn-sm" onclick="copyOsInspectCommand('mac')">Mac (ターミナル) 検査コマンドをコピー</button>
+                  <button type="button" class="btn btn-sm" onclick="fillSampleOsTelemetry()">動作テスト用の検査結果を挿入</button>
+                </div>
+                <pre id="os-cmd-preview" class="cmd-pre"></pre>
+                <label for="inp-os-telemetry" style="display:block;font-size:0.79rem;font-weight:700;margin:0.55rem 0 0.2rem;">コマンド出力結果（JSON）の貼り付け欄（任意）：</label>
+                <textarea id="inp-os-telemetry" rows="3" class="form-textarea" placeholder='{"os":"Windows 11","avRealtime":true,"fwEnabled":true,"recentUpdateDays":4,"screenLockSec":300}'></textarea>
+                <div id="os-telemetry-status" style="font-size:0.79rem;margin-top:0.25rem;"></div>
+              </div>
+            </div>
+
+            <div class="cert-step-block">
+              <h3>3. 申請前プレフライト検証（網羅性・一貫性・法人情報チェック）</h3>
+              <div class="form-grid-2" style="margin-bottom:0.65rem;">
+                <div class="form-row" style="margin-bottom:0;">
+                  <label for="cert-corp-num">国税庁 法人番号（13桁） <button type="button" class="link-inline-btn" onclick="fillValidSampleCorpNum()">テスト用有効番号を入力</button></label>
+                  <input id="cert-corp-num" type="text" inputmode="numeric" maxlength="13" placeholder="13桁の数字（チェックデジット自動検証）" data-cfield="corporate_number" />
+                </div>
+                <div class="form-row" style="margin-bottom:0;">
+                  <label for="cert-corp-email">担当者メールアドレス（会社の独自ドメイン必須・フリーメール不可）</label>
+                  <input id="cert-corp-email" type="email" placeholder="例：tanaka@your-company.co.jp" data-cfield="dept_email" />
+                </div>
+              </div>
+              <div id="preflight-checklist-box" class="preflight-box"></div>
+            </div>
+
+            <div class="cert-step-block">
+              <h3>4. 無償プロボノ確認に関する同意事項（SCS-710 第4章準拠）</h3>
+              <div style="display:grid;gap:0.45rem;">
+                <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.65rem 0.85rem;">
+                  <input type="checkbox" id="chk-consent-1" onchange="renderCertifyPreflight()" style="margin-top:0.2rem;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;" />
+                  <span style="font-size:0.82rem;"><strong>真実性の責任（SCS-710 4.2.3）：</strong>アセスメントシート回答および添付証跡の真実性についての責任はすべて申請組織にあることを確認しました。</span>
+                </label>
+                <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.65rem 0.85rem;">
+                  <input type="checkbox" id="chk-consent-2" onchange="renderCertifyPreflight()" style="margin-top:0.2rem;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;" />
+                  <span style="font-size:0.82rem;"><strong>非保証の理解（SCS-710 4.2.5）：</strong>★3確認は確認時点での自己評価結果の妥当性を確認するものであり、完全なセキュリティ確保やインシデント不発生を保証するものではないことを理解しました。</span>
+                </label>
+                <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:flex-start;padding:0.65rem 0.85rem;">
+                  <input type="checkbox" id="chk-consent-3" onchange="renderCertifyPreflight()" style="margin-top:0.2rem;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;" />
+                  <span style="font-size:0.82rem;"><strong>完全非同期・無償プロボノ条件：</strong>無償の社会貢献活動としての確認であるため、電話・Web会議での個別相談や完了日時の保証（SLA）はなく、不備時は定型差し戻しファイルによる再提出となることに同意します。</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="cert-submit-box">
+              <div style="margin-bottom:0.65rem;font-size:0.83rem;color:var(--text-sub);">
+                下のボタンを押すと、ブラウザ内で<strong>確認責任者のRSA-2048公開鍵によるハイブリッド暗号化（AES-256-GCM）</strong>が行われ、平文を含まない暗号化申請パック（<code>.scs.enc</code>）と、署名済みファイル復号用の<strong>『受取用控えキー』</strong>が生成されます。
+              </div>
+              <div class="export-actions-stack" style="margin-bottom:0;">
+                <button type="button" class="btn btn-primary btn-lg" id="btn-generate-enc-request" onclick="generateEncryptedApplication()">
+                  E2E暗号化申請パック（.scs.enc）と受取用控えキーを発行する
+                </button>
+              </div>
+              <div id="enc-application-result" style="display:none;margin-top:0.9rem;"></div>
+            </div>
+          </div>
+
+          <!-- サブタブ②：署名済みパック復号・受取 -->
+          <div id="cert-pane-pickup" style="display:none;">
+            <div class="cert-step-block">
+              <h3>署名済み返却パック（.scs-signed.enc）または差し戻しファイルの読み込み</h3>
+              <p class="cert-subnote">
+                確認完了後に受け取った暗号化返却ファイル（<code>.scs-signed.enc</code>）と、申請時に保存した<strong>受取用控えキー（<code>SCS-...</code>）</strong>を入力すると、ブラウザ内で復号して<strong>★3確認責任者署名入りの公式Excel（SCS-410AP.xlsx）</strong>を取り出せます。
+              </p>
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="inp-pickup-file">返却ファイル（.scs-signed.enc / .scs-feedback.json）</label>
+                  <input type="file" id="inp-pickup-file" accept=".enc,.json" />
+                </div>
+                <div class="form-row">
+                  <label for="inp-pickup-key">申請時の受取用控えキー（SCS-XXXX-...）</label>
+                  <input type="text" id="inp-pickup-key" placeholder="例：SCS-8F3A-9C12-4D7E" style="font-family:var(--font-mono);" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="decryptSignedReturnPackage()">
+                ブラウザ内で復号して確認結果・署名済みExcelを取り出す
+              </button>
+              <div id="pickup-result-box" style="display:none;margin-top:0.9rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 専門家レビュアー画面（★3確認責任者・3分高速審査ワークベンチ） ==================== -->
+      <section id="page-reviewer" class="page-section">
+        <div class="card">
+          <div class="page-head">
+            <div class="page-step-label">SCSセキュリティ専門家（★3確認責任者）専用ワークベンチ</div>
+            <h2>1社3分・高速差分レビュアー画面（完全ローカル復号・通信ゼロ）</h2>
+            <p>
+              暗号化申請パック（<code>.scs.enc</code>）を手元の秘密鍵でブラウザ内復号し、<strong>①法人・ドメイン整合、②適用範囲図と対象外理由、③黒塗り済急所スクショ・実機検査結果、④標準文案からの変更差分</strong>を1画面で監査して、確認責任者署名入りの公式 <code>SCS-410AP.xlsx</code>（暗号化返却パック）と3年更新用の確認実績ログを出力します。
+            </p>
+          </div>
+
+          <div class="cert-step-block">
+            <h3>1. 確認責任者プロフィール・RSA-2048復号鍵の準備</h3>
+            <div class="form-grid-3">
+              <div class="form-row">
+                <label for="rev-signer-name">★3確認責任者 氏名（Sheet2 P8）</label>
+                <input type="text" id="rev-signer-name" value="中川 紘輔" />
+              </div>
+              <div class="form-row">
+                <label for="rev-signer-id">SCSセキュリティ専門家ID（Sheet2 P9）</label>
+                <input type="text" id="rev-signer-id" value="SCS-EXP-029779（登録後更新）" />
+              </div>
+              <div class="form-row">
+                <label for="rev-sign-date">確認日（Sheet2 P10）</label>
+                <input type="text" id="rev-sign-date" />
+              </div>
+            </div>
+
+            <div class="drill-actions-group" style="margin-bottom:0.55rem;">
+              <button type="button" class="btn btn-sm" onclick="useDemoReviewerKey()">内蔵テスト鍵をセット（動作検証用）</button>
+              <button type="button" class="btn btn-sm" onclick="generateNewReviewerKeypair()">本番用RSA-2048鍵ペアを新規生成して保存</button>
+              <label class="btn btn-sm" for="rev-privkey-file" style="cursor:pointer;">保存済み秘密鍵（.jwk）を読み込む</label>
+              <input type="file" id="rev-privkey-file" accept=".jwk,.json" style="display:none;" />
+              <button type="button" class="btn btn-sm" onclick="exportReviewerAuditLogCsv()">確認実績ログ（3年更新用CSV）を出力</button>
+            </div>
+            <div id="rev-key-status" class="info-note" style="margin:0;">
+              現在：内蔵テスト公開鍵／秘密鍵ペアが有効です（ステップ6で作成した暗号化申請パック <code>.scs.enc</code> をそのまま下で復号・署名テストできます）。
+            </div>
+          </div>
+
+          <div class="cert-step-block">
+            <h3>2. 暗号化申請パック（.scs.enc）の読み込み・ブラウザ内復号</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+              <input type="file" id="rev-enc-input" accept=".enc,.json" />
+              <button type="button" class="btn btn-sm" onclick="loadCurrentSessionIntoReviewer()">
+                （テスト用）現在入力中のデータをそのまま審査画面に読み込む
+              </button>
+            </div>
+          </div>
+
+          <!-- 復号後の1画面3分審査カード -->
+          <div id="reviewer-workbench-body" style="display:none;"></div>
         </div>
       </section>
 
       <footer class="app-footer" aria-label="運営情報・免責事項">
-        <div class="app-footer-title">
-          SCS Commons（無料・オープンソース公益プロジェクト）｜運営・監修：中川 紘輔（情報処理安全確保支援士 登録番号：第029779号）
+        <div class="app-footer-top-bar">
+          <div>
+            <div class="app-footer-title">
+              SCS評価ドットコム（非公式・無料支援ポータル）｜運営・監修：中川 紘輔（情報処理安全確保支援士 登録番号：第029779号）
+            </div>
+            <div style="font-size:0.75rem;color:var(--text-sub);">
+              オープンソースリポジトリ：<a href="https://github.com/yazawaking/scs-commons" target="_blank" rel="noopener noreferrer">github.com/yazawaking/scs-commons</a>
+            </div>
+          </div>
+          <div class="drill-actions-group">
+            <button type="button" class="btn btn-sm" onclick="openFeedbackModal()">
+              ツールの感想・改善要望を送る（30秒）
+            </button>
+            <button type="button" class="btn btn-sm" onclick="navigatePage('reviewer')">
+              専門家レビュアー画面
+            </button>
+          </div>
         </div>
         <p class="app-footer-disclaimer">
-          免責事項：本ツールは経済産業省・IPA公開の「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS-400 Ver.1.1 / SCS-410 v1.0.1 等）」に基づき個人で開発・無償公開している支援ツールであり、経済産業省・IPAの公式ツールではありません。出力される規程ひな形・回答下書きは一般的な標準例であり、各組織の実態に合わせた確認および記載内容の真実性に関する責任は利用組織に帰属します。本ツールの利用により完全なセキュリティ確保や審査適合を保証するものではなく、利用により生じたいかなる損害についても運営者は責任を負いません。
+          免責事項：当サイト（SCS評価ドットコム）は経済産業省・IPA公開の「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS-400 Ver.1.1 / SCS-410 v1.0.1 / SCS-710 等）」に基づき個人で開発・無償公開している非公式の支援サイトであり、経済産業省・IPAの公式ツールではありません。出力される規程ひな形・回答シート・概要図は標準例であり、各組織の実態に合わせた確認および記載内容の真実性に関する責任は利用組織に帰属します。当サイトの利用により完全なセキュリティ確保や審査適合を保証するものではなく、生じたいかなる損害についても運営者は責任を負いません。
         </p>
       </footer>
     </main>
   </div>
 
-  <!-- スマホ専用 画面下部固定ボトムナビゲーション -->
+  <!-- スマホ専用 画面下部固定ボトムナビゲーション（6ステップ） -->
   <nav class="mobile-bottom-nav" aria-label="スマホ用ステップ切替">
     <button type="button" class="m-nav-btn active" data-nav-page="intro">
       <span class="m-nav-num">1</span>
@@ -550,9 +791,91 @@
     </button>
     <button type="button" class="m-nav-btn" data-nav-page="export">
       <span class="m-nav-num">5</span>
-      <span class="m-nav-txt">出力</span>
+      <span class="m-nav-txt">Excel</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-nav-page="certify">
+      <span class="m-nav-num">6</span>
+      <span class="m-nav-txt">無料確認</span>
     </button>
   </nav>
+
+  <!-- スクリーンショット ブラウザ内黒塗りエディタモーダル -->
+  <div id="redact-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="証跡画像の黒塗り編集">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <strong id="redact-modal-title">証跡スクリーンショットの黒塗り（機密マスク）編集</strong>
+        <button type="button" class="btn btn-sm" onclick="closeRedactModal()">閉じる ✕</button>
+      </div>
+      <p style="margin:0.35rem 0 0.65rem;font-size:0.8rem;color:var(--text-sub);">
+        画像の上をマウスまたは指でドラッグすると<strong>黒塗り枠</strong>を描画できます。個人名・メールアドレス・グローバルIP等を隠してから「この黒塗り画像を登録する」を押してください。
+      </p>
+      <div class="canvas-Redactor-wrap">
+        <canvas id="redact-canvas"></canvas>
+      </div>
+      <div class="modal-footer">
+        <div class="drill-actions-group">
+          <button type="button" class="btn btn-sm" onclick="undoRedactionRect()">1つ戻す</button>
+          <button type="button" class="btn btn-sm" onclick="clearRedactionRects()">黒塗りをリセット</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="commitRedactedImage()">
+          この黒塗り画像を証跡として登録する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ログイン不要：30秒レビューコメント・改善要望モーダル -->
+  <div id="feedback-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="ツールの感想・改善要望フォーム">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>『SCS評価ドットコム』への感想・改善要望（登録不要・30秒）</strong>
+        <button type="button" class="btn btn-sm" onclick="closeFeedbackModal()">閉じる ✕</button>
+      </div>
+      <p style="margin:0.4rem 0 0.8rem;font-size:0.82rem;color:var(--text-sub);">
+        実際に触ってみて分かりにくかった箇所や、「このクラウド／ルータの手順も追加してほしい」といったご意見をお寄せください。運営者（中川）が改善に反映します。
+      </p>
+
+      <div class="form-row">
+        <label>わかりやすさ・実用性の評価（5段階）</label>
+        <div class="star-rating-row" id="fb-star-row">
+          <button type="button" class="star-btn active" data-star="1" onclick="setFeedbackRating(1)">★</button>
+          <button type="button" class="star-btn active" data-star="2" onclick="setFeedbackRating(2)">★</button>
+          <button type="button" class="star-btn active" data-star="3" onclick="setFeedbackRating(3)">★</button>
+          <button type="button" class="star-btn active" data-star="4" onclick="setFeedbackRating(4)">★</button>
+          <button type="button" class="star-btn active" data-star="5" onclick="setFeedbackRating(5)">★</button>
+          <span id="fb-star-label" style="font-size:0.82rem;font-weight:700;margin-left:0.4rem;color:var(--accent);">5 / 5</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="fb-role">あなたの立場（任意）</label>
+        <select id="fb-role" class="form-select">
+          <option value="中小企業の総務・兼任システム担当">中小企業の総務・兼任システム担当</option>
+          <option value="企業の専任情シス・セキュリティ担当">企業の専任情シス・セキュリティ担当</option>
+          <option value="経営者・役員">経営者・役員</option>
+          <option value="情報処理安全確保支援士・専門家">情報処理安全確保支援士・専門家</option>
+          <option value="発注元企業（調達・取引先支援）・商工会議所等">発注元企業（調達・取引先支援）・商工会議所等</option>
+          <option value="その他">その他</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="fb-comment">ご感想・分かりにくかった点・追加してほしい機能</label>
+        <textarea id="fb-comment" rows="4" class="form-textarea" placeholder="例：規程Wordがそのまま使えて助かった／〇〇の設定画面の説明がもう少し詳しいと嬉しい 等（社名等の機密情報は書かないでください）"></textarea>
+      </div>
+
+      <div id="fb-status-msg" style="display:none;margin-bottom:0.75rem;"></div>
+
+      <div class="modal-footer" style="flex-wrap:wrap;">
+        <a id="fb-github-link" href="https://github.com/yazawaking/scs-commons/issues/new" target="_blank" rel="noopener noreferrer" class="btn btn-sm">
+          GitHub Issueで要望・PRを送る（エンジニア・セキスペ向け）
+        </a>
+        <button type="button" class="btn btn-primary" id="btn-fb-submit" onclick="submitToolFeedback()">
+          レビューコメントを送信する
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ポップアップブロックされない印刷・PDF出力専用コンテナ -->
   <div id="print-only-container" aria-hidden="true"></div>
