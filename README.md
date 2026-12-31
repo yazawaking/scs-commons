@@ -23,6 +23,8 @@
 
 | パス | 内容 |
 | :--- | :--- |
+| [`web/index.html`](web/index.html) | **SCS Commons コアWebアプリ（v0.1 MVP）**：5分ライト診断（20問）→ ★3ギャップ分析 → 環境別技術助言・パパっと規程メーカー・15分訓練記録・公式CSV＆SHA-256出力（外部通信0バイト） |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | **普及・日本のデファクト化までの全体ロードマップ（仮）**（Phase 1〜Phase 4） |
 | [`docs/STAR3_81_REVERSE_LOOKUP_DICTIONARY.md`](docs/STAR3_81_REVERSE_LOOKUP_DICTIONARY.md) | **★3 全81評価基準（全108チェック行・89回答セル）＋適用範囲12問の完全逆引き辞書** |
 | [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md) | 戦略・思想・ゼロコストAI連携（ローカル匿名化プロンプトコンパイラ）・90分レビュアーモード設計書 |
 | [`templates/SCS-DOC-01_basic_policy.md`](templates/SCS-DOC-01_basic_policy.md) | 標準文書①：**情報セキュリティ基本方針**（`1-3-1-1`〜`1-3-1-3` 完全準拠） |
