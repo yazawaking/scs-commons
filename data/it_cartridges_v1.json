@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "targetStandard": "IPA SCS-400 Ver.1.1 / SCS-410 v1.0.1",
+  "profileQuestions": [
+    {
+      "id": "scopeUnit",
+      "label": "取得単位（Sheet1 Q1）",
+      "options": [
+        "FULL_CORP",
+        "DIVISION",
+        "GROUP"
+      ],
+      "default": "FULL_CORP"
+    },
+    {
+      "id": "cloudSuite",
+      "label": "主要グループウェア・クラウドストレージ",
+      "options": [
+        "M365_BIZ_PREMIUM",
+        "M365_BIZ_STANDARD",
+        "GOOGLE_WORKSPACE",
+        "OTHER_SAAS"
+      ],
+      "default": "M365_BIZ_STANDARD"
+    },
+    {
+      "id": "endpointOs",
+      "label": "主な業務PCのOS・保護構成",
+      "options": [
+        "WIN11_DEFENDER",
+        "WIN11_EDR",
+        "MACOS_STANDARD",
+        "MIXED_WIN_MAC"
+      ],
+      "default": "WIN11_DEFENDER"
+    },
+    {
+      "id": "serverInfra",
+      "label": "サーバ保有形態",
+      "options": [
+        "NO_ONPREM_SERVER",
+        "ONPREM_SERVER",
+        "CLOUD_IAAS"
+      ],
+      "default": "NO_ONPREM_SERVER"
+    },
+    {
+      "id": "publicServer",
+      "label": "インターネット公開サーバ（自社管理Web/メールサーバ等）の有無",
+      "options": [
+        "NONE",
+        "HAS_PUBLIC_SERVER"
+      ],
+      "default": "NONE"
+    },
+    {
+      "id": "networkBoundary",
+      "label": "拠点インターネット境界機器",
+      "options": [
+        "ROUTER_FW_STANDARD",
+        "UTM_MANAGED"
+      ],
+      "default": "ROUTER_FW_STANDARD"
+    },
+    {
+      "id": "hasGuestWifi",
+      "label": "来客用Wi-Fiや製造設備等の適用除外ネットワークの有無",
+      "options": [
+        true,
+        false
+      ],
+      "default": true
+    },
+    {
+      "id": "hasInHouseDev",
+      "label": "自社システム・ソフトウェアの開発環境保有有無",
+      "options": [
+        true,
+        false
+      ],
+      "default": false
+    },
+    {
+      "id": "hasSmartDevices",
+      "label": "業務データを扱うスマホ・タブレット（通話/SMS/MFA専用機を除く）の有無",
+      "options": [
+        true,
+        false
+      ],
+      "default": false
+    },
+    {
+      "id": "usesUsbMedia",
+      "label": "USBメモリ等の外部記憶媒体の業務利用有無",
+      "options": [
+        true,
+        false
+      ],
+      "default": false
+    },
+    {
+      "id": "hasDispatchOrSeconded",
+      "label": "派遣社員・受入出向者の有無",
+      "options": [
+        true,
+        false
+      ],
+      "default": false
+    },
+    {
+      "id": "sharesConfidentialWithPartners",
+      "label": "取引先・子会社との機密情報共有の有無",
+      "options": [
+        true,
+        false
+      ],
+      "default": true
+    },
+    {
+      "id": "storesHighConfidentialInCloud",
+      "label": "クラウドサービス上での「重要な機密情報」取扱いの有無",
+      "options": [
+        true,
+        false
+      ],
+      "default": true
+    },
+    {
+      "id": "backupIsolationType",
+      "label": "重要な機密情報の遠隔地・分離バックアップ方式",
+      "options": [
+        "SEPARATE_CLOUD_BACKUP",
+        "OFFLINE_EXTERNAL_MEDIA",
+        "IMMUTABLE_STORAGE"
+      ],
+      "default": "SEPARATE_CLOUD_BACKUP"
+    },
+    {
+      "id": "hasBcpCriticalSystem",
+      "label": "事業継続上重要なシステムの有無",
+      "options": [
+        true,
+        false
+      ],
+      "default": true
+    }
+  ]
+}

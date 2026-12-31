@@ -1,0 +1,3784 @@
+{
+  "schemaVersion": "1.0.0",
+  "ipaSource": {
+    "criteriaDoc": "SCS-400 Ver.1.1 (2026-10-28)",
+    "guideDoc": "SCS-410 v1.0.1 (2026-12-01)",
+    "sheetDoc": "SCS-410AP v1.0.1 (2026-12-01)"
+  },
+  "totalRequirements": 26,
+  "totalCriteria": 81,
+  "totalExcelCheckRows": 108,
+  "totalQuestionPrompts": 89,
+  "rules": [
+    {
+      "criterionId": "1-2-1-1",
+      "categoryNo": "1",
+      "categoryName": "ガバナンスの整備",
+      "subCategoryNo": "1-2",
+      "subCategoryName": "役割、責任、権限",
+      "requirementNo": "1-2-1",
+      "requirementName": "セキュリティ推進活動部門",
+      "requirementText": "セキュリティ推進活動を担当する部署、役員及び従業員を決定し、責任及び権限を割り当てること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・セキュリティを統括する役員(例えば、CISOを設置する会社の場合は、当該CISO)及びセキュリティ担当部署の役割・責任を定めること。",
+      "excelRows": [
+        19,
+        20
+      ],
+      "excelAnswerCells": [
+        "R19"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 19,
+          "conformity_N": "①セキュリティを統括する役員及びセキュリティ担当部署を決めていること。",
+          "method_O": "①社内規程や社内体制図、発令文書等を確認し、セキュリティを統括する役員及びセキュリティ担当部署を決めていることを確認するとともに、どのような文書に記載しているかを確認する。",
+          "question_Q": "セキュリティを統括する役員及びセキュリティ担当部署の役割・責任を定めた文書の文書名を回答してください。"
+        },
+        {
+          "row": 20,
+          "conformity_N": "②セキュリティを統括する役員及びセキュリティ担当部署の役割・責任を決めていること。",
+          "method_O": "②社内規程や社内体制図等を確認し、セキュリティを統括する役員(例えば、CISOを設置する会社の場合は、当該CISO)及びセキュリティ担当部署の役割・責任を定めていることを確認するとともに、どのような文書に記載しているかを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-01 第3項 / SCS-DOC-02 第2章 第2条 第1項・第2項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "セキュリティ統括役員（社長や担当役員）と担当部署（総務・情シス等）を決め、役割を規程に明記していますか？",
+      "realSecurityAction": "統括責任者（役員1名）と実務担当部署（兼任1名でも可）を指名し、SCS-DOC-02 第2条に役職・部署名を刻印する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ基本方針（SCS-DOC-01）』第3項および『情報セキュリティ管理規程（SCS-DOC-02）』第2章 第2条（セキュリティ統括役員および担当部署の役割・責任）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "統括役員と担当部署の双方の役割・責任が記載された文書名が挙げられているか確認。"
+      }
+    },
+    {
+      "criterionId": "1-2-1-2",
+      "categoryNo": "1",
+      "categoryName": "ガバナンスの整備",
+      "subCategoryNo": "1-2",
+      "subCategoryName": "役割、責任、権限",
+      "requirementNo": "1-2-1",
+      "requirementName": "セキュリティ推進活動部門",
+      "requirementText": "セキュリティ推進活動を担当する部署、役員及び従業員を決定し、責任及び権限を割り当てること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・平時のセキュリティ推進活動に必要な役員(例えば、CISOを設置する会社の場合は、当該CISO)及びセキュリティ担当部署の連絡先リストを定めること。",
+      "excelRows": [
+        21
+      ],
+      "excelAnswerCells": [
+        "R21"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 21,
+          "conformity_N": "①平時のセキュリティ推進活動に必要な役員及びセキュリティ担当部署の連絡先リストを作成していること。",
+          "method_O": "①社内体制図、連絡先一覧等を確認し、平時のセキュリティ推進活動に必要な役員及びセキュリティ担当部署の連絡先リストを作成していることを確認するとともに、そのリストの文書名を確認する。",
+          "question_Q": "平時のセキュリティ推進活動に必要な役員及びセキュリティ担当部署の連絡先リストの文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第2条 第3項 / SCS-DOC-03 第3章 別表1",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "平時のセキュリティ推進で連絡を取る統括役員と担当者の連絡先リストはありますか？",
+      "realSecurityAction": "SCS-DOC-03 別表1（平時・緊急時統合連絡網）に統括役員・担当窓口・IT保守会社の電話番号とメールを記入する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『セキュリティインシデント対応・事業継続手順書（SCS-DOC-03）』第3章 別表1「社内連絡先リスト（平時推進・緊急時共通）」"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "緊急時だけでなく平時の推進活動用の連絡先リスト文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "1-2-1-3",
+      "categoryNo": "1",
+      "categoryName": "ガバナンスの整備",
+      "subCategoryNo": "1-2",
+      "subCategoryName": "役割、責任、権限",
+      "requirementNo": "1-2-1",
+      "requirementName": "セキュリティ推進活動部門",
+      "requirementText": "セキュリティ推進活動を担当する部署、役員及び従業員を決定し、責任及び権限を割り当てること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・年1回以上の頻度でNo.1-2-1-1及びNo.1-2-1-2にて定めた平時の体制について点検すること。",
+      "excelRows": [
+        22
+      ],
+      "excelAnswerCells": [
+        "R22"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 22,
+          "conformity_N": "①年1回以上の頻度でNo.1-2-1-1及びNo.1-2-1-2にて定めた平時の体制について点検していること。",
+          "method_O": "①No.1-2-1-1及びNo.1-2-1-2にて定めた平時の体制を点検した記録を確認し、年1回以上の頻度で点検を行っていることを確認する。",
+          "question_Q": "No.1-2-1-1及びNo.1-2-1-2にて定めた平時の体制の点検について、以下の全ての項目を回答してください。\n- 実施頻度\n- 直近の実施日"
+        }
+      ],
+      "archetype": "ANNUAL_RECORD",
+      "policyRef": "SCS-DOC-02 第2条 第4項 / SCS-DOC-05 記録1-①",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "平時のセキュリティ体制と連絡先リストにズレがないか、年1回以上点検していますか？",
+      "realSecurityAction": "SCS-DOC-05「記録1-①」を用いて現在の役職・連絡先に変更がないか初回点検を実施し、実施日を記録する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "・実施頻度：年1回以上（毎年{{annual_review_month}}月の年次統合点検時および組織変更時）\n・直近の実施日：{{last_inspection_date}}（『年次セキュリティ統合点検・教育訓練記録簿（SCS-DOC-05）』記録1-①に記録）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "適時性",
+        "hint": "実施頻度（年1回以上）と直近実施日（確認日から1年以内）の2点が漏れなく記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "1-2-3-1",
+      "categoryNo": "1",
+      "categoryName": "ガバナンスの整備",
+      "subCategoryNo": "1-2",
+      "subCategoryName": "役割、責任、権限",
+      "requirementNo": "1-2-3",
+      "requirementName": "守秘義務のルール",
+      "requirementText": "守秘義務のルールを策定し、遵守させること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・役員、従業員、派遣社員及び受入出向者を対象に、自社の守秘義務のルールを定めること。",
+      "excelRows": [
+        23
+      ],
+      "excelAnswerCells": [
+        "R23"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 23,
+          "conformity_N": "①役員、従業員、派遣社員及び受入出向者を対象とした自社の守秘義務のルールを定めていること。",
+          "method_O": "①就業規則、労働契約等を確認し、役員、従業員、派遣社員及び受入出向者を対象とした自社の守秘義務のルールを定めていることを確認するとともに、そのルールの文書名を確認する。",
+          "question_Q": "役員、従業員、派遣社員及び受入出向者を対象とした自社の守秘義務のルールの文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第2章 第3条 第1項（および就業規則・秘密保持誓約書）",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "役員・正社員だけでなく、パート・派遣社員・受入出向者も含めた守秘義務ルールを定めていますか？",
+      "realSecurityAction": "就業規則だけで役員や派遣社員が漏れるケースが多いため、全従業者等を対象と明記したSCS-DOC-02 第3条を制定・適用する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第2章 第3条 第1項、就業規則（服務規律・秘密保持条項）、および秘密保持誓約書（派遣・出向契約書を含む）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "正社員だけでなく「役員、従業員、派遣社員及び受入出向者」全員をカバーする文書構成か確認。"
+      }
+    },
+    {
+      "criterionId": "1-2-3-2",
+      "categoryNo": "1",
+      "categoryName": "ガバナンスの整備",
+      "subCategoryNo": "1-2",
+      "subCategoryName": "役割、責任、権限",
+      "requirementNo": "1-2-3",
+      "requirementName": "守秘義務のルール",
+      "requirementText": "守秘義務のルールを策定し、遵守させること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・入社時又は社外要員の受入れ時に守秘義務のルールを説明すること。",
+      "excelRows": [
+        24
+      ],
+      "excelAnswerCells": [
+        "R24"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 24,
+          "conformity_N": "①入社時又は社外要員の受入れ時にNo.1-2-3-1で定めた守秘義務のルールを説明していること。",
+          "method_O": "①入社時又は社外要員の受入れ時におけるオリエンテーション資料、受入手順等を確認し、守秘義務のルールを説明していることを確認する。",
+          "question_Q": "入社時又は社外要員の受入れ時における守秘義務のルールの説明方法を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第2章 第3条 第2項 / SCS-DOC-05 記録3",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "入社時や派遣・出向者の受入れ時に、守秘義務ルールをどうやって説明していますか？",
+      "realSecurityAction": "受入れ初日のオリエンテーションでSCS-DOC-01/02の要点を説明し、誓約確認をSCS-DOC-05 記録3に残す運用にする。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "入社時および派遣社員・受入出向者の受入れ初日のオリエンテーションにおいて、受入担当者より『情報セキュリティ管理規程（SCS-DOC-02）』第3条（守秘義務）および情報取扱ハンドブックを配布・口頭説明し、秘密保持誓約書の提出および『統合点検・教育訓練記録簿（SCS-DOC-05）』記録3への受領記録を行っている。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "従業員の入社時だけでなく「社外要員（派遣・出向）の受入れ時」の説明方法が含まれているか確認。"
+      }
+    },
+    {
+      "criterionId": "1-3-1-1",
+      "categoryNo": "1",
+      "categoryName": "ガバナンスの整備",
+      "subCategoryNo": "1-3",
+      "subCategoryName": "ポリシー",
+      "requirementNo": "1-3-1",
+      "requirementName": "セキュリティ対応方針の策定",
+      "requirementText": "自社のセキュリティ対応方針を策定し、周知すること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・自社のセキュリティ対応方針を定めること。",
+      "excelRows": [
+        25
+      ],
+      "excelAnswerCells": [
+        "R25"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 25,
+          "conformity_N": "①自社のセキュリティ対応方針を定めていること。",
+          "method_O": "①自社のセキュリティ対応方針を策定していることを確認するとともに、そのセキュリティ対応方針の文書名を確認する。",
+          "question_Q": "セキュリティ対応方針の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-01 全文",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "会社の情報セキュリティ対応方針（基本方針）を策定していますか？",
+      "realSecurityAction": "代表者名入りの『情報セキュリティ基本方針（SCS-DOC-01）』を制定する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ基本方針（SCS-DOC-01）』"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "取得単位（Sheet1 Q1）全体に効力を持つ基本方針文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "1-3-1-2",
+      "categoryNo": "1",
+      "categoryName": "ガバナンスの整備",
+      "subCategoryNo": "1-3",
+      "subCategoryName": "ポリシー",
+      "requirementNo": "1-3-1",
+      "requirementName": "セキュリティ対応方針の策定",
+      "requirementText": "自社のセキュリティ対応方針を策定し、周知すること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・定常的に役員、従業員、派遣社員及び受入出向者が最新のセキュリティ対応方針を参照できるようにすること。",
+      "excelRows": [
+        26
+      ],
+      "excelAnswerCells": [
+        "R26"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 26,
+          "conformity_N": "①何らかの手段・媒体により、定常的に役員、従業員、派遣社員及び受入出向者が最新のセキュリティ対応方針を参照できるようになっていること。",
+          "method_O": "①社内掲示板、社内ポータルサイト等の社内への周知を行う媒体を確認し、役員、従業員、派遣社員及び受入出向者がNo.1-3-1-1で策定したセキュリティ対応方針を定常的に参照できる状態になっているかを確認する。",
+          "question_Q": "セキュリティ対応方針の周知方法を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-01 第5項 第1号",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "その基本方針を、全スタッフ（派遣・出向含む）がいつでも見られる状態にしていますか？",
+      "realSecurityAction": "社内共有ドライブ（SharePoint/Googleドライブ）のトップまたは社内掲示板にSCS-DOC-01を常時掲載する。",
+      "answerTemplates_ColR": {
+        "M365": "Microsoft 365 社内ポータル（SharePoint全社共有サイト）への常時掲載および事業所内掲示により、役員・従業員・派遣社員・受入出向者の全員が定常的に最新版を参照できる状態としている（当社Webサイトにも公開）。",
+        "GOOGLE_WORKSPACE": "Google Workspace 全社共有ドライブ（規程ポータルフォルダ）への常時掲載および事業所内掲示により、役員・従業員・派遣社員・受入出向者の全員が定常的に最新版を参照できる状態としている（当社Webサイトにも公開）。",
+        "DEFAULT": "社内共有フォルダ（規程ポータル）への常時掲載および事業所内掲示により、役員・従業員・派遣社員・受入出向者の全員が定常的に最新版を参照できる状態としている。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "一時的なメール送付だけでなく「定常的に最新版を参照できる手段」が示されているか確認。"
+      }
+    },
+    {
+      "criterionId": "1-3-1-3",
+      "categoryNo": "1",
+      "categoryName": "ガバナンスの整備",
+      "subCategoryNo": "1-3",
+      "subCategoryName": "ポリシー",
+      "requirementNo": "1-3-1",
+      "requirementName": "セキュリティ対応方針の策定",
+      "requirementText": "自社のセキュリティ対応方針を策定し、周知すること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・セキュリティ対応方針の改正時に、当該改正内容を役員、従業員、派遣社員及び受入出向者に周知すること。",
+      "excelRows": [
+        27
+      ],
+      "excelAnswerCells": [
+        "R27"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 27,
+          "conformity_N": "①セキュリティ対応方針の改正時に、当該改正内容を役員、従業員、派遣社員及び受入出向者に何らかの手段・媒体により周知していること。",
+          "method_O": "①セキュリティ対応方針の改正履歴や社内掲示板、社内ポータルサイト等の社内への周知を行う媒体を確認し、セキュリティ対応方針の改正時に、当該改正内容が役員、従業員、派遣社員及び受入出向者に周知されていることを確認する。",
+          "question_Q": "セキュリティ対応方針を改正した際の周知方法を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-01 第5項 第2号",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "基本方針を改定したとき、どうやって全員に知らせますか？",
+      "realSecurityAction": "改定時は社内全体メール／チャット通知＋定例朝礼等で周知しポータル版を差し替える手順とする。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "改正時は社内ポータル上の文書を最新版へ更新するとともに、全社メール（および社内ビジネスチャット全体アナウンス・定例会議）にて役員・従業員・派遣社員・受入出向者の全員へ改正内容と新旧変更点を通知して周知している（SCS-DOC-01 第5項第2号）。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "派遣・受入出向者も含め全員に届く周知媒体・手段が明記されているか確認。"
+      }
+    },
+    {
+      "criterionId": "2-1-1-1",
+      "categoryNo": "2",
+      "categoryName": "取引先管理",
+      "subCategoryNo": "2-1",
+      "subCategoryName": "サイバーセキュリティサプライチェーンリスクマネジメント",
+      "requirementNo": "2-1-1",
+      "requirementName": "取引先とのビジネス又はシステム上の関係",
+      "requirementText": "取引先と自社とのビジネス又はシステム上の関係を把握すること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・自社以外の組織(顧客・子会社・関係会社・クラウドサービス提供者を含む取引先)が管理・提供し、自社の資産が接続しているシステムを把握するための仕組みを整備すること。",
+      "excelRows": [
+        28,
+        29
+      ],
+      "excelAnswerCells": [
+        "R28"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 28,
+          "conformity_N": "①自社以外の組織(顧客・子会社・関係会社・クラウドサービス提供者を含む取引先)が管理・提供し、自社の資産が接続しているシステムを把握するための仕組みを整備していること。",
+          "method_O": "①IT資産管理台帳、IT資産管理ツール等を確認し、自社の資産が接続しているシステムを把握するための仕組みを整備していることを確認する。",
+          "question_Q": "自社の資産が接続しているシステムを把握するための仕組みの内容を回答してください。"
+        },
+        {
+          "row": 29,
+          "conformity_N": "②①の仕組みにより、自社以外の組織(顧客・子会社・関係会社・クラウドサービス提供者を含む取引先)が管理・提供し、自社の資産が接続しているシステム情報を把握していること。",
+          "method_O": "②実際に、自社の資産が接続しているシステムを把握していることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "SCOPE_LINKED",
+      "policyRef": "SCS-DOC-02 第3章 第4条 第1項 / SCS-DOC-04 台帳4",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "自社以外の組織（顧客・子会社・関係会社・クラウドサービス提供者を含む取引先）が管理・提供し、自社の資産が接続しているシステムが存在し得ない場合",
+        "autoWhen": "NEVER_FOR_INTERNET_CONNECTED_ORG",
+        "naReasonTemplate": "自社以外の組織（クラウドサービス提供者・取引先を含む）が提供し自社資産が接続する外部システムが一切存在しない完全クローズド環境であるため。"
+      },
+      "plainQuestion": "取引先のポータル（EDI等）や外部クラウド（M365/GWS等）など、自社が接続している社外システムを台帳で把握していますか？",
+      "realSecurityAction": "利用中のクラウドSaaSと取引先受発注ポータル等を『統合管理台帳（SCS-DOC-04）』台帳4に一覧登録する（※クラウド利用者も本項目は対象外にせず回答するのが安全）。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "新規取引開始時および外部クラウドサービス導入時の事前承認申請（SCS-DOC-02 第4条・第6条）を通じて、『IT資産・外部接続・特権・FW統合管理台帳（SCS-DOC-04）』台帳4（取引先接続システム・外部情報サービス管理台帳）に提供組織名、システム名、扱う機密区分、認証方式を一元登録して把握している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "「取引先」にはクラウドサービス提供者も含まれる点に注意。SaaS利用企業が誤って対象外にしていないか確認。"
+      }
+    },
+    {
+      "criterionId": "2-1-1-2",
+      "categoryNo": "2",
+      "categoryName": "取引先管理",
+      "subCategoryNo": "2-1",
+      "subCategoryName": "サイバーセキュリティサプライチェーンリスクマネジメント",
+      "requirementNo": "2-1-1",
+      "requirementName": "取引先とのビジネス又はシステム上の関係",
+      "requirementText": "取引先と自社とのビジネス又はシステム上の関係を把握すること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・年1回以上の頻度でNo.2-1-1-1において把握した情報の内容を点検すること。",
+      "excelRows": [
+        30
+      ],
+      "excelAnswerCells": [
+        "R30"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 30,
+          "conformity_N": "①No.2-1-1-1で把握した情報の内容について、年1回以上の頻度で点検していること。",
+          "method_O": "①No.2-1-1-1で把握した情報の内容を点検した記録を確認し、年1回以上の頻度で点検を行っていることを確認する。",
+          "question_Q": "No.2-1-1-1で把握した情報の内容の点検について、以下の全ての項目を回答してください。\n- 実施頻度\n- 直近の実施日"
+        }
+      ],
+      "archetype": "ANNUAL_RECORD",
+      "policyRef": "SCS-DOC-02 第3章 第4条 第1項 / SCS-DOC-05 記録1-②",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "自社以外の組織が管理・提供し、自社の資産が接続しているシステムが存在し得ない場合"
+      },
+      "plainQuestion": "外部接続システム・クラウド台帳の内容を年1回以上点検していますか？",
+      "realSecurityAction": "SCS-DOC-05 記録1-②にて台帳4の接続先一覧を棚卸しし、直近実施日を記録する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "・実施頻度：年1回以上（毎年{{annual_review_month}}月の年次統合点検時）\n・直近の実施日：{{last_inspection_date}}（『年次セキュリティ統合点検・教育訓練記録簿（SCS-DOC-05）』記録1-②に記録）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "適時性",
+        "hint": "2-1-1-1と対象外有無が一貫しており、実施頻度と1年以内の直近実施日が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "2-1-2-1",
+      "categoryNo": "2",
+      "categoryName": "取引先管理",
+      "subCategoryNo": "2-1",
+      "subCategoryName": "サイバーセキュリティサプライチェーンリスクマネジメント",
+      "requirementNo": "2-1-2",
+      "requirementName": "機密情報の取扱い",
+      "requirementText": "自社の機密情報の取扱い方法を、共有先との間で明確にすること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・自社の機密情報を共有する子会社又は取引先との間で、業務開始前に機密情報の取扱いについて、以下の事項を取り決めること。\n- 機密情報の定義\n- 機密情報の利用制限、保管方法、複製可否及び第三者への提供可否\n- 機密情報の返還又は廃棄",
+      "excelRows": [
+        31
+      ],
+      "excelAnswerCells": [
+        "R31"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 31,
+          "conformity_N": "①自社の機密情報を共有する子会社又は取引先との間で、以下の全ての事項を取り決めていること。\n- 機密情報の定義\n- 機密情報の利用制限、保管方法、複製可否及び第三者への提供可否\n- 機密情報の返還又は廃棄",
+          "method_O": "①取引先との秘密保持契約書等を確認し、自社の機密情報を共有する子会社又は取引先との間で、以下の全ての事項を取り決めていることを確認するとともに、その取り決めの文書名を確認する。\n- 機密情報の定義\n- 機密情報の利用制限、保管方法、複製可否及び第三者への提供可否\n- 機密情報の返還又は廃棄",
+          "question_Q": "秘密保持契約書等の取引先との機密情報に関する取り決めに係る文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第3章 第4条 第2項・別紙覚書",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "自社の機密情報を共有する子会社又は取引先が存在しない場合",
+        "autoWhen": "sharesConfidentialWithPartners == false",
+        "naReasonTemplate": "自社の機密情報を共有する子会社および取引先が存在しないため。"
+      },
+      "plainQuestion": "機密情報を渡す取引先と、NDA（定義・利用制限・保管・複製/第三者提供可否・返還廃棄）を結んでいますか？",
+      "realSecurityAction": "取引先とのNDA（または業務委託契約書＋SCS-DOC-02別紙覚書）に必須3要素（定義／利用・保管・複製・再提供制限／返還・廃棄）が含まれることを確認する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『秘密保持契約書（NDA）』、『取引基本契約書（機密保持条項）』、および『情報セキュリティ管理規程（SCS-DOC-02）』第4条第2項・別紙『取引先との機密情報・セキュリティインシデント対応に関する覚書』"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "単なる社内規程だけでなく、取引先との取り決め文書（秘密保持契約書等）の名称が回答されているか確認。"
+      }
+    },
+    {
+      "criterionId": "2-1-4-1",
+      "categoryNo": "2",
+      "categoryName": "取引先管理",
+      "subCategoryNo": "2-1",
+      "subCategoryName": "サイバーセキュリティサプライチェーンリスクマネジメント",
+      "requirementNo": "2-1-4",
+      "requirementName": "セキュリティインシデント発生時の役割・責任",
+      "requirementText": "セキュリティインシデント発生時の他社との役割及び責任を明確にすること。",
+      "starLevel": 3,
+      "nistFunction": "統治(GV)",
+      "criterionText": "・自社の機密情報を共有する子会社又は取引先との間で、セキュリティインシデント発生時の自社と子会社又は取引先の役割及び責任を定めること。",
+      "excelRows": [
+        32
+      ],
+      "excelAnswerCells": [
+        "R32"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 32,
+          "conformity_N": "①自社の機密情報を共有する子会社又は取引先との間で、セキュリティインシデント発生時の自社と子会社又は取引先の役割及び責任を定めていること。",
+          "method_O": "①契約書その他の取り決めを確認し、自社の機密情報を共有する子会社又は取引先との間で、セキュリティインシデント発生時の自社と子会社又は取引先の役割及び責任を定めていることを確認するとともに、その取り決めの文書名を確認する。",
+          "question_Q": "セキュリティインシデント発生時の自社と子会社又は取引先の役割及び責任を定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第3章 第4条 第3項・別紙覚書",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "自社の機密情報を共有する子会社又は取引先が存在しない場合",
+        "autoWhen": "sharesConfidentialWithPartners == false",
+        "naReasonTemplate": "自社の機密情報を共有する子会社および取引先が存在しないため。"
+      },
+      "plainQuestion": "機密情報を共有する取引先との間で、万一インシデントが起きた時の連絡・役割分担を取り決めていますか？",
+      "realSecurityAction": "一般的な古いNDAにはインシデント役割分担が抜けやすいため、主要共有先とは業務委託契約のセキュリティ条項またはSCS-DOC-02別紙『1枚覚書』を取り交わす。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『業務委託基本契約書（情報セキュリティ・事故報告条項）』および『情報セキュリティ管理規程（SCS-DOC-02）』別紙『取引先との機密情報・セキュリティインシデント対応に関する覚書』（第2項：インシデント発生時の速報・初動封じ込め・連携役割責任）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "2-1-2-1と対象外判定が一致しているか、インシデント時の自社と取引先の役割・責任を定めた合意文書名か確認。"
+      }
+    },
+    {
+      "criterionId": "3-1-1-1",
+      "categoryNo": "3",
+      "categoryName": "リスクの特定",
+      "subCategoryNo": "3-1",
+      "subCategoryName": "資産管理",
+      "requirementNo": "3-1-1",
+      "requirementName": "情報機器、OS及びソフトウェアに関する情報の把握",
+      "requirementText": "情報機器、OS及びソフトウェアに関する情報を把握すること。",
+      "starLevel": 3,
+      "nistFunction": "識別(ID)",
+      "criterionText": "・パソコン及びシンクライアントの製造元、OS及び台数を把握するための仕組みを整備すること。",
+      "excelRows": [
+        33,
+        34
+      ],
+      "excelAnswerCells": [
+        "R33"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 33,
+          "conformity_N": "①パソコン及びシンクライアントの製造元、OS及び台数を把握する仕組みを整備していること。",
+          "method_O": "①IT資産管理台帳、IT資産管理ツール等、どのようにパソコン及びシンクライアントの製造元、OS及び台数を把握する仕組みを整備しているかを確認する。",
+          "question_Q": "パソコン及びシンクライアントの製造元、OS及び台数を把握する仕組みの内容を回答してください。"
+        },
+        {
+          "row": 34,
+          "conformity_N": "②①の仕組みにより、パソコン及びシンクライアントの製造元、OS及び台数を把握していること。",
+          "method_O": "②実際に、パソコン及びシンクライアントの製造元、OS及び台数を把握していることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第3章 第5条 第1項 / SCS-DOC-04 台帳2",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "業務PCのメーカー、OS、台数を台帳（またはMDMツール）で把握していますか？",
+      "realSecurityAction": "SCS-DOC-04 台帳2に業務PCの製造元・OS・台数を登録する（Intune/Endpoint管理がある場合は併用）。",
+      "answerTemplates_ColR": {
+        "M365_BIZ_PREMIUM": "Microsoft Intune デバイス管理コンソールによる自動インベントリ収集および『IT資産・外部接続・特権・FW統合管理台帳（SCS-DOC-04）』台帳2への登録により、全業務PCの製造元、OSバージョンおよび台数を一元把握している。",
+        "DEFAULT": "機器購入・支給時の申請承認フロー（SCS-DOC-02 第5条）と連動した『IT資産・外部接続・特権・FW統合管理台帳（SCS-DOC-04）』台帳2（情報機器台帳）により、全業務PCの製造元、OSバージョンおよび台数を登録・把握している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "「製造元、OS、台数」の3要素を把握する仕組み（台帳や管理ツール）が具体的に書かれているか確認。"
+      }
+    },
+    {
+      "criterionId": "3-1-1-2",
+      "categoryNo": "3",
+      "categoryName": "リスクの特定",
+      "subCategoryNo": "3-1",
+      "subCategoryName": "資産管理",
+      "requirementNo": "3-1-1",
+      "requirementName": "情報機器、OS及びソフトウェアに関する情報の把握",
+      "requirementText": "情報機器、OS及びソフトウェアに関する情報を把握すること。",
+      "starLevel": 3,
+      "nistFunction": "識別(ID)",
+      "criterionText": "・サーバ、仮想サーバ及びハイパーバイザの製造元、OS及び台数を把握するための仕組みを整備すること。",
+      "excelRows": [
+        35,
+        36
+      ],
+      "excelAnswerCells": [
+        "R35"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 35,
+          "conformity_N": "①サーバ、仮想サーバ及びハイパーバイザの製造元、OS及び台数を把握する仕組みを整備していること。",
+          "method_O": "①IT資産管理台帳、IT資産管理ツールなど、どのようにサーバ、仮想サーバ及びハイパーバイザの製造元、OS及び台数を把握する仕組みを整備しているかを確認する。",
+          "question_Q": "サーバ、仮想サーバ及びハイパーバイザの製造元、OS及び台数を把握する仕組みの内容を回答してください。"
+        },
+        {
+          "row": 36,
+          "conformity_N": "②①の仕組みにより、サーバ、仮想サーバ及びハイパーバイザの製造元、OS及び台数を把握していること。",
+          "method_O": "②実際に、サーバ、仮想サーバ及びハイパーバイザの製造元、OS及び台数を把握していることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "SCOPE_LINKED",
+      "policyRef": "SCS-DOC-02 第3章 第5条 第1項 / SCS-DOC-04 台帳2",
+      "notApplicableRule": {
+        "type": "INFRA_REVIEWER_APPROVED",
+        "officialCondition": "該当なし（※SCS-410 p.16に基づき、自社管理サーバ・仮想サーバを一切保有しないIT基盤状況では理由を記録の上で対象外可）",
+        "autoWhen": "serverInfra == 'NO_ONPREM_SERVER'",
+        "naReasonTemplate": "適用範囲内に自社で保有・管理する物理サーバ、仮想サーバ及びハイパーバイザが存在せず、業務システムは全て外部SaaSを利用しているため（SCS-410 3.2/別紙のIT基盤状況に基づく対象外）。"
+      },
+      "plainQuestion": "自社管理サーバ（オンプレ・IaaS上の仮想サーバ）のメーカー/基盤、OS、台数を把握していますか？（フルSaaS企業は対象外判定）",
+      "realSecurityAction": "サーバ保有企業はSCS-DOC-04 台帳2に登録。サーバ無し（フルSaaS）企業は対象外理由を明記（または台帳2に0台管理と記載）。",
+      "answerTemplates_ColR": {
+        "ONPREM_SERVER": "『IT資産・外部接続・特権・FW統合管理台帳（SCS-DOC-04）』台帳2（情報機器台帳）において、全物理サーバ・仮想サーバおよびハイパーバイザの製造元、OSバージョンおよび台数を登録・把握している。",
+        "CLOUD_IAAS": "クラウドIaaS管理コンソールのインスタンス一覧および『統合管理台帳（SCS-DOC-04）』台帳2により、全仮想サーバの基盤提供元、OSバージョンおよび台数を常時把握している。",
+        "NO_ONPREM_SERVER": "（※L列「○」対象外選択を推奨。回答記載とする場合：当社はフルSaaS構成であり自社管理サーバ・仮想サーバは0台であることを『統合管理台帳（SCS-DOC-04）』台帳2にて管理・把握している。）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "Sheet1 Q3/Q10のシステム構成と矛盾がないか（オンプレ基幹サーバがあるのにサーバ対象外にしていないか）確認。"
+      }
+    },
+    {
+      "criterionId": "3-1-1-3",
+      "categoryNo": "3",
+      "categoryName": "リスクの特定",
+      "subCategoryNo": "3-1",
+      "subCategoryName": "資産管理",
+      "requirementNo": "3-1-1",
+      "requirementName": "情報機器、OS及びソフトウェアに関する情報の把握",
+      "requirementText": "情報機器、OS及びソフトウェアに関する情報を把握すること。",
+      "starLevel": 3,
+      "nistFunction": "識別(ID)",
+      "criterionText": "・情報機器、OS及びソフトウェアについて、導入、設置、ネットワーク接続及びセキュリティパッチ適用のルールを含む管理ルールを定めること。",
+      "excelRows": [
+        37,
+        38
+      ],
+      "excelAnswerCells": [
+        "R37"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 37,
+          "conformity_N": "①情報機器、OS及びソフトウェアについての管理ルールを定めていること。",
+          "method_O": "①情報機器、OS及びソフトウェアについての管理ルールを定めていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "情報機器、OS及びソフトウェアについての管理ルールの文書名を回答してください。"
+        },
+        {
+          "row": 38,
+          "conformity_N": "②①の管理ルールは、導入、設置、ネットワーク接続及びセキュリティパッチ適用のルールを含んでいること。",
+          "method_O": "②①の管理ルールには、導入、設置、ネットワーク接続及びセキュリティパッチ適用のルールを含んでいることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第3章 第5条 第2項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "機器・OS・ソフトの「導入・設置・NW接続・パッチ適用」の4つを含む管理ルールがありますか？",
+      "realSecurityAction": "SCS-DOC-02 第5条第2項（導入申請・設置保護・未許可機NW接続禁止・パッチ適用）を適用する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第3章 第5条 第2項（情報機器・OS・ソフトウェア管理4原則：導入、設置、ネットワーク接続、セキュリティパッチ適用）および第11条"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "導入・設置・NW接続・パッチ適用の4要素を含む規程文書名が挙げられているか確認。"
+      }
+    },
+    {
+      "criterionId": "3-1-1-4",
+      "categoryNo": "3",
+      "categoryName": "リスクの特定",
+      "subCategoryNo": "3-1",
+      "subCategoryName": "資産管理",
+      "requirementNo": "3-1-1",
+      "requirementName": "情報機器、OS及びソフトウェアに関する情報の把握",
+      "requirementText": "情報機器、OS及びソフトウェアに関する情報を把握すること。",
+      "starLevel": 3,
+      "nistFunction": "識別(ID)",
+      "criterionText": "・年1回以上の頻度でNo.3-1-1-3で定めた管理ルールの遵守状況について点検すること。",
+      "excelRows": [
+        39
+      ],
+      "excelAnswerCells": [
+        "R39"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 39,
+          "conformity_N": "①No.3-1-1-3で定めた管理ルールの遵守状況について、年1回以上の頻度で点検していること。",
+          "method_O": "①従業員へのチェックシートなど、No.3-1-1-3で定めた管理ルールの遵守状況について点検した記録を確認し、No.3-1-1-3で定めた管理ルールの遵守状況について、年1回以上の頻度で点検していることを確認する。",
+          "question_Q": "No.3-1-1-3で定めた管理ルールの遵守状況の点検について、以下の全ての項目を回答してください。\n- 実施頻度\n- 直近の実施日"
+        }
+      ],
+      "archetype": "ANNUAL_RECORD",
+      "policyRef": "SCS-DOC-02 第3章 第5条 第3項 / SCS-DOC-05 記録1-③",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "機器・ソフト管理ルールが守られているか、年1回以上点検していますか？",
+      "realSecurityAction": "SCS-DOC-05 記録1-③で端末台数一致・サポート期限・自動更新・未許可ソフト無しの年次点検を実施する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "・実施頻度：年1回以上（毎年{{annual_review_month}}月の年次統合点検時）\n・直近の実施日：{{last_inspection_date}}（『年次セキュリティ統合点検・教育訓練記録簿（SCS-DOC-05）』記録1-③に記録）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "適時性",
+        "hint": "実施頻度（年1回以上）と1年以内の直近実施日が明記されているか確認。"
+      }
+    },
+    {
+      "criterionId": "3-1-2-1",
+      "categoryNo": "3",
+      "categoryName": "リスクの特定",
+      "subCategoryNo": "3-1",
+      "subCategoryName": "資産管理",
+      "requirementNo": "3-1-2",
+      "requirementName": "ネットワークに関する情報の把握",
+      "requirementText": "ネットワークに関する情報を把握するための仕組みを整備すること。",
+      "starLevel": 3,
+      "nistFunction": "識別(ID)",
+      "criterionText": "・ネットワークを把握するための仕組みを整備すること。その際、把握すべき情報の中に各ネットワークの所在地及び用途に関する情報を含めること。",
+      "excelRows": [
+        40,
+        41
+      ],
+      "excelAnswerCells": [
+        "R40"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 40,
+          "conformity_N": "①ネットワークを把握する仕組みを整備していること。",
+          "method_O": "①IT資産管理台帳、IT資産管理ツール、ネットワーク図など、どのようにネットワークを把握する仕組みを整備しているかを確認する。",
+          "question_Q": "ネットワークを把握する仕組みの内容を回答してください。"
+        },
+        {
+          "row": 41,
+          "conformity_N": "②①で把握する情報に、各ネットワークの所在地及び用途を含めていること。",
+          "method_O": "②IT資産管理台帳、IT資産管理ツール、ネットワーク図等を確認し、①で把握する情報に、各ネットワークの所在地及び用途を含めていることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第3章 第5条 第1項 / SCS-DOC-04 台帳3-A",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "社内の各ネットワーク（社内LAN、Wi-Fi等）の「所在地」と「用途」を台帳や構成図で把握していますか？",
+      "realSecurityAction": "SCS-DOC-04 台帳3-Aに拠点ネットワークごとの所在地と用途（業務LAN／来客除外Wi-Fi等）を記載する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『IT資産・外部接続・特権・FW統合管理台帳（SCS-DOC-04）』台帳3-A（ネットワーク一覧）およびネットワーク構成図を整備し、各ネットワークの所在地（拠点住所・フロア）および用途（社内業務LAN、業務用Wi-Fi、分離ゲストWi-Fi等）を登録・把握している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "適合基準が求める「各ネットワークの所在地及び用途」を把握する仕組みになっているか確認。"
+      }
+    },
+    {
+      "criterionId": "3-1-2-2",
+      "categoryNo": "3",
+      "categoryName": "リスクの特定",
+      "subCategoryNo": "3-1",
+      "subCategoryName": "資産管理",
+      "requirementNo": "3-1-2",
+      "requirementName": "ネットワークに関する情報の把握",
+      "requirementText": "ネットワークに関する情報を把握するための仕組みを整備すること。",
+      "starLevel": 3,
+      "nistFunction": "識別(ID)",
+      "criterionText": "・ネットワーク機器を把握するための仕組みを整備すること。その際、把握すべき情報の中に各機器の製造元、モデル及び保守事業者に関する情報を含めること。",
+      "excelRows": [
+        42,
+        43
+      ],
+      "excelAnswerCells": [
+        "R42"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 42,
+          "conformity_N": "①ネットワーク機器を把握する仕組みを整備していること。",
+          "method_O": "①IT資産管理台帳、IT資産管理ツール、ネットワーク図など、どのようにネットワーク機器を把握する仕組みを整備しているかを確認する。",
+          "question_Q": "ネットワーク機器を把握する仕組みの内容を回答してください。"
+        },
+        {
+          "row": 43,
+          "conformity_N": "②①で把握する情報に、各機器の製造元、モデル及び保守事業者を含めていること。",
+          "method_O": "②IT資産管理台帳、IT資産管理ツール、ネットワーク図等を確認し、①で把握する情報に、各機器の製造元、モデル及び保守事業者を含めていることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第3章 第5条 第1項 / SCS-DOC-04 台帳3-B",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "ルータ・FW・スイッチ等のNW機器の「製造元・モデル（型番）・保守事業者」を台帳で把握していますか？",
+      "realSecurityAction": "SCS-DOC-04 台帳3-Bに境界ルータ/FW/Wi-Fi APの製造元・型番・保守会社名を記入する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『IT資産・外部接続・特権・FW統合管理台帳（SCS-DOC-04）』台帳3-B（ネットワーク機器台帳）において、適用範囲内の全ネットワーク機器（ルータ・FW・スイッチ・無線AP）の製造元、モデル（型番）および保守事業者を一覧登録して把握している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "適合基準が求める「製造元、モデル及び保守事業者」の3点を含む台帳等の仕組みが回答されているか確認。"
+      }
+    },
+    {
+      "criterionId": "3-1-3-1",
+      "categoryNo": "3",
+      "categoryName": "リスクの特定",
+      "subCategoryNo": "3-1",
+      "subCategoryName": "資産管理",
+      "requirementNo": "3-1-3",
+      "requirementName": "外部情報サービスの管理",
+      "requirementText": "自社の機密情報を扱う外部情報サービスを管理すること。",
+      "starLevel": 3,
+      "nistFunction": "識別(ID)",
+      "criterionText": "・外部情報サービスを利用する際のセキュリティ要件を定めたうえで、外部情報サービスの利用時に当該要件を満たしているかサービス内容を確認すること。",
+      "excelRows": [
+        44,
+        45
+      ],
+      "excelAnswerCells": [
+        "R44"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 44,
+          "conformity_N": "①外部情報サービスを利用する際のセキュリティ要件を定めていること。",
+          "method_O": "①外部情報サービスを利用する際のセキュリティ要件を定めていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "外部情報サービスを利用する際のセキュリティ要件を定めた文書の文書名を回答してください。"
+        },
+        {
+          "row": 45,
+          "conformity_N": "②外部情報サービスの利用時に、当該サービスが①の要件を満たしているか確認していること。",
+          "method_O": "②外部情報サービス利用に係る社内ルール等を確認し、外部情報サービスの利用時に、当該サービスが①の要件を満たしているかを確認するルールとなっていることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第3章 第6条 第1項 / SCS-DOC-04 台帳4",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "クラウドサービス（SaaS等）を使うときのセキュリティ選定基準を文書で定めていますか？",
+      "realSecurityAction": "SCS-DOC-02 第6条第1項（暗号化・MFA対応・SOC2/ISMS確認・データ削除仕様）を適用し、台帳4で確認結果を記録する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第3章 第6条 第1項（外部情報サービスのセキュリティ要件と事前確認）および『統合管理台帳（SCS-DOC-04）』台帳4"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "外部情報サービス利用時のセキュリティ要件を定めた文書名が回答されているか確認。"
+      }
+    },
+    {
+      "criterionId": "3-1-3-2",
+      "categoryNo": "3",
+      "categoryName": "リスクの特定",
+      "subCategoryNo": "3-1",
+      "subCategoryName": "資産管理",
+      "requirementNo": "3-1-3",
+      "requirementName": "外部情報サービスの管理",
+      "requirementText": "自社の機密情報を扱う外部情報サービスを管理すること。",
+      "starLevel": 3,
+      "nistFunction": "識別(ID)",
+      "criterionText": "・外部情報サービスの提供事業者と機密情報の取扱いについて合意を取り交わすこと。",
+      "excelRows": [
+        46
+      ],
+      "excelAnswerCells": [
+        "R46"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 46,
+          "conformity_N": "①外部情報サービスの提供事業者と、機密情報の取扱いについて合意を取り交わしていること。契約等により合意を取り交わすことが困難な場合は、提供事業者が公開する情報又は説明書等により、機密情報の取扱いを確認していること。",
+          "method_O": "①外部情報サービスの利用規約、契約書、合意書、提供事業者が公開する情報又は説明書等を確認し、外部情報サービスの提供事業者と、機密情報の取扱いについて合意を取り交わしていること、又は、契約等により合意を取り交わすことが困難な場合に、提供事業者が公開する情報又は説明書等により、機密情報の取扱いを確認していることを確認するとともに、その文書名を確認する。",
+          "question_Q": "外部情報サービスの提供事業者と機密情報の取扱いについて定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第3章 第6条 第2項 / SCS-DOC-04 台帳4",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "利用中のクラウド事業者と機密情報の取扱いについて規約・DPA確認または契約をしていますか？",
+      "realSecurityAction": "M365（Microsoft Product Terms / DPA）やGoogle Workspace（Cloud Data Processing Addendum）等の規約・説明書を確認し、台帳4に合意・確認済と記録する。",
+      "answerTemplates_ColR": {
+        "M365": "Microsoft 365 利用規約・データ保護補遺（Microsoft Products and Services Data Protection Addendum: DPA）等のサービス仕様・約款、ならびに『情報セキュリティ管理規程（SCS-DOC-02）』第6条第2項（確認記録：『統合管理台帳（SCS-DOC-04）』台帳4）",
+        "GOOGLE_WORKSPACE": "Google Workspace 利用規約・Cloud データ処理追加条項（CDPA）等のサービス仕様・約款、ならびに『情報セキュリティ管理規程（SCS-DOC-02）』第6条第2項（確認記録：『統合管理台帳（SCS-DOC-04）』台帳4）",
+        "DEFAULT": "各外部情報サービスの利用規約・データ処理契約（DPA）・セキュリティ仕様説明書、ならびに『情報セキュリティ管理規程（SCS-DOC-02）』第6条第2項（確認記録：『統合管理台帳（SCS-DOC-04）』台帳4）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "SCS-410適合基準に基づき、個別契約困難な標準クラウドでは公開規約・説明書での確認記録でも適合となる。"
+      }
+    },
+    {
+      "criterionId": "3-1-4-1",
+      "categoryNo": "3",
+      "categoryName": "リスクの特定",
+      "subCategoryNo": "3-1",
+      "subCategoryName": "資産管理",
+      "requirementNo": "3-1-4",
+      "requirementName": "機密区分に応じた情報の管理",
+      "requirementText": "機密区分に応じた情報の管理ルールを定め、それに基づく管理を行うこと。",
+      "starLevel": 3,
+      "nistFunction": "識別(ID)",
+      "criterionText": "・自社の保有する情報を対象に、以下の内容を含む管理ルールを定めること。\n- 機密の特定\n- 機密区分のレベル判定及び表示\n- 区分に応じた取扱方法\n- 取扱エリアの区分及び制限",
+      "excelRows": [
+        47,
+        48
+      ],
+      "excelAnswerCells": [
+        "R47"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 47,
+          "conformity_N": "①自社の保有する情報の管理ルールを定めていること。",
+          "method_O": "①情報管理規程等を確認し、自社の保有する情報の管理ルールを定めていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "自社の保有する情報の管理ルールの文書名を回答してください。"
+        },
+        {
+          "row": 48,
+          "conformity_N": "②①の管理ルールには、以下の全ての内容を含んでいること。\n- 機密の特定\n- 機密区分のレベル判定及び表示\n- 区分に応じた取扱方法\n- 取扱エリアの区分及び制限",
+          "method_O": "②情報管理規程等を確認し、①の管理ルールには、以下の全ての内容を含んでいることを確認する。\n- 機密の特定\n- 機密区分のレベル判定及び表示\n- 区分に応じた取扱方法\n- 取扱エリアの区分及び制限",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第3章 第7条 第1項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "機密情報の区分・表示・取扱方法・取扱エリア制限の4つを定めた情報管理ルールがありますか？",
+      "realSecurityAction": "SCS-DOC-02 第7条第1項（極秘／社外秘／公開の3区分、表示、指定ストレージ保管、執務・来客・機密エリア制限）を適用する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第3章 第7条 第1項（保有情報の管理4要件：①機密の特定、②機密区分のレベル判定及び表示、③区分に応じた取扱方法、④取扱エリアの区分及び制限）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "規程に4要素（特に抜けやすい「取扱エリアの区分及び制限」）が含まれている文書名か確認。"
+      }
+    },
+    {
+      "criterionId": "3-1-4-2",
+      "categoryNo": "3",
+      "categoryName": "リスクの特定",
+      "subCategoryNo": "3-1",
+      "subCategoryName": "資産管理",
+      "requirementNo": "3-1-4",
+      "requirementName": "機密区分に応じた情報の管理",
+      "requirementText": "機密区分に応じた情報の管理ルールを定め、それに基づく管理を行うこと。",
+      "starLevel": 3,
+      "nistFunction": "識別(ID)",
+      "criterionText": "・年1回以上の頻度でNo.3-1-4-1で定めた管理ルールの内容について点検すること。",
+      "excelRows": [
+        49
+      ],
+      "excelAnswerCells": [
+        "R49"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 49,
+          "conformity_N": "①No.3-1-4-1で定めた管理ルールの内容について、年1回以上の頻度で点検していること。",
+          "method_O": "①No.3-1-4-1で定めた管理ルールの内容を点検した記録を確認し、年1回以上の頻度で点検を行っていることを確認する。",
+          "question_Q": "No.3-1-4-1で定めた管理ルールの内容の点検について、以下の全ての項目を回答してください。\n- 実施頻度\n- 直近の実施日"
+        }
+      ],
+      "archetype": "ANNUAL_RECORD",
+      "policyRef": "SCS-DOC-02 第3章 第7条 第3項 / SCS-DOC-05 記録1-④",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "情報の管理ルールの内容を年1回以上点検していますか？",
+      "realSecurityAction": "SCS-DOC-05 記録1-④にて機密区分ルールと重要機密台帳の妥当性を点検し実施日を記録する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "・実施頻度：年1回以上（毎年{{annual_review_month}}月の年次統合点検時）\n・直近の実施日：{{last_inspection_date}}（『年次セキュリティ統合点検・教育訓練記録簿（SCS-DOC-05）』記録1-④に記録）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "適時性",
+        "hint": "実施頻度（年1回以上）と1年以内の直近実施日が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "3-1-4-3",
+      "categoryNo": "3",
+      "categoryName": "リスクの特定",
+      "subCategoryNo": "3-1",
+      "subCategoryName": "資産管理",
+      "requirementNo": "3-1-4",
+      "requirementName": "機密区分に応じた情報の管理",
+      "requirementText": "機密区分に応じた情報の管理ルールを定め、それに基づく管理を行うこと。",
+      "starLevel": 3,
+      "nistFunction": "識別(ID)",
+      "criterionText": "・重要な機密情報並びに当該情報ごとの管理者名、部署名、保管場所、保管期限、開示先及び管理者の連絡先を把握するための仕組みを整備すること。",
+      "excelRows": [
+        50
+      ],
+      "excelAnswerCells": [
+        "R50"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 50,
+          "conformity_N": "①重要な機密情報並びに当該情報ごとの管理者名、部署名、保管場所、保管期限、開示先及び管理者の連絡先を把握するための仕組みを整備していること。",
+          "method_O": "①情報資産管理台帳、情報資産管理ツールなど、どのように重要な機密情報並びに当該情報ごとの管理者名、部署名、保管場所、保管期限、開示先及び管理者の連絡先を把握するための仕組みを整備しているかを確認する。",
+          "question_Q": "重要な機密情報並びに当該情報ごとの管理者名、部署名、保管場所、保管期限、開示先及び管理者の連絡先を把握するための仕組みの内容を回答してください。"
+        }
+      ],
+      "archetype": "SCOPE_LINKED",
+      "policyRef": "SCS-DOC-02 第3章 第7条 第2項 / SCS-DOC-04 台帳1",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "「重要な機密情報」ごとに①管理者名、②部署、③保管場所、④保管期限、⑤開示先、⑥連絡先の6項目を台帳で把握していますか？",
+      "realSecurityAction": "Sheet1 Q8で挙げた重要な機密情報を『統合管理台帳（SCS-DOC-04）』台帳1に登録し、必須6カラムをすべて埋める。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『IT資産・外部接続・特権・FW統合管理台帳（SCS-DOC-04）』台帳1（機密情報・重要な機密情報管理台帳）において、Sheet1 Q8で特定した全ての重要な機密情報ごとに①管理者名、②部署名、③保管場所、④保管期限、⑤開示先、⑥管理者の連絡先の6項目を登録し一元把握している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "必須6項目（管理者名・部署名・保管場所・保管期限・開示先・連絡先）すべてを把握する仕組みであること、Sheet1 Q8と整合していることを確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-1-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-1",
+      "requirementName": "ユーザIDの管理手続",
+      "requirementText": "ユーザIDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・自社の役員、従業員、派遣社員及び受入出向者に対するユーザIDの付与・変更・削除は申請・承認制にすること。",
+      "excelRows": [
+        51
+      ],
+      "excelAnswerCells": [
+        "R51"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 51,
+          "conformity_N": "①自社の役員、従業員、派遣社員及び受入出向者に対するユーザIDの付与・変更・削除を申請・承認制としていること。",
+          "method_O": "①ID管理規程等を確認し、自社の役員、従業員、派遣社員及び受入出向者に対するユーザIDの付与・変更・削除を申請・承認制としていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "自社の役員、従業員、派遣社員及び受入出向者に対するユーザIDの付与・変更・削除を申請・承認制とすることを定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第4章 第8条 第1項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "スタッフ（派遣・出向含む）のユーザID発行・変更・削除を申請・承認制にするルール文書がありますか？",
+      "realSecurityAction": "SCS-DOC-02 第8条第1項を適用し、メールやチャット・チケットでの上長申請→担当部署承認でIDを発行する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第4章 第8条 第1項（ユーザID発行・変更・削除の申請・承認制）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "派遣社員・受入出向者を含む全従業者等のID付与・変更・削除を申請承認制とする文書名か確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-1-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-1",
+      "requirementName": "ユーザIDの管理手続",
+      "requirementText": "ユーザIDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・ユーザIDの共有について、以下のいずれかを適用すること。\n- ユーザIDを共有しない。\n- やむを得ず共有IDが必要な場合(例えば、システムの仕様により、使用人数分のユーザIDを発行することができない場合)は、共有IDを利用したユーザを特定できるようにする。",
+      "excelRows": [
+        52
+      ],
+      "excelAnswerCells": [
+        "R52"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 52,
+          "conformity_N": "①ユーザIDの共有について、以下のいずれかの手続を適用していること。\n- ユーザIDを共有しない。\n- やむを得ず共有IDが必要な場合（例えば、システムの仕様により、使用人数分のユーザIDを発行することができない場合）は、共有IDを利用したユーザを特定できるようにする。",
+          "method_O": "①ID管理規程、ID管理台帳、ID管理システム等を確認し、ユーザIDの共有について、以下のいずれか手続を適用していることを確認する。\n- ユーザIDを共有しない。\n- やむを得ず共有IDが必要な場合（例えば、システムの仕様により、使用人数分のユーザIDを発行することができない場合）は、共有IDを利用したユーザを特定できるようにする。",
+          "question_Q": "ユーザIDの共有に係る手続について定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第4章 第8条 第2項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "ユーザIDの使い回し（共有）禁止、またはやむを得ず共有する場合の利用者特定ルールを定めていますか？",
+      "realSecurityAction": "原則1人1IDとし、SCS-DOC-02 第8条第2項で共有禁止（例外時は承認＋利用者特定記録）を規定する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第4章 第8条 第2項（ユーザID共有の原則禁止および例外時の利用者特定手続）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "共有禁止（または例外共有時の利用者特定）の手続を定めた文書名が回答されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-1-3",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-1",
+      "requirementName": "ユーザIDの管理手続",
+      "requirementText": "ユーザIDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・ユーザIDが不要になった場合(例えば、ユーザが組織を退職した場合又はユーザIDが一定期間使用されなかった場合)、速やかにユーザIDを削除又は無効化すること。",
+      "excelRows": [
+        53
+      ],
+      "excelAnswerCells": [
+        "R53"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 53,
+          "conformity_N": "①ユーザIDが不要になった場合、速やかに当該ユーザIDを削除又は無効化する手続を定めていること。",
+          "method_O": "①ID管理規程、ID管理台帳、ID管理システム等を確認し、ユーザIDが不要になった場合、速やかに当該ユーザIDを削除又は無効化する手続を定めていることを確認する。",
+          "question_Q": "ユーザIDの削除又は無効化に係る手続について定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第4章 第8条 第3項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "退職者や契約終了者のユーザIDを速やかに削除・無効化する手続文書がありますか？",
+      "realSecurityAction": "退職・契約終了の最終稼働日にM365/GWS等のアカウントをブロック・削除する手続（第8条第3項）を徹底する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第4章 第8条 第3項（不要ユーザIDの速やかな削除・無効化手続）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "不要になったユーザIDの削除・無効化手続を定めた文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-1-4",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-1",
+      "requirementName": "ユーザIDの管理手続",
+      "requirementText": "ユーザIDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "ユーザIDに付与したアクセス権が不要になった場合(例えば、ユーザの業務上の役割が変わった場合)は、当該権限を速やかに削除又は無効化すること。",
+      "excelRows": [
+        54
+      ],
+      "excelAnswerCells": [
+        "R54"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 54,
+          "conformity_N": "①ユーザIDに付与したアクセス権が不要になった場合、速やかに当該権限を削除又は無効化する手続を定めていること。",
+          "method_O": "①ID管理規程、ID管理台帳、ID管理システム等を確認し、ユーザIDに付与したアクセス権が不要になった場合、速やかに当該権限を削除又は無効化する手続を定めていることを確認する。",
+          "question_Q": "ユーザIDに対するアクセス権の付与・削除に係る手続について定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第4章 第8条 第3項・第4項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "部署異動などで不要になったアクセス権（フォルダ権限等）を速やかに外す手続文書がありますか？",
+      "realSecurityAction": "SCS-DOC-02 第8条第3項・第4項にて異動時の権限剥奪・変更申請手続を適用する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第4章 第8条 第3項および第4項（アクセス権の付与・不要時の速やかな削除手続）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "ID自体の削除（4-1-1-3）だけでなくアクセス権の付与・削除手続を定めた文書名か確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-2-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-2",
+      "requirementName": "管理者IDの管理手続",
+      "requirementText": "管理者IDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・すべてのサーバ及びネットワーク機器について、システム管理者及び責任者を定めること。",
+      "excelRows": [
+        55
+      ],
+      "excelAnswerCells": [
+        "R55"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 55,
+          "conformity_N": "①すべてのサーバ及びネットワーク機器について、システム管理者及び責任者を定めていること。",
+          "method_O": "①システム管理台帳等を確認し、全てのサーバ及びネットワーク機器について、システム管理者及び責任者を定めていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "すべてのサーバ及びネットワーク機器について、システム管理者及び責任者を定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第4章 第9条 第1項 / SCS-DOC-04 台帳3-B・台帳5",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "すべてのサーバ（ある場合）とネットワーク機器について、システム管理者と責任者を文書・台帳で定めていますか？",
+      "realSecurityAction": "SCS-DOC-04 台帳3-Bおよび台帳5に機器ごとのシステム管理者氏名と管理責任者氏名を明記する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第4章 第9条 第1項、および『IT資産・外部接続・特権・FW統合管理台帳（SCS-DOC-04）』台帳3-B・台帳5（システム管理者・特権ID管理台帳）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "サーバ無し企業であってもネットワーク機器（ルータ/FW）の管理者・責任者の指定は必要である点に注意。"
+      }
+    },
+    {
+      "criterionId": "4-1-2-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-2",
+      "requirementName": "管理者IDの管理手続",
+      "requirementText": "管理者IDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・管理者権限を付与する役員、従業員、派遣社員及び受入出向者を限定したうえで、管理者IDについて以下のいずれかを適用すること。\n- 管理者IDを共有しない。\n- やむを得ず管理者IDの共有が必要な場合(例えば、システムの仕様により、使用人数分のIDを発行することができない場合)は、共有の管理者IDを利用したユーザを特定できるようにすること。",
+      "excelRows": [
+        56
+      ],
+      "excelAnswerCells": [
+        "R56"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 56,
+          "conformity_N": "①管理者権限を付与する役員、従業員、派遣社員及び受入出向者を限定したうえで、管理者IDについて以下のいずれかを適用していること。\n- 管理者IDを共有しない。\n- やむを得ず管理者IDの共有が必要な場合（例えば、システムの仕様により、使用人数分のIDを発行することができない場合）は、共有の管理者IDを利用したユーザを特定できるようにすること。",
+          "method_O": "①ID管理規程、ID管理台帳、ID管理システム等を確認し、管理者権限を付与する役員、従業員、派遣社員及び受入出向者を限定したうえで、管理者IDについて以下のいずれかを適用していることを確認する。\n- 管理者IDを共有しない。\n- やむを得ず管理者IDの共有が必要な場合（例えば、システムの仕様により、使用人数分のIDを発行することができない場合）は、共有の管理者IDを利用したユーザを特定できるようにする。",
+          "question_Q": "管理者IDの共有に係る手続について定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第4章 第9条 第2項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "管理者IDの共有禁止（機器仕様上1つしかない場合は誰が操作したか特定する手続）を定めた文書がありますか？",
+      "realSecurityAction": "クラウド管理者は個人別管理者IDを発行し、ルータ等の単一admin機器はパスワード管理庫の貸出/作業記録で操作者を特定する（第9条第2項）。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第4章 第9条 第2項（管理者IDの共有原則禁止および単一管理アカウント機器における操作者特定手続）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "管理者ID共有に係る手続文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-2-3",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-2",
+      "requirementName": "管理者IDの管理手続",
+      "requirementText": "管理者IDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・各管理者IDに対して当該IDの用途に応じた必要最低限の権限のみを付与すること。",
+      "excelRows": [
+        57
+      ],
+      "excelAnswerCells": [
+        "R57"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 57,
+          "conformity_N": "①各管理者IDに、当該IDの用途に応じた必要最低限の権限のみを付与していること。",
+          "method_O": "①ID管理規程、ID管理台帳、ID管理システム等を確認し、各管理者IDに、当該IDの用途に応じた必要最低限の権限のみを付与していることを確認する。",
+          "question_Q": "管理者IDの用途及び当該用途における管理者IDに付与している権限の範囲を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第4章 第9条 第2項 / SCS-DOC-04 台帳5",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "管理者IDをどんな用途に使い、どの範囲の権限を与えていますか？（日常メール閲覧と分離し最小権限にしていますか？）",
+      "realSecurityAction": "M365/GWSの全体管理者は日常業務アカウントと分ける（または管理作業時のみ使用）設定にし、役割別管理権限（ユーザー管理者等）を使い分ける。",
+      "answerTemplates_ColR": {
+        "M365": "・用途：Microsoft 365テナント設定・ID管理、および境界ネットワーク機器の設定変更作業に限定（日常のメール閲覧・一般業務には一般ユーザIDを使用）。\n・権限範囲：全体管理者権限は必要最小限のシステム管理者（{{admin_count}}名）のみに限定し、その他の管理補助作業には用途別の最小ロール（ユーザー管理者等）のみを付与している（SCS-DOC-04 台帳5）。",
+        "GOOGLE_WORKSPACE": "・用途：Google Workspace管理コンソールでの設定・ID管理、および境界ネットワーク機器の設定変更作業に限定（日常業務用の一般アカウントとは用途分離）。\n・権限範囲：特権管理者ロールは必要最小限のシステム管理者（{{admin_count}}名）のみに限定し、用途に応じた最小限のカスタム管理者ロールのみを付与している（SCS-DOC-04 台帳5）。",
+        "DEFAULT": "・用途：クラウド基盤・サーバ・ネットワーク機器のシステム設定変更およびアカウント管理作業のみに限定（日常業務用IDとは分離）。\n・権限範囲：各管理者IDの担当職務に応じた必要最低限の権限ロールのみを付与し、不要な特権は付与していない（SCS-DOC-04 台帳5）。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "「管理者IDの用途」と「付与している権限の範囲（最小権限）」の双方が具体的に回答されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-2-4",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-2",
+      "requirementName": "管理者IDの管理手続",
+      "requirementText": "管理者IDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・開発環境を利用する役員、従業員、派遣社員及び受入出向者が本番環境において、開発環境における管理者権限で操作できないようにすること。",
+      "excelRows": [
+        58
+      ],
+      "excelAnswerCells": [
+        "R58"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 58,
+          "conformity_N": "①開発環境を利用する役員、従業員、派遣社員及び受入出向者が、本番環境において開発環境の管理者権限で操作できないようにしていること。",
+          "method_O": "①ID管理規程、ID管理台帳、ID管理システム等を確認し、開発環境を利用する役員、従業員、派遣社員及び受入出向者が、本番環境において開発環境の管理者権限で操作できないようにしていることを確認する。",
+          "question_Q": "本番環境における、開発環境の管理者権限の使用をどのように制限しているかを回答してください。"
+        }
+      ],
+      "archetype": "SCOPE_LINKED",
+      "policyRef": "SCS-DOC-02 第4章 第9条 第3項",
+      "notApplicableRule": {
+        "type": "INFRA_REVIEWER_APPROVED",
+        "officialCondition": "該当なし（※SCS-410 p.16に基づき、自社内に開発環境を一切保有しない場合は理由を記録の上で対象外可）",
+        "autoWhen": "hasInHouseDev == false",
+        "naReasonTemplate": "適用範囲内にシステム・ソフトウェアの開発環境を保有しておらず、市販パッケージおよび外部SaaSのみを利用しているため（SCS-410 IT基盤状況に基づく対象外）。"
+      },
+      "plainQuestion": "自社開発環境がある場合、開発環境の管理者権限で本番環境を操作できないよう分離していますか？（開発無し企業は対象外）",
+      "realSecurityAction": "開発環境がある場合は本番とクラウドアカウント/テナント/ADを分離する。開発無し企業はL列「○」対象外＋理由記載。",
+      "answerTemplates_ColR": {
+        "HAS_DEV": "本番環境と開発環境で認証基盤（クラウドアカウント／IAMおよび管理者ID）を完全に分離し、開発環境の管理者IDでは本番環境へ認証・アクセスできないようアクセス制御を実施している（SCS-DOC-02 第9条第3項）。",
+        "DEFAULT": "（※開発環境非保有の場合はL列「○」対象外を選択。記載する場合は「自社で開発環境を保有していないため開発環境管理者権限は存在せず、本番環境の管理者IDは情報セキュリティ担当部署のみに厳格制限している」と回答。）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "Sheet1 Q5（開発環境を適用除外にした場合等）や事業内容と矛盾がないか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-2-5",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-2",
+      "requirementName": "管理者IDの管理手続",
+      "requirementText": "管理者IDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・組織内でどの役員、従業員、派遣社員及び受入出向者が管理者IDを持っているかを把握するための仕組みを整備すること。",
+      "excelRows": [
+        59
+      ],
+      "excelAnswerCells": [
+        "R59"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 59,
+          "conformity_N": "①組織内の役員、従業員、派遣社員及び受入出向者のうち、誰が管理者IDを持っているかを把握する仕組みを整備していること。",
+          "method_O": "①ID管理台帳、ID管理システムなど、どのように組織内の役員、従業員、派遣社員及び受入出向者のうち、誰が管理者IDを持っているかを把握する仕組みを整備しているかを確認する。",
+          "question_Q": "組織内の役員、従業員、派遣社員及び受入出向者のうち、誰が管理者IDを持っているかを把握する仕組みの内容を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第4章 第9条 第1項 / SCS-DOC-04 台帳5",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "社内の誰（派遣・出向含む）が管理者IDを持っているか、どうやって把握していますか？",
+      "realSecurityAction": "M365/GWSの管理者ロール一覧とルータ等の管理者保持者を『統合管理台帳（SCS-DOC-04）』台帳5に一覧化し、異動・年次点検時に照合する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『IT資産・外部接続・特権・FW統合管理台帳（SCS-DOC-04）』台帳5（システム管理者・特権ID保持者把握台帳）に、全対象システム・機器の管理者IDと保持者氏名（役員・従業員・派遣・出向の区分含む）を一元登録し、管理コンソールのロール一覧と照合することで常時把握している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "誰が管理者IDを保持しているかを把握する具体的な仕組み（台帳・管理コンソール棚卸）が示されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-2-6",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-2",
+      "requirementName": "管理者IDの管理手続",
+      "requirementText": "管理者IDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・管理者IDが不要になった場合(例えば、管理者が組織を退職した場合及び管理者IDが一定期間使用されなかった場合)、速やかに管理者IDを削除又は無効化すること。",
+      "excelRows": [
+        60
+      ],
+      "excelAnswerCells": [
+        "R60"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 60,
+          "conformity_N": "①管理者IDが不要になった場合、速やかに当該管理者IDを削除又は無効化していること。",
+          "method_O": "①ID管理規程、ID管理台帳、ID管理システム等を確認し、管理者IDが不要になった場合、速やかに当該管理者IDを削除又は無効化していることを確認する。",
+          "question_Q": "管理者IDが不要になった場合の処理方法を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第4章 第9条 第4項 / SCS-DOC-04 台帳5",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "異動や退職で管理者IDが不要になったら、どう処理していますか？",
+      "realSecurityAction": "異動日・最終出社日に即座に管理者IDを削除（または特権ロール剥奪・無効化）し、単一admin機器は管理パスワードを変更する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "退職・異動・担当変更により管理者IDが不要になった時点で、SCS-DOC-02 第9条第4項に基づき直ちに当該管理者IDを削除または無効化（機器固有の単一管理IDを共有していた場合は管理パスワードを即時変更）し、SCS-DOC-04 台帳5を更新している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "「速やかに削除または無効化」する具体的な処理方法が書かれているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-2-7",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-2",
+      "requirementName": "管理者IDの管理手続",
+      "requirementText": "管理者IDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・管理者IDの付与・変更・削除は申請・承認制にすること。",
+      "excelRows": [
+        61
+      ],
+      "excelAnswerCells": [
+        "R61"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 61,
+          "conformity_N": "①管理者IDの付与・変更・削除を申請・承認制としていること。",
+          "method_O": "①ID管理規程等を確認し、管理者IDの付与・変更・削除を申請・承認制としていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "管理者IDの付与・変更・削除を申請・承認制とすることを定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第4章 第9条 第4項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "管理者IDの付与・変更・削除を申請・承認制にするルール文書名は？",
+      "realSecurityAction": "SCS-DOC-02 第9条第4項を適用し、統括責任者承認なしで特権IDを増やせない運用にする。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第4章 第9条 第4項（管理者IDの付与・変更・削除の申請承認制）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "管理者IDの付与・変更・削除を申請・承認制と定めた文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-2-8",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-2",
+      "requirementName": "管理者IDの管理手続",
+      "requirementText": "管理者IDの発行・変更・削除の手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・管理者IDの付与・変更・削除並びにサーバ及びネットワーク機器の設定内容の変更を行う権限を業務上必要な役員、従業員、派遣社員及び受入出向者に限定すること。",
+      "excelRows": [
+        62,
+        63
+      ],
+      "excelAnswerCells": [
+        "R62",
+        "R63"
+      ],
+      "checkCount": 2,
+      "questionCount": 2,
+      "officialChecks": [
+        {
+          "row": 62,
+          "conformity_N": "①管理者IDの付与・変更・削除を行う権限を、業務上必要な役員、従業員、派遣社員及び受入出向者に限定していること。",
+          "method_O": "①ID管理規程等を確認し、管理者IDの付与・変更・削除を行う権限を、業務上必要な役員、従業員、派遣社員及び受入出向者に限定していることを確認する。",
+          "question_Q": "管理者IDの付与・変更・削除を行う権限を付与している従業員等の範囲を回答してください。"
+        },
+        {
+          "row": 63,
+          "conformity_N": "②サーバ及びネットワーク機器の設定内容を変更する権限を、業務上必要な者に限定していること。",
+          "method_O": "②サーバ及びネットワーク機器の設定変更手順等を確認し、サーバ及びネットワーク機器の設定内容を変更する権限を、業務上必要な者に限定していることを確認する。",
+          "question_Q": "サーバ及びネットワーク機器の設定内容を変更する権限を付与している従業員等の範囲を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第4章 第9条 第4項 / SCS-DOC-04 台帳5",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "①管理者IDを発行・削除できる権限と、②サーバ・NW機器の設定を変える権限を、それぞれ誰に限定していますか？（2問回答）",
+      "realSecurityAction": "一般社員や派遣社員には一切付与せず、情報セキュリティ担当部署の指名システム管理者（例：1〜2名）のみに限定する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": [
+          "情報セキュリティ統括責任者の承認を受けた情報セキュリティ担当部署（{{security_dept_name}}）の指名システム管理者（{{admin_count}}名）のみに限定（SCS-DOC-04 台帳5）。",
+          "情報セキュリティ担当部署（{{security_dept_name}}）の指名システム管理者（および契約に基づく保守事業者の事前承認作業時）のみに限定（SCS-DOC-04 台帳5）。"
+        ]
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "本基準はExcel上で2行（R62：管理者ID操作権限の範囲、R63：サーバ・NW設定変更権限の範囲）に分かれているため双方回答されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-3-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-3",
+      "requirementName": "認証の強度・実装方法の決定",
+      "requirementText": "システム及び情報の重要度に応じて認証の強度及び実装方法を決定すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・すべてのユーザID及び管理者IDについて、システム及び情報機器へのアクセスを許可する前に、ユーザIDごとに設定されている認証情報(パスワード等)でユーザを認証すること。",
+      "excelRows": [
+        64
+      ],
+      "excelAnswerCells": [
+        "R64"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 64,
+          "conformity_N": "①全てのユーザID及び管理者IDについて、システム及び情報機器へのアクセスを許可する前に、IDごとに設定した認証情報（パスワード等）でユーザを認証していること。",
+          "method_O": "①システム仕様、認証システム等を確認し、全てのユーザID及び管理者IDについて、システム及び情報機器へのアクセスを許可する前に、IDごとに設定した認証情報（パスワード等）でユーザを認証していることを確認する。",
+          "question_Q": "全てのユーザID及び管理者IDについて、システム及び情報機器へのアクセスを許可する前の認証方法を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第1項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "すべてのPC・システム・クラウドで、ログイン前に個別IDごとの認証（PW・PIN・生体・MFA）を行っていますか？",
+      "realSecurityAction": "自動ログイン（パスワードなし起動）のPCがあれば廃止し、全端末・全クラウドで個別ID認証＋MFAを有効化する。",
+      "answerTemplates_ColR": {
+        "M365": "全ての業務PCで個人別アカウントによるWindows Hello（6桁以上PIN＋生体認証）またはパスワード認証を実施し、クラウドサービス（Microsoft 365等）および業務システムでは個人別ユーザID／管理者IDごとのパスワード＋多要素認証（Microsoft Authenticator等）により認証している。",
+        "GOOGLE_WORKSPACE": "全ての業務端末で個人別アカウントによるOSログオン認証（6桁以上PIN/パスワード＋生体認証）を実施し、Google Workspace等のクラウドおよび業務システムでは個人別IDごとのパスワード＋2段階認証プロセス（Google認証システム/パスキー等）により認証している。",
+        "DEFAULT": "全てのユーザIDおよび管理者IDについて、端末ログオン時および各業務システム・クラウドアクセス時に、IDごとに固有に設定されたパスワード（またはPIN・生体認証）および多要素認証による個別認証を実施している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "ユーザIDと管理者IDの双方、かつ情報機器とシステムの双方の認証方法が示されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-3-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-3",
+      "requirementName": "認証の強度・実装方法の決定",
+      "requirementText": "システム及び情報の重要度に応じて認証の強度及び実装方法を決定すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・重要な機密情報を取り扱うクラウドサービスにおいて、ユーザ及び管理者がサービスにアクセスする場合は、常にNo.4-1-3-3で示す認証要素を利用した多要素認証を使用すること。",
+      "excelRows": [
+        65,
+        66
+      ],
+      "excelAnswerCells": [
+        "R65",
+        "R66"
+      ],
+      "checkCount": 2,
+      "questionCount": 2,
+      "officialChecks": [
+        {
+          "row": 65,
+          "conformity_N": "①重要な機密情報を取り扱うクラウドサービスにユーザ又は管理者がアクセスする場合、常にNo.4-1-3-3で示す2種類以上の認証要素を利用した多要素認証を使用していること。",
+          "method_O": "①クラウドサービスで重要な機密情報を取り扱っているかを確認する。",
+          "question_Q": "クラウドサービスで重要な機密情報を取り扱っているか、及び取り扱っている場合、その重要な機密情報はどのようなものであるかを回答してください。"
+        },
+        {
+          "row": 66,
+          "conformity_N": "①重要な機密情報を取り扱うクラウドサービスにユーザ又は管理者がアクセスする場合、常にNo.4-1-3-3で示す2種類以上の認証要素を利用した多要素認証を使用していること。",
+          "method_O": "②取り扱っている場合、クラウドサービスの仕様等を確認し、ユーザ又は管理者がアクセスする場合に、No.4-1-3-3で示す2種類以上の認証要素のどのような組み合わせで多要素認証を実現しているかを確認する。",
+          "question_Q": "取り扱っている場合、重要な機密情報を取扱っているクラウドサービスごとにNo.4-1-3-3で示す２種類以上の認証要素のどのような組み合わせで多要素認証を実現しているかを回答してください。"
+        }
+      ],
+      "archetype": "SCOPE_LINKED",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第1項 / SCS-DOC-04 台帳4",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "重要な機密情報をクラウドサービス上で取り扱っていない場合",
+        "autoWhen": "storesHighConfidentialInCloud == false",
+        "naReasonTemplate": "Sheet1 Q8およびQ11に記載の通り、重要な機密情報をクラウドサービス上で一切取り扱っていないため。"
+      },
+      "plainQuestion": "クラウド上で「重要な機密情報」を扱っていますか？扱っている全クラウドでMFA（2要素以上）を強制していますか？（2問回答）",
+      "realSecurityAction": "【最重要実効対策】M365（セキュリティ既定値群または条件付きアクセス）やGoogle Workspace（2段階認証の強制適用）で、全ユーザ・全管理者のMFAを100%強制ONにし、管理画面スクショを証跡保存する！",
+      "answerTemplates_ColR": {
+        "M365": [
+          "取り扱っている。Sheet1 Q8・Q11に記載の通り、Microsoft 365（SharePoint/OneDrive/Exchange）および業務クラウド上で「取引先受領図面・仕様書、顧客・受発注情報、人事財務情報」を取り扱っている。",
+          "対象クラウドの全ユーザID・管理者IDに対し、知識情報（8文字以上のパスワード）＋所有情報（スマートフォンMicrosoft Authenticatorアプリによるワンタイムパスワード／プッシュ認証要求、またはFIDO2セキュリティキー）の2要素以上の多要素認証を常時強制適用している。"
+        ],
+        "GOOGLE_WORKSPACE": [
+          "取り扱っている。Sheet1 Q8・Q11に記載の通り、Google Workspace（Googleドライブ/Gmail）および業務クラウド上で「取引先受領図面・仕様書、顧客・受発注情報、人事財務情報」を取り扱っている。",
+          "対象クラウドの全ユーザID・管理者IDに対し、知識情報（8文字以上のパスワード）＋所有情報（Google認証システムOTP／Googleプロンプト端末認証またはパスキー・セキュリティキー）の2要素以上の多要素認証を常時強制適用している。"
+        ],
+        "DEFAULT": [
+          "取り扱っている。Sheet1 Q8・Q11に記載の重要な機密情報をクラウドサービス（{{high_conf_cloud_list}}）上で取り扱っている。",
+          "対象クラウドごとに全ユーザ・管理者に対し、知識情報（8文字以上のパスワード）＋所有情報（認証アプリによるワンタイムパスワード等）の異なる2種類以上の認証要素による多要素認証を常時適用している。"
+        ]
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "Excel上2行（R65：取扱有無と情報内容、R66：クラウドごとの2要素組み合わせ）。Sheet1 Q8/Q11と100%一致しているか最重点確認！またIPアドレス制限単体は単一要素にならない点に注意。"
+      }
+    },
+    {
+      "criterionId": "4-1-3-3",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-3",
+      "requirementName": "認証の強度・実装方法の決定",
+      "requirementText": "システム及び情報の重要度に応じて認証の強度及び実装方法を決定すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・多要素認証の使用に当たっては、以下のいずれかの要素から2種類以上を選択し、利用すること。\n- 知識情報(例：ID・パスワード)\n- 所有情報(例：ワンタイムパスワード※又は証明書)\n- 生体情報(例：指紋、顔、虹彩又は静脈)\n- その他の情報(例：IPアドレス)\n\n※利用者のメールアドレス、電話番号等に対してワンタイムパスワードを送信して利用者に入力させる方法及びスマートフォンへの認証要求を利用した認証方式を含む。",
+      "excelRows": [
+        67
+      ],
+      "excelAnswerCells": [],
+      "checkCount": 1,
+      "questionCount": 0,
+      "officialChecks": [
+        {
+          "row": 67,
+          "conformity_N": "①多要素認証では、以下に示す知識情報、所有情報、生体情報又はその他の情報のうち、異なる２種類以上の認証要素を選択して利用していること。\n- 知識情報（例：ID・パスワード）\n- 所有情報（例：ワンタイムパスワード※又は証明書）\n- 生体情報（例：指紋、顔、虹彩又は静脈）\n- その他の情報（例：IPアドレス）（信頼できるネットワークからのアクセスにおける補助手段としての利用に限ることに注意）\n\n※利用者のメールアドレス、電話番号等に対してワンタイムパスワードを送信して利用者に入力させる方法及びスマートフォンへの認証要求を利用した認証方式を含む。",
+          "method_O": "①認証システム等を確認し、多要素認証では、以下に示す知識情報、所有情報、生体情報又はその他の情報のうち、異なる2種類以上の認証要素を選択して利用していることを確認する。\n- 知識情報(例：ID・パスワード)\n- 所有情報(例：ワンタイムパスワード※又は証明書)\n- 生体情報(例：指紋、顔、虹彩又は静脈)\n- その他の情報(例：IPアドレス)(信頼できるネットワークからのアクセスにおける補助手段としての利用に限ることに注意)\n\n※利用者のメールアドレス、電話番号等に対してワンタイムパスワードを送信して利用者に入力させる方法及びスマートフォンへの認証要求を利用した認証方式を含む。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第1項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "MFAの要素は「知識（PW）」「所有（スマホOTP/証明書）」「生体（指紋/顔）」等から異なる2種類以上を選んでいますか？",
+      "realSecurityAction": "パスワード＋秘密の質問（知識×知識＝NG）ではなく、パスワード（知識）＋スマホ認証アプリOTPまたは生体認証（パスキー/Windows Hello）にする。（※Excel上はQ/R列が4-1-3-2と結合、P列に「適合」を入力）",
+      "answerTemplates_ColR": {
+        "DEFAULT": "（※SCS-410AP様式上、Q列・R列はNo.4-1-3-2の2行目とセル結合。P列［自己評価結果］を「適合」とする。）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "4-1-3-2の回答にある認証要素が「知識×知識」等の同一カテゴリ重複になっておらず、異なる2種類以上か確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-3-4",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-3",
+      "requirementName": "認証の強度・実装方法の決定",
+      "requirementText": "システム及び情報の重要度に応じて認証の強度及び実装方法を決定すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・多要素認証の知識情報として用いるパスワードは、8文字以上とすること。",
+      "excelRows": [
+        68
+      ],
+      "excelAnswerCells": [
+        "R68"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 68,
+          "conformity_N": "①多要素認証の知識情報として用いるパスワードを8文字以上としていること。",
+          "method_O": "①認証システム等を確認し、多要素認証の知識情報として用いるパスワードを8文字以上としていることを確認する。",
+          "question_Q": "多要素認証の知識情報として用いるパスワードの桁数を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第1項",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "多要素認証においてパスワードを利用していない場合は対象外",
+        "autoWhen": "mfaUsesPassword == false",
+        "naReasonTemplate": "パスワードレス認証（FIDO2セキュリティキー／証明書＋生体認証）のみで構成し、パスワードを利用していないため。"
+      },
+      "plainQuestion": "MFAで使うパスワードは何文字以上に設定していますか？（IPA適合基準：8文字以上必須）",
+      "realSecurityAction": "M365/Entra IDやGoogle Workspaceのパスワードポリシー最小文字数を8文字以上（推奨12文字以上）に設定する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "{{password_min_length}}文字以上（システム上の最低文字数制限として8文字以上、社内標準ルールとして12文字以上を設定）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "適合基準「8文字以上」を満たす桁数が明記されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-4-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-4",
+      "requirementName": "アカウントロック制御",
+      "requirementText": "パソコン及びスマートデバイスにはロック制御を行うこと。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・パソコンへのログオン及びスマートデバイスのロック解除にあたって、以下のいずれかを適用すること。\n- 試行回数を調整し、試行が失敗するたびに試行間隔が長くなるようにする。\n- 試行が少なくとも10回以上失敗すると端末をロックする。\n- 上記で示す要件のいずれも設定することができない場合、No.4-1-5で求められるよりも強度の高いパスワードを用いる等の代替策を用いること。",
+      "excelRows": [
+        69
+      ],
+      "excelAnswerCells": [
+        "R69"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 69,
+          "conformity_N": "①パソコンへのログオン及びスマートデバイスのロック解除にあたって、以下のいずれかを適用していること。\n- 試行回数を調整し、試行が失敗するたびに試行間隔が長くなるようにする。\n- 試行が少なくとも10回以上失敗すると端末をロックする。\n- 上記で示す要件のいずれも設定することができない場合、No.4-1-5の要件よりも強度の高いパスワードを用いる等の代替策を用いること。",
+          "method_O": "①パソコンへのログオン及びスマートデバイスのロック解除に係る仕様等を確認し、パソコンへのログオン及びスマートデバイスのロック解除にあたって、以下のいずれかを適用していることを確認する。\n- 試行回数を調整し、試行が失敗するたびに試行間隔が長くなるようにする。\n- 試行が少なくとも10回以上失敗すると端末をロックする。\n- 上記で示す要件のいずれも設定することができない場合、No.4-1-5の要件よりも強度の高いパスワードを用いる等の代替策を用いること。",
+          "question_Q": "パソコンへのログオン及びスマートデバイスのロック解除におけるロック制御方法を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第2項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "PCや業務スマホのログイン・ロック解除で、連続失敗時にロック（10回以下等）または試行間隔延長がかかりますか？",
+      "realSecurityAction": "Windows 11のアカウントロックアウトしきい値（10回失敗でロックアウト、Windows既定で有効）およびiOS/Androidの連続失敗待機延長・ロックを確認する。",
+      "answerTemplates_ColR": {
+        "WIN11_DEFENDER": "業務PC（Windows 11）において、アカウントロックアウトポリシー（およびWindows Hello保護）により連続10回認証に失敗した場合にアカウントをロックする制御を適用している（スマートデバイス利用時は連続失敗ごとの試行間隔延長および10回失敗ロックを適用）。",
+        "MACOS_STANDARD": "業務Mac（macOS）およびスマートデバイスにおいて、連続ログイン失敗時に試行待機時間が段階的に延長され、10回以下の連続失敗でアカウントロックがかかる制御を適用している。",
+        "DEFAULT": "業務PCおよびスマートデバイスのログオン・ロック解除において、連続10回以下の認証失敗による端末アカウントロックおよび失敗ごとの試行間隔延長制御を適用している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "スマートデバイスを適用範囲に含む場合はPCとスマートデバイス双方の制御が示されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-4-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-4",
+      "requirementName": "アカウントロック制御",
+      "requirementText": "パソコン及びスマートデバイスにはロック制御を行うこと。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・パソコンへのログオン及びスマートデバイスのロック解除を行う場合、最低でも6文字以上のパスワード又はPINを利用すること。",
+      "excelRows": [
+        70
+      ],
+      "excelAnswerCells": [
+        "R70"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 70,
+          "conformity_N": "①パソコンへのログオン及びスマートデバイスのロック解除に、6文字以上のパスワード又はPINを利用していること。",
+          "method_O": "①パソコンへのログオン及びスマートデバイスのロック解除に係る仕様等を確認し、パソコンへのログオン及びスマートデバイスのロック解除に、6文字以上のパスワード又はPINを利用していることを確認する。",
+          "question_Q": "パソコンへのログオン及びスマートデバイスのロック解除に当たってのパスワード又はPINの桁数を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第2項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "PCログオンやスマホロック解除のパスワード／PINは何桁以上にしていますか？（IPA適合基準：6文字/6桁以上必須！）",
+      "realSecurityAction": "【要注意トラップ】Windows Helloの4桁PINやiPhoneの4桁パスコードが残っていないか確認し、全員「6桁以上のPIN（または8文字以上のパスワード）」に変更させる！",
+      "answerTemplates_ColR": {
+        "DEFAULT": "パソコンのログオンパスワードは8文字以上（Windows Hello PIN利用時は6桁以上）、スマートデバイスのロック解除パスコード／PINは6桁以上に設定している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "適合基準「6文字以上」を満たしているか（4桁PINが混在していないか）確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-5-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-5",
+      "requirementName": "パスワード設定ルール",
+      "requirementText": "パスワード設定に関するルールを定め、周知すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・パソコン、サーバ、スマートデバイス及びクラウドサービスの利用者又は管理者は、それらにおけるデフォルトパスワードを変更するよう社内ルールを定めること。",
+      "excelRows": [
+        71
+      ],
+      "excelAnswerCells": [
+        "R71"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 71,
+          "conformity_N": "①パソコン、サーバ、スマートデバイス及びクラウドサービスの利用者又は管理者が、デフォルトパスワードを変更するよう社内ルールを定めていること。",
+          "method_O": "①認証・パスワード管理規程等を確認し、パソコン、サーバ、スマートデバイス及びクラウドサービスの利用者又は管理者が、デフォルトパスワードを変更するよう社内ルールを定めていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "パソコン、サーバ、スマートデバイス及びクラウドサービスの利用者又は管理者が、デフォルトパスワードを変更するよう定めた社内ルールの文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第3項 第1号",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "機器やクラウドの初期（デフォルト）パスワードを変更するよう定めた社内ルール文書名は？",
+      "realSecurityAction": "SCS-DOC-02 第10条第3項第1号を適用し、納品PC・ルータ・SaaS初期PWの放置をゼロにする。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第5章 第10条 第3項 第1号（初期パスワードの即時変更ルール）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "PC・サーバ・スマートデバイス・クラウドの初期PW変更を定めた文書名か確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-5-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-5",
+      "requirementName": "パスワード設定ルール",
+      "requirementText": "パスワード設定に関するルールを定め、周知すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・ユーザ認証にパスワードを利用する場合、推測されやすい単語の設定を禁止するよう社内ルールを定めること。",
+      "excelRows": [
+        72
+      ],
+      "excelAnswerCells": [
+        "R72"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 72,
+          "conformity_N": "①ユーザ認証にパスワードを利用する場合、推測しやすい単語の設定を禁止する社内ルールを定めていること。",
+          "method_O": "①認証・パスワード管理規程等を確認し、ユーザ認証にパスワードを利用する場合、推測しやすい単語の設定を禁止する社内ルールを定めていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "ユーザ認証にパスワードを利用する場合、推測しやすい単語の設定を禁止する社内ルールの文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第3項 第2号",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "ユーザ認証にパスワードを利用しない場合"
+      },
+      "plainQuestion": "推測しやすい単語（passwordや社名・生年月日など）を禁止する社内ルール文書名は？",
+      "realSecurityAction": "SCS-DOC-02 第10条第3項第2号を適用する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第5章 第10条 第3項 第2号（推測容易な単語の設定禁止ルール）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "推測容易なパスワード禁止を定めた文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-5-3",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-5",
+      "requirementName": "パスワード設定ルール",
+      "requirementText": "パスワード設定に関するルールを定め、周知すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・ユーザ認証にパスワードを利用する場合、以下のいずれかの保護対策を講じるよう社内ルールを定めること。\n- No.4-1-3-3で示す認証要素を利用した多要素認証を使用するか、又は試行が少なくとも10回失敗した場合にアカウントロックするように制限したうえで、パスワードの長さを8文字以上とする。\n- 上記のとおり多要素認証又は試行回数の制限を実施できない場合、パスワードの長さは、英大文字小文字、数字を含めた10文字以上とする。",
+      "excelRows": [
+        73,
+        74
+      ],
+      "excelAnswerCells": [
+        "R73"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 73,
+          "conformity_N": "①ユーザ認証にパスワードを利用する場合、以下のいずれかの保護対策を講じるよう社内ルールを定めていること。\n- No.4-1-3-3で示す認証要素を利用した多要素認証を使用するか、又は試行が少なくとも10回失敗した場合にアカウントロックするように制限したうえで、パスワードの長さを8文字以上とする。\n- 上記のとおり多要素認証又は試行回数の制限を実施できない場合、パスワードの長さは、英大文字小文字、数字を含めた10文字以上とする。",
+          "method_O": "①認証・パスワード管理規程等を確認し、ユーザ認証にパスワードを利用する場合、以下のいずれかの保護対策を講じるよう社内ルールを定めていることを確認するとともに、そのルールの文書名を確認する。\n- No.4-1-3-3で示す認証要素を利用した多要素認証を使用するか、又は試行が少なくとも10回失敗した場合にアカウントロックするように制限したうえで、パスワードの長さを8文字以上とする。\n- 上記のとおり多要素認証又は試行回数の制限を実施できない場合、パスワードの長さは、英大文字小文字、数字を含めた10文字以上とする。",
+          "question_Q": "ユーザ認証にパスワードを利用する場合の保護対策について定めた社内ルールの文書名を回答してください。"
+        },
+        {
+          "row": 74,
+          "conformity_N": "②①で定めた社内ルールを、ユーザ認証において適用していること。",
+          "method_O": "②認証・パスワード管理規程、システム設定画面、認証ログ及び設定確認結果等を確認し、①で定めた社内ルールを、ユーザ認証において適用していることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第3項 第3号",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "ユーザ認証にパスワードを利用しない場合"
+      },
+      "plainQuestion": "パスワード保護対策（MFAまたは10回ロック併用で8文字以上、それ以外は15文字以上等）を定めた社内ルール文書名は？",
+      "realSecurityAction": "SCS-DOC-02 第10条第3項第3号を適用する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第5章 第10条 第3項 第3号（パスワード長および多要素認証・ロック保護基準）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "SCS-410適合基準（MFA/10回ロック時は8文字以上、設定不可時は高強度長桁数）を満たすルール文書名か確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-5-4",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-5",
+      "requirementName": "パスワード設定ルール",
+      "requirementText": "パスワード設定に関するルールを定め、周知すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・ユーザ認証にパスワードを利用する場合、情報機器及びサービス間でのパスワードを使い回さないよう社内ルールを定めること。",
+      "excelRows": [
+        75
+      ],
+      "excelAnswerCells": [
+        "R75"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 75,
+          "conformity_N": "①ユーザ認証にパスワードを利用する場合、情報機器及びサービス間でパスワードを使い回さないよう社内ルールを定めていること。",
+          "method_O": "①認証・パスワード管理規程等を確認し、ユーザ認証にパスワードを利用する場合、情報機器及びサービス間でパスワードを使い回さないよう社内ルールを定めていることを確認するとともに、そのルールの文書名を確認する。",
+          "question_Q": "ユーザ認証にパスワードを利用する場合、情報機器及びサービス間でパスワードを使い回さないよう定めた社内ルールの文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第3項 第4号",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "ユーザ認証にパスワードを利用しない場合"
+      },
+      "plainQuestion": "サービス間・機器間でのパスワード使い回し禁止を定めた社内ルール文書名は？",
+      "realSecurityAction": "SCS-DOC-02 第10条第3項第4号を適用する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第5章 第10条 第3項 第4号（機器・サービス間のパスワード使い回し禁止）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "パスワード使い回し禁止を定めた文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-5-5",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-5",
+      "requirementName": "パスワード設定ルール",
+      "requirementText": "パスワード設定に関するルールを定め、周知すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "No.4-1-5-1からNo.4-1-5-4までで定めたパスワード設定に関するルールについて、役員、従業員、派遣社員及び受入出向者を対象に周知すること。",
+      "excelRows": [
+        76
+      ],
+      "excelAnswerCells": [
+        "R76"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 76,
+          "conformity_N": "①No.4-1-5-1からNo.4-1-5-4までで定めたパスワード設定ルールを、役員、従業員、派遣社員及び受入出向者に何らかの手段・媒体により周知していること。",
+          "method_O": "①社内掲示板、社内ポータルサイト等の社内への周知を行う媒体を確認し、No.4-1-5-1からNo.4-1-5-4までで定めたパスワード設定ルールが役員、従業員、派遣社員及び受入出向者に周知されていることを確認する。",
+          "question_Q": "パスワード設定に関するルールの周知方法を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第5項 / SCS-DOC-05 記録2・記録3",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "ユーザ認証にパスワードを利用しない場合"
+      },
+      "plainQuestion": "パスワード設定ルールを、役員・社員・派遣・出向者にどうやって周知していますか？",
+      "realSecurityAction": "社内ポータルへの常時掲載＋受入れ時オリエンテーション＋年1回教育で周知する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "社内ポータルへの『情報セキュリティ管理規程（SCS-DOC-02）』常時掲載、受入れ時オリエンテーションでのハンドブック配布説明（SCS-DOC-05 記録3）、および年1回以上の全従業者等（役員・従業員・派遣・受入出向者）向けセキュリティ教育（SCS-DOC-05 記録2）により周知している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "派遣・受入出向者を含む全対象者への具体的な周知媒体・手段が回答されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-6-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-6",
+      "requirementName": "パスワード管理ルール",
+      "requirementText": "パスワードの管理に関するルールを定め、周知すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・紙媒体への記載及び施錠保管、パスワード管理アプリの利用等により、パスワードを安全に保管するよう社内ルールを定めること。",
+      "excelRows": [
+        77
+      ],
+      "excelAnswerCells": [
+        "R77"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 77,
+          "conformity_N": "①紙媒体への記載及び施錠保管、パスワード管理アプリの利用等により、パスワードを安全に保管するよう社内ルールを定めていること。",
+          "method_O": "①認証・パスワード管理規程等を確認し、紙媒体への記載及び施錠保管、パスワード管理アプリの利用等により、パスワードを安全に保管するよう社内ルールを定めていることを確認するとともに、そのルールの文書名を確認する。",
+          "question_Q": "パスワードの保管方法について定めた社内ルールの文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第4項",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "ユーザ認証にパスワードを利用しない場合"
+      },
+      "plainQuestion": "パスワードの安全な保管方法（付箋禁止、PW管理アプリまたは施錠保管）を定めた社内ルール文書名は？",
+      "realSecurityAction": "会社公認のパスワードマネージャー（またはブラウザ組織保護・金庫施錠保管）を指定し、付箋メモやデスクトップ平文保存を禁じる（第10条第4項）。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第5章 第10条 第4項（パスワードの安全な保管ルール）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "パスワード保管方法を定めた社内ルール文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-6-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-6",
+      "requirementName": "パスワード管理ルール",
+      "requirementText": "パスワードの管理に関するルールを定め、周知すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・パスワードの漏洩が判明した場合、又はその疑いがある場合に速やかにパスワードを変更するための手順を定めること。",
+      "excelRows": [
+        78,
+        79
+      ],
+      "excelAnswerCells": [
+        "R79"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 78,
+          "conformity_N": "①パスワードの漏洩が判明した場合又はその疑いがある場合に該当する状況（例：利用しているサービスの提供者からの通知、取引先からの連絡、報道等）を定めていること。",
+          "method_O": "①認証・パスワード管理規程等を確認し、パスワードの漏洩が判明した場合又はその疑いがある場合となる要件及び漏洩又は漏洩の疑いを検知する方法を定めていることを確認するとともに、そのルールの文書名を確認する。",
+          "question_Q": ""
+        },
+        {
+          "row": 79,
+          "conformity_N": "②①の場合に、速やかにパスワードを変更する手順を定めていること。",
+          "method_O": "②認証・パスワード管理規程等を確認し、①の場合に、速やかにパスワードを変更する手順を定めていることを確認するとともに、そのルールの文書名を確認する。",
+          "question_Q": "パスワードの漏洩が判明した場合又はその疑いがある場合に、速やかにパスワードを変更する手順の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第4項 / SCS-DOC-03 第2章 2-2 Step1",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "ユーザ認証にパスワードを利用しない場合"
+      },
+      "plainQuestion": "パスワード漏洩が判明・疑われた時に速やかにパスワード変更する手順の文書名は？",
+      "realSecurityAction": "漏洩疑いの定義（外部通知・フィッシング入力等）と即時PW変更＋セッション強制失効手順を定めたSCS-DOC-02 第10条第4項＆SCS-DOC-03 第2章を適用する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第5章 第10条 第4項、および『セキュリティインシデント対応・事業継続手順書（SCS-DOC-03）』第2章 2-1・2-2 Step1（パスワード漏洩疑い時の即時変更・セッション失効手順）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "漏洩疑い時の該当状況と速やかな変更手順の双方が整備された文書名が挙げられているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-6-3",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-6",
+      "requirementName": "パスワード管理ルール",
+      "requirementText": "パスワードの管理に関するルールを定め、周知すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・No.4-1-6-1及びNo.4-1-6-2で定めたパスワードの管理に関するルールについて、役員、従業員、派遣社員及び受入出向者を対象に周知すること。",
+      "excelRows": [
+        80
+      ],
+      "excelAnswerCells": [
+        "R80"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 80,
+          "conformity_N": "①No.4-1-6-1及びNo.4-1-6-2で定めたパスワード管理ルールを、役員、従業員、派遣社員及び受入出向者に何らかの手段・媒体により周知していること。",
+          "method_O": "①社内掲示板、社内ポータルサイト等の社内への周知を行う媒体を確認し、No.4-1-6-1及びNo.4-1-6-2で定めたパスワード管理ルールが役員、従業員、派遣社員及び受入出向者に周知されていることを確認する。",
+          "question_Q": "パスワードの管理に関するルールの周知方法を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第5章 第10条 第5項 / SCS-DOC-05 記録2・記録3",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "ユーザ認証にパスワードを利用しない場合"
+      },
+      "plainQuestion": "パスワード管理・漏洩時変更ルールを全員にどうやって周知していますか？",
+      "realSecurityAction": "4-1-5-5と同様にポータル常時掲載＋受入れ時説明＋年1回訓練で周知する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "社内ポータルへの『情報セキュリティ管理規程（SCS-DOC-02）』および『インシデント対応手順書（SCS-DOC-03）』の常時掲載、受入れ時オリエンテーション（SCS-DOC-05 記録3）、ならびに年1回以上の全従業者等向けセキュリティ教育・机上訓練（SCS-DOC-05 記録2）により周知している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "4-1-5-5の周知方法と一貫しているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-1-7-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-1",
+      "subCategoryName": "アイデンティティ管理、認証、アクセス制御",
+      "requirementNo": "4-1-7",
+      "requirementName": "アクセス権の管理ルール",
+      "requirementText": "アクセス権の管理ルールを定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・業務で利用するシステム及びパソコンへのログオン時のユーザのアクセス権並びに機密上の配慮が必要な場所及び部屋への入室について、以下の内容の管理ルールを定めること。\n- アクセス権の発行・変更・削除は申請・承認制であること。\n- 与える入室許可・アクセス権の範囲は必要な範囲に限定すること。\n- 入室権限及びアクセス権の棚卸について定めていること。\n- 与えた入室許可・アクセス権の申請書又は台帳を管理していること。",
+      "excelRows": [
+        81,
+        82
+      ],
+      "excelAnswerCells": [
+        "R81"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 81,
+          "conformity_N": "①業務で利用するシステム及びパソコンへのログオン時のユーザのアクセス権並びに機密上の配慮が必要な場所及び部屋への入室について、管理ルールを定めていること。",
+          "method_O": "①業務で利用するシステム及びパソコンへのログオン時のユーザのアクセス権並びに機密上の配慮が必要な場所及び部屋への入室について、管理ルールを定めていることを確認するとともに、そのルールの文書名を確認する。",
+          "question_Q": "業務で利用するシステム及びパソコンへのログオン時のユーザのアクセス権並びに機密上の配慮が必要な場所及び部屋への入室に係る管理ルールの文書名を回答してください。"
+        },
+        {
+          "row": 82,
+          "conformity_N": "②①の管理ルールは、以下の全ての内容を含んでいること。\n- アクセス権の発行・変更・削除は申請・承認制であること。\n- 与える入室許可・アクセス権の範囲は必要な範囲に限定すること。\n- 入室権限及びアクセス権の棚卸について定めていること。\n- 与えた入室許可・アクセス権の申請書又は台帳を管理していること。",
+          "method_O": "②アクセス権台帳、棚卸記録、利用ログ、監視記録及び是正記録等を確認し、①の管理ルールには、以下の全ての内容を含んでいることを確認する。\n- アクセス権の発行・変更・削除は申請・承認制であること。\n- 与える入室許可・アクセス権の範囲は必要な範囲に限定すること。\n- 入室権限及びアクセス権の棚卸について定めていること。\n- 与えた入室許可・アクセス権の申請書又は台帳を管理していること。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第3章 第7条 第1項④・第4章 第8条 第4項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "システム・PCのアクセス権と、機密エリア/重要機器室への入室許可を「申請承認制・最小範囲限定」とするルール文書名は？",
+      "realSecurityAction": "論理アクセス権だけでなく物理入室（サーバルーム・施錠書庫区画等）も含めて規定したSCS-DOC-02 第7条・第8条第4項を適用する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第4章 第8条 第4項（アクセス権および機密エリア入室管理ルール：申請承認制・最小範囲限定）および第3章 第7条 第1項"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "システムアクセス権だけでなく「機密上の配慮が必要な場所及び部屋への入室」を含む規程文書名か確認。"
+      }
+    },
+    {
+      "criterionId": "4-2-2-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-2",
+      "subCategoryName": "意識向上とトレーニング",
+      "requirementNo": "4-2-2",
+      "requirementName": "セキュリティインシデント発生時の教育・訓練",
+      "requirementText": "セキュリティインシデント発生時の対応に関する教育・訓練を行うこと。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・役員、従業員、派遣社員及び受入出向者を対象に、新規受入れ時、かつ、年1回以上の頻度で、セキュリティインシデント発生時の対応について、教育資料の配布・掲示に加え、e ラーニング又は集合教育による教育・訓練を実施すること。",
+      "excelRows": [
+        83,
+        84
+      ],
+      "excelAnswerCells": [
+        "R83",
+        "R84"
+      ],
+      "checkCount": 2,
+      "questionCount": 2,
+      "officialChecks": [
+        {
+          "row": 83,
+          "conformity_N": "①役員、従業員、派遣社員及び受入出向者を対象に、新規受入れ時かつ年1回以上、セキュリティインシデント発生時の対応に関する教育資料を配布又は掲示していること。",
+          "method_O": "①セキュリティ教育・訓練計画、セキュリティ教材、セキュリティ教育・訓練の実施記録等を確認し、役員、従業員、派遣社員及び受入出向者を対象に、新規受入れ時かつ年1回以上、セキュリティインシデント発生時の対応に関する教育資料を配布又は掲示していることを確認するとともに、その文書名を確認する。",
+          "question_Q": "セキュリティインシデント発生時の対応について実施している教育・訓練の実施方法を回答してください。"
+        },
+        {
+          "row": 84,
+          "conformity_N": "②①に加え、eラーニング又は集合教育による教育・訓練を実施していること。",
+          "method_O": "②セキュリティ教育・訓練計画、セキュリティ教材、セキュリティ教育・訓練の実施記録等を確認し、①に加え、eラーニング又は集合教育による教育・訓練を実施していることを確認する。",
+          "question_Q": "上記の教育・訓練の実施について、以下の全ての項目を回答してください。\n- 実施頻度\n- 直近の実施日"
+        }
+      ],
+      "archetype": "ANNUAL_RECORD",
+      "policyRef": "SCS-DOC-02 第7章 第14条 第1項 / SCS-DOC-05 記録2・記録3",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "全員（派遣・出向含む）に新規受入時＋年1回以上、①初動対応資料の配布・掲示と、②集合教育（机上訓練）またはeラーニングを実施していますか？（2問回答）",
+      "realSecurityAction": "Web内の『20分ランサムウェア机上訓練ランナー』を使って実際にスタッフと初動訓練を行い、ハンドブックをポータル掲示・配布して今日の日付を記録する！",
+      "answerTemplates_ColR": {
+        "DEFAULT": [
+          "全従業者等（役員・従業員・派遣社員・受入出向者）に対し、新規受入れ時および年1回以上、『インシデント初動対応ハンドブック』を配布・社内ポータルへ常時掲示するとともに、集合形式（オンライン併用）でのランサムウェア初動対応・机上訓練（欠席者には録画・確認テストによるeラーニング補講）を実施している。",
+          "・実施頻度：年1回以上（および新規受入れ時都度）\n・直近の実施日：{{last_drill_date}}"
+        ]
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "適時性",
+        "hint": "Excel上2行（R83：資料配布/掲示＋集合教育/eラーニングの両方を含む実施方法、R84：実施頻度と1年以内の直近実施日）。"
+      }
+    },
+    {
+      "criterionId": "4-2-2-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-2",
+      "subCategoryName": "意識向上とトレーニング",
+      "requirementNo": "4-2-2",
+      "requirementName": "セキュリティインシデント発生時の教育・訓練",
+      "requirementText": "セキュリティインシデント発生時の対応に関する教育・訓練を行うこと。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・No.4-2-2-1で実施した教育・訓練の実施内容、実施方法、実施時期及び受講状況を記録し、保管すること。",
+      "excelRows": [
+        85,
+        86
+      ],
+      "excelAnswerCells": [
+        "R85"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 85,
+          "conformity_N": "①No.4-2-2-1で実施した教育・訓練の実施内容、実施方法、実施時期及び受講状況を記録していること。",
+          "method_O": "①セキュリティ教育・訓練の実施記録を確認し、No.4-2-2-1で実施した教育・訓練の実施内容、実施方法、実施時期及び受講状況を記録していることを確認するとともに、その記録の文書名を確認する。",
+          "question_Q": "No.4-2-2-1で実施した教育・訓練の実施内容、実施方法、実施時期及び受講状況を記録した文書の文書名を回答してください。"
+        },
+        {
+          "row": 86,
+          "conformity_N": "②①の記録を保管していること。",
+          "method_O": "②セキュリティ教育・訓練の実施記録を確認し、①の記録を保管していることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第7章 第14条 第2項 / SCS-DOC-05 記録2",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "教育・訓練の「実施内容・実施方法・実施時期・受講状況」の4項目を記録した文書名は？",
+      "realSecurityAction": "必須4項目フォーマットを備えたSCS-DOC-05 記録2に受講人数・100%完了状況を記録・保管する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『年次セキュリティ統合点検・教育訓練記録簿（SCS-DOC-05）』記録2（セキュリティインシデント教育・机上訓練 実施記録）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "実施内容・実施方法・実施時期・受講状況の4項目を記録した文書名が挙げられているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-2-2-3",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-2",
+      "subCategoryName": "意識向上とトレーニング",
+      "requirementNo": "4-2-2",
+      "requirementName": "セキュリティインシデント発生時の教育・訓練",
+      "requirementText": "セキュリティインシデント発生時の対応に関する教育・訓練を行うこと。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・年１回以上の頻度でセキュリティインシデント発生時の対応に関する教育・訓練の実施内容について点検すること。",
+      "excelRows": [
+        87
+      ],
+      "excelAnswerCells": [
+        "R87"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 87,
+          "conformity_N": "①セキュリティインシデント発生時の対応に関する教育・訓練の実施内容について、年1回以上の頻度で点検していること。",
+          "method_O": "①セキュリティ教育・訓練計画の検討記録等を確認し、セキュリティインシデント発生時の対応に関する教育・訓練の実施内容について、年1回以上の頻度で点検していることを確認する。",
+          "question_Q": "教育・訓練の実施内容の遵守状況の点検について、以下の全ての項目を回答してください。\n- 実施頻度\n- 直近の実施日"
+        }
+      ],
+      "archetype": "ANNUAL_RECORD",
+      "policyRef": "SCS-DOC-02 第7章 第14条 第2項 / SCS-DOC-05 記録1-⑤",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "教育・訓練の実施内容と遵守状況を年1回以上点検していますか？",
+      "realSecurityAction": "SCS-DOC-05 記録1-⑤にて未受講者ゼロ確認および日常遵守状況の点検を行い実施日を記録する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "・実施頻度：年1回以上（毎年{{annual_review_month}}月の年次統合点検時）\n・直近の実施日：{{last_inspection_date}}（『年次セキュリティ統合点検・教育訓練記録簿（SCS-DOC-05）』記録1-⑤に記録）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "適時性",
+        "hint": "4-2-2-1の訓練実施日と整合しており、確認時点から1年以内の点検実施日か確認。"
+      }
+    },
+    {
+      "criterionId": "4-3-4-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-3",
+      "subCategoryName": "データセキュリティ",
+      "requirementNo": "4-3-4",
+      "requirementName": "適切なバックアップ",
+      "requirementText": "適切なバックアップを行うこと。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・取得対象、取得頻度及び保管期間を定めて自社で取り扱うデータのバックアップを取得すること。",
+      "excelRows": [
+        88,
+        89
+      ],
+      "excelAnswerCells": [
+        "R88"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 88,
+          "conformity_N": "①自社で取り扱うデータについて、バックアップの取得対象、取得頻度及び保管期間を定めていること。",
+          "method_O": "①情報取扱規程等のデータの取扱に関して定めているルールを確認し、自社で取り扱うデータについて、バックアップの取得対象、取得頻度及び保管期間を定めていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "自社で取り扱うデータについてバックアップの取得対象、取得頻度及び保管期間を定めた文書の文書名を回答してください。"
+        },
+        {
+          "row": 89,
+          "conformity_N": "②①で定めた内容に従いバックアップを取得していること。",
+          "method_O": "②バックアップファイル等を確認し、①で定めた内容に従いバックアップを取得していることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第6章 第13条 第1項 / SCS-DOC-04 台帳1",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "データのバックアップ対象・取得頻度・保管期間を定めた文書名は？",
+      "realSecurityAction": "SCS-DOC-02 第13条第1項およびSCS-DOC-04 台帳1にバックアップ対象・日次取得・30日以上世代保持を定義し実稼働を確認する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第6章 第13条 第1項（バックアップ対象・取得頻度・保管期間）および『統合管理台帳（SCS-DOC-04）』台帳1"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "バックアップの「取得対象、取得頻度及び保管期間」の3点を定めた文書名か確認。"
+      }
+    },
+    {
+      "criterionId": "4-3-4-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-3",
+      "subCategoryName": "データセキュリティ",
+      "requirementNo": "4-3-4",
+      "requirementName": "適切なバックアップ",
+      "requirementText": "適切なバックアップを行うこと。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・重要な機密情報については、No.4-3-4-1におけるバックアップに加えて、遠隔地バックアップを実施すること。",
+      "excelRows": [
+        90
+      ],
+      "excelAnswerCells": [
+        "R90"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 90,
+          "conformity_N": "①重要な機密情報について、No.4-3-4-1のバックアップに加えて遠隔地バックアップを実施していること。\n※ネットワーク的に分離されたクラウドストレージ又は物理的に接続されていない媒体に保存する場合も、遠隔地バックアップに相当する対策として扱うことができる。",
+          "method_O": "①バックアップファイル等を確認し、重要な機密情報について、No.4-3-4-1のバックアップに加えて遠隔地バックアップを実施していることを確認する。\n※ネットワーク的に分離されたクラウドストレージ又は物理的に接続されていない媒体に保存する場合も、保存先の構成又は接続状態を確認した上で、遠隔地バックアップに相当する対策として扱うことができる。",
+          "question_Q": "重要な機密情報のバックアップ場所を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第13条 第2項 / SCS-DOC-04 台帳1",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "「重要な機密情報」の遠隔地（またはネットワーク分離クラウド／オフライン外付け媒体）バックアップ場所はどこですか？",
+      "realSecurityAction": "【ランサム対策の急所】同期フォルダだけではPC感染時に道連れ暗号化される場合があるため、別テナント/専用クラウドバックアップまたは普段抜いてある外付けSSD（オフライン保管）にバックアップを取る！",
+      "answerTemplates_ColR": {
+        "SEPARATE_CLOUD_BACKUP": "通常業務用のクラウドストレージ（{{primary_cloud_suite}}）のバージョン履歴保持に加え、社内ネットワークおよび一般ユーザ権限から論理的に分離された別クラウドバックアップストレージ（{{backup_location_high_conf}}）へ遠隔地バックアップを取得・保管している。",
+        "OFFLINE_EXTERNAL_MEDIA": "クラウド上の冗長保管に加え、通常時はPC・社内ネットワークから物理的に切り離して施錠保管しているオフライン外付けストレージ媒体（{{backup_location_high_conf}}）へ定期バックアップを取得・保管している。",
+        "DEFAULT": "通常業務環境からネットワーク的に分離された遠隔地クラウドバックアップ領域（または物理的に切り離して施錠保管するオフライン記憶媒体：{{backup_location_high_conf}}）に保管している（SCS-DOC-04 台帳1）。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "SCS-410注記の通り「ネットワーク的に分離されたクラウドストレージ」または「物理的に接続されていない媒体」が遠隔地相当として明記されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-3-4-3",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-3",
+      "subCategoryName": "データセキュリティ",
+      "requirementNo": "4-3-4",
+      "requirementName": "適切なバックアップ",
+      "requirementText": "適切なバックアップを行うこと。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・バックアップ対象ごとにリストア手順書を整備すること。",
+      "excelRows": [
+        91
+      ],
+      "excelAnswerCells": [
+        "R91"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 91,
+          "conformity_N": "①バックアップ対象ごとにリストア手順書を整備していること。",
+          "method_O": "①バックアップ対象ごとにリストア手順書を整備していることを確認するとともに、その手順の文書名を確認する。",
+          "question_Q": "バックアップ対象ごとにリストア手順書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-03 第5章 5-2（手順A・手順B）",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "バックアップからデータを戻す「リストア手順書」の文書名は？",
+      "realSecurityAction": "感染端末へバックアップ媒体を直接挿さない鉄則を明記したSCS-DOC-03 第5章 5-2を整備し、年1回テスト復元してみる。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『セキュリティインシデント対応・事業継続手順書（SCS-DOC-03）』第5章 5-2「バックアップ対象ごとのリストア（復元）手順書（クラウド環境用 手順A ／ 業務システム・分離媒体用 手順B）」"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "バックアップ対象ごとのリストア手順書の文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-4-1-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-4",
+      "subCategoryName": "プラットフォームセキュリティ",
+      "requirementNo": "4-4-1",
+      "requirementName": "情報機器、OS及びソフトウェアの安全な構成",
+      "requirementText": "情報機器、OS及びソフトウェアの安全な構成を確立し、維持すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・パソコン、サーバ及びスマートデバイスで利用を許可していないソフトウェアをすべて削除若しくは無効化するか、又は利用を許可するソフトウェア以外を自由にインストールできないようにすること。",
+      "excelRows": [
+        92
+      ],
+      "excelAnswerCells": [
+        "R92"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 92,
+          "conformity_N": "①パソコン、サーバ及びスマートデバイスについて、利用を許可していないソフトウェアを全て削除又は無効化していること。又は、許可したソフトウェア以外を自由にインストールできないようにしていること。",
+          "method_O": "①IT資産管理システム、グループポリシー等を確認し、パソコン、サーバ及びスマートデバイスについて、利用を許可していないソフトウェアを全て削除又は無効化していること、又は、許可したソフトウェア以外を自由にインストールできないようにしていることを確認する。",
+          "question_Q": "パソコン、サーバ及びスマートデバイスにおける、利用を許可していないソフトウェアの処理方法、又は、利用を許可するソフトウェア以外のインストール制限方法を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第11条 第1項 / SCS-DOC-04 台帳2",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "PC・サーバ・スマホで、勝手なフリーソフト等のインストールをどう制限（または不要ソフト削除）していますか？",
+      "realSecurityAction": "全社員の日常PCアカウントを「標準ユーザー（ローカル管理者権限なし）」にし、管理者承認なしではソフトを入れられないようにする（最も安くて最強の防御）！",
+      "answerTemplates_ColR": {
+        "M365_BIZ_PREMIUM": "全業務PCで一般利用者を標準ユーザ権限（ローカル管理者権限なし）として運用し、Microsoft Intuneポリシーおよび管理者承認なしでの非許可ソフトウェアのインストールを技術的に制限するとともに、不要・非許可ソフトの削除を徹底している。",
+        "DEFAULT": "全業務PCにおいて日常業務アカウントを標準ユーザ権限（ローカル管理者権限なし）で運用することで、情報セキュリティ担当部署の管理者認証なしに許可外ソフトウェアをインストールできないよう制限している（併せて年次点検で非許可ソフトの有無を確認し削除している）。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "非許可ソフトの削除・無効化、またはインストール制限の具体的方法が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-4-1-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-4",
+      "subCategoryName": "プラットフォームセキュリティ",
+      "requirementNo": "4-4-1",
+      "requirementName": "情報機器、OS及びソフトウェアの安全な構成",
+      "requirementText": "情報機器、OS及びソフトウェアの安全な構成を確立し、維持すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・外部記憶媒体を使用する端末について自動実行(auto-run)又は自動再生(auto-play)を無効化すること。",
+      "excelRows": [
+        93
+      ],
+      "excelAnswerCells": [
+        "R93"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 93,
+          "conformity_N": "①外部記憶媒体を使用する端末について、自動実行（auto-run）又は自動再生（auto-play）を無効化していること。",
+          "method_O": "①設定画面等を確認し、外部記憶媒体を使用する端末について、自動実行（auto-run）又は自動再生（auto-play）を無効化していることを確認する。",
+          "question_Q": "外部記憶媒体を使用する端末における自動実行（auto-run）又は自動再生（auto-play）機能の利用状況を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第11条 第1項 / SCS-DOC-04 台帳2",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "USB等の外部記憶媒体を挿したときの「自動実行（Auto-run）／自動再生（Auto-play）」をOFFにしていますか？",
+      "realSecurityAction": "Windows 11「設定 ＞ Bluetoothとデバイス ＞ 自動再生」を『オフ』にする（またはUSB記憶媒体自体を禁止する）。",
+      "answerTemplates_ColR": {
+        "WIN11_DEFENDER": "全ての業務PC（Windows 11）において、OS設定（「自動再生」機能オフおよびグループポリシー／レジストリ設定）により、外部記憶媒体接続時の自動実行（auto-run）および自動再生（auto-play）機能を全て無効化して利用していない（加えて原則として許可なきUSBメモリの業務利用自体を禁止している）。",
+        "MACOS_STANDARD": "macOSはOS仕様上外部メディア接続時の自動実行（auto-run）機能を有しておらず無効であり、CD/DVD・メディア挿入時の自動再生動作も全て無効に設定している。",
+        "DEFAULT": "外部記憶媒体を接続し得る全ての端末において、OS設定およびポリシー制御により自動実行（auto-run）および自動再生（auto-play）機能を無効化している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "自動実行・自動再生が無効化（不使用）であることが明確に回答されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-4-1-3",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-4",
+      "subCategoryName": "プラットフォームセキュリティ",
+      "requirementNo": "4-4-1",
+      "requirementName": "情報機器、OS及びソフトウェアの安全な構成",
+      "requirementText": "情報機器、OS及びソフトウェアの安全な構成を確立し、維持すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・サーバ及びネットワーク機器の設定変更を申請・承認制にすること。",
+      "excelRows": [
+        94
+      ],
+      "excelAnswerCells": [
+        "R94"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 94,
+          "conformity_N": "①サーバ及びネットワーク機器の設定変更を申請・承認制としていること。",
+          "method_O": "①設定変更手順等を確認し、サーバ及びネットワーク機器の設定変更を申請・承認制としていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "サーバ及びネットワーク機器の設定変更を申請・承認制とすることを定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第6章 第11条 第2項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "サーバやネットワーク機器（ルータ・FW）の設定変更を申請・承認制にするルール文書名は？",
+      "realSecurityAction": "SCS-DOC-02 第11条第2項を適用し、ルータやFW設定の独断変更を禁止する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第6章 第11条 第2項（サーバ・ネットワーク機器設定変更の申請・承認制）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "サーバ・ネットワーク機器の設定変更を申請承認制と定めた文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-4-4-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-4",
+      "subCategoryName": "プラットフォームセキュリティ",
+      "requirementNo": "4-4-4",
+      "requirementName": "セキュリティパッチ・アップデートの手続",
+      "requirementText": "情報機器、OS及びソフトウェアへのセキュリティパッチ及びアップデートの適用に係る手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "情報機器、OS及びソフトウェアについて、以下の状態とすること。\n‒ ライセンスが付与され、サポートされている。\n‒ サポートが終了した場合に削除されるか、又はインターネットとの全てのトラフィックを遮断することで適用範囲から削除される。\n‒ やむを得ず、サポートが終了したものを利用する場合、脆弱性悪用のリスクを低減する対策を実施している。\n‒ 可能であれば、自動アップデートが有効化されている。",
+      "excelRows": [
+        95
+      ],
+      "excelAnswerCells": [
+        "R95"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 95,
+          "conformity_N": "①システム、情報機器及びソフトウェアを以下に示す全ての状態としていること。\n- ライセンスが付与され、サポートされている。\n- サポートが終了した場合に削除されるか、又はインターネットとの全てのトラフィックを遮断することで適用範囲から削除される。\n- やむを得ず、サポートが終了したものを利用する場合、脆弱性悪用のリスクを低減する対策を実施している。\n- 可能であれば、自動アップデートが有効化されている。",
+          "method_O": "①バージョン情報、更改計画等を確認し、システム、情報機器及びソフトウェアを以下に示す全ての状態としていることを確認する。\n- ライセンスが付与され、サポートされている。\n- サポートが終了した場合に削除するか、又はインターネットとの全てのトラフィックを遮断して適用範囲から削除する。\n- やむを得ず、サポートが終了したものを利用する場合、脆弱性悪用のリスクを低減する対策を実施している。 \n- 可能であれば、自動アップデートを有効にしている。",
+          "question_Q": "システム、情報機器及びソフトウェアのライセンス・サポートについて、以下の全ての項目に回答してください。\n- ライセンスの有効化有無\n- 有効でない場合の対応方法\n- 自動アップデートの有効化有無"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第11条 第3項 / SCS-DOC-04 台帳2",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "OS・機器・ソフトについて、①正規ライセンス有効化、②サポート終了時の削除/通信遮断対応、③自動アップデート有効化の3点をどうしていますか？",
+      "realSecurityAction": "Windows 10等のサポート終了OSが残っていないか台帳2で確認し、Windows Update・ブラウザ・Officeの自動更新をONにする。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "・ライセンスの有効化有無：適用範囲内の全てのOS、情報機器、ソフトウェアおよびクラウドサービスで正規ライセンスを有効化し、メーカーサポート期間内のもののみを利用している（SCS-DOC-04 台帳2）。\n・有効でない（サポート終了）場合の対応方法：サポート終了（EOL）前に更新・廃棄削除を実施し、万一業務設備等で移行完了前にEOLを迎えた場合はインターネットとの全通信を遮断して適用範囲から切り離す（SCS-DOC-02 第11条第3項）。\n・自動アップデートの有効化有無：OS（Windows Update / macOSソフトウェアアップデート）、Webブラウザ、Officeアプリおよびマルウェア対策ソフトの全てで自動アップデートを有効化している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "質問が指定する3項目（ライセンス有効化有無／有効でない場合の対応／自動アップデート有効化有無）すべてに回答しているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-4-4-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-4",
+      "subCategoryName": "プラットフォームセキュリティ",
+      "requirementNo": "4-4-4",
+      "requirementName": "セキュリティパッチ・アップデートの手続",
+      "requirementText": "情報機器、OS及びソフトウェアへのセキュリティパッチ及びアップデートの適用に係る手続を定めること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・利用している機能又は設定に関して、以下のいずれかに該当するアップデートプログラムがリリースされてから14日以内に、アップデートすること。\n- 当該アップデートが、ベンダーにより「重大」(Critical)又は 「高リスク」(High Risk)と説明される脆弱性を修正するものである。\n- 当該アップデートが、CVSSの基本値が7.0以上の脆弱性を修正するものである。\n- 当該アップデートが修正する脆弱性のレベルの詳細がベンダーから提供されていない。 \n・やむを得ず上記のとおりアップデートができない場合(例えば、動作検証に一定期間を要し、期限内にアップデートが完了しない場合)は、アップデート適用までの間、脆弱性悪用のリスクを低減する対策を実施すること。\n\n[対象]\n-会社支給のパソコンの OS、ブラウザ及びOffice ソフト \n-サーバの OS及びミドルウェア \n-会社支給のスマートデバイスのOS及びアプリ \n-インターネットとの境界に設置されているネットワーク機器のOS及びファームウェア",
+      "excelRows": [
+        96,
+        97,
+        98,
+        99
+      ],
+      "excelAnswerCells": [
+        "R96",
+        "R97",
+        "R98",
+        "R99"
+      ],
+      "checkCount": 4,
+      "questionCount": 4,
+      "officialChecks": [
+        {
+          "row": 96,
+          "conformity_N": "①対象機器・ソフトウェア及び利用している機能又は設定を把握していること。",
+          "method_O": "①IT資産管理台帳、構成管理情報等を確認し、対象機器・ソフトウェア及び利用している機能又は設定を把握していることを確認する。",
+          "question_Q": "対象機器・ソフトウェアの把握方法を回答してください。"
+        },
+        {
+          "row": 97,
+          "conformity_N": "②①に関する脆弱性情報をベンダーやIPA、JPCERT/CCなどの公的機関から収集し、把握していること。",
+          "method_O": "②ベンダーの脆弱性情報、アップデート情報、通知文書等を確認し、該当するアップデートプログラムを把握していることを確認する。",
+          "question_Q": "脆弱性情報の把握方法を回答してください。"
+        },
+        {
+          "row": 98,
+          "conformity_N": "③ベンダーが「重大（Critical）」又は「高リスク（High Risk）」と説明する脆弱性、CVSS の基本値が 7.0 以上の脆弱性、又はベンダーが詳細を提供していない脆弱性を修正するアップデートプログラムを、リリースから 14 日以内に適用していること。",
+          "method_O": "③アップデートに係る適用記録、変更管理記録、更新ログ等を確認し、該当するアップデートプログラムをリリースから14日以内に適用していることを確認する。",
+          "question_Q": "アップデート適用の判断方法を回答してください。"
+        },
+        {
+          "row": 99,
+          "conformity_N": "④やむを得ず 14 日以内にアップデートできない場合は、アップデート適用に係る対応計画を策定し、適用までの間、脆弱性悪用のリスクを低減する以下の対策のいずれかを実施していること。\n＜既に攻撃を観測している脆弱性の場合＞\n- 脆弱性悪用の対象となる機能を無効化すること。\n- ベンダーが推奨する回避策を実施すること。\n- 対象となる情報機器を適用範囲内のネットワークから分離すること。\n- 対象となる情報機器と適用範囲内のネットワークとの通信を監視し、当該脆弱性を悪用する不正な通信を遮断する機器又はソフトウェアを導入している場合、監視や設定を一時的に強化すること。\n＜攻撃を観測していない脆弱性の場合＞\n - アップデート適用に係る対応計画を、完了するまで管理、記録すること。",
+          "method_O": "④14日以内にアップデートができていない場合、対応計画及び適合基準④に記載した暫定対策の実施記録等を確認し、代替措置を講じていることを確認する。",
+          "question_Q": "14 日以内に適用できない場合があるか否かを回答してください。また適用できない場合がある際は、対象及び対応方法を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第11条 第3項 / SCS-DOC-04 台帳2・台帳3-B",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "重大な脆弱性（CVSS 7.0以上等）について、①対象把握、②情報収集（IPA/ベンダー）、③適用判断、④14日以内のパッチ適用（不可時の緩和策）をどう行っていますか？（4問回答）",
+      "realSecurityAction": "IPA『重要なセキュリティ情報』メールニュース／RSSとルータメーカー通知を購読登録し、重大脆弱性が出たら14日以内にファームウェア・OS更新を適用する運用にする！",
+      "answerTemplates_ColR": {
+        "DEFAULT": [
+          "『IT資産・外部接続・特権・FW統合管理台帳（SCS-DOC-04）』台帳2（PC・サーバ・主要ソフト）および台帳3-B（ネットワーク機器）に製造元・モデル・OS/ファームウェアバージョンおよび利用機能を一元登録して把握している。",
+          "利用ベンダー（Microsoft、Google、ルータ製造元等）のセキュリティアドバイザリ通知メールに加え、IPA「重要なセキュリティ情報」およびJPCERT/CC注意喚起メールを情報セキュリティ担当部署で購読・定期確認して収集している。",
+          "ベンダーが「重大（Critical）」「高リスク（High）」と評価した脆弱性、CVSS基本値7.0以上の脆弱性、または悪用が確認された脆弱性について、自社保有機器・ソフト（SCS-DOC-04）への該当有無を照合し、原則14日以内の即時アップデート適用を決定している（SCS-DOC-02 第11条第3項）。",
+          "原則として全て14日以内に自動更新または臨時メンテナンスにて適用している。万一、業務システム互換性検証やベンダーパッチ未提供等により14日以内に適用できない場合がある際は、対象機器・機能を特定した上で、FWによる該当通信ポート遮断・リモート機能無効化・ネットワーク分離等のリスク低減（緩和）措置を直ちに講じ、統括責任者承認のもと最短の適用計画を管理する。"
+        ]
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "Excel上4行（①対象機器把握方法、②脆弱性情報把握方法、③適用判断方法、④14日以内適用不可ケースの有無と対応方法）すべてに漏れなく回答されているか最重点確認！"
+      }
+    },
+    {
+      "criterionId": "4-4-5-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-4",
+      "subCategoryName": "プラットフォームセキュリティ",
+      "requirementNo": "4-4-5",
+      "requirementName": "マルウェア感染からの保護",
+      "requirementText": "システムをマルウェア感染から保護すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・ネットワークに接続しているすべてのパソコン及びサーバに、マルウェア対策ソフトウェアを導入すること。",
+      "excelRows": [
+        100
+      ],
+      "excelAnswerCells": [
+        "R100"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 100,
+          "conformity_N": "①ネットワークに接続している全てのパソコン及びサーバに、マルウェア対策ソフトウェアを導入していること。",
+          "method_O": "①マルウェア対策ソフトウェアの管理画面、適用状況一覧等を確認し、ネットワークに接続している全てのパソコン及びサーバに、マルウェア対策ソフトウェアを導入していることを確認する。",
+          "question_Q": "ネットワークに接続している全てのパソコン及びサーバへのマルウェア対策ソフトウェアの導入状況を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第1項 / SCS-DOC-04 台帳2",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "ネットワークにつながる全てのPCとサーバにマルウェア対策ソフトを導入していますか？",
+      "realSecurityAction": "全Windows 11 PCでMicrosoft Defenderウイルス対策（または法人向けEDR/AV）が有効になっていることを台帳2で確認する。",
+      "answerTemplates_ColR": {
+        "WIN11_DEFENDER": "ネットワークに接続している全ての業務パソコンに Microsoft Defender ウイルス対策を導入・有効化している（自社管理サーバは非保有／保有サーバがある場合はWindows Defenderまたは法人用マルウェア対策ソフトを全機に導入済）。",
+        "WIN11_EDR": "ネットワークに接続している全てのパソコンおよびサーバに、法人向け次世代マルウェア対策／EDR製品（{{antimalware_product}}）を100%導入・稼働させている。",
+        "DEFAULT": "ネットワークに接続している全てのパソコン（およびサーバ）にマルウェア対策ソフトウェア（{{antimalware_product}}）を導入し常時有効化している（SCS-DOC-04 台帳2にて全機導入確認済）。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "「全てのパソコン及びサーバ」への導入状況が明記されているか（サーバ非保有ならその旨と整合しているか）確認。"
+      }
+    },
+    {
+      "criterionId": "4-4-5-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-4",
+      "subCategoryName": "プラットフォームセキュリティ",
+      "requirementNo": "4-4-5",
+      "requirementName": "マルウェア感染からの保護",
+      "requirementText": "システムをマルウェア感染から保護すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・パソコン及びサーバごとにマルウェア対策ソフトのスキャン範囲及び頻度を定め、スキャンを実行すること。",
+      "excelRows": [
+        101,
+        102
+      ],
+      "excelAnswerCells": [
+        "R101"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 101,
+          "conformity_N": "①パソコン及びサーバごとに、マルウェア対策ソフトウェアのスキャン範囲及び頻度を定めていること。",
+          "method_O": "①パソコン及びサーバごとに、マルウェア対策ソフトウェアのスキャン範囲及び頻度を定めていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "パソコン及びサーバごとに、マルウェア対策ソフトウェアのスキャン範囲及び頻度を定めた文書の文書名を回答してください。"
+        },
+        {
+          "row": 102,
+          "conformity_N": "②①で定めた内容に従いスキャンを実行していること。\n※なお、次世代型アンチウイルス（NGAV）など定時スキャン機能を有しないソフトウェアを利用している場合は、リアルタイム保護（プロセス実行時・ファイルアクセス時の検査）および振る舞い検知機能が有効であること。",
+          "method_O": "②マルウェア対策ソフトウェアの管理画面等を確認し、①で定めた内容に従いスキャンを実行していることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第1項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "マルウェア対策ソフトのスキャン範囲と頻度（常時リアルタイム保護＋週次スキャン等）を定めた文書名は？",
+      "realSecurityAction": "SCS-DOC-02 第12条第1項を適用し、OSのリアルタイム保護ON＋週1回自動クイック/フルスキャンを有効にする。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第6章 第12条 第1項（マルウェア対策ソフトの常時リアルタイム保護および週1回以上の定期スキャン基準）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "スキャン範囲及び頻度を定めた文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-4-5-3",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-4",
+      "subCategoryName": "プラットフォームセキュリティ",
+      "requirementNo": "4-4-5",
+      "requirementName": "マルウェア感染からの保護",
+      "requirementText": "システムをマルウェア感染から保護すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・マルウェア対策ソフトウェアのパターンファイルを、ベンダーの推奨に従ってアップデートすること。",
+      "excelRows": [
+        103
+      ],
+      "excelAnswerCells": [
+        "R103"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 103,
+          "conformity_N": "①マルウェア対策ソフトウェアのパターンファイルを、ベンダーの推奨に従ってアップデートしていること。",
+          "method_O": "①マルウェア対策ソフトウェアのパターンファイルに係る設定等を確認し、マルウェア対策ソフトウェアのパターンファイルを、ベンダーの推奨に従ってアップデートしていることを確認する。",
+          "question_Q": "マルウェア対策ソフトウェアのパターンファイルのアップデート方法を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第1項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "マルウェア対策ソフトのパターン（定義）ファイルはどうやって最新化していますか？",
+      "realSecurityAction": "インターネット経由の自動更新（Windows Update / セキュリティインテリジェンス自動更新）を常時ONにしておく。",
+      "answerTemplates_ColR": {
+        "WIN11_DEFENDER": "Windows Update（Microsoft Defender セキュリティインテリジェンスの自動更新機能）により、ベンダー推奨に従い日次複数回、自動的に最新パターンファイルへアップデートしている。",
+        "DEFAULT": "マルウェア対策ソフトウェア（{{antimalware_product}}）の自動アップデート機能を有効化し、ベンダーの配信に従い常時自動的に最新のパターンファイルおよびエンジンへ更新している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "ベンダー推奨に従った自動アップデート等の具体的方法が回答されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-5-1-1",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-5",
+      "subCategoryName": "技術インフラのレジリエンス",
+      "requirementNo": "4-5-1",
+      "requirementName": "ネットワーク境界防護",
+      "requirementText": "ネットワークを適切に分離し、境界部分を防護すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・全てのファイアウォール(又はファイアウォール機能を持つネットワーク機器)及びルータについて、デフォルトの管理パスワードを強固で一意のパスワードに変更する、又はリモートアクセスを完全に無効化すること。",
+      "excelRows": [
+        104
+      ],
+      "excelAnswerCells": [
+        "R104"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 104,
+          "conformity_N": "①全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）及びルータについて、デフォルトの管理パスワードを強固かつ一意のパスワードへ変更している又は、リモートアクセスを完全に無効化していること。",
+          "method_O": "①ファイアウォール・ルータの管理画面等を確認し、全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）及びルータについて、デフォルトの管理パスワードを強固かつ一意のパスワードへ変更している、又はリモートアクセスを完全に無効化していることを確認する。",
+          "question_Q": "全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）及びルータにおけるデフォルトの管理パスワードの変更有無、又は、リモートアクセスの無効化有無を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第2項① / SCS-DOC-04 台帳3-B",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "すべてのルータ・FWで、①初期管理パスワードの変更 と ②インターネット側（WAN）からのリモート管理画面アクセス無効化を実施していますか？",
+      "realSecurityAction": "【超重要実効対策】ルータ管理画面にログインし、①初期PW（admin/password等）を15文字以上の固有乱数PWへ変更、②WAN側からのWeb/SSH/Telnet管理ログインを完全無効化し、スクショを撮る！",
+      "answerTemplates_ColR": {
+        "DEFAULT": "適用範囲内の全てのファイアウォールおよびルータ（{{router_maker}} {{router_model}}）において、①デフォルトの管理パスワードを15文字以上の強固かつ一意のパスワードへ変更済であり、かつ②インターネット（WAN）側からのリモート管理アクセス機能を完全に無効化している（両方実施済）。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "デフォルト管理PW変更またはリモートアクセス無効化（推奨は両方）の実施有無が明確か確認。"
+      }
+    },
+    {
+      "criterionId": "4-5-1-2",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-5",
+      "subCategoryName": "技術インフラのレジリエンス",
+      "requirementNo": "4-5-1",
+      "requirementName": "ネットワーク境界防護",
+      "requirementText": "ネットワークを適切に分離し、境界部分を防護すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・ファイアウォール(又はファイアウォール機能を持つネットワーク機器)及びルータのパスワードを変更する手順を定めること。",
+      "excelRows": [
+        105
+      ],
+      "excelAnswerCells": [
+        "R105"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 105,
+          "conformity_N": "①ファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）及びルータのパスワードを変更する手順を定めていること。",
+          "method_O": "①ファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）及びルータのパスワードを変更する手順を定めていることを確認するとともに、その手順の文書名を確認する。",
+          "question_Q": "ファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）及びルータのパスワードを変更する手順の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第2項②",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "FW・ルータの管理パスワードを変更する手順を定めた文書名は？",
+      "realSecurityAction": "SCS-DOC-02 第12条第2項②（担当部署承認・管理画面変更・暗号化パスワード台帳即時更新）を適用する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『情報セキュリティ管理規程（SCS-DOC-02）』第6章 第12条 第2項 第2号（FW・ルータ管理パスワード変更手順）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "FW・ルータのパスワード変更手順を定めた文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-5-1-3",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-5",
+      "subCategoryName": "技術インフラのレジリエンス",
+      "requirementNo": "4-5-1",
+      "requirementName": "ネットワーク境界防護",
+      "requirementText": "ネットワークを適切に分離し、境界部分を防護すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・ファイアウォール(又はファイアウォール機能を持つネットワーク機器)及びルータに係る認証は、No.4-1-5で定めるパスワード設定等に関する評価基準を満たすこと。",
+      "excelRows": [
+        106
+      ],
+      "excelAnswerCells": [
+        "R106"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 106,
+          "conformity_N": "①ファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）及びルータの認証が、No.4-1-5で定めるパスワード設定等の評価基準を満たしていること。",
+          "method_O": "①ファイアウォール・ルータの管理画面等を確認し、ファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）及びルータの認証が、No.4-1-5で定めるパスワード設定等の評価基準を満たしていることを確認する。",
+          "question_Q": "ファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）及びルータの認証におけるパスワードの設定状況を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第2項②・第5章 第10条 第3項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "FW・ルータの管理パスワードは、No.4-1-5の基準（初期PW変更・推測容易語禁止・使い回し禁止・15文字以上またはロック併用8文字以上）を満たしていますか？",
+      "realSecurityAction": "ルータ管理PWはMFAが付けられない機種が多いため、15文字以上の英大小数記号混在・他と一切使い回さない一意のパスワードを設定してパスワードマネージャーに保管する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "No.4-1-5の評価基準に完全準拠し、①初期パスワードから変更済、②推測容易な単語を含まない英大文字・小文字・数字・記号混在の15文字以上の高強度文字列を設定、③他機器・他サービスとの使い回し一切なし、の設定としている。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "4-1-5の4要件（特にMFA非対応機器での十分な文字数強度・使い回し禁止）を満たす設定状況が書かれているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-5-1-4",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-5",
+      "subCategoryName": "技術インフラのレジリエンス",
+      "requirementNo": "4-5-1",
+      "requirementName": "ネットワーク境界防護",
+      "requirementText": "ネットワークを適切に分離し、境界部分を防護すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・全てのファイアウォール(又はファイアウォール機能を持つネットワーク機器)について、認証されていないインバウンド通信を遮断すること。",
+      "excelRows": [
+        107
+      ],
+      "excelAnswerCells": [
+        "R107"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 107,
+          "conformity_N": "①全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）で、認証を経ていないインバウンド通信を遮断していること。",
+          "method_O": "①ファイアウォール・ルータの管理画面等を確認し、全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）で、認証を経ていないインバウンド通信を遮断していることを確認する。",
+          "question_Q": "全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）における認証を経ていないインバウンド通信の処理方法を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第2項③ / SCS-DOC-04 台帳3-C",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "すべてのFWで、外部からの認証を経ていないインバウンド通信をどう処理していますか？（原則すべて遮断！）",
+      "realSecurityAction": "ルータ/FWのWAN→LANフィルタが「デフォルト遮断（Deny All）」かつ不要なポート開放（UPnPやDMZ設定含む）がOFFであることを確認する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "全てのファイアウォール（境界ルータ {{router_maker}} {{router_model}} のステートフルパケットインスペクション／IPフィルタ機能）において、外部（インターネット）からの認証・許可を経ていないインバウンド通信を全て遮断（デフォルトDeny All、UPnP・DMZ無効）している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "認証を経ていないインバウンド通信を「遮断している」ことが明確か、Sheet1 Q3（公開サーバ有無）と整合しているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-5-1-5",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-5",
+      "subCategoryName": "技術インフラのレジリエンス",
+      "requirementNo": "4-5-1",
+      "requirementName": "ネットワーク境界防護",
+      "requirementText": "ネットワークを適切に分離し、境界部分を防護すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・全てのファイアウォール(又はファイアウォール機能を持つネットワーク機器)について、インバウンド通信に関するファイアウォール・ルールが定められていること。",
+      "excelRows": [
+        108
+      ],
+      "excelAnswerCells": [
+        "R108"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 108,
+          "conformity_N": "①全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）について、インバウンド通信に関するファイアウォール・ルールを定めていること。",
+          "method_O": "①ファイアウォール・ルータの管理画面等を確認し、全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）について、インバウンド通信に関するファイアウォール・ルールを定めていることを確認するとともに、そのルールの文書名を確認する。",
+          "question_Q": "全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）について、インバウンド通信に関するファイアウォール・ルールを記録した文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-04 台帳3-C（FWインバウンド通信許可ルール記録）",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "インバウンド通信に関するFWルールを記録した台帳・文書名は？",
+      "realSecurityAction": "公開ポートが0件（全面遮断）の場合も「FW-IN-00：外部インバウンド全面遮断（開放ポート0件）」としてSCS-DOC-04 台帳3-Cに明記して証跡化する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『IT資産・外部接続・特権・FW統合管理台帳（SCS-DOC-04）』台帳3-C「ファイアウォール（FW）インバウンド通信許可ルール記録」"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "インバウンド通信ルールを記録した文書・台帳名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-5-1-6",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-5",
+      "subCategoryName": "技術インフラのレジリエンス",
+      "requirementNo": "4-5-1",
+      "requirementName": "ネットワーク境界防護",
+      "requirementText": "ネットワークを適切に分離し、境界部分を防護すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・全てのファイアウォール(又はファイアウォール機能を持つネットワーク機器)について、不要になったファイアウォール・ルールを速やかに削除又は無効化すること。",
+      "excelRows": [
+        109
+      ],
+      "excelAnswerCells": [
+        "R109"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 109,
+          "conformity_N": "①全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）について、不要になったファイアウォール・ルールを速やかに削除又は無効化していること。",
+          "method_O": "①ファイアウォール・ルータの管理画面等を確認し、全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）について、不要になったファイアウォール・ルールを速やかに削除又は無効化していることを確認する。",
+          "question_Q": "全てのファイアウォール（ファイアウォール機能を持つネットワーク機器を含む。）における、不要になったファイアウォール・ルールの処理方法を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第2項③ / SCS-DOC-04 台帳3-C",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "不要になったFWルールはどう処理していますか？",
+      "realSecurityAction": "システム廃止・構成変更時および年次統合点検時に不要ルールを速やかに削除・無効化し、台帳3-Cを更新する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "システム廃止・構成変更により不要になった時点で担当部署の承認のもと速やかに当該ファイアウォール・ルールを削除または無効化し、『統合管理台帳（SCS-DOC-04）』台帳3-Cを更新している（併せて年1回の統合点検時に不要ルールの残存がないか棚卸している）。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "不要になった時点で「速やかに削除または無効化」する処理方法が示されているか確認。"
+      }
+    },
+    {
+      "criterionId": "4-5-1-7",
+      "categoryNo": "4",
+      "categoryName": "攻撃等の防御",
+      "subCategoryNo": "4-5",
+      "subCategoryName": "技術インフラのレジリエンス",
+      "requirementNo": "4-5-1",
+      "requirementName": "ネットワーク境界防護",
+      "requirementText": "ネットワークを適切に分離し、境界部分を防護すること。",
+      "starLevel": 3,
+      "nistFunction": "防御(PR)",
+      "criterionText": "・ファイアウォール・ルールの変更をインターネット経由で行う場合、No.4-1-3-3で示す認証要素を利用した多要素認証を適用するか、又は信頼できるIPアドレスにアクセスを制限すること。",
+      "excelRows": [
+        110
+      ],
+      "excelAnswerCells": [
+        "R110"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 110,
+          "conformity_N": "①ファイアウォール・ルールをインターネット経由で変更する場合、No.4-1-3-3で示す認証要素を利用した多要素認証を適用しているか、又は、アクセス元を信頼できるIPアドレスに制限していること。",
+          "method_O": "①ファイアウォール・ルータの管理画面等を確認し、ファイアウォール・ルールをインターネット経由で変更する場合、No.4-1-3-3で示す認証要素を利用した多要素認証を適用しているか、又は、アクセス元を信頼できるIPアドレスに制限していることを確認する。",
+          "question_Q": "ファイアウォール・ルールをインターネット経由で変更する場合の認証方法、又は、アクセス可能なIPアドレスの制限方法を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第2項④",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "FWルールをインターネット経由で変更する場合、MFAまたは接続元IP制限をかけていますか？（そもそも社内LAN限定にしてインターネット経由変更を禁止していますか？）",
+      "realSecurityAction": "社内LAN内からのみ管理画面に入れる設定（WAN側変更完全無効）にするか、クラウド管理型UTM/IaaS FWの場合は管理者MFA＋固定IP制限をかける。",
+      "answerTemplates_ColR": {
+        "ROUTER_FW_STANDARD": "インターネット（WAN）経由でのファイアウォール設定変更アクセス自体を完全に無効化しており、社内業務LAN内の管理端末からのみ変更可能に制限している（リモート保守が必要な場合もMFA認証付きVPNまたは保守事業者固定IPアドレスからのみに制限）。",
+        "UTM_MANAGED": "クラウド管理コンソールへのアクセスに多要素認証（知識情報＋認証アプリOTP）を強制適用し、かつ機器へのリモート管理接続元を保守事業者および自社管理用の信頼できる固定IPアドレスのみに制限している。",
+        "DEFAULT": "原則としてインターネット経由でのFWルール変更を無効化（社内LAN内限定）しており、クラウド管理画面等からインターネット経由で変更する場合は必ず多要素認証（MFA）を適用し接続元を信頼できる固定IPアドレスに制限している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "4-5-1-1（リモートアクセス無効化有無）の回答と矛盾していないか確認（WAN無効化済ならその旨＋クラウド/VPN時のMFA・IP制限を書けば完璧）。"
+      }
+    },
+    {
+      "criterionId": "5-1-1-1",
+      "categoryNo": "5",
+      "categoryName": "攻撃等の検知",
+      "subCategoryNo": "5-1",
+      "subCategoryName": "継続的監視",
+      "requirementNo": "5-1-1",
+      "requirementName": "ネットワーク接続・データの監視",
+      "requirementText": "ネットワーク上の適切な場所でネットワーク接続及びデータ転送を監視すること。",
+      "starLevel": 3,
+      "nistFunction": "検知(DE)",
+      "criterionText": "・社内外ネットワークの境界又は端末において、インターネットから社内への通信及び社内から不正なサーバへの通信の双方について、不正アクセスをリアルタイム検知・遮断する仕組みを導入すること。",
+      "excelRows": [
+        111
+      ],
+      "excelAnswerCells": [
+        "R111"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 111,
+          "conformity_N": "①社内外ネットワークの境界又は端末において、インターネットから社内への通信及び社内から不正なサーバへの通信の双方について、不正アクセスをリアルタイム検知・遮断する仕組みを導入していること。",
+          "method_O": "①IPSの設置、EDRの導入など、社内外ネットワークの境界又は端末において、どのようにインターネットから社内への通信及び社内から不正なサーバへの通信の双方について不正アクセスをリアルタイム検知・遮断する仕組みを導入しているかを確認する。",
+          "question_Q": "社内外ネットワークの境界又は端末において不正アクセスをリアルタイム検知・遮断する仕組みの内容を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第3項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "【重要】境界（UTM等）または端末（Defender/EDR等）で、①外から社内への不正通信と、②社内から不正サーバ（C2・フィッシング等）への通信の双方をリアルタイム検知・遮断していますか？",
+      "realSecurityAction": "SCS-410適合基準は『境界又は端末において』双方向検知・遮断を求めている！UTM導入企業はUTMのIPS/アンチマルウェア/C2遮断を有効化。UTM未導入企業もWindows 11『Microsoft Defender ファイアウォール＋ネットワーク保護（SmartScreen悪意サイト/C2通信ブロック）＋リアルタイム保護』（またはMicrosoft Defender for Business / お助け隊EDR）を全端末でONにすることで端末側で確実に双方向リアルタイム検知・遮断を実現する！",
+      "answerTemplates_ColR": {
+        "UTM_MANAGED": "社内外ネットワーク境界に設置したUTM（{{router_maker}} {{router_model}}）のIPS（侵入防止）・アンチマルウェア・Webレピュテーション／C2通信遮断機能、および全端末のマルウェア対策・ネットワーク保護機能の多層防御により、インターネットから社内への不正侵入通信および社内から外部不正サーバへの通信の双方をリアルタイムに検知・遮断している。",
+        "M365_BIZ_PREMIUM": "境界ルータのステートフルファイアウォール（外部不正インバウンド遮断）に加え、全端末に導入した Microsoft Defender for Business（次世代保護・ネットワーク保護・Web保護・EDR）により、外部からの侵入試行および端末から外部不正サーバ（C2・フィッシングサイト等）への通信の双方をリアルタイムに検知・遮断している。",
+        "DEFAULT": "境界ファイアウォール（{{router_maker}} {{router_model}}）による不正インバウンド通信の遮断・不正アクセス検知機能に加え、全端末における Microsoft Defender（リアルタイム保護・Defenderファイアウォール・ネットワーク保護／SmartScreen悪性通信ブロック機能）により、外部からの侵入および社内から不正な外部サーバへの通信の双方をリアルタイムに検知・遮断している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "適合基準のポイントは「境界又は端末」かつ「外→内 と 内→不正サーバ の双方向リアルタイム検知・遮断」。単なる静的パケットフィルタだけでなく端末ネットワーク保護やUTM IPSが含まれているか確認。"
+      }
+    },
+    {
+      "criterionId": "5-1-1-2",
+      "categoryNo": "5",
+      "categoryName": "攻撃等の検知",
+      "subCategoryNo": "5-1",
+      "subCategoryName": "継続的監視",
+      "requirementNo": "5-1-1",
+      "requirementName": "ネットワーク接続・データの監視",
+      "requirementText": "ネットワーク上の適切な場所でネットワーク接続及びデータ転送を監視すること。",
+      "starLevel": 3,
+      "nistFunction": "検知(DE)",
+      "criterionText": "・ネットワーク機器のログ及びアラートを分析し、セキュリティ担当部署の担当者又は管理者により不審な事象が発見された場合に、それがセキュリティインシデントに該当するかが判断されること。",
+      "excelRows": [
+        112,
+        113,
+        114
+      ],
+      "excelAnswerCells": [
+        "R113",
+        "R114"
+      ],
+      "checkCount": 3,
+      "questionCount": 2,
+      "officialChecks": [
+        {
+          "row": 112,
+          "conformity_N": "①セキュリティ担当部署の担当者又は管理者が、ネットワーク機器のログ及びアラートを分析していること。",
+          "method_O": "①セキュリティ担当部署の担当者又は管理者において、ネットワーク機器のログ及びアラートを分析していることを確認する。",
+          "question_Q": ""
+        },
+        {
+          "row": 113,
+          "conformity_N": "②セキュリティインシデントの判断基準を定めていること",
+          "method_O": "②インシデント対応手順等を確認し、セキュリティインシデントの判断基準を定めていることを確認するとともに、その基準を定めた文書名を質問する。(★4の場合は、No.5-2-1-1におけるセキュリティインシデントのレベル及びレベルごとの対象範囲をセキュリティインシデントの判断基準とすることができる。)",
+          "question_Q": "セキュリティ担当部署の担当者又は管理者がネットワーク機器のログ及びアラートの分析結果に基づき不審な事象を発見した場合の、判断プロセスを定めた文書の文書名を回答してください。"
+        },
+        {
+          "row": 114,
+          "conformity_N": "③セキュリティ担当部署の担当者又は管理者が①の分析結果に基づき不審な事象を発見した場合、当該事象が②で定めたセキュリティインシデントに該当するか判断していること。",
+          "method_O": "③インシデント対応手順等を確認し、セキュリティ担当部署の担当者又は管理者が①の分析結果に基づき不審な事象を発見した場合、当該事象がセキュリティインシデントに該当するか判断していることを確認する。",
+          "question_Q": "セキュリティ担当部署の担当者又は管理者がネットワーク機器のログ及びアラートの分析結果に基づき不審な事象を発見した場合の、判断プロセスの内容を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第3項 / SCS-DOC-03 第2章 2-1",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "ログ・アラートで不審な事象を見つけた時にインシデントかどうか判断する①文書名と、②判断プロセスの内容を回答してください（2問回答）。",
+      "realSecurityAction": "SCS-DOC-03 第2章 2-1（4つの明確なインシデント判定トリガー）を適用し、アラートメール受信時に担当部署が即判定する運用にする。",
+      "answerTemplates_ColR": {
+        "DEFAULT": [
+          "『セキュリティインシデント対応・事業継続手順書（SCS-DOC-03）』第2章 2-1「ログ・アラート分析時の不審事象判断プロセス」（および『情報セキュリティ管理規程（SCS-DOC-02）』第12条第3項）",
+          "情報セキュリティ担当部署（{{security_dept_name}}）がネットワーク機器（FW/UTM）および端末・クラウド保護基盤のログ・アラート通知を確認し、SCS-DOC-03 第2章2-1の判断基準（①隔離失敗マルウェアや複数台同時検知・C2通信試行、②不審IPからのログイン成功や身に覚えのない特権ID操作、③外部からの認証情報漏洩通知、④重要機密の誤送信・異常暗号化）に照らしてインシデント該当性を判定し、該当時は直ちに初動封じ込めおよび統括責任者へのエスカレーションを実施している。"
+        ]
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "Excel上2行（①判断プロセスを定めた文書名、②ログ・アラート分析からインシデント判断までの具体的プロセス内容）の双方に回答があるか確認。"
+      }
+    },
+    {
+      "criterionId": "5-1-1-3",
+      "categoryNo": "5",
+      "categoryName": "攻撃等の検知",
+      "subCategoryNo": "5-1",
+      "subCategoryName": "継続的監視",
+      "requirementNo": "5-1-1",
+      "requirementName": "ネットワーク接続・データの監視",
+      "requirementText": "ネットワーク上の適切な場所でネットワーク接続及びデータ転送を監視すること。",
+      "starLevel": 3,
+      "nistFunction": "検知(DE)",
+      "criterionText": "・No.5-1-1-1で設置したネットワーク機器又はサービスについて、以下の要件を満たす異常時に通知する仕組みを導入すること。\n-アラートが速やかに発報されること。\n-インシデントの速報レポートが作成され、通知されること。",
+      "excelRows": [
+        115
+      ],
+      "excelAnswerCells": [
+        "R115"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 115,
+          "conformity_N": "①No.5-1-1-1で設置したネットワーク機器又はサービスについて、以下の全ての要件を満たす異常時に通知する仕組みを導入していること。\n- アラートを速やかに発報すること。\n- インシデントの速報レポートを作成し、通知すること。",
+          "method_O": "①No.5-1-1-1で設置したネットワーク機器又はサービスの仕様を確認し、以下の全ての要件を満たす異常時に通知する仕組みを導入していることを確認する。\n- アラートを速やかに発報すること。\n- インシデントの速報レポートを作成し、通知すること。",
+          "question_Q": "不正アクセスをリアルタイム検知・遮断するネットワーク機器又はサービスについて、適合基準で列挙する事項を実装する仕組みの内容を回答してください。"
+        }
+      ],
+      "archetype": "TECH_STACK",
+      "policyRef": "SCS-DOC-02 第6章 第12条 第3項",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "No.5-1-1-1の検知機器またはサービスで、異常時に「速やかなアラート発報」と「インシデント速報レポート作成・通知」を行う仕組みはどう実装していますか？",
+      "realSecurityAction": "UTMまたはM365 Defenderポータル／法人向けセキュリティ管理画面／サイバーセキュリティお助け隊サービスで、脅威検知時の担当部署メールへの即時アラート通知＆検知サマリレポート通知をONにする！",
+      "answerTemplates_ColR": {
+        "UTM_MANAGED": "境界UTM（{{router_maker}} {{router_model}}）および保守監視サービスのアラート通知機能により、不正アクセス・マルウェア通信検知時に即座に情報セキュリティ担当部署（{{dept_email}}）へアラートメールを発報するとともに、検知日時・通信元/先・脅威種別・遮断結果をまとめたインシデント速報レポートを自動生成・通知する仕組みを稼働させている。",
+        "M365_BIZ_PREMIUM": "Microsoft Defender ポータル（セキュリティ管理センター）のアラート通知ルールおよび境界ルータの異常検知メール通知機能を有効化し、脅威・不正通信検知時に即座に情報セキュリティ担当部署（{{dept_email}}）へアラートを発報するとともに、影響端末・脅威詳細・自動遮断状況をまとめたインシデント速報レポートを自動生成・通知している。",
+        "DEFAULT": "ネットワーク境界機器（{{router_maker}} {{router_model}} の異常検知メール通知機能）およびクラウド／エンドポイントセキュリティ管理基盤のアラート通知機能により、異常・脅威検知時に速やかに情報セキュリティ担当部署（{{dept_email}}）へアラートを発報し、検知事象の概要・対象機器・遮断状況をまとめた速報レポートを通知する仕組みを運用している。"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "適合基準の2要件（①アラートを速やかに発報すること、②インシデントの速報レポートを作成し通知すること）を満たす仕組みか確認。"
+      }
+    },
+    {
+      "criterionId": "6-1-1-1",
+      "categoryNo": "6",
+      "categoryName": "インシデントへの対応",
+      "subCategoryNo": "6-1",
+      "subCategoryName": "インシデント管理",
+      "requirementNo": "6-1-1",
+      "requirementName": "インシデント対応手順",
+      "requirementText": "セキュリティインシデントへの対応手順、対応体制等を定めること。",
+      "starLevel": 3,
+      "nistFunction": "対応(RS)",
+      "criterionText": "・以下の手順を含んだセキュリティインシデントへの対応手順を定めること。\n①発見報告、 ②初動、③調査・対応、④復旧、⑤最終報告",
+      "excelRows": [
+        116,
+        117
+      ],
+      "excelAnswerCells": [
+        "R116"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 116,
+          "conformity_N": "①セキュリティインシデント対応手順を定めていること。",
+          "method_O": "①セキュリティインシデント対応手順を定めた文書を作成していること、及びその文書名を確認する。",
+          "question_Q": "セキュリティインシデント対応手順の文書名を回答してください。"
+        },
+        {
+          "row": 117,
+          "conformity_N": "②①の手順に発見報告、初動、調査・対応、復旧及び最終報告の各プロセスを含めていること。",
+          "method_O": "②①の手順の内容を確認し、発見報告、初動、調査・対応、復旧及び最終報告の各プロセスが含まれていることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-03 第2章 2-2（全5段階フロー）",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "「発見報告・初動・調査対応・復旧・最終報告」の5プロセスを含むインシデント対応手順書の文書名は？",
+      "realSecurityAction": "5段階すべてを網羅した『セキュリティインシデント対応・事業継続手順書（SCS-DOC-03）』第2章を適用する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『セキュリティインシデント対応・事業継続手順書（SCS-DOC-03）』第2章 2-2「インシデント対応の5段階標準フロー（発見報告・初動・調査対応・復旧・最終報告）」"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "発見報告〜最終報告の5プロセスを含む手順書文書名が回答されているか確認。"
+      }
+    },
+    {
+      "criterionId": "6-1-1-2",
+      "categoryNo": "6",
+      "categoryName": "インシデントへの対応",
+      "subCategoryNo": "6-1",
+      "subCategoryName": "インシデント管理",
+      "requirementNo": "6-1-1",
+      "requirementName": "インシデント対応手順",
+      "requirementText": "セキュリティインシデントへの対応手順、対応体制等を定めること。",
+      "starLevel": 3,
+      "nistFunction": "対応(RS)",
+      "criterionText": "・セキュリティインシデント発生時における社内外組織(関係当局及び所管省庁を含む。)の連絡先及び報告・情報共有ルートを定めること。",
+      "excelRows": [
+        118,
+        119
+      ],
+      "excelAnswerCells": [
+        "R118"
+      ],
+      "checkCount": 2,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 118,
+          "conformity_N": "①セキュリティインシデント発生時における社内外組織（関係当局及び所管省庁を含む。）の連絡先を定めていること。",
+          "method_O": "①インシデント発生時の連絡先一覧等を確認し、セキュリティインシデント発生時における社内外組織（関係当局及び所管省庁を含む。）の連絡先を定めていることを確認するとともに、その連絡先の文書名を確認する。",
+          "question_Q": "セキュリティインシデント発生時における社内外組織(関係当局及び所管省庁を含む。)の連絡先及び報告・情報共有ルートを定めた文書の文書名を回答してください。"
+        },
+        {
+          "row": 119,
+          "conformity_N": "②セキュリティインシデント発生時における報告・情報共有ルートを定めていること。",
+          "method_O": "②インシデント対応手順等を確認し、セキュリティインシデント発生時における報告・情報共有ルートを定めていることを確認する。",
+          "question_Q": ""
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-03 第3章 別表1・別表2",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "インシデント発生時の社内外（取引先・IPA・警察・個人情報保護委員会・所管省庁含む）の連絡先と報告ルートを定めた文書名は？",
+      "realSecurityAction": "SCS-DOC-03 第3章 別表1・別表2に主要取引先緊急窓口と所管省庁・警察・IPA・JPCERT・個人情報保護委員会を明記する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『セキュリティインシデント対応・事業継続手順書（SCS-DOC-03）』第3章 別表1「社内連絡先リスト」および別表2「社外関係機関・取引先への報告・情報共有ルート」"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "関係当局及び所管省庁を含む社内外連絡先と報告ルートを定めた文書名か確認。"
+      }
+    },
+    {
+      "criterionId": "6-1-1-3",
+      "categoryNo": "6",
+      "categoryName": "インシデントへの対応",
+      "subCategoryNo": "6-1",
+      "subCategoryName": "インシデント管理",
+      "requirementNo": "6-1-1",
+      "requirementName": "インシデント対応手順",
+      "requirementText": "セキュリティインシデントへの対応手順、対応体制等を定めること。",
+      "starLevel": 3,
+      "nistFunction": "対応(RS)",
+      "criterionText": "・セキュリティインシデント発生時におけるセキュリティを統括する役員(例えば、CISOを設置する会社の場合は、当該CISO)及びセキュリティ担当部署の役割・責任を定めること。",
+      "excelRows": [
+        120
+      ],
+      "excelAnswerCells": [
+        "R120"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 120,
+          "conformity_N": "①セキュリティインシデント発生時におけるセキュリティを統括する役員及びセキュリティ担当部署の役割及び責任を定めていること。",
+          "method_O": "①インシデント発生時の体制図等を確認し、セキュリティインシデント発生時におけるセキュリティを統括する役員及びセキュリティ担当部署の役割及び責任を定めていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "セキュリティインシデント発生時におけるセキュリティ統括役員及びセキュリティ担当部署の役割及び責任を定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-03 第1章",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "インシデント発生時における統括役員と担当部署の役割・責任を定めた文書名は？",
+      "realSecurityAction": "平時（1-2-1-1）とは別に、緊急時の停止決断・対外報告承認・封じ込め指揮を明記したSCS-DOC-03 第1章を整備する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『セキュリティインシデント対応・事業継続手順書（SCS-DOC-03）』第1章「緊急時体制・役割と責任」"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "平時（1-2-1-1）ではなく「インシデント発生時」の統括役員・担当部署の役割責任を定めた文書名か確認。"
+      }
+    },
+    {
+      "criterionId": "6-1-1-4",
+      "categoryNo": "6",
+      "categoryName": "インシデントへの対応",
+      "subCategoryNo": "6-1",
+      "subCategoryName": "インシデント管理",
+      "requirementNo": "6-1-1",
+      "requirementName": "インシデント対応手順",
+      "requirementText": "セキュリティインシデントへの対応手順、対応体制等を定めること。",
+      "starLevel": 3,
+      "nistFunction": "対応(RS)",
+      "criterionText": "・年1回以上の頻度でNo.6-1-1-2及びNo.6-1-1-3にて定めたセキュリティインシデント発生時の体制について点検すること。",
+      "excelRows": [
+        121
+      ],
+      "excelAnswerCells": [
+        "R121"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 121,
+          "conformity_N": "①No.6-1-1-2及びNo.6-1-1-3で定めたセキュリティインシデント発生時の体制について、年1回以上の頻度で点検していること。",
+          "method_O": "①No.6-1-1-2及びNo.6-1-1-3で定めたセキュリティインシデント発生時の体制を点検した記録を確認し、年1回以上の頻度で点検していることを確認する。",
+          "question_Q": "No.6-1-1-2及びNo.6-1-1-3にて定めたセキュリティインシデント発生時の体制の点検について、以下の全ての項目を回答してください。\n- 実施頻度\n- 直近の実施日"
+        }
+      ],
+      "archetype": "ANNUAL_RECORD",
+      "policyRef": "SCS-DOC-03 第1章 / SCS-DOC-05 記録1-⑥",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "インシデント発生時の緊急連絡網と体制を、年1回以上点検していますか？",
+      "realSecurityAction": "SCS-DOC-05 記録1-⑥にて緊急連絡網・当局URL・取引先窓口の年次点検を実施し実施日を記録する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "・実施頻度：年1回以上（毎年{{annual_review_month}}月の年次統合点検・机上訓練実施時）\n・直近の実施日：{{last_inspection_date}}（『年次セキュリティ統合点検・教育訓練記録簿（SCS-DOC-05）』記録1-⑥に記録）"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "適時性",
+        "hint": "実施頻度（年1回以上）と確認時点から1年以内の直近実施日が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "6-1-1-5",
+      "categoryNo": "6",
+      "categoryName": "インシデントへの対応",
+      "subCategoryNo": "6-1",
+      "subCategoryName": "インシデント管理",
+      "requirementNo": "6-1-1",
+      "requirementName": "インシデント対応手順",
+      "requirementText": "セキュリティインシデントへの対応手順、対応体制等を定めること。",
+      "starLevel": 3,
+      "nistFunction": "対応(RS)",
+      "criterionText": "・セキュリティインシデントの報告フォーマットを整備すること。",
+      "excelRows": [
+        122
+      ],
+      "excelAnswerCells": [
+        "R122"
+      ],
+      "checkCount": 1,
+      "questionCount": 1,
+      "officialChecks": [
+        {
+          "row": 122,
+          "conformity_N": "①セキュリティインシデントの報告フォーマットを整備していること。",
+          "method_O": "①セキュリティインシデント対応手順等を確認し、セキュリティインシデントの報告フォーマットを整備していることを確認するとともに、その文書名を確認する。",
+          "question_Q": "セキュリティインシデントの報告フォーマットを定めた文書の文書名を回答してください。"
+        }
+      ],
+      "archetype": "DOC_REF",
+      "policyRef": "SCS-DOC-03 第4章",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "インシデント報告書フォーマットを定めた文書名は？",
+      "realSecurityAction": "SCS-DOC-03 第4章の報告書様式を整備する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": "『セキュリティインシデント対応・事業継続手順書（SCS-DOC-03）』第4章「セキュリティインシデント報告書フォーマット」"
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "正確性",
+        "hint": "報告フォーマットを整備した文書名が記載されているか確認。"
+      }
+    },
+    {
+      "criterionId": "6-1-1-6",
+      "categoryNo": "6",
+      "categoryName": "インシデントへの対応",
+      "subCategoryNo": "6-1",
+      "subCategoryName": "インシデント管理",
+      "requirementNo": "6-1-1",
+      "requirementName": "インシデント対応手順",
+      "requirementText": "セキュリティインシデントへの対応手順、対応体制等を定めること。",
+      "starLevel": 3,
+      "nistFunction": "対応(RS)",
+      "criterionText": "・年１回以上及び社内外で重大なセキュリティインシデントが発生した際に、インシデント事例及びその対応策を社内部署へ共有していること。",
+      "excelRows": [
+        123,
+        124
+      ],
+      "excelAnswerCells": [
+        "R123",
+        "R124"
+      ],
+      "checkCount": 2,
+      "questionCount": 2,
+      "officialChecks": [
+        {
+          "row": 123,
+          "conformity_N": "①年1回以上の頻度で、インシデント事例及びその対応策を社内部署へ何らかの手段・媒体により共有していること。",
+          "method_O": "①社内掲示板、社内ポータルサイト等の社内への周知を行う媒体を確認し、年1回以上の頻度で、インシデント事例及びその対応策を社内部署に何らかの手段・媒体により共有していることを確認する。",
+          "question_Q": "インシデント事例及びその対応策の周知方法を回答してください。"
+        },
+        {
+          "row": 124,
+          "conformity_N": "②社内外で重大なセキュリティインシデントが発生した際にも、当該事例及び対応策を社内部署へ何らかの手段・媒体により共有していること。",
+          "method_O": "②社内掲示板、社内ポータルサイト等の社内への周知を行う媒体を確認し、社内外で重大なセキュリティインシデントが発生した際にも、当該事例及び対応策を社内部署に何らかの手段・媒体により共有していることを確認する。",
+          "question_Q": "社内外における重大なセキュリティインシデントの発生有無を回答してください。"
+        }
+      ],
+      "archetype": "ANNUAL_RECORD",
+      "policyRef": "SCS-DOC-02 第7章 第14条 第3項 / SCS-DOC-03 第2章 Step5 / SCS-DOC-05 記録2",
+      "notApplicableRule": {
+        "type": "MANDATORY"
+      },
+      "plainQuestion": "①インシデント事例と対策の社内周知方法（年1回以上＋重大事案発生時）と、②社内外での重大インシデント発生有無を回答してください（2問回答）。",
+      "realSecurityAction": "年1回の教育・机上訓練（SCS-DOC-05 記録2 第1部）で最新ランサム被害事例を共有し、日常もIPA重大注意喚起等を社内チャット/メールで共有する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": [
+          "年1回以上の全社セキュリティ教育（SCS-DOC-05 記録2 第1部）において最新のサイバー攻撃被害事例と対策を配布・解説しているほか、社内外（同業他社・利用クラウドサービス・IPA緊急注意喚起等）で重大なインシデントが発生した際には、情報セキュリティ担当部署より全社メール／社内チャットにて速やかに事例概要と注意喚起・対策を全従業者等へ周知している。",
+          "直近1年間において、当社内での重大なセキュリティインシデントの発生は「無し」。社外（国内サプライチェーン・ランサムウェア被害報道事案等）の重大事例については、上記周知ルートにて社内への注意喚起・対策共有を実施済。"
+        ]
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "網羅性",
+        "hint": "Excel上2行（①年1回以上＋重大事案時の周知方法、②社内外における重大インシデント発生有無）。特に②で社外一般事案も含め丁寧に回答されていると非常に信頼性が高い。"
+      }
+    },
+    {
+      "criterionId": "7-1-1-1",
+      "categoryNo": "7",
+      "categoryName": "インシデントからの復旧",
+      "subCategoryNo": "7-1",
+      "subCategoryName": "インシデント復旧計画の実行",
+      "requirementNo": "7-1-1",
+      "requirementName": "事業継続要件に沿った復旧準備",
+      "requirementText": "事業上重要なシステムについて、事業継続の要件に沿う復旧に必要な準備を行うこと。",
+      "starLevel": 3,
+      "nistFunction": "復旧(RC)",
+      "criterionText": "・事業継続上重要なシステムについて、サイバー攻撃を念頭に、業務の目標復旧レベルを定めたうえで、当該レベルまで業務を回復するために必要な対策を、以下の例を参考として整備すること。\n[復旧のための対策(例)]\n- システムによる業務継続(例:予備機、クラウド環境等により待機系を整備する。)\n- 人手による業務継続(例:電話、FAX等による連絡又は業務の実施に備え、影響のある取引先の連絡先及び複数の連絡手段を整備する。)",
+      "excelRows": [
+        125,
+        126
+      ],
+      "excelAnswerCells": [
+        "R125",
+        "R126"
+      ],
+      "checkCount": 2,
+      "questionCount": 2,
+      "officialChecks": [
+        {
+          "row": 125,
+          "conformity_N": "①事業継続上重要なシステムについて、サイバー攻撃を想定した業務の目標復旧レベルを定めていること。",
+          "method_O": "①システム復旧手順書、事業継続計画等を確認し、事業継続上重要なシステムについて、サイバー攻撃を想定した業務の目標復旧レベルを定めていることを確認するとともに、その文書名を確認する。",
+          "question_Q": "事業継続上重要なシステムについて、サイバー攻撃を想定した業務の目標復旧レベルを定めた文書の文書名を回答してください。"
+        },
+        {
+          "row": 126,
+          "conformity_N": "②①のレベルまで業務を回復するために必要な対策を整備していること。",
+          "method_O": "②システム復旧手順書、事業継続計画等を確認し、①のレベルまで業務を回復するために必要な対策を整備していることを確認する。",
+          "question_Q": "事業継続上重要なシステムについて目標復旧レベルまで業務を回復するために整備している必要な対策の内容を回答してください。"
+        }
+      ],
+      "archetype": "SCOPE_LINKED",
+      "policyRef": "SCS-DOC-03 第5章 5-1",
+      "notApplicableRule": {
+        "type": "EXPLICIT_IPA",
+        "officialCondition": "事業継続上重要なシステムが存在しない場合",
+        "autoWhen": "hasBcpCriticalSystem == false",
+        "naReasonTemplate": "Sheet1 Q10に記載の通り、当社の事業形態上、稼働停止許容時間の短い事業継続上重要なシステムが存在しないため。"
+      },
+      "plainQuestion": "Sheet1 Q10で挙げた「事業継続上重要なシステム」について、①サイバー攻撃想定の目標復旧レベル（RTO/RPO）を定めた文書名と、②回復のために整備している対策内容を回答してください（2問回答）。",
+      "realSecurityAction": "SCS-DOC-03 第5章 5-1にSheet1 Q10のシステムごとの目標復旧時間（例：24〜48時間以内）と分離バックアップ・代替クリーン端末・緊急連絡手段を明記する。",
+      "answerTemplates_ColR": {
+        "DEFAULT": [
+          "『セキュリティインシデント対応・事業継続手順書（SCS-DOC-03）』第5章 5-1「事業継続上重要なシステムの目標復旧レベルと回復対策」",
+          "Sheet1 Q10で定めた事業継続上重要なシステム（{{primary_cloud_suite}}、{{bcp_business_system}}）について、目標復旧時間（RTO：{{bcp_rto_hours}}時間以内）・目標復旧時点（RPO：直近日次バックアップ時点）を設定し、①ネットワーク分離された遠隔地／クラウド世代バックアップの日次自動取得、②クリーンOS代替端末・初期化手順および管理者MFA緊急復旧コードの施錠保管、③システム停止中の電話等による取引先代替連絡体制およびリストア手順書（SCS-DOC-03 第5章5-2）を整備している。"
+        ]
+      },
+      "reviewerCheckpoint": {
+        "table3Axis": "一貫性",
+        "hint": "Excel上2行（①目標復旧レベルを定めた文書名、②整備している対策内容）。Sheet1 Q10のシステム名と完全一致しているか確認！"
+      }
+    }
+  ]
+}
