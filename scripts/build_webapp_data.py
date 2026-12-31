@@ -6,6 +6,7 @@ calm, clear, human-written Japanese guidance for SME administrators into
 web/scs_bundle_data.js.
 """
 import glob
+import hashlib
 import json
 import os
 
@@ -487,7 +488,7 @@ with open(f"{REPO}/web/scs_bundle_data.js", "w", encoding="utf-8") as f:
 print("Compiled web/scs_bundle_data.js v1.1 successfully! Bytes:", len(js_out))
 
 
-# Also compile atomic zero-404 web/index.html from web/src/{template.html, styles.css, app.js}
+# Compile web/index.html with strict CSP-compatible external assets (zero inline CSS/JS injection)
 src_dir = f"{REPO}/web/src"
 if os.path.isdir(src_dir):
     with open(f"{src_dir}/template.html", encoding="utf-8") as f:
@@ -496,19 +497,31 @@ if os.path.isdir(src_dir):
         css_text = f.read()
     with open(f"{src_dir}/app.js", encoding="utf-8") as f:
         app_js = f.read()
-    # Keep standalone copies in web/ too
+
+    # Write standalone UTF-8 assets in web/
     with open(f"{REPO}/web/styles.css", "w", encoding="utf-8") as f:
         f.write(css_text)
     with open(f"{REPO}/web/app.js", "w", encoding="utf-8") as f:
         f.write(app_js)
+
+    css_hash = hashlib.sha256(css_text.encode("utf-8")).hexdigest()[:8]
+    data_hash = hashlib.sha256(js_out.encode("utf-8")).hexdigest()[:8]
+    js_hash = hashlib.sha256(app_js.encode("utf-8")).hexdigest()[:8]
+
     built_html = (
         tpl_html
-        .replace("/*__INLINE_CSS__*/", lambda: css_text) if False else
-        tpl_html
-        .replace("/*__INLINE_CSS__*/", css_text)
-        .replace("/*__INLINE_DATA__*/", js_out)
-        .replace("/*__INLINE_JS__*/", app_js)
+        .replace('href="./styles.css"', f'href="./styles.css?v={css_hash}"')
+        .replace('src="./scs_bundle_data.js"', f'src="./scs_bundle_data.js?v={data_hash}"')
+        .replace('src="./app.js"', f'src="./app.js?v={js_hash}"')
     )
+    assert "/*__INLINE_" not in built_html, "Found unreplaced /*__INLINE_ placeholder in web/index.html"
+    assert f"styles.css?v={css_hash}" in built_html, "Expected external styles.css link in template.html"
+    assert f"scs_bundle_data.js?v={data_hash}" in built_html, "Expected external scs_bundle_data.js script in template.html"
+    assert f"app.js?v={js_hash}" in built_html, "Expected external app.js script in template.html"
+
     with open(f"{REPO}/web/index.html", "w", encoding="utf-8") as f:
         f.write(built_html)
-    print("Compiled atomic self-contained web/index.html! Size:", len(built_html), "bytes")
+    print(
+        f"Compiled external-asset web/index.html! Size: {len(built_html)} bytes "
+        f"(styles={css_hash}, data={data_hash}, app={js_hash})"
+    )
