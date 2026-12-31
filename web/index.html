@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="SCS評価ドットコム｜経産省SCS評価制度（★3）無料診断・規程作成・公式Excel生成" />
   <meta name="twitter:description" content="登録セキスペ運営のSCS評価制度（★3）無料支援ポータル。外部通信ゼロで5分簡易チェック・標準5大規程（Word/PDF）・公式Excelシート・適用範囲図を作成。" />
   <meta name="twitter:image" content="https://yazawaking.github.io/scs-commons/ogp.png" />
-  <link rel="stylesheet" href="./styles.css?v=6cf6034f" />
+  <link rel="stylesheet" href="./styles.css?v=138253d4" />
 </head>
 <body>
   <header class="app-header">
@@ -35,7 +35,7 @@
         </span>
       </button>
       <div class="header-actions">
-        <span class="mobile-pct-chip" id="hdr-mobile-pct">達成 0%</span>
+        <span class="mobile-pct-chip" id="hdr-mobile-pct">未診断</span>
         <button type="button" class="btn btn-sm btn-feedback-hdr" data-action="open-feedback" title="30秒で感想・改善要望を送れます">
           感想・要望
         </button>
@@ -52,12 +52,12 @@
       <div class="side-progress-box">
         <div class="side-progress-top">
           <span>★3 基準クリア状況</span>
-          <strong id="nav-pct">0%</strong>
+          <strong id="nav-pct">未診断</strong>
         </div>
         <div class="bar-track">
           <div class="bar-fill" id="nav-bar-fill" style="width:0%;"></div>
         </div>
-        <div class="side-progress-sub" id="nav-frac-text">対象 79 基準中 0 基準完了</div>
+        <div class="side-progress-sub" id="nav-frac-text">20問の簡易チェックで達成率を算出</div>
       </div>
 
       <ul class="step-menu">
@@ -78,7 +78,7 @@
           <button type="button" class="step-menu-btn" data-nav-page="gaps">
             <span class="step-num-dot">3</span>
             <span class="step-label-text">診断結果と対策手順</span>
-            <span class="step-sub-badge" id="nav-badge-gaps">未完</span>
+            <span class="step-sub-badge" id="nav-badge-gaps">診断後</span>
           </button>
         </li>
         <li>
@@ -112,46 +112,89 @@
       <!-- ==================== 1. はじめに・制度の流れ ==================== -->
       <section id="page-intro" class="page-section active">
         <div class="card">
-          <div class="page-head">
+          <div class="page-head" style="margin-bottom:0.85rem;">
             <div class="page-step-label">SCS評価ドットコム（非公式・無料支援ポータル）</div>
-            <h1>経産省SCS評価制度（★3）の簡易チェック・規程作成・公式Excel生成を、外部通信ゼロで無料完結</h1>
+            <h1>経産省「SCS評価制度（★3）」の現状診断・社内規程Word・公式Excel作成を、これ1つで無料完結</h1>
             <p>
-              取引先から「経産省のSCS評価制度（★3）への対応」を求められた中小企業の総務・兼任システム担当者向けに、
-              <strong>5分間の現状簡易チェック</strong>、<strong>具体的な設定変更手順</strong>、<strong>社内規程5種のWord／PDF作成</strong>、そして<strong>IPA公式形式Excel（.xlsx）・適用範囲図の自動生成</strong>までをブラウザ内だけで完結・無償提供する支援サイトです。
+              取引先から「SCS評価制度（★3）」への対応を求められた中小企業の総務・兼任システム担当者向け支援サイトです。
+              高額なコンサルを使わずに、<strong>現状の不足対策チェック（約5分）</strong>から<strong>標準5大規程（Word/PDF）</strong>・<strong>IPA公式形式Excel（SCS-410AP.xlsx）・適用範囲図</strong>の作成までブラウザ内だけで完結できます。
             </p>
           </div>
 
-          <h3 style="font-size:0.96rem;margin:1.1rem 0 0.35rem;">SCS評価制度（★3）取得までの流れと本サイトの対応範囲</h3>
+          <div class="hero-trust-pills" aria-label="本サイトの特徴">
+            <span class="hero-trust-pill">✓ 登録不要・完全無料（営業勧誘一切なし）</span>
+            <span class="hero-trust-pill">✓ 入力データの外部送信ゼロ（端末内完結）</span>
+            <span class="hero-trust-pill">✓ 情報処理安全確保支援士（第029779号）監修・OSS公開</span>
+          </div>
+
+          <div class="hero-cta-box">
+            <button type="button" class="btn btn-primary btn-lg" data-action="start-check">
+              まずは5分簡易チェックをはじめる（全20問） →
+            </button>
+            <button type="button" class="btn" data-action="load-sample">
+              記入例（従業員30名の製造業）で完成イメージを見る
+            </button>
+            <button type="button" class="btn btn-sm" data-action="trigger-handoff-import">
+              保存データ（.json）から再開
+            </button>
+          </div>
+
+          <h2 style="font-size:1rem;margin:1.25rem 0 0.55rem;">このサイトで手に入る3つの成果物</h2>
+          <div class="deliverables-grid-3">
+            <div class="deliverable-card">
+              <span class="deliverable-num">成果物 ①</span>
+              <h3>自社専用の対策ToDo・設定手順</h3>
+              <p>全81基準から「対象外（自動免除）にできる項目」を仕分け、M365・Google・Windows・ルータの設定手順と保守業者への依頼メール文例を表示します。</p>
+            </div>
+            <div class="deliverable-card">
+              <span class="deliverable-num">成果物 ②</span>
+              <h3>標準5大規程・台帳（Word / PDF）</h3>
+              <p>会社名を入れるだけで、基本方針・管理規程（取引先覚書つき）・緊急BCP手順書・統合管理台帳・点検記録簿を .docx / PDF で即保存できます。</p>
+            </div>
+            <div class="deliverable-card">
+              <span class="deliverable-num">成果物 ③</span>
+              <h3>IPA公式形式Excel ＆ 適用範囲図</h3>
+              <p>公式アセスメントシート（SCS-410AP.xlsx 2シート全108行）と、SCS-410 図1準拠のネットワーク境界概要図（SVG/PDF）を直接出力します。</p>
+            </div>
+          </div>
+
+          <h3 style="font-size:0.96rem;margin:1.25rem 0 0.35rem;">SCS ★3取得までの4ステップと当サイトの対応範囲</h3>
           <p style="font-size:0.83rem;color:var(--text-sub);margin:0 0 0.6rem;">
-            ★3は全26要求事項（81の評価基準）からなる「専門家確認付きの自己評価制度」です。簡易チェックだけの利用（約5分）でも、別システムの無料確認へ引き継ぐパッケージ作成までのどちらにも対応しています。
+            ★3は全26要求事項（81の評価基準）からなる「専門家確認付きの自己評価制度」です。簡易チェックだけの利用でも、無料確認への引き継ぎパッケージ作成までのどちらにも対応しています。
           </p>
 
           <div class="guide-timeline">
             <div class="timeline-item covered">
               <span class="timeline-tag">① 簡易チェック（約5分）</span>
               <h3>不足対策と免除項目の特定</h3>
-              <p>利用中のクラウド・PC環境と対策状況を20問で確認し、全81基準のうち「対象外にできる項目」と「対応すべき項目」を即座に仕分けます。</p>
+              <p>IT環境と対策状況を20問で確認し、対象外項目と対応すべき項目を即座に仕分けます。</p>
             </div>
             <div class="timeline-item covered">
               <span class="timeline-tag">② 規程作成・設定見直し</span>
               <h3>標準5大規程（Word/PDF）と手順</h3>
-              <p>会社名を入れて5種類の標準規程・台帳を <strong>Word（.docx）または PDF</strong> で保存し、M365・Google・Windows等の設定手順に沿って対策します。</p>
+              <p>会社名を入れて5文書をWord／PDF保存し、環境別の手順に沿って対策します。</p>
             </div>
             <div class="timeline-item covered">
               <span class="timeline-tag">③ 公式Excel・適用範囲図</span>
               <h3>SCS-410AP.xlsx ＆ 境界図出力</h3>
-              <p>15分の初動確認・年次点検を記録し、<strong>IPA公式形式のアセスメントシート（.xlsx）</strong>と<strong>適用範囲・ネットワーク境界図（SVG/PDF）</strong>を直接出力します。</p>
+              <p>15分の初動確認・点検を記録し、公式Excelとネットワーク境界図を出力します。</p>
             </div>
             <div class="timeline-item upcoming">
-              <span class="timeline-tag">④ 登録セキスペ無料確認（別システム連携）</span>
-              <h3>引き継ぎパックによる無料確認・署名</h3>
-              <p>ステップ5で全基準をクリアすると「専門家確認用の引き継ぎパッケージ（<code>.scs-handoff.json</code>）」を出力できます。別途公開される専門家確認システム（<code>cert.scs-hyoka.com</code>・2027年3月のIPA申請開始に合わせ本稼働）へアップロードして、登録セキスペによる無料★3確認・署名を受けられます。</p>
+              <span class="timeline-tag">④ 登録セキスペ無料確認（別システム）</span>
+              <h3>引き継ぎパックで無料確認・署名</h3>
+              <p>全基準クリア後に <code>.scs-handoff.json</code> を出力し、別システム（<code>cert.scs-hyoka.com</code>・2027年3月本稼働）へ提出して無料確認を受けられます。</p>
             </div>
           </div>
 
           <div class="info-note">
-            <strong>データの安全性について（外部通信ゼロをブラウザ仕様で強制）</strong><br />
-            当サイトは <code>Content-Security-Policy: connect-src 'none'</code> を設定し、ブラウザからの外部通信を技術的に完全遮断しています。入力内容が外部サーバーへ送信されることは一切ありません（タブを閉じると端末メモリから自動消去／必要な場合は手元の <code>.scs-draft.json</code> / <code>.scs-handoff.json</code> として保存・再開可能です）。
+            <strong>安心して入力いただける理由：入力データは外部へ1バイトも送信されません</strong><br />
+            会社名・診断回答・規程データはすべてお使いのブラウザ内だけで処理され、タブを閉じると自動消去されます（途中保存したい場合のみ手元にファイル保存できます）。
+            <details class="tech-proof-details">
+              <summary>情シス・発注元調達部門向けの技術検証仕様を見る（CSP外部通信遮断・OSS監査）</summary>
+              <p style="margin:0.45rem 0 0;font-size:0.79rem;line-height:1.6;">
+                当サイトは <code>Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'</code> を強制し、インラインスクリプトおよびブラウザからの外部通信APIを0件に制限しています。ブラウザ開発者ツールの Network タブで外部送信 0 件を確認でき、全ソースコード・ビルド時の自動セキュリティ検証（<code>scripts/verify_static_security.py</code>）も GitHub で公開監査可能です。
+              </p>
+            </details>
           </div>
 
           <div class="operator-trust-box">
@@ -166,21 +209,44 @@
             <p class="operator-bio">
               2021年東京大学工学部卒、2023年東京大学大学院情報理工学系研究科電子情報学専攻修了、修士（情報理工学）。日系大手企業の情報システム部門でセキュリティ対策業務に従事。「日本のサイバーセキュリティを向上させたい」という志から、営業電話・製品販売・有償コンサル勧誘を一切行わない個人発の公益オープンソースプロジェクトとして無償公開しています。
             </p>
+            <div style="margin-top:0.7rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+              <button type="button" class="btn btn-sm" data-action="copy-share-intro">
+                社内・取引先への紹介用案内文をコピーする
+              </button>
+              <span style="font-size:0.74rem;color:var(--text-muted);">発注元から取引先への案内メールや社内共有にそのまま使えます</span>
+            </div>
           </div>
 
-          <div class="page-footer-nav">
-            <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
-              <button type="button" class="btn" data-action="load-sample">
-                記入例（従業員30名の製造業）で結果画面を見る
-              </button>
-              <button type="button" class="btn" data-action="trigger-handoff-import">
-                保存データ（.json）から再開
-              </button>
+          <!-- SEO / AIO 構造化FAQ（HTML5 Schema.org Microdata・インラインscriptゼロ） -->
+          <section style="margin-top:1.35rem;" aria-labelledby="faq-heading" itemscope itemtype="https://schema.org/FAQPage">
+            <h2 id="faq-heading" style="font-size:1rem;margin:0 0 0.6rem;">よくある質問（FAQ）</h2>
+            <div class="faq-list">
+              <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary itemprop="name">SCS評価制度（★3）とは何ですか？どんな企業が対象になりますか？</summary>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <p itemprop="text">経済産業省・IPAが推進する「サプライチェーン強化に向けたセキュリティ対策評価制度」の標準段階（全26要求事項・81評価基準）です。主に大企業等の取引先からセキュリティ水準の確認を求められる中小企業・協力会社が対象で、社内規程と基本的な技術設定を整えた上で「SCSセキュリティ専門家」の確認と代表者の自己適合宣言により取得します。</p>
+                </div>
+              </details>
+              <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary itemprop="name">なぜすべて無料なのですか？後から営業電話や有料コンサルの勧誘はありませんか？</summary>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <p itemprop="text">登録セキスペ（中川 紘輔・第029779号）が「日本のサイバーセキュリティ底上げ」を目的に個人発の公益オープンソースプロジェクトとして無償公開しているためです。アカウント登録や連絡先の送信自体が存在しないため、営業電話・メルマガ・製品販売・有償コンサルへの勧誘は一切ありません。</p>
+                </div>
+              </details>
+              <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary itemprop="name">自社の未対策項目や会社名を入力しても情報漏洩リスクはありませんか？</summary>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <p itemprop="text">ありません。当サイトは外部サーバーやデータベースを一切持たず、ブラウザのセキュリティ機能（Content-Security-Policy: connect-src 'none'）によって外部へのデータ送信を物理的に禁止しています。入力内容は端末内のブラウザメモリ上だけで処理され、タブを閉じると消去されます。</p>
+                </div>
+              </details>
+              <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary itemprop="name">公式Excelを作った後、★3取得に必要な「SCSセキュリティ専門家の確認・署名」はどう受けられますか？</summary>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <p itemprop="text">ステップ5で全基準クリア等の条件を満たすと出力できる引き継ぎパッケージ（.scs-handoff.json）を使い、2027年3月のIPA申請開始に合わせて本稼働する別システム（cert.scs-hyoka.com）にて登録セキスペによる無料確認・署名を受けられる構成で開発を進めています（社名と回答を物理分離する安全設計）。</p>
+                </div>
+              </details>
             </div>
-            <button type="button" class="btn btn-primary btn-lg" data-action="start-check">
-              ステップ 2：5分簡易チェックをはじめる（全20問） →
-            </button>
-          </div>
+          </section>
         </div>
       </section>
 
@@ -251,8 +317,8 @@
           </div>
 
           <div class="info-note" style="margin-bottom:0;">
-            <strong>おすすめの進め方：</strong>
-            社内規程がまだない会社は、先に <strong>「4. 社内規程・台帳作成」</strong> で規程Word／PDFを作成して反映すると、残りの「設定見直し項目」だけに絞られて見通しやすくなります。
+            <strong>最短で完了させるおすすめの順番：</strong>
+            ① 先に <strong>「4. 規程作成」</strong> で5文書を採用（未完了の半分以上・約44基準が一括で完了になります） → ② 残った機器・クラウド設定を確認 → ③ <strong>「5. 点検・Excel」</strong> で15分点検＆公式Excel出力
           </div>
         </div>
 
@@ -284,6 +350,8 @@
               <strong>Word（.docx）</strong>でダウンロードして自社向けに微調整したり、<strong>PDF</strong>として保存・印刷してそのまま社内制定に使えます。
             </p>
           </div>
+
+          <div id="policy-sample-notice" class="info-note" style="margin:0 0 0.85rem;display:none;"></div>
 
           <div class="mobile-policy-mode-toggle" role="tablist">
             <button type="button" class="m-mode-btn active" id="m-btn-mode-preview" data-action="policy-mode-preview">
@@ -424,7 +492,19 @@
 
       <!-- ==================== 5. 点検記録・適用範囲図・公式Excel出力・引き継ぎパッケージ ==================== -->
       <section id="page-export" class="page-section">
-        <div class="card">
+        <div class="card" style="padding:0.95rem 1.15rem;">
+          <div style="font-size:0.78rem;font-weight:800;color:var(--accent);margin-bottom:0.5rem;">
+            ステップ 5 / 5 のメニュー（上から順に進めるか、必要な出力へ移動できます）
+          </div>
+          <div class="step5-jump-strip">
+            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-1">① 15分点検・訓練の記録</button>
+            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-2">② 適用範囲・境界図（SVG/PDF）</button>
+            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-3">③ 公式Excel（SCS-410AP.xlsx）出力</button>
+            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-4">④ 無料確認引き継ぎ・途中保存</button>
+          </div>
+        </div>
+
+        <div class="card" id="export-card-1">
           <div class="page-head">
             <div class="page-step-label">ステップ 5 / 5（点検・訓練記録）</div>
             <h2>年1回の初動確認（机上訓練）と定期点検の実施記録</h2>
@@ -501,7 +581,7 @@
         </div>
 
         <!-- SCS-410 図1 準拠：適用範囲・ネットワーク境界概要図 自動描画 -->
-        <div class="card">
+        <div class="card" id="export-card-2">
           <div class="page-head">
             <div class="page-step-label">ステップ 5 / 5（適用範囲図）・ SCS-410 第2章 図1準拠</div>
             <h2>取得単位・適用範囲およびネットワーク境界概要図（自動生成）</h2>
@@ -522,7 +602,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" id="export-card-3">
           <div class="page-head">
             <div class="page-step-label">ステップ 5 / 5（公式Excel・文書出力）</div>
             <h2>IPA公式様式『別紙アセスメントシート（SCS-410AP.xlsx）』直接出力</h2>
@@ -560,7 +640,7 @@
         </div>
 
         <!-- 新設：プロダクト2連携ゲート ＆ 作業データローカル保存・再開 -->
-        <div class="card">
+        <div class="card" id="export-card-4">
           <div class="page-head">
             <div class="page-step-label">ステップ 5 / 5（完了後・任意）・ 専門家確認システム連携 ＆ 作業データのローカル保存</div>
             <h2>登録セキスペ無料★3確認（別システム）への引き継ぎ・作業データのローカル保存</h2>
@@ -720,6 +800,6 @@
   <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
 
   <script src="./scs_bundle_data.js?v=ef2bad78" defer></script>
-  <script src="./app.js?v=81f32eb3" defer></script>
+  <script src="./app.js?v=ea998932" defer></script>
 </body>
 </html>

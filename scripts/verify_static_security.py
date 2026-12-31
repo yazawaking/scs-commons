@@ -295,6 +295,19 @@ const api = sandbox.SCS_APP_TEST;
 if (!api) throw new Error("Missing SCS_APP_TEST hooks");
 
 async function run() {
+  // ----- Check 0 (UX): Initial fresh load shows 未診断, switches to % on sample load -----
+  const initState = api.getState();
+  if (initState.diagnosticStarted !== false) {
+    throw new Error("Fresh state must start with diagnosticStarted === false");
+  }
+  if (doc.getElementById("nav-pct").textContent !== "未診断") {
+    throw new Error(`Expected initial #nav-pct === '未診断', got '${doc.getElementById("nav-pct").textContent}'`);
+  }
+  sandbox.loadSampleCompany();
+  if (!/^\d+%$/.test(doc.getElementById("nav-pct").textContent)) {
+    throw new Error(`Expected #nav-pct to show percentage after loadSampleCompany(), got '${doc.getElementById("nav-pct").textContent}'`);
+  }
+
   // ----- Check 5: XSS payload resilience across all 5 pages -----
   const xssPayload = '<img src=x onerror=alert(1)>';
   const stXss = JSON.parse(JSON.stringify(api.getState()));
@@ -510,7 +523,17 @@ run().catch((err) => {
 
 def main():
     element_ids = check_static_rules()
+    sitemap_path = os.path.join(REPO, "web", "sitemap.xml")
+    robots_path = os.path.join(REPO, "web", "robots.txt")
+    if not os.path.isfile(robots_path):
+        fail("Missing web/robots.txt")
+    if not os.path.isfile(sitemap_path):
+        fail("Missing web/sitemap.xml")
+    with open(sitemap_path, encoding="utf-8") as f:
+        ET.fromstring(f.read())
+    print("[PASS] SEO: web/robots.txt present and web/sitemap.xml valid XML")
     check_runtime_security(element_ids)
+    print("[PASS] UX: Fresh load '未診断' -> sample load '%' transition verified")
     print("=== ALL 8 STATIC SECURITY ACCEPTANCE CHECKS PASSED ===")
 
 

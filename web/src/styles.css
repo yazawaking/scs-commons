@@ -1160,6 +1160,132 @@ body {
   color: var(--text-sub);
 }
 
+/* First-Glance Hero, Deliverables, Collapsible Tech Spec, FAQ & Step 5 Jump Strip */
+.hero-trust-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.85rem 0 0.95rem;
+}
+
+.hero-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  padding: 0.28rem 0.72rem;
+  border-radius: 99px;
+  line-height: 1.3;
+}
+
+.hero-cta-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  margin: 0 0 0.85rem;
+}
+
+.deliverables-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.5rem 0 0.8rem;
+}
+
+.deliverable-card {
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+}
+
+.deliverable-num {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  border-radius: 4px;
+  padding: 0.08rem 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.deliverable-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.93rem;
+  line-height: 1.35;
+}
+
+.deliverable-card p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  line-height: 1.55;
+}
+
+.tech-proof-details {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--info-border);
+}
+
+.tech-proof-details summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--info-text);
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  padding: 0.72rem 0.95rem;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-size: 0.87rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.faq-answer p {
+  margin: 0.5rem 0 0.1rem;
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  line-height: 1.62;
+}
+
+.step5-jump-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.step5-jump-strip .btn {
+  font-size: 0.75rem;
+  padding: 0.4rem 0.5rem;
+  line-height: 1.3;
+  white-space: normal;
+}
+
 .app-footer-top-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1543,11 +1669,25 @@ body {
   }
 
   .guide-timeline,
+  .deliverables-grid-3,
   .env-options-grid,
   .choice-3-row,
   .inspection-grid-6 {
     grid-template-columns: 1fr;
     gap: 0.48rem;
+  }
+
+  .hero-cta-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-box .btn {
+    width: 100%;
+  }
+
+  .step5-jump-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .choice-3-btn {

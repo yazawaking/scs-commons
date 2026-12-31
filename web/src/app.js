@@ -120,6 +120,7 @@
   function defaultState() {
     return {
       page: "intro",
+      diagnosticStarted: false,
       checkSubstep: 0,
       gapFilter: "GAP_ONLY",
       activeDocId: "SCS-DOC-01",
@@ -1540,6 +1541,7 @@
       });
     }
 
+    fresh.diagnosticStarted = true;
     return { mergedState: fresh, doc };
   }
 
@@ -1654,6 +1656,7 @@
 
   window.startCheckAt = function (idx) {
     const n = parseInt(idx, 10);
+    state.diagnosticStarted = true;
     state.checkSubstep = Number.isNaN(n) || n < 0 || n >= CHECK_STAGES.length ? 0 : n;
     state.page = "check";
     saveSessionState();
@@ -1680,6 +1683,7 @@
 
   window.loadSampleCompany = function () {
     const sample = defaultState();
+    sample.diagnosticStarted = true;
     sample.page = "gaps";
     state = sample;
     DATA.actionClusters.forEach((cl) => {
@@ -1691,15 +1695,24 @@
   };
 
   function renderNavAndStats(stats) {
-    document.getElementById("nav-pct").textContent = `${stats.pct}%`;
-    document.getElementById("hdr-mobile-pct").textContent = `達成 ${stats.pct}%`;
-    document.getElementById("nav-bar-fill").style.width = `${stats.pct}%`;
-    document.getElementById("nav-frac-text").textContent =
-      `対象 ${stats.totalApplicable} 基準中 ${stats.totalCleared} 基準完了（免除 ${stats.totalNa}）`;
-    document.getElementById("nav-badge-gaps").textContent =
-      stats.remainingGaps === 0 ? "完了" : `残${stats.remainingGaps}`;
-    document.getElementById("nav-badge-policies").textContent =
-      stats.gapPolicy === 0 ? "作成済" : "Word/PDF";
+    if (!state.diagnosticStarted) {
+      document.getElementById("nav-pct").textContent = "未診断";
+      document.getElementById("hdr-mobile-pct").textContent = "未診断";
+      document.getElementById("nav-bar-fill").style.width = "0%";
+      document.getElementById("nav-frac-text").textContent = "20問の簡易チェックで達成率を算出";
+      document.getElementById("nav-badge-gaps").textContent = "診断後";
+      document.getElementById("nav-badge-policies").textContent = "Word/PDF";
+    } else {
+      document.getElementById("nav-pct").textContent = `${stats.pct}%`;
+      document.getElementById("hdr-mobile-pct").textContent = `達成 ${stats.pct}%`;
+      document.getElementById("nav-bar-fill").style.width = `${stats.pct}%`;
+      document.getElementById("nav-frac-text").textContent =
+        `対象 ${stats.totalApplicable} 基準中 ${stats.totalCleared} 基準完了（免除 ${stats.totalNa}）`;
+      document.getElementById("nav-badge-gaps").textContent =
+        stats.remainingGaps === 0 ? "完了" : `残${stats.remainingGaps}`;
+      document.getElementById("nav-badge-policies").textContent =
+        stats.gapPolicy === 0 ? "作成済" : "Word/PDF";
+    }
 
     document.querySelectorAll("[data-nav-page]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.navPage === state.page);
@@ -1793,6 +1806,7 @@
 
       container.querySelectorAll("[data-env-k]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          state.diagnosticStarted = true;
           state.env[btn.dataset.envK] = btn.dataset.envV;
           saveSessionState();
           renderAll();
@@ -1800,6 +1814,7 @@
       });
       container.querySelectorAll("[data-env-flag]").forEach((chk) => {
         chk.addEventListener("change", () => {
+          state.diagnosticStarted = true;
           state.env.scopeFlags[chk.dataset.envFlag] = chk.checked;
           saveSessionState();
           renderAll();
@@ -1835,6 +1850,7 @@
 
     container.querySelectorAll("[data-cl-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        state.diagnosticStarted = true;
         syncClusterToCriteria(btn.dataset.clId, btn.dataset.clVal);
         renderAll();
       });
@@ -1996,6 +2012,7 @@
         const cl = DATA.actionClusters.find((c) => c.clusterId === btn.dataset.taskComplete);
         const done = btn.dataset.taskVal === "1";
         if (!cl) return;
+        state.diagnosticStarted = true;
         cl.criteriaIds.forEach((cid) => {
           if (!getCriterionNaInfo(cid).isNa) state.criterionDone[cid] = done;
         });
@@ -2009,6 +2026,7 @@
 
     listEl.querySelectorAll("[data-crit-chk]").forEach((chk) => {
       chk.addEventListener("change", () => {
+        state.diagnosticStarted = true;
         state.criterionDone[chk.dataset.critChk] = chk.checked;
         saveSessionState();
         renderAll();
@@ -2026,6 +2044,19 @@
     });
   }
 
+  function updatePolicySampleNotice() {
+    const notice = document.getElementById("policy-sample-notice");
+    if (!notice) return;
+    const isSample = String(state.company.org_name || "").trim() === "株式会社サンプル製作所";
+    if (isSample) {
+      notice.style.display = "block";
+      notice.textContent = "現在は記入例「株式会社サンプル製作所」でプレビュー表示中です。会社・担当者名を書き換えると全5文書と公式Excelへ即時反映されます。";
+    } else {
+      notice.style.display = "none";
+      notice.textContent = "";
+    }
+  }
+
   function renderPoliciesPage() {
     window.setMobilePolicyMode(state.mobilePolicyMode || "preview");
     document.querySelectorAll("[data-cfield]").forEach((inp) => {
@@ -2035,12 +2066,14 @@
     document.querySelectorAll("[data-docid]").forEach((b) => {
       b.classList.toggle("active", b.dataset.docid === state.activeDocId);
     });
+    updatePolicySampleNotice();
     const vars = buildTemplateVars();
     const md = interpolate(DATA.templates[state.activeDocId] || "", vars);
     document.getElementById("doc-preview-sheet").innerHTML = formatMarkdownToHtml(md);
   }
 
   window.markPoliciesComplete = function () {
+    state.diagnosticStarted = true;
     let count = 0;
     DATA.star3.rules.forEach((r) => {
       if (r.archetype === "DOC_REF" && !getCriterionNaInfo(r.criterionId).isNa) {
@@ -2100,6 +2133,7 @@
   }
 
   window.recordDrillCompletion = function () {
+    state.diagnosticStarted = true;
     Object.keys(state.drillChecks).forEach((k) => {
       state.drillChecks[k] = true;
     });
@@ -2262,6 +2296,32 @@
         }
         break;
       }
+      case "copy-share-intro": {
+        const siteUrl =
+          typeof window !== "undefined" && window.location && window.location.origin && window.location.origin !== "null"
+            ? `${window.location.origin}${window.location.pathname}`
+            : "https://yazawaking.github.io/scs-commons/";
+        const blurb = [
+          "【経産省SCS評価制度（★3）無料支援ツール：SCS評価ドットコム】",
+          "・5分簡易チェック（20問）で不足対策と対象外項目を自動仕分け",
+          "・標準5大規程・台帳（Word/PDF）、公式Excel（SCS-410AP.xlsx）、適用範囲図を自動作成",
+          "・登録不要・完全無料・外部通信ゼロ（入力データが外部送信されない端末内完結設計）",
+          `・情報処理安全確保支援士（第029779号）監修OSS：${siteUrl}`
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(blurb).catch(() => {});
+        }
+        notify("社内・取引先への紹介用案内文をクリップボードにコピーしました。");
+        break;
+      }
+      case "scroll-export-sec": {
+        const targetId = target.dataset.target;
+        const secEl = targetId ? document.getElementById(targetId) : null;
+        if (secEl && typeof secEl.scrollIntoView === "function") {
+          secEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        break;
+      }
       default:
         break;
     }
@@ -2318,6 +2378,7 @@
         });
         saveSessionState();
         if (state.page === "policies") {
+          updatePolicySampleNotice();
           const vars = buildTemplateVars();
           const md = interpolate(DATA.templates[state.activeDocId] || "", vars);
           document.getElementById("doc-preview-sheet").innerHTML = formatMarkdownToHtml(md);
