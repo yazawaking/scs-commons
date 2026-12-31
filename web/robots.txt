@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yazawaking.github.io/scs-commons/sitemap.xml
