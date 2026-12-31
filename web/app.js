@@ -2385,7 +2385,7 @@
         await fetch(FEEDBACK_WEBHOOK_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
         st.style.display = "block";
@@ -2958,6 +2958,11 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     if (window.location.hash === "#reviewer") state.page = "reviewer";
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash === "#reviewer") {
+        window.navigatePage("reviewer");
+      }
+    });
 
     bindRedactorPointerEvents();
 

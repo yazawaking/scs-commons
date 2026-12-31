@@ -1959,9 +1959,6 @@ body {
         <button type="button" class="btn btn-sm side-util-btn" onclick="openFeedbackModal()">
           ツールへの感想・改善要望を送る
         </button>
-        <button type="button" class="btn btn-sm side-util-btn" data-nav-page="reviewer">
-          専門家レビュアー画面（確認者用）
-        </button>
       </div>
     </aside>
 
@@ -2607,9 +2604,6 @@ body {
           <div class="drill-actions-group">
             <button type="button" class="btn btn-sm" onclick="openFeedbackModal()">
               ツールの感想・改善要望を送る（30秒）
-            </button>
-            <button type="button" class="btn btn-sm" onclick="navigatePage('reviewer')">
-              専門家レビュアー画面
             </button>
           </div>
         </div>
@@ -9630,7 +9624,7 @@ window.SCS_COMMONS_DATA = {
         await fetch(FEEDBACK_WEBHOOK_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
         st.style.display = "block";
@@ -10203,6 +10197,11 @@ window.SCS_COMMONS_DATA = {
 
   document.addEventListener("DOMContentLoaded", () => {
     if (window.location.hash === "#reviewer") state.page = "reviewer";
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash === "#reviewer") {
+        window.navigatePage("reviewer");
+      }
+    });
 
     bindRedactorPointerEvents();
 
