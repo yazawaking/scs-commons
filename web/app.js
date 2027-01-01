@@ -1,8 +1,8 @@
 /**
- * SCS評価ドットコム (v3.0 — 3-Mode Open Workbench + Transparent Zero-PII Telemetry & RISS PDCA Edition)
+ * SCS評価ドットコム (v3.1 — Customer Success Guided Outcome & Win-Win Give-to-Get Commons)
  * - 3モード共通オープンワークベンチ（企業自走モード / 登録セキスペ確認モード / 発注元一括集計＆全国統計モード）
- * - ゼロ認証・個人情報非保持（社名・連絡先・規程・証跡は100%ブラウザRAM完結、完全オフラインスイッチ搭載）
- * - 明示同意時のみASCII統計コード（16業種・規模・階層・未達基準ID）と支援士PDCAシグナルを送受信
+ * - ゼロ認証・個人情報非保持（社名・連絡先・規程・証跡は100%ブラウザRAM完結、2ゾーン物理分離＆エアギャップ制限設定搭載）
+ * - Give-to-Get コモンズ連携（実利用時のみASCII統計コードで同業ベンチマーク＆支援士PDCAを相互還元、サンプルは送信除外）
  * - 純正 Microsoft Excel (.xlsx / SCS-410AP v1.0.1 準拠) ＆ Word (.docx) ブラウザ内直接生成エンジン
  */
 (function () {
@@ -185,6 +185,7 @@
       diagnosticStarted: false,
       telemetryConsent: false,
       offlineMode: false,
+      isSampleData: false,
       initialGapIds: [],
       checkSubstep: 0,
       gapFilter: "GAP_ONLY",
@@ -264,6 +265,25 @@
   }
 
   let state = loadSessionState();
+  let stateDirty = false;
+  let rissCriteriaFilter = "ISSUES_OR_NA";
+  let buyerTriageFilter = "ALL";
+  let activeCollabDocTitle = "連携文書";
+
+  function updateDirtyIndicator() {
+    const dot = document.getElementById("hdr-dirty-dot");
+    if (dot) dot.style.display = stateDirty && state.diagnosticStarted ? "inline-block" : "none";
+  }
+
+  function markDirty() {
+    stateDirty = true;
+    updateDirtyIndicator();
+  }
+
+  function clearDirty() {
+    stateDirty = false;
+    updateDirtyIndicator();
+  }
 
   function loadSessionState() {
     try {
@@ -277,6 +297,7 @@
           customAnswers: parsed.customAnswers || {},
           telemetryConsent: Boolean(parsed.telemetryConsent),
           offlineMode: Boolean(parsed.offlineMode),
+          isSampleData: Boolean(parsed.isSampleData),
           initialGapIds: Array.isArray(parsed.initialGapIds)
             ? parsed.initialGapIds.filter((cid) => typeof cid === "string")
             : []
@@ -302,6 +323,7 @@
     } catch (_) {}
     state = defaultState();
     state.offlineMode = keepOffline;
+    clearDirty();
     DATA.actionClusters.forEach((cl) => {
       syncClusterToCriteria(cl.clusterId, state.clusterAnswers[cl.clusterId]);
     });
@@ -1386,7 +1408,10 @@
         label:
           stats.remainingGaps === 0
             ? `対象となる全★3評価基準の完了（${stats.totalCleared} / ${stats.totalApplicable} 基準クリア・免除 ${stats.totalNa} 基準）`
-            : `対象となる全★3評価基準の完了（残り ${stats.remainingGaps} 基準が未完了：ステップ3〜5で完了にしてください）`
+            : `対象となる全★3評価基準の完了（残り ${stats.remainingGaps} 基準が未完了：ステップ3〜5で完了にしてください）`,
+        fixType: "nav",
+        fixTarget: "gaps",
+        fixLabel: "対策画面へ →"
       },
       {
         ok: orgOk,
@@ -1394,25 +1419,37 @@
           ? "会社名（法人名）の入力（空欄または初期プレースホルダのままです）"
           : isSampleOrg
           ? `会社名（法人名）の入力：${orgName}（※本番申請時は自社の正式法人名への変更を推奨）`
-          : `会社名（法人名）の入力：${orgName}`
+          : `会社名（法人名）の入力：${orgName}`,
+        fixType: "focus",
+        fixTarget: "exp-org_name",
+        fixLabel: "入力欄へ →"
       },
       {
         ok: corpOk,
         label: corpOk
           ? `国税庁 法人番号（13桁チェックデジット適合）：${String(c.corporate_number || "").replace(/[-\s]/g, "")}`
-          : "国税庁 法人番号（13桁チェックデジット適合）：未入力または桁数・検査数字が一致しません"
+          : "国税庁 法人番号（13桁チェックデジット適合）：未入力または桁数・検査数字が一致しません",
+        fixType: "focus",
+        fixTarget: "exp-corporate_number",
+        fixLabel: "入力欄へ →"
       },
       {
         ok: emailOk,
         label: emailOk
           ? `法人独自ドメインの担当者メールアドレス：${String(c.dept_email || "").trim()}`
-          : "法人独自ドメインの担当者メールアドレス：フリーメール不可・会社の独自ドメインを入力してください"
+          : "法人独自ドメインの担当者メールアドレス：フリーメール不可・会社の独自ドメインを入力してください",
+        fixType: "focus",
+        fixTarget: "exp-dept_email",
+        fixLabel: "入力欄へ →"
       },
       {
         ok: inspOk,
         label: inspOk
           ? `直近365日以内の初動確認・年次点検実施日：${String(c.last_inspection_date || "").trim()}`
-          : "直近365日以内の初動確認・年次点検実施日：上の「本日の日付で実施記録を確定する」を押して記録してください"
+          : "直近365日以内の初動確認・年次点検実施日：上の「本日の日付で実施記録を確定する」を押して記録してください",
+        fixType: "scroll",
+        fixTarget: "export-card-1",
+        fixLabel: "点検記録へ ↑"
       }
     ];
 
@@ -1433,13 +1470,26 @@
     if (!listEl) return;
     const pf = evaluateHandoffPreflightFor(state);
     listEl.innerHTML = pf.checks
-      .map(
-        (item) => `
+      .map((item) => {
+        let fixHtml = "";
+        if (!item.ok) {
+          if (item.fixType === "nav") {
+            fixHtml = `<button type="button" class="btn btn-sm preflight-fix-btn" data-nav-page="${xmlEscape(item.fixTarget)}">${xmlEscape(item.fixLabel)}</button>`;
+          } else if (item.fixType === "focus") {
+            fixHtml = `<button type="button" class="btn btn-sm preflight-fix-btn" data-action="focus-cfield" data-target-id="${xmlEscape(item.fixTarget)}">${xmlEscape(item.fixLabel)}</button>`;
+          } else {
+            fixHtml = `<button type="button" class="btn btn-sm preflight-fix-btn" data-action="scroll-export-sec" data-target="${xmlEscape(item.fixTarget)}">${xmlEscape(item.fixLabel)}</button>`;
+          }
+        }
+        return `
       <div class="preflight-item ${item.ok ? "ok" : "ng"}">
-        <span aria-hidden="true">${item.ok ? "✓" : "△"}</span>
-        <span>${xmlEscape(item.label)}</span>
-      </div>`
-      )
+        <div class="preflight-item-main">
+          <span aria-hidden="true">${item.ok ? "✓" : "△"}</span>
+          <span>${xmlEscape(item.label)}</span>
+        </div>
+        ${fixHtml}
+      </div>`;
+      })
       .join("");
     if (btnEl) {
       btnEl.disabled = !pf.allPassed;
@@ -1657,6 +1707,7 @@
     }
     captureInitialGapsIfEmpty(fresh);
 
+    fresh.isSampleData = false;
     fresh.diagnosticStarted = true;
     return { mergedState: fresh, doc };
   }
@@ -1667,6 +1718,7 @@
       const jsonText = JSON.stringify(pkg, null, 2);
       const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
       triggerBlobDownload(blob, `SCS_支援士確認引き継ぎ_${state.company.org_name}_${isoDateStr()}.scs-handoff.json`);
+      clearDirty();
       notify("支援士・発注元への引き継ぎパッケージ（.scs-handoff.json）を保存しました。");
       sendTelemetryIfConsented("COMPANY_EXPORT", state, false).catch(() => {});
     } catch (err) {
@@ -1680,6 +1732,7 @@
       const jsonText = JSON.stringify(pkg, null, 2);
       const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
       triggerBlobDownload(blob, `SCS_作業途中データ_${state.company.org_name}_${isoDateStr()}.scs-draft.json`);
+      clearDirty();
       notify("作業途中データ（.scs-draft.json）を手元に保存しました。");
     } catch (err) {
       notify(err && err.message ? err.message : "途中データの保存に失敗しました。");
@@ -1774,6 +1827,8 @@
   window.startCheckAt = function (idx) {
     const n = parseInt(idx, 10);
     state.diagnosticStarted = true;
+    state.isSampleData = false;
+    if (!state.offlineMode) state.telemetryConsent = true;
     state.checkSubstep = Number.isNaN(n) || n < 0 || n >= CHECK_STAGES.length ? 0 : n;
     state.page = "check";
     saveSessionState();
@@ -1792,7 +1847,7 @@
       captureInitialGapsIfEmpty(state);
       saveSessionState();
       window.navigatePage("gaps");
-      notify("簡易チェックの回答をもとに、対応が必要な項目を整理しました。");
+      notify("簡易チェックの回答をもとに、対応が必要な項目と次の一手を整理しました。");
       sendTelemetryIfConsented("COMPANY_DIAG", state, false).catch(() => {});
       return;
     }
@@ -1808,9 +1863,11 @@
     const sample = defaultState();
     sample.offlineMode = keepOffline;
     sample.telemetryConsent = keepConsent;
+    sample.isSampleData = true;
     sample.diagnosticStarted = true;
     sample.page = "gaps";
     state = sample;
+    clearDirty();
     DATA.actionClusters.forEach((cl) => {
       syncClusterToCriteria(cl.clusterId, state.clusterAnswers[cl.clusterId]);
     });
@@ -1818,8 +1875,87 @@
     saveSessionState();
     renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
-    notify("記入例（従業員30名・Microsoft 365＋Windows 11利用の製造業）を読み込みました。");
+    notify("記入例（従業員30名・Microsoft 365＋Windows 11利用の製造業）を読み込みました（統計送信対象外）。");
   };
+
+  function computeNextBestActionFor(targetState) {
+    const st = targetState || state;
+    const stats = computeStatsFor(st);
+    const pf = evaluateHandoffPreflightFor(st);
+
+    if (stats.gapPolicy > 0) {
+      return {
+        stageKey: "ADOPT_POLICIES",
+        badge: "おすすめの次の1手（最高ROI）",
+        title: `まずは「標準5大規程・台帳」を作成・採用する（一括 -${stats.gapPolicy} 基準）`,
+        desc: "未完了項目の多くは社内規程と管理台帳の整備でまとめて解消できます。会社名を入れてWord/PDFを確認し、「この規程・台帳を採用」を押すのが最短ルートです。",
+        btnLabel: "4. 規程作成（Word/PDF）を開く →",
+        btnType: "nav",
+        btnTarget: "policies",
+        shortHint: `次の一手：規程採用で -${stats.gapPolicy} 基準`
+      };
+    }
+
+    if (stats.gapTech > 0) {
+      const rank = { CRITICAL: 0, HIGH: 1, MEDIUM: 2 };
+      const topTech = DATA.actionClusters
+        .filter((cl) => cl.howType === "TECH")
+        .sort((a, b) => rank[a.priority] - rank[b.priority] || a.qNo - b.qNo)
+        .find((cl) => {
+          const activeIds = cl.criteriaIds.filter((cid) => !getCriterionNaInfoFor(st, cid).isNa);
+          return activeIds.some((cid) => !st.criterionDone[cid]);
+        });
+      const techTitle = topTech ? topTech.title : "機器・クラウド設定";
+      const clusterId = topTech ? topTech.clusterId : "";
+      return {
+        stageKey: "RESOLVE_TECH",
+        badge: "おすすめの次の1手（技術対策）",
+        title: `優先設定「${techTitle}」を確認する（残り ${stats.gapTech} 基準）`,
+        desc: "自社で設定画面を確認するか、上の「IT保守業者宛て一括確認・依頼メール」をコピーして担当業者へまとめて確認を依頼できます。",
+        btnLabel: "この対策手順を開く ↓",
+        btnType: "open-cluster",
+        btnTarget: clusterId,
+        shortHint: `次の一手：技術設定 残${stats.gapTech}基準`
+      };
+    }
+
+    if (stats.gapDrill > 0 || !pf.inspOk) {
+      return {
+        stageKey: "RECORD_DRILL",
+        badge: "おすすめの次の1手（仕上げ）",
+        title: `15分の初動確認・年次点検を記録する（残り ${stats.gapDrill} 基準）`,
+        desc: "あと一息です！ステップ5の「本日の日付で実施記録を確定する」を押すと、適時性要件と点検・訓練記録が一括で整います。",
+        btnLabel: "5. 点検・訓練記録へ進む →",
+        btnType: "nav",
+        btnTarget: "export",
+        shortHint: "次の一手：15分点検を記録"
+      };
+    }
+
+    if (!pf.allPassed) {
+      return {
+        stageKey: "COMPLETE_PREFLIGHT",
+        badge: "おすすめの次の1手（最終確認）",
+        title: "法人番号・独自ドメインメールを入力して引き継ぎ検証を完了する",
+        desc: "評価基準はすべてクリア済みです。ステップ5で不足している法人情報（チェックデジット適合）を整えると .scs-handoff.json が出力できます。",
+        btnLabel: "5. 法人情報・プレフライトを確認 →",
+        btnType: "nav",
+        btnTarget: "export",
+        shortHint: "次の一手：法人情報の最終確認"
+      };
+    }
+
+    return {
+      stageKey: "READY_FOR_HANDOFF",
+      badge: "準備完了（★3全基準クリア）",
+      title: "引き継ぎパッケージ（.scs-handoff.json）と公式Excelを出力できます",
+      desc: "対象となる全基準のクリアとプレフライト検証に合格しました。ステップ5の「残り3ステップ」に沿って登録セキスペ確認・IPA申請へ進んでください。",
+      btnLabel: "5. 出力・申請3ステップへ進む →",
+      btnType: "nav",
+      btnTarget: "export",
+      shortHint: "準備完了：Excel・引継書を出力"
+    };
+  }
 
   function renderNavAndStats(stats) {
     if (!state.diagnosticStarted) {
@@ -1841,6 +1977,26 @@
         stats.gapPolicy === 0 ? "作成済" : "Word/PDF";
     }
 
+    const nbaHintEl = document.getElementById("side-nba-hint");
+    if (nbaHintEl) {
+      nbaHintEl.textContent = state.diagnosticStarted
+        ? computeNextBestActionFor(state).shortHint
+        : "まずは20問の簡易チェックから開始";
+    }
+
+    const pf = evaluateHandoffPreflightFor(state);
+    const doneSteps = {
+      intro: false,
+      check: Boolean(state.diagnosticStarted),
+      gaps: Boolean(state.diagnosticStarted && stats.remainingGaps === 0),
+      policies: Boolean(state.diagnosticStarted && stats.gapPolicy === 0),
+      export: Boolean(pf.allPassed)
+    };
+    document.querySelectorAll(".step-menu-btn[data-step-key]").forEach((btn) => {
+      const k = btn.dataset.stepKey;
+      btn.classList.toggle("is-done", Boolean(doneSteps[k]));
+    });
+
     document.querySelectorAll("[data-nav-page]").forEach((btn) => {
       if (btn.classList.contains("mode-tab-btn")) return;
       btn.classList.toggle("active", btn.dataset.navPage === state.page);
@@ -1853,10 +2009,67 @@
     if (mRiss) mRiss.classList.toggle("active", state.page === "riss");
     if (mBuyer) mBuyer.classList.toggle("active", state.page === "buyer");
 
+    const spComp = document.getElementById("side-panel-company");
+    const spRiss = document.getElementById("side-panel-riss");
+    const spBuyer = document.getElementById("side-panel-buyer");
+    if (spComp) spComp.classList.toggle("active", isCompanyPage);
+    if (spRiss) spRiss.classList.toggle("active", state.page === "riss");
+    if (spBuyer) spBuyer.classList.toggle("active", state.page === "buyer");
+
+    const mobileNav = document.getElementById("mobile-bottom-nav");
+    if (mobileNav) mobileNav.classList.toggle("is-hidden-mode", !isCompanyPage);
+    const layoutWrap = document.getElementById("main-layout-wrap");
+    if (layoutWrap) layoutWrap.classList.toggle("is-non-company-mode", !isCompanyPage);
+
+    const rissStatusEl = document.getElementById("side-riss-status");
+    if (rissStatusEl) {
+      const rTarget = getActiveRissState();
+      const rLinter = evaluateRissPreAuditLinter(rTarget);
+      rissStatusEl.innerHTML =
+        `<strong>🛡️ 確認コックピット</strong>` +
+        `対象：${xmlEscape((rTarget.company && rTarget.company.org_name) || "未入力")}<br/>` +
+        `達成率 <strong>${rLinter.stats.pct}%</strong> ／ Linter警告 <strong>${rLinter.items.length}件</strong>`;
+    }
+
+    const buyerStatusEl = document.getElementById("side-buyer-status");
+    if (buyerStatusEl) {
+      if (buyerCohortItems.length === 0) {
+        buyerStatusEl.innerHTML =
+          `<strong>📊 発注元・調達モード</strong>取引先案内から複数社一括集計・全国統計比較までブラウザRAM内で完結。`;
+      } else {
+        const bAvg = Math.round(buyerCohortItems.reduce((a, x) => a + x.stats.pct, 0) / buyerCohortItems.length);
+        const bReady = buyerCohortItems.filter((x) => x.stats.remainingGaps === 0).length;
+        buyerStatusEl.innerHTML =
+          `<strong>📊 集計中：${buyerCohortItems.length} 社</strong>` +
+          `平均達成率 <strong>${bAvg}%</strong> ／ 全基準完了 <strong>${bReady}社</strong>`;
+      }
+    }
+
     document.querySelectorAll(".page-section").forEach((sec) => {
       sec.classList.toggle("active", sec.id === `page-${state.page}`);
     });
+    updateDirtyIndicator();
     renderConsentStrip();
+  }
+
+  function updateChkLiveNaPreview() {
+    const naBox = document.getElementById("chk-live-na-preview");
+    if (!naBox) return;
+    if ((state.checkSubstep || 0) !== 0) {
+      naBox.style.display = "none";
+      return;
+    }
+    const naIds = [];
+    DATA.star3.rules.forEach((r) => {
+      if (getCriterionNaInfoFor(state, r.criterionId).isNa) naIds.push(r.criterionId);
+    });
+    const applicable = DATA.star3.rules.length - naIds.length;
+    naBox.style.display = "block";
+    naBox.innerHTML =
+      `<strong>自動仕分けプレビュー：</strong>現在の選択では <strong>${naIds.length} 基準が対象外（免除）</strong>になり、実質確認対象は <strong>${applicable} / ${DATA.star3.rules.length} 基準</strong>です。` +
+      (naIds.length > 0
+        ? ` <span style="font-size:0.78rem;color:var(--text-sub);">（免除ID：${xmlEscape(naIds.join(", "))}）</span>`
+        : ` <span style="font-size:0.78rem;color:var(--text-sub);">（全基準が適用対象として確認されます）</span>`);
   }
 
   function renderCheckPage() {
@@ -1868,6 +2081,23 @@
       `ステップ 2 / 5 ・ 5分簡易チェック（${idx + 1} / ${CHECK_STAGES.length}）`;
     document.getElementById("chk-stage-title").textContent = stage.title;
     document.getElementById("chk-stage-desc").textContent = stage.desc;
+
+    const progLabel = document.getElementById("chk-progress-label");
+    const progEta = document.getElementById("chk-progress-eta");
+    const progFill = document.getElementById("chk-progress-fill");
+    const pctDone = Math.round(((idx + 1) / CHECK_STAGES.length) * 100);
+    const remainMins = [5, 4, 3, 2, 1][idx] || 1;
+    if (progLabel) progLabel.textContent = `確認進行度：${idx + 1} / ${CHECK_STAGES.length} ステップ（${pctDone}%）`;
+    if (progEta) progEta.textContent = idx === CHECK_STAGES.length - 1 ? "あと約1分で結果表示" : `残り約${remainMins}分`;
+    if (progFill) progFill.style.width = `${pctDone}%`;
+
+    const profileCard = document.getElementById("chk-stage1-profile");
+    if (profileCard) profileCard.style.display = idx === 0 ? "block" : "none";
+    document.querySelectorAll("#chk-stage1-profile [data-cfield]").forEach((sel) => {
+      const k = sel.dataset.cfield;
+      if (document.activeElement !== sel) sel.value = state.company[k] || "";
+    });
+    updateChkLiveNaPreview();
 
     const pills = document.getElementById("chk-substep-pills");
     pills.innerHTML = CHECK_STAGES.map(
@@ -1945,6 +2175,7 @@
         btn.addEventListener("click", () => {
           state.diagnosticStarted = true;
           state.env[btn.dataset.envK] = btn.dataset.envV;
+          markDirty();
           saveSessionState();
           renderAll();
         });
@@ -1953,6 +2184,7 @@
         chk.addEventListener("change", () => {
           state.diagnosticStarted = true;
           state.env.scopeFlags[chk.dataset.envFlag] = chk.checked;
+          markDirty();
           saveSessionState();
           renderAll();
         });
@@ -1989,17 +2221,36 @@
       btn.addEventListener("click", () => {
         state.diagnosticStarted = true;
         syncClusterToCriteria(btn.dataset.clId, btn.dataset.clVal);
+        markDirty();
         renderAll();
       });
     });
   }
 
   function renderGapsPage(stats) {
+    const nbaEl = document.getElementById("cs-nba-card");
+    if (nbaEl) {
+      const nba = computeNextBestActionFor(state);
+      const btnHtml =
+        nba.btnType === "open-cluster"
+          ? `<button type="button" class="btn btn-primary" data-action="open-nba-cluster" data-cluster-id="${xmlEscape(nba.btnTarget)}">${xmlEscape(nba.btnLabel)}</button>`
+          : `<button type="button" class="btn btn-primary" data-nav-page="${xmlEscape(nba.btnTarget)}">${xmlEscape(nba.btnLabel)}</button>`;
+      nbaEl.innerHTML = `
+        <div class="nba-hero-main">
+          <span class="nba-badge">${xmlEscape(nba.badge)}</span>
+          <h3>${xmlEscape(nba.title)}</h3>
+          <p>${xmlEscape(nba.desc)}</p>
+        </div>
+        ${btnHtml}`;
+    }
+
     document.getElementById("res-total-val").textContent = `${stats.totalCleared} / ${stats.totalApplicable} 基準`;
     document.getElementById("res-na-note").textContent = `IT環境に基づき ${stats.totalNa} 基準を対象外として免除`;
     document.getElementById("res-policy-val").textContent = stats.gapPolicy === 0 ? "完了" : `残り ${stats.gapPolicy} 基準`;
     document.getElementById("res-tech-val").textContent = stats.gapTech === 0 ? "完了" : `残り ${stats.gapTech} 基準`;
     document.getElementById("res-drill-val").textContent = stats.gapDrill === 0 ? "完了" : `残り ${stats.gapDrill} 基準`;
+
+    renderBenchmarkBoxes();
 
     document.querySelectorAll("[data-gfilter]").forEach((b) => {
       b.classList.toggle("active", b.dataset.gfilter === state.gapFilter);
@@ -2075,7 +2326,7 @@
           .join("");
 
         return `
-          <article class="task-card ${isComplete ? "is-complete" : ""} ${isOpen ? "open" : ""}">
+          <article id="task-card-${xmlEscape(cl.clusterId)}" class="task-card ${isComplete ? "is-complete" : ""} ${isOpen ? "open" : ""}">
             <div class="task-card-header" data-task-toggle="${xmlEscape(cl.clusterId)}">
               <div style="min-width:0;">
                 <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
@@ -2155,6 +2406,7 @@
         });
         state.clusterAnswers[cl.clusterId] = done ? "DONE" : "NO";
         if (done) state.openTasks[cl.clusterId] = false;
+        markDirty();
         saveSessionState();
         renderAll();
         notify(done ? `「${cl.title}」を完了に更新しました。` : "未完了に戻しました。");
@@ -2165,6 +2417,7 @@
       chk.addEventListener("change", () => {
         state.diagnosticStarted = true;
         state.criterionDone[chk.dataset.critChk] = chk.checked;
+        markDirty();
         saveSessionState();
         renderAll();
       });
@@ -2176,6 +2429,7 @@
         const std = resolveStandardCriterionAnswersFor(state, rulesById[cid]).join(" ／ ");
         if (inp.value.trim() === std.trim()) delete state.customAnswers[cid];
         else state.customAnswers[cid] = inp.value.trim();
+        markDirty();
         saveSessionState();
       });
     });
@@ -2187,11 +2441,86 @@
     const isSample = String(state.company.org_name || "").trim() === "株式会社サンプル製作所";
     if (isSample) {
       notice.style.display = "block";
-      notice.textContent = "現在は記入例「株式会社サンプル製作所」でプレビュー表示中です。会社・担当者名を書き換えると全5文書と公式Excelへ即時反映されます。";
+      notice.textContent = "現在は記入例「株式会社サンプル製作所」でプレビュー表示中です。「白紙にして自社情報の入力を始める」または各欄の書き換えで全5文書と公式Excelへ即時反映されます。";
     } else {
       notice.style.display = "none";
       notice.textContent = "";
     }
+  }
+
+  function updateLiveCompanyValidation() {
+    const corpEl = document.getElementById("val-corp-num");
+    if (corpEl) {
+      const val = String((state.company && state.company.corporate_number) || "").trim();
+      if (!val) {
+        corpEl.className = "val-pill";
+        corpEl.textContent = "";
+      } else if (isValidCorporateNumber(val)) {
+        corpEl.className = "val-pill ok";
+        corpEl.textContent = "✓ 13桁適合";
+      } else {
+        corpEl.className = "val-pill ng";
+        corpEl.textContent = "△ 13桁・検査数字を確認";
+      }
+    }
+    const mailEl = document.getElementById("val-dept-email");
+    if (mailEl) {
+      const val = String((state.company && state.company.dept_email) || "").trim();
+      if (!val) {
+        mailEl.className = "val-pill";
+        mailEl.textContent = "";
+      } else if (isCorporateDomainEmail(val)) {
+        mailEl.className = "val-pill ok";
+        mailEl.textContent = "✓ 法人ドメインOK";
+      } else {
+        mailEl.className = "val-pill ng";
+        mailEl.textContent = "△ フリーメール不可";
+      }
+    }
+  }
+
+  function clearSampleCompanyFields() {
+    const clearKeys = [
+      "org_name", "corporate_number", "representative_name", "hq_location",
+      "security_executive_name", "security_dept_name", "security_lead_name",
+      "exec_phone", "exec_email", "dept_phone", "dept_email",
+      "bcp_business_system", "router_model", "router_maintainer"
+    ];
+    clearKeys.forEach((k) => {
+      state.company[k] = "";
+    });
+    state.isSampleData = false;
+    markDirty();
+    saveSessionState();
+    renderAll();
+    const firstInp = document.getElementById("inp-org_name");
+    if (firstInp && typeof firstInp.focus === "function") firstInp.focus();
+    notify("サンプルの会社・担当者情報を白紙にしました。自社情報をご入力ください。");
+  }
+
+  function resetSampleCompanyFields() {
+    const sampleCo = defaultState().company;
+    const restoreKeys = [
+      "org_name", "corporate_number", "representative_title", "representative_name", "hq_location",
+      "security_executive_title", "security_executive_name", "security_dept_name", "security_lead_name",
+      "exec_phone", "exec_email", "dept_phone", "dept_email",
+      "bcp_business_system", "router_maker", "router_model", "router_maintainer", "pc_count_1"
+    ];
+    restoreKeys.forEach((k) => {
+      state.company[k] = sampleCo[k];
+    });
+    saveSessionState();
+    renderAll();
+    notify("記入例（株式会社サンプル製作所）の会社情報を戻しました。");
+  }
+
+  function copyRepToExec() {
+    state.company.security_executive_title = state.company.representative_title || "";
+    state.company.security_executive_name = state.company.representative_name || "";
+    markDirty();
+    saveSessionState();
+    renderAll();
+    notify("代表者の役職・氏名を統括役員欄へコピーしました。");
   }
 
   function renderPoliciesPage() {
@@ -2204,6 +2533,7 @@
       b.classList.toggle("active", b.dataset.docid === state.activeDocId);
     });
     updatePolicySampleNotice();
+    updateLiveCompanyValidation();
     const vars = buildTemplateVars();
     const md = interpolate(DATA.templates[state.activeDocId] || "", vars);
     document.getElementById("doc-preview-sheet").innerHTML = formatMarkdownToHtml(md);
@@ -2230,6 +2560,7 @@
         state.clusterAnswers[cid] = "DONE";
       }
     });
+    markDirty();
     saveSessionState();
     renderAll();
     notify(`社内規程・台帳の整備を反映し、関連する評価基準（新規 ${count} 項目）を完了にしました。`);
@@ -2289,6 +2620,7 @@
       });
       state.clusterAnswers["CL-14"] = "DONE";
     }
+    markDirty();
     saveSessionState();
     renderAll();
     notify(`本日（${today}）付で初動確認・年次点検の実施記録を更新しました（+${count}基準完了）。`);
@@ -2333,7 +2665,7 @@
   };
 
   // =========================================================================
-  // v3.0: Consent & Offline Mode, Zero-PII ASCII Telemetry, PoW & Benchmarks
+  // v3.1: Give-to-Get Commons, Zero-PII ASCII Telemetry, PoW & Benchmarks
   // =========================================================================
   let cachedBenchmarks = null;
   let cachedPdcaBacklog = null;
@@ -2349,32 +2681,44 @@
     const text = document.getElementById("consent-status-text");
     const btnAccept = document.getElementById("btn-accept-telemetry");
     const btnOffline = document.getElementById("btn-toggle-offline");
+    const hdrPrivacyChip = document.getElementById("hdr-privacy-chip");
+    const modalToggleOffline = document.getElementById("btn-modal-toggle-offline");
+    const pdcaInlineConsent = document.getElementById("btn-pdca-inline-consent");
+
+    if (hdrPrivacyChip) {
+      hdrPrivacyChip.textContent = state.offlineMode
+        ? "📴 エアギャップ制限中"
+        : state.telemetryConsent
+        ? "🔒 社名送信ゼロ（比較ON）"
+        : "🔒 社名送信ゼロ・保護仕様";
+    }
+    if (modalToggleOffline) {
+      modalToggleOffline.textContent = state.offlineMode
+        ? "エアギャップ制限を解除し、標準ベンチマーク連携に戻す"
+        : "エアギャップ制限モード（通信完全遮断）に切り替える";
+    }
+    if (pdcaInlineConsent) {
+      pdcaInlineConsent.style.display = !state.telemetryConsent && !state.offlineMode ? "" : "none";
+    }
+
     if (!strip || !badge || !text) return;
+
+    strip.classList.toggle("is-hidden", !state.offlineMode);
+    strip.classList.toggle("is-restricted", Boolean(state.offlineMode));
 
     if (state.offlineMode) {
       strip.classList.add("is-offline");
       badge.className = "consent-status-badge offline";
-      badge.textContent = "完全オフライン（外部通信ゼロ）";
-      text.textContent = "現在すべての外部API通信が物理遮断されています。診断・規程作成・Excel出力・支援士確認・複数社集計はすべて端末内で利用可能です。";
-      if (btnAccept) btnAccept.style.display = "none";
-      if (btnOffline) btnOffline.textContent = "オフラインを解除する";
+      badge.textContent = "エアギャップ制限モード";
+      text.textContent = "外部API通信を全面遮断中です（同業ベンチマーク比較・稟議メモの業界平均挿入・全国ランキングは制限されています）。";
+      if (btnAccept) btnAccept.style.display = "";
+      if (btnOffline) btnOffline.textContent = "制限を解除する";
       return;
     }
 
     strip.classList.remove("is-offline");
-    if (btnOffline) btnOffline.textContent = "完全オフライン（通信ゼロ）にする";
-
-    if (state.telemetryConsent) {
-      badge.className = "consent-status-badge";
-      badge.textContent = "匿名統計・PDCA協力：有効";
-      text.textContent = "社名・個人情報を一切含まないASCII統計コードによる業界ベンチマーク比較と支援士PDCA送信が有効です。";
-      if (btnAccept) btnAccept.style.display = "none";
-    } else {
-      badge.className = "consent-status-badge pending";
-      badge.textContent = "統計協力：未選択（送信なし）";
-      text.textContent = "社名・個人情報を一切含まない匿名対策傾向（業種・規模・未達基準コードのみ）の統計・ツール改善活用にご協力ください。";
-      if (btnAccept) btnAccept.style.display = "";
-    }
+    if (btnOffline) btnOffline.textContent = "制限切替";
+    if (btnAccept) btnAccept.style.display = "none";
   }
 
   function evaluateRissPreAuditLinter(targetState) {
@@ -2558,17 +2902,46 @@
   }
 
   function renderBenchmarkBoxes() {
+    const gapsBox = document.getElementById("gaps-benchmark-banner");
     const compBox = document.getElementById("company-benchmark-content");
     const buyerBox = document.getElementById("buyer-national-benchmarks");
 
     if (state.offlineMode) {
-      const msg = "完全オフラインモード中のため外部統計サーバーへの通信は行われません（オフラインを解除すると全国ベンチマークを表示できます）。";
-      if (compBox) compBox.textContent = msg;
-      if (buyerBox) buyerBox.textContent = msg;
+      const lockHtml = `
+        <div class="give-to-get-lock">
+          <span>📴 <strong>エアギャップ制限モード中：</strong>同業他社ベンチマーク比較・稟議メモへの業界平均自動挿入・全国弱点TOPランキングはロックされています。</span>
+          <button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">制限を解除して比較を表示</button>
+        </div>`;
+      if (gapsBox) gapsBox.innerHTML = lockHtml;
+      if (compBox) compBox.innerHTML = lockHtml;
+      if (buyerBox) buyerBox.innerHTML = lockHtml;
+      return;
+    }
+
+    if (!state.telemetryConsent) {
+      const lockHtml = `
+        <div class="give-to-get-lock">
+          <span>🔒 <strong>Give-to-Get 同業ベンチマーク比較（社名送信ゼロ）：</strong>匿名統計コード（業種・規模・基準番号のみ）の相互還元を有効にすると、自社達成率と業界平均・差戻し頻出基準の比較が即時にアンロックされます。</span>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">連携を有効にして比較を見る</button>
+            <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">保護仕様・JSON確認</button>
+          </div>
+        </div>`;
+      if (gapsBox) gapsBox.innerHTML = lockHtml;
+      if (compBox) compBox.innerHTML = lockHtml;
+      if (buyerBox) buyerBox.innerHTML = lockHtml;
       return;
     }
 
     if (!cachedBenchmarks) {
+      const promptHtml = `
+        <div class="give-to-get-lock">
+          <span>📊 <strong>同業ベンチマーク連携は有効です（社名送信ゼロ）：</strong>最新の全国・業種別統計を読み込んで自社達成率と比較できます。</span>
+          <button type="button" class="btn btn-sm btn-primary" data-action="sync-and-load-benchmarks">最新ベンチマークを比較する</button>
+        </div>`;
+      if (gapsBox) gapsBox.innerHTML = promptHtml;
+      if (compBox) compBox.innerHTML = promptHtml;
+      if (buyerBox) buyerBox.innerHTML = promptHtml;
       return;
     }
 
@@ -2577,6 +2950,33 @@
     const myInd = state.company.industry || "MACHINERY_METAL";
     const myIndLabel = INDUSTRY_LABELS[myInd] || myInd;
     const indBucket = b.industry_readiness_k_safe && b.industry_readiness_k_safe[myInd];
+
+    if (gapsBox) {
+      const indBarPct = indBucket ? Math.max(0, Math.min(100, Number(indBucket.avgReadinessPct) || 0)) : 0;
+      const natBarPct = Math.max(0, Math.min(100, Number(b.avg_readiness_pct) || 0));
+      const myBarPct = Math.max(0, Math.min(100, Number(myStats.pct) || 0));
+      const gapDiff = myBarPct - natBarPct;
+      const diffLabel = gapDiff >= 0 ? `全国平均より +${gapDiff}pt` : `全国平均まであと ${Math.abs(gapDiff)}pt`;
+      gapsBox.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;">
+          <strong>📊 同業ベンチマーク比較（${xmlEscape(myIndLabel)}・社名送信ゼロ）</strong>
+          <span class="linter-pill ${gapDiff >= 0 ? "ok" : "warn"}">${xmlEscape(diffLabel)}</span>
+        </div>
+        <div class="bench-bar-grid">
+          <div class="bench-bar-item">
+            <div class="bench-bar-head"><span>現在の自社達成率</span><strong>${myBarPct}%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${myBarPct}%;"></div></div>
+          </div>
+          <div class="bench-bar-item">
+            <div class="bench-bar-head"><span>全国平均 (n=${xmlEscape(String(b.total_samples))})</span><strong>${natBarPct}%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${natBarPct}%;background:#0369a1;"></div></div>
+          </div>
+          <div class="bench-bar-item">
+            <div class="bench-bar-head"><span>${xmlEscape(myIndLabel)} 平均</span><strong>${indBucket ? `${indBarPct}%` : "k&lt;5 保護中"}</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${indBucket ? indBarPct : 0}%;background:#475569;"></div></div>
+          </div>
+        </div>`;
+    }
 
     const topGapsHtml =
       Array.isArray(b.top_initial_gap_criteria) && b.top_initial_gap_criteria.length > 0
@@ -2620,7 +3020,7 @@
           <div class="stat-kpi-lbl">全国平均達成率 (n=${xmlEscape(String(b.total_samples))})</div>
         </div>
         <div class="stat-kpi-card">
-          <div class="stat-kpi-num">${indBucket ? `${xmlEscape(String(indBucket.avgReadinessPct))}%` : "k<5 保護中"}</div>
+          <div class="stat-kpi-num">${indBucket ? `${xmlEscape(String(indBucket.avgReadinessPct))}%` : "k&lt;5 保護中"}</div>
           <div class="stat-kpi-lbl">${xmlEscape(myIndLabel)} 平均</div>
         </div>
       </div>
@@ -2638,13 +3038,14 @@
   }
 
   async function sendTelemetryIfConsented(actorEvent, targetState, forceSend) {
-    if (state.offlineMode || !state.telemetryConsent) {
-      return null;
+    const st = targetState || state;
+    if (state.offlineMode || !state.telemetryConsent || st.isSampleData === true) {
+      return cachedBenchmarks;
     }
     if (typeof fetch !== "function") {
       return null;
     }
-    const payload = buildTelemetryPayload(actorEvent, targetState || state);
+    const payload = buildTelemetryPayload(actorEvent, st);
     const canonicalJson = JSON.stringify(payload);
     if (!forceSend && canonicalJson === lastSentTelemetrySig) {
       return cachedBenchmarks;
@@ -2667,7 +3068,7 @@
 
   async function fetchBenchmarksFromHub() {
     if (state.offlineMode) {
-      notify("完全オフラインモード中のため外部通信を行いません。");
+      notify("エアギャップ制限モード中のため外部通信を行いません。");
       renderBenchmarkBoxes();
       return null;
     }
@@ -2689,9 +3090,9 @@
     saveSessionState();
     window.closeTelemetryPreviewModal();
     renderAll();
-    notify("匿名統計・PDCA改善への協力を有効化しました（社名・個人情報は一切送信されません）。");
+    notify("匿名ベンチマーク＆コモンズ集合知連携を有効化しました（社名・個人情報は送信ゼロ）。");
     try {
-      if (state.diagnosticStarted) {
+      if (state.diagnosticStarted && !state.isSampleData) {
         await sendTelemetryIfConsented("COMPANY_DIAG", state, true);
       } else {
         await fetchBenchmarksFromHub();
@@ -2706,8 +3107,8 @@
     renderAll();
     notify(
       state.offlineMode
-        ? "完全オフライン（外部通信ゼロ）モードに切り替えました。"
-        : "オフラインモードを解除しました。"
+        ? "エアギャップ制限モード（外部通信全面遮断）に切り替えました。"
+        : "エアギャップ制限を解除し、標準モードへ戻しました。"
     );
   };
 
@@ -2864,7 +3265,7 @@
     const board = document.getElementById("pdca-backlog-board");
     if (!board) return;
     if (state.offlineMode) {
-      board.innerHTML = `<div style="font-size:0.8rem;color:var(--text-sub);">完全オフラインモード中のためPDCAランキングの取得は行いません。</div>`;
+      board.innerHTML = `<div class="give-to-get-lock"><span>📴 エアギャップ制限モード中のため全国PDCAランキングはロックされています。</span><button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">制限を解除</button></div>`;
       return;
     }
     if (!cachedPdcaBacklog) return;
@@ -2911,6 +3312,55 @@
           <tbody>${rowsHtml}</tbody>
         </table>
       </div>`;
+  }
+
+  function updateRissZoomProgress(steps) {
+    const el = document.getElementById("riss-zoom-progress");
+    if (!el) return;
+    const list = steps || buildZoomLiveCheckSteps(getActiveRissState());
+    const checkedCount = list.filter((s) => Boolean(rissZoomChecks[s.id])).length;
+    el.textContent = `確認済 ${checkedCount} / ${list.length}`;
+    el.className = `linter-pill ${checkedCount === list.length ? "ok" : "warn"}`;
+  }
+
+  function toggleAllZoomChecks() {
+    const steps = buildZoomLiveCheckSteps(getActiveRissState());
+    const allChecked = steps.every((s) => Boolean(rissZoomChecks[s.id]));
+    steps.forEach((s) => {
+      rissZoomChecks[s.id] = !allChecked;
+    });
+    renderRissPage();
+    notify(!allChecked ? "Zoom実画面チェック項目（6点）をすべて確認済にしました。" : "チェックを解除しました。");
+  }
+
+  function loadRissDemoCase() {
+    const demo = defaultState();
+    demo.isSampleData = true;
+    demo.diagnosticStarted = true;
+    demo.env.serverInfra = "ONPREM_SERVER";
+    demo.env.networkBoundary = "UTM_MANAGED";
+    demo.company.org_name = "大和精密パーツ株式会社（デモ案件）";
+    demo.company.industry = "AUTO_TRANSPORT";
+    demo.company.employee_band = "51-100";
+    demo.company.supply_tier = "TIER_1";
+    demo.company.region_block = "CHUBU";
+    demo.company.router_maker = "Fortinet";
+    demo.company.router_model = "FortiGate 60F";
+    demo.company.pc_count_1 = "62";
+    DATA.star3.rules.forEach((r) => {
+      demo.criterionDone[r.criterionId] = true;
+    });
+    ["3-1-1-2", "7-1-1-2", "6-1-1-4", "4-2-2-3"].forEach((cid) => {
+      demo.criterionDone[cid] = false;
+    });
+    demo.customAnswers["4-1-3-1"] = "実施している";
+
+    rissLoadedState = demo;
+    rissLoadedSourceLabel = "demo_yamato_parts.scs-draft.json（サンプル案件）";
+    rissZoomChecks = {};
+    rissCriteriaFilter = "ISSUES_OR_NA";
+    window.navigatePage("riss");
+    notify("要確認アラート付きのサンプル案件を支援士確認コックピットに読み込みました。");
   }
 
   function renderRissPage() {
@@ -2960,8 +3410,9 @@
     }
 
     const zoomBox = document.getElementById("riss-zoom-guide");
+    const steps = buildZoomLiveCheckSteps(target);
+    updateRissZoomProgress(steps);
     if (zoomBox) {
-      const steps = buildZoomLiveCheckSteps(target);
       zoomBox.innerHTML = steps
         .map((st) => {
           const checked = Boolean(rissZoomChecks[st.id]);
@@ -2979,40 +3430,65 @@
       zoomBox.querySelectorAll("[data-zoom-chk]").forEach((chk) => {
         chk.addEventListener("change", () => {
           rissZoomChecks[chk.dataset.zoomChk] = chk.checked;
+          updateRissZoomProgress(steps);
         });
       });
     }
 
+    document.querySelectorAll("[data-rfilter]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.rfilter === rissCriteriaFilter);
+    });
+
     const critBox = document.getElementById("riss-criteria-overview");
     if (critBox) {
-      const rows = DATA.star3.rules
-        .map((r) => {
-          const na = getCriterionNaInfoFor(target, r.criterionId);
-          const done = Boolean(target.criterionDone[r.criterionId]);
-          const ans = na.isNa ? `【対象外】${na.reason}` : resolveCriterionAnswersFor(target, r).join(" ／ ");
-          const statusLabel = na.isNa ? "対象外" : done ? "適合" : "未完了";
-          const pillCls = na.isNa ? "warn" : done ? "ok" : "err";
-          return `
-            <tr>
-              <td style="padding:0.35rem 0.45rem;border-bottom:1px solid var(--border);white-space:nowrap;"><code>${xmlEscape(r.criterionId)}</code></td>
-              <td style="padding:0.35rem 0.45rem;border-bottom:1px solid var(--border);">${xmlEscape(r.requirementName)}</td>
-              <td style="padding:0.35rem 0.45rem;border-bottom:1px solid var(--border);white-space:nowrap;"><span class="linter-pill ${pillCls}">${statusLabel}</span></td>
-              <td style="padding:0.35rem 0.45rem;border-bottom:1px solid var(--border);font-size:0.76rem;color:var(--text-sub);">${xmlEscape(ans)}</td>
-            </tr>`;
-        })
-        .join("");
-      critBox.innerHTML = `
-        <table style="width:100%;border-collapse:collapse;font-size:0.79rem;">
-          <thead>
-            <tr style="background:var(--bg-subtle);text-align:left;">
-              <th style="padding:0.4rem;">基準ID</th>
-              <th style="padding:0.4rem;">要求事項</th>
-              <th style="padding:0.4rem;">判定</th>
-              <th style="padding:0.4rem;">回答欄・対象外理由</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>`;
+      const filteredRules = DATA.star3.rules.filter((r) => {
+        const na = getCriterionNaInfoFor(target, r.criterionId);
+        const done = Boolean(target.criterionDone[r.criterionId]);
+        if (rissCriteriaFilter === "ALL") return true;
+        if (rissCriteriaFilter === "NA_ONLY") return na.isNa;
+        if (rissCriteriaFilter === "GAP_ONLY") return !na.isNa && !done;
+        return na.isNa || !done;
+      });
+      if (filteredRules.length === 0) {
+        critBox.innerHTML = `<div style="padding:0.75rem;font-size:0.82rem;color:var(--text-sub);">選択中の絞り込み条件に該当する評価基準はありません（全81基準を見るには「全81基準を表示」タブを選んでください）。</div>`;
+      } else {
+        const rows = filteredRules
+          .map((r) => {
+            const na = getCriterionNaInfoFor(target, r.criterionId);
+            const done = Boolean(target.criterionDone[r.criterionId]);
+            const ans = na.isNa ? `【対象外】${na.reason}` : resolveCriterionAnswersFor(target, r).join(" ／ ");
+            const statusLabel = na.isNa ? "対象外" : done ? "適合" : "未完了";
+            const pillCls = na.isNa ? "warn" : done ? "ok" : "err";
+            return `
+              <tr>
+                <td style="padding:0.35rem 0.45rem;border-bottom:1px solid var(--border);white-space:nowrap;"><code>${xmlEscape(r.criterionId)}</code></td>
+                <td style="padding:0.35rem 0.45rem;border-bottom:1px solid var(--border);">${xmlEscape(r.requirementName)}</td>
+                <td style="padding:0.35rem 0.45rem;border-bottom:1px solid var(--border);white-space:nowrap;"><span class="linter-pill ${pillCls}">${statusLabel}</span></td>
+                <td style="padding:0.35rem 0.45rem;border-bottom:1px solid var(--border);font-size:0.76rem;color:var(--text-sub);">${xmlEscape(ans)}</td>
+              </tr>`;
+          })
+          .join("");
+        critBox.innerHTML = `
+          <table style="width:100%;border-collapse:collapse;font-size:0.79rem;">
+            <thead>
+              <tr style="background:var(--bg-subtle);text-align:left;">
+                <th style="padding:0.4rem;">基準ID</th>
+                <th style="padding:0.4rem;">要求事項</th>
+                <th style="padding:0.4rem;">判定</th>
+                <th style="padding:0.4rem;">回答欄・対象外理由</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>`;
+      }
+    }
+
+    const rissStatusEl = document.getElementById("side-riss-status");
+    if (rissStatusEl) {
+      rissStatusEl.innerHTML =
+        `<strong>🛡️ 確認コックピット</strong>` +
+        `対象：${xmlEscape((c && c.org_name) || "未入力")}<br/>` +
+        `達成率 <strong>${stats.pct}%</strong> ／ Linter警告 <strong>${linter.items.length}件</strong>`;
     }
 
     const idSel = document.getElementById("pdca-target-id");
@@ -3107,13 +3583,13 @@
   window.submitPdcaSignal = async function () {
     const statusEl = document.getElementById("pdca-submit-status");
     if (state.offlineMode) {
-      const msg = "完全オフラインモード中のため送信できません。上部バーでオフラインを解除してください。";
+      const msg = "エアギャップ制限モード中のため送信できません。保護仕様または上部バーで制限を解除してください。";
       if (statusEl) statusEl.textContent = msg;
       notify(msg);
       return null;
     }
     if (!state.telemetryConsent) {
-      const msg = "送信するには上部バーの「同意して業界ベンチマーク比較を有効化」を先に押してください。";
+      const msg = "送信するには右の「ベンチマーク・集合知連携を有効化」ボタンを押してください。";
       if (statusEl) statusEl.textContent = msg;
       notify(msg);
       return null;
@@ -3213,6 +3689,7 @@
     // Supplier 1: 100% ready Metal Machining Tier 1
     const s1 = defaultState();
     s1.diagnosticStarted = true;
+    s1.isSampleData = true;
     s1.company.org_name = "株式会社サンプル精機工業（デモ1）";
     s1.company.industry = "MACHINERY_METAL";
     s1.company.employee_band = "21-50";
@@ -3225,6 +3702,7 @@
     // Supplier 2: ~85% Electronics Tier 1 (missing backup & drill)
     const s2 = defaultState();
     s2.diagnosticStarted = true;
+    s2.isSampleData = true;
     s2.company.org_name = "東都電子デバイス株式会社（デモ2）";
     s2.company.industry = "ELECTRONICS_PRECISION";
     s2.company.employee_band = "51-100";
@@ -3250,6 +3728,7 @@
         s3.criterionDone[cid] = done;
       });
     });
+    s3.isSampleData = true;
     upsertBuyerCohortEntry("demo_supplier_03.scs-draft.json", s3, "LOCAL_DRAFT", false);
 
     renderBuyerPage();
@@ -3262,9 +3741,30 @@
     notify("取引先集計一覧をクリアしました。");
   };
 
+  function openBuyerDemo() {
+    window.loadDemoBuyerCohort();
+    window.navigatePage("buyer");
+  }
+
   function renderBuyerPage() {
     const sumEl = document.getElementById("buyer-cohort-summary");
     const tblEl = document.getElementById("buyer-cohort-table");
+    const buyerStatusEl = document.getElementById("side-buyer-status");
+    if (buyerStatusEl) {
+      if (buyerCohortItems.length === 0) {
+        buyerStatusEl.innerHTML =
+          `<strong>📊 発注元・調達モード</strong>取引先案内から複数社一括集計・全国統計比較までブラウザRAM内で完結。`;
+      } else {
+        const bAvg = Math.round(buyerCohortItems.reduce((a, x) => a + x.stats.pct, 0) / buyerCohortItems.length);
+        const bReady = buyerCohortItems.filter((x) => x.stats.remainingGaps === 0).length;
+        buyerStatusEl.innerHTML =
+          `<strong>📊 集計中：${buyerCohortItems.length} 社</strong>` +
+          `平均達成率 <strong>${bAvg}%</strong> ／ 全基準完了 <strong>${bReady}社</strong>`;
+      }
+    }
+    document.querySelectorAll("[data-bfilter]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.bfilter === buyerTriageFilter);
+    });
     renderBenchmarkBoxes();
     if (!sumEl || !tblEl) return;
 
@@ -3314,8 +3814,22 @@
         ${topBottlenecks.length > 0 ? topBottlenecks.join(" ／ ") : "全社すべての適用基準をクリアしています"}
       </div>`;
 
-    const rowsHtml = buyerCohortItems
-      .map((item, idx) => {
+    const indexedItems = buyerCohortItems
+      .map((item, origIdx) => ({ item, origIdx }))
+      .filter(({ item }) => {
+        const isReady = item.stats.remainingGaps === 0 && item.linter.items.length === 0;
+        if (buyerTriageFilter === "READY") return item.stats.remainingGaps === 0;
+        if (buyerTriageFilter === "NEEDS_FOLLOWUP") return !isReady;
+        return true;
+      });
+
+    if (indexedItems.length === 0) {
+      tblEl.innerHTML = `<div style="padding:0.75rem;font-size:0.82rem;color:var(--text-sub);">選択中の絞り込み条件に該当する取引先はありません。</div>`;
+      return;
+    }
+
+    const rowsHtml = indexedItems
+      .map(({ item, origIdx }) => {
         const c = item.state.company || {};
         const ind = INDUSTRY_LABELS[c.industry] || c.industry;
         const warnCnt = item.linter.items.length;
@@ -3331,7 +3845,7 @@
               ${warnCnt > 0 ? `<span class="linter-pill warn">Linter ${warnCnt}件</span>` : ""}
             </td>
             <td style="padding:0.45rem;border-bottom:1px solid var(--border);">
-              <button type="button" class="btn btn-sm" data-buyer-inspect="${idx}">支援士モードで詳細確認</button>
+              <button type="button" class="btn btn-sm" data-buyer-inspect="${origIdx}">支援士モードで詳細確認</button>
             </td>
           </tr>`;
       })
@@ -3402,6 +3916,249 @@
     notify("取引先一括集計CSVを保存しました。");
   };
 
+  // =========================================================================
+  // v3.1: 5 Stakeholder Collaboration Documents & Modal Helpers
+  // =========================================================================
+  function getPublicSiteUrl() {
+    if (typeof window !== "undefined" && window.location && window.location.origin && window.location.origin !== "null") {
+      return `${window.location.origin}${window.location.pathname}`;
+    }
+    return "https://yazawaking.github.io/scs-commons/";
+  }
+
+  function buildExecutiveBriefingText(targetState) {
+    const st = targetState || state;
+    const c = st.company || {};
+    const stats = computeStatsFor(st);
+    const nba = computeNextBestActionFor(st);
+    const indLabel = INDUSTRY_LABELS[c.industry] || c.industry || "一般";
+    const lines = [
+      `【経産省SCS評価制度（★3）現状報告・推進稟議メモ】`,
+      `作成日：${todayStr()}`,
+      `対象組織：${c.org_name || "（未入力）"}（${indLabel} ／ 従業員帯：${c.employee_band || "—"}名）`,
+      ``,
+      `1. 現在の達成状況（簡易チェック結果）`,
+      `・総合達成率：${stats.pct}%（適用対象 ${stats.totalApplicable} 基準中 ${stats.totalCleared} 基準完了 ／ IT環境に基づき ${stats.totalNa} 基準を自動免除）`,
+      `・内訳の残課題：社内規程・台帳 ${stats.gapPolicy}基準 ／ 技術設定 ${stats.gapTech}基準 ／ 点検・訓練記録 ${stats.gapDrill}基準`,
+      ``,
+      `2. 業界・全国ベンチマークとの比較`
+    ];
+
+    if (!state.offlineMode && cachedBenchmarks) {
+      const b = cachedBenchmarks;
+      const indBucket = b.industry_readiness_k_safe && b.industry_readiness_k_safe[c.industry];
+      const diff = stats.pct - Number(b.avg_readiness_pct || 0);
+      lines.push(
+        `・全国平均達成率：${b.avg_readiness_pct}%（n=${b.total_samples}件 ／ 自社との差：${diff >= 0 ? "+" : ""}${diff}pt）`
+      );
+      if (indBucket) {
+        lines.push(`・同業種（${indLabel}）平均：${indBucket.avgReadinessPct}%（n=${indBucket.sampleCount}件）`);
+      } else {
+        lines.push(`・同業種（${indLabel}）平均：k-匿名性保護（5件未満）のため全国平均を参照中`);
+      }
+    } else if (state.offlineMode) {
+      lines.push(`・エアギャップ制限モード中のため業界平均は非挿入（解除すると自動で比較数値を挿入できます）`);
+    } else {
+      lines.push(`・（匿名ベンチマーク同期を実行すると、ここに全国・同業種平均との比較数値が自動挿入されます）`);
+    }
+
+    lines.push(
+      ``,
+      `3. 今後の最短推進ステップ（コンサル外注費を抑制した自走プラン）`,
+      `・最優先の次の1手：${nba.title}`,
+      `・① 無料ツールで標準5大規程・台帳（Word/PDF）および公式Excel（SCS-410AP.xlsx）を作成`,
+      `・② IT保守業者へ未完了の設定項目をメールで一括確認・設定`,
+      `・③ 情報処理安全確保支援士（登録セキスペ）による30分Zoom実査・記名確認を経て申請`,
+      ``,
+      `4. 想定スケジュール・公的登録料の目安`,
+      `・受付開始目安：2027年3月（IPA申請窓口）`,
+      `・公的登録料：年20,000円（2028年3月末までの特例割引：10,000円）`,
+      `・使用ツール：SCS評価ドットコム（登録不要・無料・社名外部送信ゼロ）`,
+      `  ${getPublicSiteUrl()}`
+    );
+    return lines.join("\n");
+  }
+
+  function buildVendorRequestMailText(targetState) {
+    const st = targetState || state;
+    const c = st.company || {};
+    const env = st.env || {};
+    const cloudName = CLOUD_LABELS[env.cloudSuite] || env.cloudSuite || "クラウドメール";
+    const incompleteTech = DATA.actionClusters.filter((cl) => {
+      if (cl.howType !== "TECH") return false;
+      const activeIds = cl.criteriaIds.filter((cid) => !getCriterionNaInfoFor(st, cid).isNa);
+      return activeIds.some((cid) => !st.criterionDone[cid]);
+    });
+
+    const itemsText =
+      incompleteTech.length > 0
+        ? incompleteTech
+            .map((cl, i) => {
+              const note = cl.vendorMailNote ? `\n  確認内容：${cl.vendorMailNote}` : "";
+              return `(${i + 1}) ${cl.title}（対象基準：${cl.criteriaIds.join(", ")}）${note}`;
+            })
+            .join("\n\n")
+        : "※現在、未完了の技術設定項目はありません（念のため現在の設定状況の定期確認のみご依頼いたします）。";
+
+    return [
+      `件名：【ご確認・お見積り依頼】SCS評価制度（★3）に向けたIT設定状況の確認（${c.org_name || "弊社"}）`,
+      ``,
+      `${c.router_maintainer || c.it_vendor_name || "ご担当者"}様`,
+      ``,
+      `いつも大変お世話になっております。${c.org_name || "〇〇"}の${c.security_lead_name || "担当"}です。`,
+      `取引先からの要請に伴い、経済産業省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」への対応を進めております。`,
+      ``,
+      `つきましては、下記の弊社利用環境における設定状況（未対応項目）をご確認いただけますでしょうか。`,
+      `有償対応が必要な箇所がございましたら、おおよそのお見積り・作業日程も併せてお知らせいただけますと幸いです。`,
+      ``,
+      `■ 現在の想定IT環境`,
+      `・主要クラウド：${cloudName}`,
+      `・境界ルータ／FW：${c.router_maker || "—"} ${c.router_model || "—"}`,
+      `・対象PC台数目安：${c.pc_count_1 || "—"}台`,
+      ``,
+      `■ ご確認いただきたい項目（計 ${incompleteTech.length} 項目）`,
+      itemsText,
+      ``,
+      `お忙しいところ恐れ入りますが、ご確認のほどよろしくお願い申し上げます。`,
+      `--------------------------------------------------`,
+      `${c.org_name || ""} ${c.security_dept_name || ""}`,
+      `担当：${c.security_lead_name || ""} ／ 電話：${c.dept_phone || ""} ／ メール：${c.dept_email || ""}`
+    ].join("\n");
+  }
+
+  function buildRissRequestMailText(targetState) {
+    const st = targetState || state;
+    const c = st.company || {};
+    const stats = computeStatsFor(st);
+    const siteUrl = getPublicSiteUrl();
+    return [
+      `件名：【妥当性確認のご相談】SCS評価制度（★3）確認責任者業務のお願い（${c.org_name || "弊社"}）`,
+      ``,
+      `〇〇先生（情報処理安全確保支援士）`,
+      ``,
+      `いつも大変お世話になっております。${c.org_name || "〇〇"}の${c.security_lead_name || "担当"}です。`,
+      `このたび経済産業省・IPA「SCS評価制度（★3）」の取得に向けて、自社の技術対策・社内規程5点・公式アセスメントシート（SCS-410AP.xlsx）の下準備を完了いたしました。`,
+      ``,
+      `■ 現在の準備状況`,
+      `・対象組織：${c.org_name || "—"}（法人番号：${c.corporate_number || "—"}）`,
+      `・★3評価基準クリア状況：${stats.totalCleared} / ${stats.totalApplicable} 基準（対象外免除 ${stats.totalNa} 基準）`,
+      `・添付ファイル：① .scs-handoff.json（整合性ハッシュ付） ② SCS-410AP.xlsx（下書き済）`,
+      ``,
+      `■ オンライン実査・記名の効率化について`,
+      `以下の無料オープンソース画面（登録セキスペ確認モード）へ添付の .scs-handoff.json をドロップしていただくと、自動プリ監査結果・弊社IT環境別の30分Zoom確認チェックリスト・記名済Excel出力までログイン不要でそのままご利用いただけます。`,
+      `${siteUrl}`,
+      ``,
+      `30分〜1時間程度のZoom画面共有による実画面確認と記名のお見積り・候補日程をご教示いただけますでしょうか。`,
+      `何卒よろしくお願い申し上げます。`
+    ].join("\n");
+  }
+
+  function buildRissRemandMemoText(targetState) {
+    const st = targetState || getActiveRissState();
+    const c = st.company || {};
+    const linter = evaluateRissPreAuditLinter(st);
+    const gaps = computeGapListsFor(st);
+    const steps = buildZoomLiveCheckSteps(st);
+    const checkedCnt = steps.filter((s) => Boolean(rissZoomChecks[s.id])).length;
+    const rName = String((document.getElementById("riss-name-input") || {}).value || "（確認責任者名）").trim();
+    const rReg = String((document.getElementById("riss-regno-input") || {}).value || "（登録番号）").trim();
+    const rDate = String((document.getElementById("riss-date-input") || {}).value || isoDateStr()).trim();
+    const rComment = String((document.getElementById("riss-comment-input") || {}).value || "特記事項なし").trim();
+
+    const linterLines =
+      linter.items.length > 0
+        ? linter.items.map((it) => `・[${it.severity === "err" ? "要是正" : "要確認"}] ${it.title}\n  ${it.detail}`).join("\n")
+        : "・自動プリ監査アラート 0 件（形式上の不整合はありません）";
+
+    return [
+      `【SCS評価制度（★3）妥当性確認 結果・是正依頼（差戻し）メモ】`,
+      `確認日：${rDate}`,
+      `評価対象組織：${c.org_name || "（未入力）"}`,
+      `確認責任者：${rName}（${rReg}）`,
+      ``,
+      `1. 確認サマリー`,
+      `・基準クリア状況：${linter.stats.pct}%（${linter.stats.totalCleared} / ${linter.stats.totalApplicable} 基準適合・対象外免除 ${linter.stats.totalNa} 基準）`,
+      `・Zoom実画面チェック進捗：${checkedCnt} / ${steps.length} 項目確認済`,
+      ``,
+      `2. プリ監査チェック検出事項（計 ${linter.items.length} 件）`,
+      linterLines,
+      ``,
+      `3. 未完了の評価基準ID一覧`,
+      gaps.remainingGapIds.length > 0 ? gaps.remainingGapIds.join(", ") : "なし（全対象基準完了）",
+      ``,
+      `4. 確認所見・ご対応いただきたい事項`,
+      rComment,
+      ``,
+      `※上記項目を是正の上、再度 .scs-handoff.json と証跡画面の共有をお願いいたします。`
+    ].join("\n");
+  }
+
+  function buildBuyerInviteMailText() {
+    const siteUrl = getPublicSiteUrl();
+    return [
+      `件名：【ご協力のお願い】SCS評価制度（★3）自己点検と現状把握ファイルご提出のご案内`,
+      ``,
+      `お取引先様各位`,
+      ``,
+      `平素より大変お世話になっております。〇〇株式会社 調達・情報システム担当でございます。`,
+      `昨今のサプライチェーンを狙ったサイバー攻撃リスクへの備えとして、経済産業省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」への準備状況を把握させていただくこととなりました。`,
+      ``,
+      `貴社のご負担および高額なコンサル費用のご負担を避けるため、下記の無料・登録不要のワークベンチをご利用ください。`,
+      `※貴社の会社名・連絡先・規程本文が外部サイトに送信・保存されることは一切ございません（端末内のみで完結します）。`,
+      ``,
+      `■ ご対応手順（目安：約10〜15分）`,
+      `1. 下記URLへアクセスし「5分簡易チェック（全20問）」をご回答ください。`,
+      `   ${siteUrl}`,
+      `2. ステップ5で「作業途中データ（.scs-draft.json）」または全項目完了後の「.scs-handoff.json」を保存してください。`,
+      `   （※社内規程のWord/PDFひな形や公式Excelも無料で作成いただけます）`,
+      `3. 保存した .json ファイルを、本メールへの返信（または弊社指定提出窓口）にて 20XX年XX月XX日 までにご提出ください。`,
+      ``,
+      `ご不明な点がございましたら、本メール宛てにお気軽にお問い合わせください。`,
+      `何卒ご理解・ご協力のほどよろしくお願い申し上げます。`
+    ].join("\n");
+  }
+
+  function openCollabDocModal(title, desc, bodyText) {
+    activeCollabDocTitle = title || "連携文書";
+    const modal = document.getElementById("collab-doc-modal");
+    const tEl = document.getElementById("collab-doc-title");
+    const dEl = document.getElementById("collab-doc-desc");
+    const taEl = document.getElementById("collab-doc-textarea");
+    if (tEl) tEl.textContent = activeCollabDocTitle;
+    if (dEl) dEl.textContent = desc || "";
+    if (taEl) taEl.value = bodyText || "";
+    if (modal) modal.style.display = "flex";
+  }
+
+  function closeCollabDocModal() {
+    const modal = document.getElementById("collab-doc-modal");
+    if (modal) modal.style.display = "none";
+  }
+
+  function copyCollabDoc() {
+    const taEl = document.getElementById("collab-doc-textarea");
+    const text = taEl ? taEl.value : "";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    notify("文書全文をクリップボードにコピーしました。メールやWord等へ貼り付けてご活用ください。");
+  }
+
+  function printCollabDoc() {
+    const taEl = document.getElementById("collab-doc-textarea");
+    const text = taEl ? taEl.value : "";
+    const printEl = document.getElementById("print-only-container");
+    if (printEl) {
+      printEl.innerHTML =
+        `<div>` +
+        `<h1>${xmlEscape(activeCollabDocTitle)}</h1>` +
+        `<div style="font-size:10pt;line-height:1.75;white-space:pre-wrap;font-family:'BIZ UDPGothic','Noto Sans JP',sans-serif;">${xmlEscape(text)}</div>` +
+        `</div>`;
+    }
+    notify("A4印刷・PDF保存画面を開きます。");
+    setTimeout(() => window.print(), 120);
+  }
+
   function renderAll() {
     ensureInitialized();
     normalizeCompanyTelemetryAttrs(state.company);
@@ -3436,7 +4193,7 @@
       case "sync-and-load-benchmarks":
         (async () => {
           try {
-            if (state.telemetryConsent && !state.offlineMode) {
+            if (state.telemetryConsent && !state.offlineMode && !state.isSampleData && state.diagnosticStarted) {
               await sendTelemetryIfConsented("COMPANY_DIAG", state, true);
               notify("匿名統計を同期し、最新の業界ベンチマークを更新しました。");
             } else {
@@ -3455,6 +4212,93 @@
           })
           .catch((err) => notify(err && err.message ? err.message : "ベンチマーク取得に失敗しました。"));
         break;
+      case "load-riss-demo-case":
+        loadRissDemoCase();
+        break;
+      case "open-buyer-demo":
+        openBuyerDemo();
+        break;
+      case "open-nba-cluster": {
+        const cid = target.dataset.clusterId;
+        if (cid) {
+          if (state.gapFilter === "POLICY") state.gapFilter = "GAP_ONLY";
+          state.openTasks[cid] = true;
+          saveSessionState();
+          renderGapsPage(computeStats());
+          const cardEl = document.getElementById(`task-card-${cid}`);
+          if (cardEl && typeof cardEl.scrollIntoView === "function") {
+            cardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+        break;
+      }
+      case "open-exec-briefing":
+        openCollabDocModal(
+          "社長・役員向け 1枚現状報告・推進稟議メモ",
+          "そのままメール・チャット送付、または「A4 PDF保存 / 印刷」で経営層への1枚報告資料として使えます。",
+          buildExecutiveBriefingText(state)
+        );
+        break;
+      case "open-vendor-mail-pack":
+        openCollabDocModal(
+          "IT保守業者宛て 未完了設定の一括確認・依頼メール",
+          "現在「未完了」の技術設定項目と利用中のIT環境だけを自動抽出した依頼メール文です。必要に応じて加筆して送信してください。",
+          buildVendorRequestMailText(state)
+        );
+        break;
+      case "open-riss-request-mail":
+        openCollabDocModal(
+          "情報処理安全確保支援士（登録セキスペ）宛て 妥当性確認依頼メール",
+          "出力した .scs-handoff.json と SCS-410AP.xlsx を添付して、顧問セキスペや商工会議所紹介の専門家へ送る依頼メールひな形です。",
+          buildRissRequestMailText(state)
+        );
+        break;
+      case "open-riss-remand-memo":
+        openCollabDocModal(
+          "評価対象企業向け 妥当性確認結果・是正依頼（差戻し）メモ",
+          "プリ監査Linterの検出事項・未完了基準・確認所見を整理したフィードバック文です。企業担当者への是正連絡にそのまま使えます。",
+          buildRissRemandMemoText(getActiveRissState())
+        );
+        break;
+      case "open-buyer-invite-mail":
+        openCollabDocModal(
+          "協力会社・委託先宛て SCS ★3無料診断＆ファイル提出依頼メール",
+          "取引先に費用負担や情報漏洩不安を与えずに、現状把握ファイル（.json）を回収するための案内メールひな形です。",
+          buildBuyerInviteMailText()
+        );
+        break;
+      case "close-collab-doc":
+        closeCollabDocModal();
+        break;
+      case "copy-collab-doc":
+        copyCollabDoc();
+        break;
+      case "print-collab-doc":
+        printCollabDoc();
+        break;
+      case "clear-sample-company-fields":
+        clearSampleCompanyFields();
+        break;
+      case "reset-sample-company-fields":
+        resetSampleCompanyFields();
+        break;
+      case "copy-rep-to-exec":
+        copyRepToExec();
+        break;
+      case "toggle-all-zoom-checks":
+        toggleAllZoomChecks();
+        break;
+      case "focus-cfield": {
+        const fid = target.dataset.targetId;
+        const inpEl = fid ? document.getElementById(fid) : null;
+        if (inpEl) {
+          if (typeof inpEl.scrollIntoView === "function") {
+            inpEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          if (typeof inpEl.focus === "function") inpEl.focus();
+        }
+        break;
+      }
       case "open-current-in-riss":
       case "load-current-to-riss":
         rissLoadedState = null;
@@ -3593,10 +4437,7 @@
         break;
       }
       case "copy-share-intro": {
-        const siteUrl =
-          typeof window !== "undefined" && window.location && window.location.origin && window.location.origin !== "null"
-            ? `${window.location.origin}${window.location.pathname}`
-            : "https://yazawaking.github.io/scs-commons/";
+        const siteUrl = getPublicSiteUrl();
         const blurb = [
           "【経産省SCS評価制度（★3）無料ワークベンチ：SCS評価ドットコム】",
           "・5分簡易チェック（20問）で不足対策と対象外項目を自動仕分け",
@@ -3611,6 +4452,7 @@
         notify("社内・取引先への紹介用案内文をクリップボードにコピーしました。");
         break;
       }
+      case "scroll-section":
       case "scroll-export-sec": {
         const targetId = target.dataset.target;
         const secEl = targetId ? document.getElementById(targetId) : null;
@@ -3647,11 +4489,140 @@
       rissLoadedSourceLabel = label || "test.json";
       renderAll();
     },
+    setCachedBenchmarks: (b) => {
+      cachedBenchmarks = b;
+      renderBenchmarkBoxes();
+    },
+    computeNextBestActionFor,
+    buildExecutiveBriefingText,
+    buildVendorRequestMailText,
+    buildRissRequestMailText,
+    buildRissRemandMemoText,
+    buildBuyerInviteMailText,
+    clearSampleCompanyFields,
+    resetSampleCompanyFields,
+    copyRepToExec,
+    loadRissDemoCase,
+    openBuyerDemo,
+    openCollabDocModal,
+    printCollabDoc,
     sanitizeSpreadsheetCell,
     makeValidSampleCorpNumber
   };
 
+  async function importCompanyHandoffFile(f) {
+    if (!f) return;
+    if (f.size > HANDOFF_MAX_BYTES) {
+      notify("ファイルサイズが上限（512KB）を超えているため読み込みを拒否しました。");
+      return;
+    }
+    try {
+      const rawText = await f.text();
+      const { mergedState, doc } = await parseAndValidateHandoffJson(rawText);
+      const stats = computeStatsFor(mergedState);
+      mergedState.isSampleData = false;
+      if (!state.offlineMode) mergedState.telemetryConsent = true;
+      mergedState.page = stats.remainingGaps === 0 ? "export" : "gaps";
+      state = mergedState;
+      clearDirty();
+      saveSessionState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      notify(
+        doc.readyForCertification
+          ? "引き継ぎパッケージ（.scs-handoff.json）を検証・復元しました。"
+          : "作業途中データ（.scs-draft.json）を検証・復元しました。"
+      );
+    } catch (err) {
+      notify(err && err.message ? err.message : "保存ファイルの検証に失敗しました。");
+    }
+  }
+
+  async function importRissTargetFile(f) {
+    if (!f) return;
+    if (f.size > HANDOFF_MAX_BYTES) {
+      notify("ファイルサイズが上限（512KB）を超えているため読み込みを拒否しました。");
+      return;
+    }
+    try {
+      const rawText = await f.text();
+      const { mergedState } = await parseAndValidateHandoffJson(rawText);
+      mergedState.isSampleData = false;
+      if (!state.offlineMode) state.telemetryConsent = true;
+      rissLoadedState = mergedState;
+      rissLoadedSourceLabel = f.name;
+      rissZoomChecks = {};
+      state.page = "riss";
+      saveSessionState();
+      renderAll();
+      notify(`評価対象ファイル「${f.name}」をブラウザRAM上で検証・展開しました。`);
+    } catch (err) {
+      notify(err && err.message ? err.message : "評価対象ファイルの検証に失敗しました。");
+    }
+  }
+
+  async function importBuyerFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (files.length === 0) return;
+    let okCount = 0;
+    let errCount = 0;
+    for (const f of files) {
+      if (f.size > HANDOFF_MAX_BYTES) {
+        errCount += 1;
+        continue;
+      }
+      try {
+        const rawText = await f.text();
+        const { mergedState, doc } = await parseAndValidateHandoffJson(rawText);
+        mergedState.isSampleData = false;
+        upsertBuyerCohortEntry(f.name, mergedState, doc.packageType, doc.readyForCertification);
+        okCount += 1;
+      } catch (_) {
+        errCount += 1;
+      }
+    }
+    if (okCount > 0 && !state.offlineMode) {
+      state.telemetryConsent = true;
+      saveSessionState();
+    }
+    state.page = "buyer";
+    renderAll();
+    if (okCount > 0) {
+      sendTelemetryIfConsented("BUYER_COHORT_CHECK", state, false).catch(() => {});
+    }
+    notify(
+      errCount === 0
+        ? `${okCount} 社分のファイルをブラウザメモリ上で一括集計しました。`
+        : `${okCount} 社読込成功（${errCount} 件は形式不正またはサイズ超過で除外）。`
+    );
+  }
+
+  function bindDropzone(elId, handleFiles) {
+    const dz = document.getElementById(elId);
+    if (!dz || typeof dz.addEventListener !== "function") return;
+    dz.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dz.classList.add("is-dragover");
+    });
+    dz.addEventListener("dragleave", () => {
+      dz.classList.remove("is-dragover");
+    });
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dz.classList.remove("is-dragover");
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length > 0) handleFiles(files);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener("beforeunload", (e) => {
+      if (stateDirty && state.diagnosticStarted) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
     // Single delegated click handler (strict CSP compliant; works across innerHTML re-renders)
     document.addEventListener("click", (e) => {
       const target = e.target;
@@ -3683,14 +4654,36 @@
       });
     });
 
+    document.querySelectorAll("[data-rfilter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        rissCriteriaFilter = btn.dataset.rfilter;
+        renderRissPage();
+      });
+    });
+
+    document.querySelectorAll("[data-bfilter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buyerTriageFilter = btn.dataset.bfilter;
+        renderBuyerPage();
+      });
+    });
+
     document.querySelectorAll("[data-cfield]").forEach((inp) => {
       const handler = () => {
         const key = inp.dataset.cfield;
         state.company[key] = inp.value;
+        if (key === "org_name" && inp.value.trim() && inp.value.trim() !== "株式会社サンプル製作所") {
+          state.isSampleData = false;
+        }
         document.querySelectorAll(`[data-cfield="${key}"]`).forEach((other) => {
           if (other !== inp) other.value = inp.value;
         });
+        markDirty();
         saveSessionState();
+        updateLiveCompanyValidation();
+        if (state.page === "check") {
+          updateChkLiveNaPreview();
+        }
         if (state.page === "policies") {
           updatePolicySampleNotice();
           const vars = buildTemplateVars();
@@ -3718,6 +4711,7 @@
     document.querySelectorAll("[data-dchk]").forEach((chk) => {
       chk.addEventListener("change", () => {
         state.drillChecks[chk.dataset.dchk] = chk.checked;
+        markDirty();
         saveSessionState();
       });
     });
@@ -3727,6 +4721,7 @@
       if (el) {
         el.addEventListener("input", () => {
           state.company[k] = el.value;
+          markDirty();
           saveSessionState();
         });
       }
@@ -3736,28 +4731,8 @@
     if (handoffInp) {
       handoffInp.addEventListener("change", async (e) => {
         const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        if (f.size > HANDOFF_MAX_BYTES) {
-          notify("ファイルサイズが上限（512KB）を超えているため読み込みを拒否しました。");
-          handoffInp.value = "";
-          return;
-        }
         try {
-          const rawText = await f.text();
-          const { mergedState, doc } = await parseAndValidateHandoffJson(rawText);
-          const stats = computeStatsFor(mergedState);
-          mergedState.page = stats.remainingGaps === 0 ? "export" : "gaps";
-          state = mergedState;
-          saveSessionState();
-          renderAll();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          notify(
-            doc.readyForCertification
-              ? "引き継ぎパッケージ（.scs-handoff.json）を検証・復元しました。"
-              : "作業途中データ（.scs-draft.json）を検証・復元しました。"
-          );
-        } catch (err) {
-          notify(err && err.message ? err.message : "保存ファイルの検証に失敗しました。");
+          if (f) await importCompanyHandoffFile(f);
         } finally {
           handoffInp.value = "";
         }
@@ -3768,23 +4743,8 @@
     if (rissInp) {
       rissInp.addEventListener("change", async (e) => {
         const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        if (f.size > HANDOFF_MAX_BYTES) {
-          notify("ファイルサイズが上限（512KB）を超えているため読み込みを拒否しました。");
-          rissInp.value = "";
-          return;
-        }
         try {
-          const rawText = await f.text();
-          const { mergedState } = await parseAndValidateHandoffJson(rawText);
-          rissLoadedState = mergedState;
-          rissLoadedSourceLabel = f.name;
-          rissZoomChecks = {};
-          state.page = "riss";
-          renderAll();
-          notify(`評価対象ファイル「${f.name}」をブラウザRAM上で検証・展開しました。`);
-        } catch (err) {
-          notify(err && err.message ? err.message : "評価対象ファイルの検証に失敗しました。");
+          if (f) await importRissTargetFile(f);
         } finally {
           rissInp.value = "";
         }
@@ -3794,37 +4754,20 @@
     const buyerInp = document.getElementById("buyer-files-input");
     if (buyerInp) {
       buyerInp.addEventListener("change", async (e) => {
-        const files = Array.from((e.target.files && e.target.files) || []);
-        if (files.length === 0) return;
-        let okCount = 0;
-        let errCount = 0;
-        for (const f of files) {
-          if (f.size > HANDOFF_MAX_BYTES) {
-            errCount += 1;
-            continue;
-          }
-          try {
-            const rawText = await f.text();
-            const { mergedState, doc } = await parseAndValidateHandoffJson(rawText);
-            upsertBuyerCohortEntry(f.name, mergedState, doc.packageType, doc.readyForCertification);
-            okCount += 1;
-          } catch (_) {
-            errCount += 1;
-          }
+        try {
+          await importBuyerFiles(e.target.files);
+        } finally {
+          buyerInp.value = "";
         }
-        buyerInp.value = "";
-        state.page = "buyer";
-        renderAll();
-        if (okCount > 0) {
-          sendTelemetryIfConsented("BUYER_COHORT_CHECK", state, false).catch(() => {});
-        }
-        notify(
-          errCount === 0
-            ? `${okCount} 社分のファイルをブラウザメモリ上で一括集計しました。`
-            : `${okCount} 社読込成功（${errCount} 件は形式不正またはサイズ超過で除外）。`
-        );
       });
     }
+
+    bindDropzone("riss-dropzone", (files) => {
+      importRissTargetFile(files[0]);
+    });
+    bindDropzone("buyer-dropzone", (files) => {
+      importBuyerFiles(files);
+    });
 
     const hashInp = document.getElementById("hash-file-input");
     if (hashInp) {
