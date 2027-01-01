@@ -99,40 +99,55 @@
   const CHECK_STAGES = [
     {
       pillLabel: "1. IT環境",
-      title: "IT環境（6問）",
-      desc: "環境に合わせて不要項目を自動免除します。",
+      title: "まずは使っているIT環境を教えてください（6問）",
+      desc: "会社名の入力は不要です。あなたの会社に関係ない項目を自動で「対策不要」にし、画面に合った手順に切り替えます。",
       type: "ENV"
     },
     {
-      pillLabel: "2. 認証",
-      title: "ログイン・認証（3問）",
-      desc: "多要素認証・画面ロック・管理者IDの確認です。",
+      pillLabel: "2. ログイン",
+      title: "ログイン・パスワードの設定状況（3問）",
+      desc: "各質問の「OKの目安」を見ながら選んでください。分からないときは「わからない」で次に進めます。",
       clusterIds: ["CL-01", "CL-06", "CL-08"]
     },
     {
       pillLabel: "3. PC・ルータ",
-      title: "PC・ルータ設定（4問）",
-      desc: "不明な項目は「一部・要確認」で進めばOKです。",
+      title: "パソコンやルータの守り方（4問）",
+      desc: "業者に任せている機器で状況が不明な場合は「わからない」を選べば、後から確認メールを自動で作れます。",
       clusterIds: ["CL-03", "CL-04", "CL-05", "CL-07"]
     },
     {
       pillLabel: "4. 規程・台帳",
-      title: "規程・台帳（5問）",
-      desc: "未整備の文書はステップ4で自動作成できます。",
+      title: "社内ルール・規程・一覧表の有無（5問）",
+      desc: "まだ作っていない文書は「未作成」でOKです。次の画面で会社名を入れるだけで5文書を一括作成できます。",
       clusterIds: ["CL-09", "CL-10", "CL-11", "CL-12", "CL-13"]
     },
     {
-      pillLabel: "5. 復旧・訓練",
-      title: "バックアップ・訓練（2問）",
-      desc: "これで簡易チェックは完了です。",
+      pillLabel: "5. 復旧・点検",
+      title: "バックアップと年1回の点検（2問）",
+      desc: "最後の2問です。押し終えると「診断結果カルテ」とおすすめの順番が表示されます。",
       clusterIds: ["CL-02", "CL-14"]
     }
   ];
 
   const CHOICE_LABELS = {
-    TECH: { DONE: "✓ 設定済", PARTIAL: "△ 一部・要確認", NO: "− まだ" },
-    RULE: { DONE: "✓ 整備済", PARTIAL: "△ 項目不足かも", NO: "− 未作成" },
-    DRILL: { DONE: "✓ 記録あり", PARTIAL: "△ 記録なし", NO: "− 未実施" }
+    TECH: {
+      DONE: "✓ できている",
+      PARTIAL: "△ 一部だけできている",
+      NO: "− まだできていない",
+      UNKNOWN: "？ わからない（後でIT担当・業者に確認）"
+    },
+    RULE: {
+      DONE: "✓ 文書として整備済",
+      PARTIAL: "△ あるが項目不足かも",
+      NO: "− まだ作っていない",
+      UNKNOWN: "？ わからない（後で社内に確認）"
+    },
+    DRILL: {
+      DONE: "✓ 実施して記録がある",
+      PARTIAL: "△ やったが記録がない",
+      NO: "− まだ実施していない",
+      UNKNOWN: "？ わからない（後で社内に確認）"
+    }
   };
 
   function todayStr() {
@@ -373,7 +388,7 @@
     if (!cl) return;
     cl.criteriaIds.forEach((cid, idx) => {
       if (choice === "DONE") state.criterionDone[cid] = true;
-      else if (choice === "NO") state.criterionDone[cid] = false;
+      else if (choice === "NO" || choice === "UNKNOWN") state.criterionDone[cid] = false;
       else state.criterionDone[cid] = cl.criteriaIds.length > 2 && idx === 0;
     });
     saveSessionState();
@@ -1650,7 +1665,7 @@
 
     // Whitelist-only merge for clusterAnswers
     const allowedClusters = new Set(DATA.actionClusters.map((c) => c.clusterId));
-    const allowedChoices = new Set(["DONE", "PARTIAL", "NO"]);
+    const allowedChoices = new Set(["DONE", "PARTIAL", "NO", "UNKNOWN"]);
     if (isPlainObject(p.clusterAnswers)) {
       Object.keys(p.clusterAnswers).forEach((cid) => {
         if (allowedClusters.has(cid)) {
@@ -2014,22 +2029,29 @@
     const mobileNav = document.getElementById("mobile-bottom-nav");
     if (mobileNav) mobileNav.classList.toggle("is-hidden-mode", !isCompanyPage);
     const layoutWrap = document.getElementById("main-layout-wrap");
-    if (layoutWrap) layoutWrap.classList.toggle("is-non-company-mode", !isCompanyPage);
+    if (layoutWrap) {
+      layoutWrap.classList.toggle("is-non-company-mode", !isCompanyPage);
+      layoutWrap.classList.toggle("is-intro-landing", state.page === "intro");
+    }
+    const quickSaveBtn = document.getElementById("btn-quick-save-draft");
+    if (quickSaveBtn) {
+      quickSaveBtn.style.display = state.page === "intro" && !state.diagnosticStarted ? "none" : "";
+    }
 
     const rissStatusEl = document.getElementById("side-riss-status");
     if (rissStatusEl) {
       const rTarget = getActiveRissState();
       const rLinter = evaluateRissPreAuditLinter(rTarget);
       rissStatusEl.innerHTML =
-        `<strong>🛡️ 確認モード</strong>` +
+        `<strong>🛡️ 登録セキスペ確認モード</strong>` +
         `${xmlEscape((rTarget.company && rTarget.company.org_name) || "未入力")}<br/>` +
-        `達成 <strong>${rLinter.stats.pct}%</strong> ／ 警告 <strong>${rLinter.items.length}</strong>`;
+        `達成 <strong>${rLinter.stats.pct}%</strong> ／ 要確認 <strong>${rLinter.items.length}件</strong>`;
     }
 
     const buyerStatusEl = document.getElementById("side-buyer-status");
     if (buyerStatusEl) {
       if (buyerCohortItems.length === 0) {
-        buyerStatusEl.innerHTML = `<strong>📊 発注元モード</strong>案内・複数社集計・全国統計`;
+        buyerStatusEl.innerHTML = `<strong>📊 発注元・調達モード</strong>案内→集計→登録セキスペ橋渡し`;
       } else {
         const bAvg = Math.round(buyerCohortItems.reduce((a, x) => a + x.stats.pct, 0) / buyerCohortItems.length);
         const bReady = buyerCohortItems.filter((x) => x.stats.remainingGaps === 0).length;
@@ -2058,8 +2080,17 @@
       if (getCriterionNaInfoFor(state, r.criterionId).isNa) naIds.push(r.criterionId);
     });
     const applicable = DATA.star3.rules.length - naIds.length;
+    const reasons = [];
+    if (state.env && state.env.serverInfra === "NO_ONPREM_SERVER") reasons.push("社内サーバなし");
+    if (state.env && state.env.hasInHouseDev === "NO") reasons.push("自社開発なし");
+    const flags = (state.env && state.env.scopeFlags) || {};
+    if (!flags.sharesConfidentialWithPartners) reasons.push("取引先への機密共有なし");
+    if (!flags.storesHighConfidentialInCloud) reasons.push("クラウドに重要機密なし");
+    if (!flags.hasBcpCriticalSystem) reasons.push("重要継続システムなし");
+    const reasonText = reasons.length > 0 ? `（理由：${reasons.join("・")}）` : "";
     naBox.style.display = "block";
-    naBox.innerHTML = `✓ 自動免除：<strong>${naIds.length} 基準</strong>（確認対象 <strong>${applicable} / ${DATA.star3.rules.length} 基準</strong>）`;
+    naBox.innerHTML =
+      `🎉 今の選択により、全81項目中 <strong>${naIds.length} 項目が「対策不要（対象外）」</strong>になりました${xmlEscape(reasonText)}。残りの <strong>${applicable} 項目</strong>を確認すればOKです。`;
   }
 
   function renderCheckPage() {
@@ -2068,7 +2099,7 @@
     const stage = CHECK_STAGES[idx];
 
     document.getElementById("chk-step-indicator").textContent =
-      `ステップ 2 / 5 ・ ${idx + 1} / ${CHECK_STAGES.length}`;
+      `ステップ 2 / 5 ・ パート ${idx + 1} / ${CHECK_STAGES.length}`;
     document.getElementById("chk-stage-title").textContent = stage.title;
     document.getElementById("chk-stage-desc").textContent = stage.desc;
 
@@ -2078,7 +2109,7 @@
     const pctDone = Math.round(((idx + 1) / CHECK_STAGES.length) * 100);
     const remainMins = [5, 4, 3, 2, 1][idx] || 1;
     if (progLabel) progLabel.textContent = `${idx + 1} / ${CHECK_STAGES.length}（${pctDone}%）`;
-    if (progEta) progEta.textContent = idx === CHECK_STAGES.length - 1 ? "あと約1分" : `残り約${remainMins}分`;
+    if (progEta) progEta.textContent = idx === CHECK_STAGES.length - 1 ? "あと約1分で完了" : `残り約${remainMins}分`;
     if (progFill) progFill.style.width = `${pctDone}%`;
 
     const profileCard = document.getElementById("chk-stage1-profile");
@@ -2104,31 +2135,35 @@
       });
     });
 
-    document.getElementById("btn-chk-prev").textContent = idx === 0 ? "← 案内へ" : "← 前へ";
+    document.getElementById("btn-chk-prev").textContent = idx === 0 ? "← 全体の案内へ戻る" : "← 前の質問へ";
     document.getElementById("btn-chk-next").textContent =
-      idx === CHECK_STAGES.length - 1 ? "結果を見る →" : "次へ →";
+      idx === CHECK_STAGES.length - 1 ? "診断結果カルテを見る →" : "次の質問へ進む →";
 
     const container = document.getElementById("chk-questions-container");
 
     if (stage.type === "ENV") {
       container.innerHTML = DATA.envQuestions
         .map((q) => {
+          const hintHtml = q.hint
+            ? `<div class="q-hint-line">💡 ポイント：${xmlEscape(q.hint)}</div>`
+            : "";
           if (q.isMulti) {
             const flags = state.env.scopeFlags || {};
             return `
               <div class="q-card">
                 <div class="q-meta-row">
-                  <span class="q-num-tag">Q${xmlEscape(q.stepNo)} / 20</span>
-                  <span class="q-who-tag">対象外判定</span>
+                  <span class="q-num-tag">質問 ${xmlEscape(q.stepNo)} / 20</span>
+                  <span class="q-who-tag">対策不要（対象外）の自動判定</span>
                 </div>
                 <p class="q-main-text">${xmlEscape(q.title)}</p>
+                ${hintHtml}
                 <div style="display:grid;gap:0.45rem;">
                   ${q.options
                     .map(
                       (opt) => `
-                    <label class="env-choice-btn ${flags[opt.value] ? "selected" : ""}" style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.8rem;">
+                    <label class="env-choice-btn ${flags[opt.value] ? "selected" : ""}" style="display:flex;align-items:center;gap:0.6rem;padding:0.65rem 0.85rem;">
                       <input type="checkbox" data-env-flag="${xmlEscape(opt.value)}" ${flags[opt.value] ? "checked" : ""} style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-                      <span style="font-size:0.85rem;font-weight:700;">${xmlEscape(opt.label)}</span>
+                      <span style="font-size:0.87rem;font-weight:700;">${xmlEscape(opt.label)}</span>
                     </label>`
                     )
                     .join("")}
@@ -2139,10 +2174,11 @@
           return `
             <div class="q-card">
               <div class="q-meta-row">
-                <span class="q-num-tag">Q${xmlEscape(q.stepNo)} / 20</span>
-                <span class="q-who-tag">IT環境</span>
+                <span class="q-num-tag">質問 ${xmlEscape(q.stepNo)} / 20</span>
+                <span class="q-who-tag">IT環境の確認</span>
               </div>
               <p class="q-main-text">${xmlEscape(q.title)}</p>
+              ${hintHtml}
               <div class="env-options-grid">
                 ${q.options
                   .map(
@@ -2188,18 +2224,20 @@
         return `
           <div class="q-card">
             <div class="q-meta-row">
-              <span class="q-num-tag">Q${xmlEscape(cl.qNo)} / 20</span>
-              <span class="q-who-tag">${xmlEscape(cl.whoAnswers || "担当者")}</span>
+              <span class="q-num-tag">質問 ${xmlEscape(cl.qNo)} / 20</span>
+              <span class="q-who-tag">答えやすい人：${xmlEscape(cl.whoAnswers || "ご担当者")}</span>
             </div>
             <p class="q-main-text">${xmlEscape(cl.question)}</p>
             <div class="q-criteria-note">${xmlEscape(cl.okCriteriaNote || "")}</div>
-            <div class="choice-3-row">
+            <div class="choice-4-grid">
               <button type="button" class="choice-3-btn ${cur === "DONE" ? "sel-done" : ""}"
                 data-cl-id="${xmlEscape(cl.clusterId)}" data-cl-val="DONE">${xmlEscape(labels.DONE)}</button>
               <button type="button" class="choice-3-btn ${cur === "PARTIAL" ? "sel-partial" : ""}"
                 data-cl-id="${xmlEscape(cl.clusterId)}" data-cl-val="PARTIAL">${xmlEscape(labels.PARTIAL)}</button>
               <button type="button" class="choice-3-btn ${cur === "NO" ? "sel-no" : ""}"
                 data-cl-id="${xmlEscape(cl.clusterId)}" data-cl-val="NO">${xmlEscape(labels.NO)}</button>
+              <button type="button" class="choice-3-btn ${cur === "UNKNOWN" ? "sel-unknown" : ""}"
+                data-cl-id="${xmlEscape(cl.clusterId)}" data-cl-val="UNKNOWN">${xmlEscape(labels.UNKNOWN)}</button>
             </div>
           </div>`;
       })
@@ -2231,11 +2269,11 @@
         ${btnHtml}`;
     }
 
-    document.getElementById("res-total-val").textContent = `${stats.totalCleared} / ${stats.totalApplicable}`;
-    document.getElementById("res-na-note").textContent = `自動免除 ${stats.totalNa}`;
-    document.getElementById("res-policy-val").textContent = stats.gapPolicy === 0 ? "完了" : `残 ${stats.gapPolicy}`;
-    document.getElementById("res-tech-val").textContent = stats.gapTech === 0 ? "完了" : `残 ${stats.gapTech}`;
-    document.getElementById("res-drill-val").textContent = stats.gapDrill === 0 ? "完了" : `残 ${stats.gapDrill}`;
+    document.getElementById("res-total-val").textContent = `${stats.totalCleared} / ${stats.totalApplicable} 項目クリア`;
+    document.getElementById("res-na-note").textContent = `あなたのIT環境により ${stats.totalNa} 項目が対策不要（対象外）になりました`;
+    document.getElementById("res-policy-val").textContent = stats.gapPolicy === 0 ? "作成済" : `残り ${stats.gapPolicy} 項目`;
+    document.getElementById("res-tech-val").textContent = stats.gapTech === 0 ? "完了" : `残り ${stats.gapTech} 項目`;
+    document.getElementById("res-drill-val").textContent = stats.gapDrill === 0 ? "完了" : `残り ${stats.gapDrill} 項目`;
 
     renderBenchmarkBoxes();
 
@@ -2251,8 +2289,10 @@
         const activeIds = cl.criteriaIds.filter((cid) => !getCriterionNaInfo(cid).isNa);
         const doneIds = activeIds.filter((cid) => state.criterionDone[cid]);
         const isComplete = activeIds.length === 0 || doneIds.length === activeIds.length;
+        const isUnknown = state.clusterAnswers[cl.clusterId] === "UNKNOWN";
 
         if (state.gapFilter === "GAP_ONLY" && isComplete) return "";
+        if (state.gapFilter === "UNKNOWN_ONLY" && !isUnknown) return "";
         if (state.gapFilter === "TECH" && cl.howType !== "TECH") return "";
         if (state.gapFilter === "POLICY" && cl.howType !== "POLICY") return "";
 
@@ -2260,25 +2300,30 @@
         const steps = resolveClusterSteps(cl);
 
         const badgeHtml = isComplete
-          ? `<span class="task-badge b-ok">完了</span>`
+          ? `<span class="task-badge b-ok">✓ 完了</span>`
           : cl.priority === "CRITICAL"
           ? `<span class="task-badge b-high">${xmlEscape(cl.priorityLabel)}</span>`
           : cl.howType === "POLICY"
           ? `<span class="task-badge b-mid">${xmlEscape(cl.priorityLabel)}</span>`
           : `<span class="task-badge b-info">${xmlEscape(cl.priorityLabel)}</span>`;
 
+        const unknownPillHtml =
+          isUnknown && !isComplete
+            ? `<span class="unknown-answer-pill">？「わからない（担当・業者に確認）」を選択中</span>`
+            : "";
+
         const vendorMailHtml = cl.vendorMailNote
-          ? `<div class="vendor-mail-box" style="margin-top:0.55rem;">
-               <strong>業者確認文例：</strong>
+          ? `<div class="vendor-mail-box" style="margin-top:0.65rem;">
+               <strong>✉️ IT保守業者に任せる場合の伝え方：</strong>
                <div style="margin-top:0.2rem;color:var(--text-sub);">${xmlEscape(cl.vendorMailNote)}</div>
              </div>`
           : "";
 
         const jumpLinkHtml =
           cl.howType === "POLICY" && !isComplete
-            ? `<button type="button" class="btn btn-sm" data-nav-page="policies">4. 規程作成へ →</button>`
+            ? `<button type="button" class="btn btn-sm" data-nav-page="policies">ステップ4：規程・台帳を作成する →</button>`
             : cl.howType === "DRILL" && !isComplete
-            ? `<button type="button" class="btn btn-sm" data-nav-page="export">5. 点検・出力へ →</button>`
+            ? `<button type="button" class="btn btn-sm" data-nav-page="export">ステップ5：点検・書類出力へ →</button>`
             : "";
 
         const subCriteriaHtml = cl.criteriaIds
@@ -2317,43 +2362,49 @@
               <div style="min-width:0;">
                 <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
                   ${badgeHtml}
-                  <span style="font-size:0.73rem;color:var(--text-muted);">${doneIds.length}/${activeIds.length}基準 ・ 約${xmlEscape(cl.estimatedMinutes)}分</span>
+                  ${unknownPillHtml}
+                  <span style="font-size:0.75rem;color:var(--text-muted);">${doneIds.length}/${activeIds.length}項目クリア ・ 目安 約${xmlEscape(cl.estimatedMinutes)}分</span>
                 </div>
                 <h3 class="task-title">${xmlEscape(cl.title)}</h3>
               </div>
-              <span style="font-size:0.78rem;font-weight:700;color:var(--accent);white-space:nowrap;flex-shrink:0;">
-                ${isOpen ? "閉じる ▲" : "手順 ▼"}
+              <span style="font-size:0.8rem;font-weight:700;color:var(--accent);white-space:nowrap;flex-shrink:0;">
+                ${isOpen ? "閉じる ▲" : "やり方を見る ▼"}
               </span>
             </div>
 
             <div class="task-card-body">
-              <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:8px;padding:0.8rem 0.95rem;">
+              <div class="task-recipe-grid">
+                <div class="recipe-info-box">
+                  <strong>💡 なぜこれが必要？</strong>
+                  ${xmlEscape(cl.whyItMatters)}
+                </div>
+                <div class="recipe-info-box is-cost">
+                  <strong>💰 お金をかけずにクリアするコツ</strong>
+                  ${xmlEscape(cl.zeroCostNote)}
+                </div>
+              </div>
+
+              <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:8px;padding:0.85rem 1rem;">
+                <div style="font-size:0.83rem;font-weight:800;margin-bottom:0.4rem;color:#0f172a;">具体的な進め方（あなたのIT環境向け）</div>
                 <ol class="step-ol" style="margin:0;">
                   ${steps.map((s) => `<li>${xmlEscape(s)}</li>`).join("")}
                 </ol>
               </div>
 
-              <div class="task-card-footer" style="margin-top:0.75rem;padding-top:0.65rem;">
+              ${vendorMailHtml}
+
+              <div class="task-card-footer" style="margin-top:0.8rem;padding-top:0.65rem;">
                 <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
                   ${jumpLinkHtml}
                 </div>
                 <button type="button" class="btn btn-sm ${isComplete ? "" : "btn-primary"} task-complete-action-btn"
                   data-task-complete="${xmlEscape(cl.clusterId)}" data-task-val="${isComplete ? "0" : "1"}">
-                  ${isComplete ? "未完了に戻す" : "✓ 完了にする"}
+                  ${isComplete ? "未完了に戻す" : "✓ この対策を完了にする"}
                 </button>
               </div>
 
               <details class="task-extra-details">
-                <summary>💡 背景・ポイント・業者依頼文例</summary>
-                <div class="task-extra-box">
-                  <div><strong>理由：</strong>${xmlEscape(cl.whyItMatters)}</div>
-                  <div style="margin-top:0.35rem;"><strong>ポイント：</strong>${xmlEscape(cl.zeroCostNote)}</div>
-                  ${vendorMailHtml}
-                </div>
-              </details>
-
-              <details class="task-extra-details">
-                <summary>📝 IPA評価基準（${activeIds.length}項目）・Excel回答編集</summary>
+                <summary>専門向け：IPA評価基準番号（${activeIds.length}項目）・Excel回答文の個別編集</summary>
                 <div style="margin-top:0.45rem;">${subCriteriaHtml}</div>
               </details>
             </div>
@@ -2365,8 +2416,9 @@
     listEl.innerHTML =
       cardsHtml ||
       `<div class="card" style="text-align:center;padding:1.5rem;">
-         <h3 style="margin:0 0 0.4rem;color:var(--ok-text);">未完了の項目はありません</h3>
-         <button type="button" class="btn btn-primary" data-nav-page="export">5. 点検・出力へ →</button>
+         <h3 style="margin:0 0 0.45rem;color:var(--ok-text);">${state.gapFilter === "UNKNOWN_ONLY" ? "「わからない」を選んだ項目はありません" : "この条件に該当する未完了項目はありません"}</h3>
+         <p style="margin:0 0 0.85rem;font-size:0.85rem;color:var(--text-sub);">${state.gapFilter === "UNKNOWN_ONLY" ? "タブを「未完了のみ」に戻すと、残りの進め方を確認できます。" : "すべての対策が整いました。点検記録と書類出力へ進みましょう。"}</p>
+         <button type="button" class="btn btn-primary" data-nav-page="export">ステップ5：点検・書類出力へ進む →</button>
        </div>`;
 
     listEl.querySelectorAll("[data-task-toggle]").forEach((hdr) => {
@@ -2663,15 +2715,15 @@
 
     if (hdrPrivacyChip) {
       hdrPrivacyChip.textContent = state.offlineMode
-        ? "📴 通信遮断中"
+        ? "📴 通信停止中"
         : state.telemetryConsent
-        ? "🔒 社名送信ゼロ（比較ON）"
-        : "🔒 社名送信ゼロ";
+        ? "🔒 外部保存ゼロ（比較ON）"
+        : "🔒 外部保存ゼロ";
     }
     if (modalToggleOffline) {
       modalToggleOffline.textContent = state.offlineMode
-        ? "通信遮断モードを解除"
-        : "通信遮断モードへ切替";
+        ? "通信停止モードを解除して業界比較に戻す"
+        : "通信停止モードへ切り替える";
     }
     if (pdcaInlineConsent) {
       pdcaInlineConsent.style.display = !state.telemetryConsent && !state.offlineMode ? "" : "none";
@@ -2685,8 +2737,8 @@
     if (state.offlineMode) {
       strip.classList.add("is-offline");
       badge.className = "consent-status-badge offline";
-      badge.textContent = "通信遮断中";
-      text.textContent = "業界比較・全国ランキングは制限されています。";
+      badge.textContent = "通信停止中";
+      text.textContent = "業界平均との比較や全国ランキングは非表示になっています。";
       if (btnAccept) btnAccept.style.display = "";
       if (btnOffline) btnOffline.textContent = "解除する";
       return;
@@ -2885,8 +2937,8 @@
     if (state.offlineMode) {
       const lockHtml = `
         <div class="give-to-get-lock">
-          <span>📴 通信遮断中のため比較はロックされています。</span>
-          <button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">解除して比較</button>
+          <span>📴 通信停止モード中のため、業界平均との比較は非表示になっています。</span>
+          <button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">業界比較を有効に戻す</button>
         </div>`;
       if (gapsBox) gapsBox.innerHTML = lockHtml;
       if (compBox) compBox.innerHTML = lockHtml;
@@ -2897,10 +2949,10 @@
     if (!state.telemetryConsent) {
       const lockHtml = `
         <div class="give-to-get-lock">
-          <span>🔒 匿名統計コード（社名送信ゼロ）を有効にすると業界比較を表示できます。</span>
+          <span>📊 同じ業種・規模の全国平均と比べてみましょう（会社名や個人情報の送信ゼロ）。</span>
           <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-            <button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">連携を有効化</button>
-            <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">JSON確認</button>
+            <button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">業界平均と比較する</button>
+            <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">データ保護の仕組み</button>
           </div>
         </div>`;
       if (gapsBox) gapsBox.innerHTML = lockHtml;
@@ -2912,8 +2964,8 @@
     if (!cachedBenchmarks) {
       const promptHtml = `
         <div class="give-to-get-lock">
-          <span>📊 業界比較（社名送信ゼロ）を読み込めます。</span>
-          <button type="button" class="btn btn-sm btn-primary" data-action="sync-and-load-benchmarks">最新統計を比較</button>
+          <span>📊 同じ業種・規模の平均データ（会社名の送信ゼロ）を読み込めます。</span>
+          <button type="button" class="btn btn-sm btn-primary" data-action="sync-and-load-benchmarks">最新データと比較する</button>
         </div>`;
       if (gapsBox) gapsBox.innerHTML = promptHtml;
       if (compBox) compBox.innerHTML = promptHtml;
@@ -3044,7 +3096,7 @@
 
   async function fetchBenchmarksFromHub() {
     if (state.offlineMode) {
-      notify("エアギャップ制限モード中のため外部通信を行いません。");
+      notify("通信停止モード中のため外部通信を行いません。");
       renderBenchmarkBoxes();
       return null;
     }
@@ -3083,8 +3135,8 @@
     renderAll();
     notify(
       state.offlineMode
-        ? "エアギャップ制限モード（外部通信全面遮断）に切り替えました。"
-        : "エアギャップ制限を解除し、標準モードへ戻しました。"
+        ? "通信停止モード（外部通信全面遮断）に切り替えました。"
+        : "通信停止モードを解除し、業界比較できる標準モードへ戻しました。"
     );
   };
 
@@ -3241,7 +3293,7 @@
     const board = document.getElementById("pdca-backlog-board");
     if (!board) return;
     if (state.offlineMode) {
-      board.innerHTML = `<div class="give-to-get-lock"><span>📴 通信遮断中のため全国PDCAランキングはロックされています。</span><button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">解除</button></div>`;
+      board.innerHTML = `<div class="give-to-get-lock"><span>📴 通信停止モード中のため全国改善ランキングは非表示になっています。</span><button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">有効に戻す</button></div>`;
       return;
     }
     if (!cachedPdcaBacklog) return;
@@ -3559,7 +3611,7 @@
   window.submitPdcaSignal = async function () {
     const statusEl = document.getElementById("pdca-submit-status");
     if (state.offlineMode) {
-      const msg = "エアギャップ制限モード中のため送信できません。保護仕様または上部バーで制限を解除してください。";
+      const msg = "通信停止モード中のため送信できません。保護仕様または上部バーで制限を解除してください。";
       if (statusEl) statusEl.textContent = msg;
       notify(msg);
       return null;
@@ -3933,7 +3985,7 @@
         lines.push(`・同業種（${indLabel}）平均：k-匿名性保護（5件未満）のため全国平均を参照中`);
       }
     } else if (state.offlineMode) {
-      lines.push(`・エアギャップ制限モード中のため業界平均は非挿入（解除すると自動で比較数値を挿入できます）`);
+      lines.push(`・通信停止モード中のため業界平均は非挿入（解除すると自動で比較数値を挿入できます）`);
     } else {
       lines.push(`・（匿名ベンチマーク同期を実行すると、ここに全国・同業種平均との比較数値が自動挿入されます）`);
     }
@@ -3970,8 +4022,12 @@
       incompleteTech.length > 0
         ? incompleteTech
             .map((cl, i) => {
+              const tag =
+                st.clusterAnswers && st.clusterAnswers[cl.clusterId] === "UNKNOWN"
+                  ? "【設定状況が不明なため確認希望】"
+                  : "【設定・対応のご相談】";
               const note = cl.vendorMailNote ? `\n  確認内容：${cl.vendorMailNote}` : "";
-              return `(${i + 1}) ${cl.title}（対象基準：${cl.criteriaIds.join(", ")}）${note}`;
+              return `(${i + 1}) ${tag}${cl.title}（対象基準：${cl.criteriaIds.join(", ")}）${note}`;
             })
             .join("\n\n")
         : "※現在、未完了の技術設定項目はありません（念のため現在の設定状況の定期確認のみご依頼いたします）。";
@@ -4085,12 +4141,141 @@
       `■ ご対応手順（目安：約10〜15分）`,
       `1. 下記URLへアクセスし「5分簡易チェック（全20問）」をご回答ください。`,
       `   ${siteUrl}`,
-      `2. ステップ5で「作業途中データ（.scs-draft.json）」または全項目完了後の「.scs-handoff.json」を保存してください。`,
+      `2. ステップ5で「下書き・現状報告ファイル（.scs-draft.json）」または全項目完了後の「.scs-handoff.json」を保存してください。`,
       `   （※社内規程のWord/PDFひな形や公式Excelも無料で作成いただけます）`,
       `3. 保存した .json ファイルを、本メールへの返信（または弊社指定提出窓口）にて 20XX年XX月XX日 までにご提出ください。`,
       ``,
       `ご不明な点がございましたら、本メール宛てにお気軽にお問い合わせください。`,
       `何卒ご理解・ご協力のほどよろしくお願い申し上げます。`
+    ].join("\n");
+  }
+
+  function buildRissDiscoveryMailText(targetState) {
+    const st = targetState || state;
+    const c = st.company || {};
+    const stats = computeStatsFor(st);
+    const indLabel = INDUSTRY_LABELS[c.industry] || c.industry || "一般";
+    const siteUrl = getPublicSiteUrl();
+    return [
+      `件名：【ご相談・お見積り依頼】SCS評価制度（★3）「作成済シートの30分確認・記名」のお願い（${c.org_name || "弊社"}）`,
+      ``,
+      `情報処理安全確保支援士 〇〇様`,
+      ``,
+      `突然のご連絡失礼いたします。${c.org_name || "〇〇株式会社"}（${indLabel}・従業員 ${c.employee_band || "—"}名）の${c.security_lead_name || "担当"}と申します。`,
+      `このたび経済産業省・IPA「SCS評価制度（★3）」の登録に向けて、社内で以下の準備を完了いたしました。`,
+      ``,
+      `・IPA公式アセスメントシート（SCS-410AP.xlsx）全108行の回答入力`,
+      `・必要な社内規程・台帳5点セット（基本方針・管理規程・緊急手順・統合台帳・点検記録簿）`,
+      `・現在のクリア状況：${stats.totalCleared} / ${stats.totalApplicable} 項目（対象外免除 ${stats.totalNa} 項目）`,
+      ``,
+      `ゼロからのコンサル構築ではなく、「作成済シートの妥当性確認（約30分のZoom画面共有）と確認責任者の記名」のみをご相談したく、お見積りとご対応可否をご教示いただけますでしょうか。`,
+      ``,
+      `なお、下記サイト（登録セキスペ確認モード）にお送りする .scs-handoff.json を読み込んでいただくと、自動チェックと確認用チェックリストがそのまま表示されます。`,
+      `${siteUrl}`,
+      ``,
+      `ご検討のほどよろしくお願い申し上げます。`,
+      `--------------------------------------------------`,
+      `${c.org_name || ""} ${c.security_dept_name || ""}`,
+      `担当：${c.security_lead_name || ""} ／ 電話：${c.dept_phone || ""} ／ メール：${c.dept_email || ""}`
+    ].join("\n");
+  }
+
+  function buildSupplierSubmitToBuyerMailText(targetState) {
+    const st = targetState || state;
+    const c = st.company || {};
+    const stats = computeStatsFor(st);
+    const isAllReady = stats.remainingGaps === 0;
+    const fileLabel = isAllReady ? ".scs-handoff.json（完成版）" : ".scs-draft.json（現状報告・下書き版）";
+    return [
+      `件名：【ご提出】SCS評価制度（★3）自己点検ファイルのご送付（${c.org_name || "弊社"}）`,
+      ``,
+      `${c.partner_1_name || "〇〇株式会社"} ご担当者様`,
+      ``,
+      `いつも大変お世話になっております。${c.org_name || "〇〇株式会社"}の${c.security_lead_name || "担当"}です。`,
+      `ご案内いただきました「SCS評価制度（★3）」の自己点検について、下記の通り回答ファイルを作成いたしましたのでご送付いたします。`,
+      ``,
+      `■ ご提出内容`,
+      `・添付ファイル：${fileLabel}`,
+      `・現在の達成状況：${stats.totalCleared} / ${stats.totalApplicable} 項目クリア（${stats.pct}% ／ 対象外免除 ${stats.totalNa} 項目）`,
+      `・社内規程5点セット・公式Excel：${stats.gapPolicy === 0 ? "作成済" : "作成中"}`,
+      isAllReady
+        ? `※全項目の準備が完了しておりますので、正式な★3取得に向けて引き続き「登録セキスペ」による確認・記名手続きへ進む予定です。`
+        : `※未完了の残り ${stats.remainingGaps} 項目につきましては、順次対応を進めて改めてご報告いたします。`,
+      ``,
+      `ご確認のほどよろしくお願い申し上げます。`,
+      `--------------------------------------------------`,
+      `${c.org_name || ""} ${c.security_dept_name || ""}`,
+      `担当：${c.security_lead_name || ""} ／ 電話：${c.dept_phone || ""} ／ メール：${c.dept_email || ""}`
+    ].join("\n");
+  }
+
+  function buildRissClientInviteMailText() {
+    const siteUrl = getPublicSiteUrl();
+    return [
+      `件名：【事前ご準備のお願い】SCS評価制度（★3）無料チェック＆書類下書き作成のご案内`,
+      ``,
+      `〇〇株式会社 ご担当者様`,
+      ``,
+      `いつも大変お世話になっております。情報処理安全確保支援士の〇〇です。`,
+      `SCS評価制度（★3）の妥当性確認・ご支援をスムーズに進めるため、お打ち合わせ前に下記の無料ツールで現状チェックと社内規程の下書き作成をお願いできますでしょうか。`,
+      ``,
+      `※貴社の会社名・規程本文・回答データが外部サーバーに送信・保存されることは一切ありません（ブラウザ内のみで完結します）。`,
+      `※パソコン設定などで分からない項目は「？ わからない」のまま進んでいただいて問題ございません。`,
+      ``,
+      `■ 事前ご準備の手順（目安：約15〜20分）`,
+      `1. 下記URLを開き、「まずは5分・現状チェックをはじめる」からご回答ください。`,
+      `   ${siteUrl}`,
+      `2. ステップ4で会社名等を入力し、社内規程5点セットを作成してください。`,
+      `3. ステップ5で保存できる「.scs-handoff.json」（または途中の「.scs-draft.json」）を本メールへの返信でお送りください。`,
+      ``,
+      `いただいたファイルを拝見した上で、お打ち合わせ（Zoom画面共有・約30分）にて実態確認と記名へ進めさせていただきます。`,
+      `ご不明な点がございましたら、いつでもご連絡ください。よろしくお願いいたします。`
+    ].join("\n");
+  }
+
+  function buildBuyerFollowupMailText() {
+    const siteUrl = getPublicSiteUrl();
+    return [
+      `件名：【フォローアップ】SCS評価制度（★3）ご提出内容のご確認と残り項目の進め方について`,
+      ``,
+      `〇〇株式会社 ご担当者様`,
+      ``,
+      `いつも大変お世話になっております。〇〇株式会社 調達・情報システム担当でございます。`,
+      `先日はSCS評価制度（★3）自己点検ファイルをご提出いただき、誠にありがとうございました。`,
+      ``,
+      `内容を拝見いたしましたところ、まだ一部に未完了・要確認の項目が見受けられましたので、お手数ですが下記の手順にて引き続きご対応をご検討いただけますでしょうか。`,
+      ``,
+      `■ 残りの進め方`,
+      `1. 前回保存された .json ファイルを下記サイトの「再開」ボタンから読み込んでください。`,
+      `   ${siteUrl}`,
+      `2. 「結果カルテ」の順番①（社内規程5点セットの自動作成）→ 順番②（PC・クラウド設定の確認／業者への質問メール作成）に沿って対応を進めてください。`,
+      `3. 更新後、改めてステップ5で .json ファイルを保存し、20XX年XX月XX日 目安でご返信ください。`,
+      ``,
+      `※社内でご不明な点やスケジュールのご相談がございましたら、遠慮なくお知らせください。`,
+      `引き続きよろしくお願い申し上げます。`
+    ].join("\n");
+  }
+
+  function buildBuyerBridgeToRissMailText() {
+    const siteUrl = getPublicSiteUrl();
+    return [
+      `件名：【次のステップのご案内】SCS評価制度（★3）「登録セキスペ」による確認・記名手続きについて`,
+      ``,
+      `〇〇株式会社 ご担当者様`,
+      ``,
+      `いつも大変お世話になっております。〇〇株式会社 調達・情報システム担当でございます。`,
+      `先日はSCS評価制度（★3）のチェックおよび必要書類のご準備・ご提出をいただき、誠にありがとうございました。`,
+      `拝見いたしましたところ、貴社の準備項目がひと通り整っていることを確認いたしました。`,
+      ``,
+      `■ 正式な★3取得に向けた次のステップ（登録セキスペ確認）`,
+      `SCS評価制度のルール上、発注元である弊社では正式な「確認責任者としての記名（認定）」を行うことができません。`,
+      `つきましては、ご準備いただいた「.scs-handoff.json」と「公式Excel（SCS-410AP.xlsx）」を、「情報処理安全確保支援士（登録セキスペ）」へお見せいただき、約30分の実態確認・記名をお受けいただいた上で、IPAへの登録申請へお進みいただけますでしょうか。`,
+      ``,
+      `※登録セキスペのご心当たりがない場合は、商工会議所・顧問税理士・お付き合いのIT会社へのご相談のほか、IPA公式「情報処理安全確保支援士 検索サービス（ https://riss.ipa.go.jp/ ）」でも探せます。`,
+      `※下記サイトのステップ5「完了後の進み方」に、初めて相談する登録セキスペ向けの確認依頼メールひな形もご用意しています。`,
+      `  ${siteUrl}`,
+      ``,
+      `引き続き、サプライチェーン全体のセキュリティ向上にご協力のほどよろしくお願い申し上げます。`
     ].join("\n");
   }
 
@@ -4238,9 +4423,44 @@
         break;
       case "open-buyer-invite-mail":
         openCollabDocModal(
-          "協力会社・委託先宛て SCS ★3無料診断＆ファイル提出依頼メール",
-          "取引先に費用負担や情報漏洩不安を与えずに、現状把握ファイル（.json）を回収するための案内メールひな形です。",
+          "協力会社・委託先宛て 無料チェック＆現状ファイル提出依頼メール",
+          "取引先に費用負担や情報漏洩の不安を与えずに、現状把握ファイル（.json）を回収するための案内メールひな形です。",
           buildBuyerInviteMailText()
+        );
+        break;
+      case "open-riss-discovery-mail":
+        openCollabDocModal(
+          "初めて相談する登録セキスペ宛て 30分確認・記名のお見積り依頼メール",
+          "ゼロからの構築ではなく「作成済シートの30分確認・記名だけ」をお願いすることで費用を抑える依頼文です。",
+          buildRissDiscoveryMailText(state)
+        );
+        break;
+      case "open-supplier-submit-mail":
+        openCollabDocModal(
+          "発注元（親会社・取引先）宛て 自己点検ファイル提出メール",
+          "出力した .scs-draft.json または .scs-handoff.json を添付してご担当者へ送る返信メールひな形です。",
+          buildSupplierSubmitToBuyerMailText(state)
+        );
+        break;
+      case "open-riss-client-invite-mail":
+        openCollabDocModal(
+          "依頼先企業宛て 事前チェック＆書類下書き作成のお願いメール",
+          "面談前に企業へ「わからない項目はそのままでもOKなので入力して送ってください」と依頼する案内文です。",
+          buildRissClientInviteMailText()
+        );
+        break;
+      case "open-buyer-followup-mail":
+        openCollabDocModal(
+          "未完了項目がある取引先向け 対策フォロー案内メール",
+          "引き続きサイトで社内規程・設定手順を進めて再提出してもらうための優しいフォローメールです。",
+          buildBuyerFollowupMailText()
+        );
+        break;
+      case "open-buyer-bridge-riss-mail":
+        openCollabDocModal(
+          "対策完了した取引先向け 登録セキスペ確認・★3申請への橋渡し案内メール",
+          "発注元では認定（記名）ができないため、準備完了した取引先を登録セキスペの確認手続きへ案内するメールです。",
+          buildBuyerBridgeToRissMailText()
         );
         break;
       case "close-collab-doc":
@@ -4480,6 +4700,12 @@
     buildRissRequestMailText,
     buildRissRemandMemoText,
     buildBuyerInviteMailText,
+    buildRissDiscoveryMailText,
+    buildSupplierSubmitToBuyerMailText,
+    buildRissClientInviteMailText,
+    buildBuyerFollowupMailText,
+    buildBuyerBridgeToRissMailText,
+    syncClusterToCriteria,
     clearSampleCompanyFields,
     resetSampleCompanyFields,
     copyRepToExec,

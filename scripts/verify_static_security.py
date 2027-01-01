@@ -194,31 +194,25 @@ def check_static_rules():
         fail(f"Unhandled data-action values: {unhandled_actions}")
     print(f"[PASS] UI-Static. CSS braces balanced ({css.count('{')}), {len(js_ids)} DOM IDs & {len(html_actions | js_dyn_actions)} data-actions verified")
 
-    # 8C. v3.2 Copy-density gate (radical de-wordification check)
-    import html as html_mod
+    # 8C. v4.0 Customer-Journey Structure Gate (replaces v3.2 mechanical truncation)
     m_intro = re.search(r'<section\s+id="page-intro"[^>]*>(.*?)</section>', html, re.S | re.I)
     if not m_intro:
-        fail("Missing <section id=\"page-intro\"> in web/index.html")
-    intro_body = m_intro.group(1)
-    while True:
-        stripped = re.sub(r"<details\b[^>]*>(?:(?!<details\b).)*?</details>", "", intro_body, flags=re.S | re.I)
-        if stripped == intro_body:
-            break
-        intro_body = stripped
-    intro_text = re.sub(r"\s+", " ", html_mod.unescape(re.sub(r"<[^>]+>", " ", intro_body))).strip()
-    if len(intro_text) > 650:
-        fail(f"#page-intro visible copy (excluding <details>) is too long: {len(intro_text)} chars > 650")
-    long_buttons = []
-    max_btn_len = 0
-    for bm in re.finditer(r"<button\b[^>]*>(.*?)</button>", html, re.S | re.I):
-        btext = re.sub(r"\s+", " ", html_mod.unescape(re.sub(r"<[^>]+>", " ", bm.group(1)))).strip()
-        if len(btext) > max_btn_len:
-            max_btn_len = len(btext)
-        if len(btext) > 22:
-            long_buttons.append((len(btext), btext))
-    if long_buttons:
-        fail(f"Found <button> labels exceeding 22 chars: {long_buttons}")
-    print(f"[PASS] UI-Concise. Intro visible copy ({len(intro_text)} chars <= 650) & max button label ({max_btn_len} chars <= 22) verified")
+        fail('Missing <section id="page-intro"> in web/index.html')
+    intro_html = m_intro.group(1)
+    for token in ["STEP 1", "STEP 2", "STEP 3", "STEP 4", 'id="intro-invited-callout"', "第029779号", 'data-nav-page="riss"', 'data-nav-page="buyer"']:
+        if token not in intro_html:
+            fail(f"#page-intro missing required v4.0 journey element: {token}")
+    m_riss = re.search(r'<section\s+id="page-riss"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not m_riss or 'id="riss-sec-invite"' not in m_riss.group(1) or 'data-action="open-riss-client-invite-mail"' not in m_riss.group(1):
+        fail("#page-riss missing STEP 1 client invite panel (#riss-sec-invite / open-riss-client-invite-mail)")
+    m_buyer = re.search(r'<section\s+id="page-buyer"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not m_buyer:
+        fail('Missing <section id="page-buyer"> in web/index.html')
+    buyer_html = m_buyer.group(1)
+    for token in ['id="buyer-sec-bridge"', 'data-action="open-buyer-followup-mail"', 'data-action="open-buyer-bridge-riss-mail"']:
+        if token not in buyer_html:
+            fail(f"#page-buyer missing STEP 3 follow-up/bridge element: {token}")
+    print("[PASS] UI-Journey. v4.0 3-role customer journey structure (4-step map, invited callout, RISS invite & Buyer bridge) verified")
 
     return sorted(parser.element_ids)
 
@@ -778,7 +772,7 @@ async function run() {
     throw new Error("openBuyerDemo() must load 3 buyer entries all marked isSampleData=true");
   }
 
-  // Test all 5 stakeholder collaboration document builders (incl. live benchmark insertion)
+  // Test all 10 stakeholder collaboration document builders (incl. live benchmark insertion)
   api.setCachedBenchmarks({
     total_samples: 10,
     avg_readiness_pct: 80,
@@ -786,24 +780,66 @@ async function run() {
     cloud_suite_share: { M365_BIZ_STANDARD: 6 },
     industry_readiness_k_safe: { MACHINERY_METAL: { sampleCount: 6, avgReadinessPct: 82 } }
   });
+  // Verify v4.0 is-intro-landing class toggling
+  const layoutEl = doc.getElementById("main-layout-wrap");
+  sandbox.navigatePage("intro");
+  if (!layoutEl.classList.contains("is-intro-landing")) {
+    throw new Error("#main-layout-wrap must have class is-intro-landing on page='intro'");
+  }
+  sandbox.navigatePage("check");
+  if (layoutEl.classList.contains("is-intro-landing")) {
+    throw new Error("#main-layout-wrap must NOT have class is-intro-landing on page='check'");
+  }
+  sandbox.navigatePage("gaps");
+  if (layoutEl.classList.contains("is-intro-landing")) {
+    throw new Error("#main-layout-wrap must NOT have class is-intro-landing on page='gaps'");
+  }
+  // Verify UNKNOWN choice round-trip & vendor mail tagging
+  api.syncClusterToCriteria("CL-03", "UNKNOWN");
+  const stWithUnk = JSON.parse(JSON.stringify(api.getState()));
+  if (stWithUnk.clusterAnswers["CL-03"] !== "UNKNOWN") {
+    throw new Error("syncClusterToCriteria('CL-03', 'UNKNOWN') did not store UNKNOWN");
+  }
+  const unkPkg = await api.buildHandoffPackageFor(stWithUnk, "LOCAL_DRAFT");
+  const unkRestored = await api.parseAndValidateHandoffJson(JSON.stringify(unkPkg));
+  if (unkRestored.mergedState.clusterAnswers["CL-03"] !== "UNKNOWN") {
+    throw new Error("UNKNOWN cluster choice was lost on handoff JSON round-trip!");
+  }
   const docExec = api.buildExecutiveBriefingText(api.getState());
-  const docVendor = api.buildVendorRequestMailText(api.getState());
+  const docVendor = api.buildVendorRequestMailText(unkRestored.mergedState);
   const docRissReq = api.buildRissRequestMailText(api.getState());
   const docRemand = api.buildRissRemandMemoText(api.getState());
   const docInvite = api.buildBuyerInviteMailText();
+  const docRissDisc = api.buildRissDiscoveryMailText(api.getState());
+  const docSupSub = api.buildSupplierSubmitToBuyerMailText(api.getState());
+  const docRissCliInv = api.buildRissClientInviteMailText();
+  const docBuyerFollow = api.buildBuyerFollowupMailText();
+  const docBuyerBridge = api.buildBuyerBridgeToRissMailText();
   if (!docExec.includes("全国平均達成率：80%")) {
     throw new Error("buildExecutiveBriefingText() did not embed cached benchmark avg_readiness_pct");
   }
   for (const [label, txt, needle] of [
     ["execBriefing", docExec, "推進稟議メモ"],
     ["vendorMail", docVendor, "ご確認・お見積り依頼"],
+    ["vendorMailUnknown", docVendor, "設定状況が不明なため確認希望"],
     ["rissRequest", docRissReq, ".scs-handoff.json"],
     ["rissRemand", docRemand, "是正依頼"],
-    ["buyerInvite", docInvite, "お取引先様各位"]
+    ["buyerInvite", docInvite, "お取引先様各位"],
+    ["rissDiscovery", docRissDisc, "作成済シートの30分確認・記名"],
+    ["supplierSubmit", docSupSub, "自己点検ファイル"],
+    ["rissClientInvite", docRissCliInv, "事前ご準備のお願い"],
+    ["buyerFollowup", docBuyerFollow, "フォローアップ"],
+    ["buyerBridgeToRiss", docBuyerBridge, "確認責任者としての記名"]
   ]) {
     if (!txt || !txt.includes(needle)) {
       throw new Error(`Collaboration doc '${label}' missing expected marker '${needle}'`);
     }
+  }
+  // Verify XSS escaping on new bridge doc print path
+  api.openCollabDocModal('<script>x</script>', 'd', docBuyerBridge + '<img src=x onerror=alert(1)>');
+  api.printCollabDoc();
+  if (/<img\b|<script\b/i.test(doc.getElementById("print-only-container").innerHTML)) {
+    throw new Error("Unescaped HTML detected when printing new bridge collaboration doc!");
   }
 
   console.log(JSON.stringify({
@@ -875,7 +911,7 @@ run().catch((err) => {
                 fail(f"Unsanitized formula cell found in {csv_label}: {cell!r}")
     print("[PASS] 6. Formula-injection sanitization & ECMA-376 .xlsx/.csv (Company + RISS + Buyer) verified")
     print("[PASS] 7. scs-handoff/v1 gate, round-trip, tamper, __proto__/constructor & 512KB checks verified")
-    print("[PASS] 9. v3.1 CS Next-Best-Action lifecycle, Give-to-Get startCheckAt, form helpers & RISS demo isolation verified")
+    print("[PASS] 9. v4.0 CS Next-Best-Action, is-intro-landing, UNKNOWN round-trip & 10 collaboration mail builders verified")
 
 
 def main():
@@ -891,7 +927,7 @@ def main():
     print("[PASS] SEO: web/robots.txt present and web/sitemap.xml valid XML")
     check_runtime_security(element_ids)
     print("[PASS] UX: Fresh load '未診断' -> sample load '%' transition verified")
-    print("=== ALL v3.2 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
+    print("=== ALL v4.0 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
 
 
 if __name__ == "__main__":

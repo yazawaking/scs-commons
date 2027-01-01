@@ -3122,3 +3122,619 @@ details.v3-panel > summary {
   }
 }
 
+/* ==========================================================================
+   v4.0 Customer-Journey & Furusato-Nozei-Grade Intuitive UX Styles
+   ========================================================================== */
+
+body {
+  font-size: 15.5px;
+  line-height: 1.74;
+  background: #f5f7fa;
+}
+
+/* Stage 0: Calm 1-column visual landing (no admin sidebar) */
+.layout-wrap.is-intro-landing {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 960px;
+  padding-top: 1.65rem;
+}
+
+.layout-wrap.is-intro-landing > .side-nav {
+  display: none;
+}
+
+/* Header & Role Tab Clarity */
+.workbench-mode-bar .mode-tab-btn {
+  padding: 0.44rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+/* Intro Hero */
+.v4-hero-card {
+  padding: 2rem 2rem 1.7rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f4fbf9 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.2rem;
+}
+
+.v4-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.v4-hero-card h1 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.42rem, 2.8vw, 1.92rem);
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+}
+
+.v4-hero-lead {
+  margin: 0 0 1.25rem;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #334155;
+  max-width: 72ch;
+}
+
+.intro-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ok-text);
+}
+
+.intro-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.v4-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.2rem;
+}
+
+.v4-cta-primary {
+  font-size: 1rem;
+  padding: 0.85rem 1.45rem;
+  min-height: 52px;
+  font-weight: 800;
+  border-radius: 10px;
+}
+
+.intro-invited-callout {
+  padding: 0.95rem 1.15rem;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  line-height: 1.68;
+  color: #0c4a6e;
+}
+
+.intro-invited-callout strong {
+  display: block;
+  margin-bottom: 0.22rem;
+  color: #075985;
+  font-size: 0.92rem;
+}
+
+/* Visual 4-Step Whole-Journey Map */
+.journey-map-card {
+  padding: 1.6rem 1.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.journey-section-head {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.journey-section-sub {
+  margin: 0 0 1.15rem;
+  font-size: 0.89rem;
+  color: var(--text-sub);
+  line-height: 1.65;
+}
+
+.journey-zones-split {
+  display: grid;
+  grid-template-columns: 3fr 1.15fr;
+  gap: 0.9rem;
+  align-items: stretch;
+}
+
+.journey-zone-box {
+  padding: 0.95rem 1rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+}
+
+.journey-zone-box.is-site {
+  background: #f2fbf9;
+  border-color: #99d5cc;
+}
+
+.journey-zone-box.is-outside {
+  background: #fffdf5;
+  border-color: #ead597;
+}
+
+.journey-zone-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 0.7rem;
+  color: var(--accent);
+}
+
+.journey-zone-box.is-outside .journey-zone-label {
+  color: #92400e;
+}
+
+.journey-steps-4 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.journey-step-item {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 10px;
+  padding: 0.8rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+}
+
+.journey-step-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+.journey-zone-box.is-outside .journey-step-tag {
+  color: #b45309;
+}
+
+.journey-step-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.journey-step-desc {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  line-height: 1.56;
+  margin: 0;
+}
+
+.journey-step-meta {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* 3 Concrete Deliverables */
+.deliverables-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.deliverable-item {
+  padding: 1rem 1.05rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.deliverable-num {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 0.14rem 0.5rem;
+  border-radius: 6px;
+  margin-bottom: 0.45rem;
+}
+
+.deliverable-item h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.deliverable-item p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-sub);
+}
+
+/* Role Entry Cards (Bottom of Landing) */
+.v4-role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.v4-role-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.3rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.v4-role-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.v4-role-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-sub);
+  line-height: 1.62;
+  flex: 1;
+}
+
+.v4-role-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+}
+
+/* Stage 1 Check: Hint & 4-Choice Grid with UNKNOWN */
+.q-hint-line {
+  margin: -0.25rem 0 0.7rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-subtle);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  line-height: 1.55;
+}
+
+.choice-4-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.choice-4-grid .choice-3-btn {
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.choice-3-btn.sel-unknown {
+  background: #fffbeb;
+  border-color: #d97706;
+  color: #92400e;
+  box-shadow: inset 0 0 0 1px #d97706;
+}
+
+/* Stage 2 Gaps: Result Karte & 3 Sequential Course Cards */
+.karte-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.95rem;
+}
+
+.karte-course-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.karte-course-card.is-step1 {
+  background: #f2fbf9;
+  border-color: #99d5cc;
+}
+
+.karte-course-step {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.karte-course-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.karte-course-stat {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.karte-course-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.karte-course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 0.35rem;
+}
+
+/* Open Task Recipe (why + zeroCost visible!) */
+.task-recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.recipe-info-box {
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  color: #0c4a6e;
+}
+
+.recipe-info-box.is-cost {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: #14532d;
+}
+
+.recipe-info-box strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.unknown-answer-pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.14rem 0.5rem;
+  border-radius: 99px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+/* Stage 4 Finish-Line 3 Situation Cards */
+.finish-common-goal {
+  padding: 0.9rem 1.05rem;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #78350f;
+  margin-bottom: 1rem;
+}
+
+.finish-common-goal strong {
+  color: #92400e;
+}
+
+.finish-situations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 0.95rem;
+}
+
+.finish-situation-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.finish-situation-card.is-primary {
+  background: #f2fbf9;
+  border-color: #99d5cc;
+}
+
+.finish-situation-tag {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.finish-situation-card h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.finish-situation-card p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.6;
+  color: var(--text-sub);
+  flex: 1;
+}
+
+.finish-situation-card a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Mode 2 & Mode 3 Journey Banners & Step Headers */
+.role-journey-banner {
+  padding: 0.95rem 1.1rem;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+  line-height: 1.66;
+  color: #0c4a6e;
+  margin-bottom: 1rem;
+}
+
+.role-journey-banner.is-riss {
+  background: #f2fbf9;
+  border-color: #99d5cc;
+  color: #134e4a;
+}
+
+.role-journey-steps-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.65rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.role-step-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.role-step-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.16rem 0.55rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.role-step-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.role-bridge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.role-bridge-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.role-bridge-box.is-ready {
+  background: #f2fbf9;
+  border-color: #99d5cc;
+}
+
+.role-bridge-box p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-sub);
+  line-height: 1.58;
+  flex: 1;
+}
+
+/* Policy Guide Bar */
+.policy-guide-strip {
+  margin: 0 0 0.75rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: 8px;
+  font-size: 0.83rem;
+  line-height: 1.62;
+  color: #0c4a6e;
+}
+
+@media (max-width: 860px) {
+  .v4-hero-card {
+    padding: 1.35rem 1.15rem 1.2rem;
+  }
+
+  .journey-zones-split,
+  .journey-steps-4,
+  .deliverables-grid-3,
+  .v4-role-grid,
+  .choice-4-grid,
+  .karte-roadmap-grid,
+  .task-recipe-grid,
+  .finish-situations-grid,
+  .role-bridge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v4-cta-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .journey-map-card {
+    padding: 1.2rem 1.05rem;
+  }
+}
