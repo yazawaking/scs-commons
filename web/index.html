@@ -5,87 +5,87 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://scs-cert-portal-779828330890.asia-east1.run.app; form-action 'none'; base-uri 'none'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SCS評価ドットコム｜経産省SCS評価制度（★3）無料診断・規程作成・公式Excel生成ポータル</title>
-  <meta name="description" content="経産省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」の無料支援ポータル『SCS評価ドットコム』。5分簡易チェック、対策手順、標準5大規程（Word/PDF）、公式アセスメントシート（Excel .xlsx）、適用範囲図の自動生成から専門家確認引き継ぎパッケージ出力まで完全ローカル完結。" />
-  <meta name="keywords" content="SCS評価制度,SCS,★3,星3,サプライチェーン強化に向けたセキュリティ対策評価制度,アセスメントシート,規程ひな形,無料診断,情報処理安全確保支援士" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="canonical" href="https://yazawaking.github.io/scs-commons/" />
+  <meta name="description" content="経産省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」の無料支援ポータル『SCS評価ドットコム』。20問のやさしい現状チェックから、対策レシピ、社内規程・台帳5点セット（Word/PDF）、公式Excelシート自動作成、登録セキスペ確認・発注元集計まで無料で迷わず進められます。" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SCS評価ドットコム" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:url" content="https://yazawaking.github.io/scs-commons/" />
   <meta property="og:title" content="SCS評価ドットコム｜経産省SCS評価制度（★3）無料診断・規程作成・公式Excel生成" />
-  <meta property="og:description" content="登録セキスペ運営のSCS評価制度（★3）無料支援サイト。20問の簡易チェックで不足対策を特定し、標準5大規程（Word/PDF）・公式Excelシート・適用範囲図をブラウザ内だけで自動作成。" />
+  <meta property="og:description" content="登録セキスペ監修のSCS評価制度（★3）無料支援サイト。20問に答えるだけで、対策手順・社内規程5点セット（Word/PDF）・公式Excelシートをあなたの端末内だけで自動作成。" />
   <meta property="og:image" content="https://yazawaking.github.io/scs-commons/ogp.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SCS評価ドットコム｜経産省SCS評価制度（★3）無料診断・規程作成・公式Excel生成" />
-  <meta name="twitter:description" content="登録セキスペ運営のSCS評価制度（★3）無料支援ポータル。外部通信ゼロで5分簡易チェック・標準5大規程（Word/PDF）・公式Excelシート・適用範囲図を作成。" />
+  <meta name="twitter:description" content="登録セキスペ監修の無料ポータル。会社名・書類データの外部保存ゼロで、現状チェック・社内規程・公式Excelシートまで完結。" />
   <meta name="twitter:image" content="https://yazawaking.github.io/scs-commons/ogp.png" />
-  <link rel="stylesheet" href="./styles.css?v=3c529d96" />
+  <meta name="keywords" content="SCS評価制度,SCS,★3,星3,サプライチェーン強化に向けたセキュリティ対策評価制度,アセスメントシート,規程ひな形,無料診断,情報処理安全確保支援士" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://yazawaking.github.io/scs-commons/" />
+  <link rel="stylesheet" href="./styles.css?v=2b4b0631" />
 </head>
 <body>
   <header class="app-header">
     <div class="app-header-inner">
       <button type="button" class="site-title-btn" data-nav-page="intro">
         <span class="site-logo" aria-hidden="true">SCS</span>
-        <span class="site-name">SCS評価ドットコム <span class="site-unofficial-pill">★3 無料作成</span></span>
+        <span class="site-name">SCS評価ドットコム <span class="site-unofficial-pill">★3 無料作成ガイド</span></span>
       </button>
       <div class="header-actions">
         <span class="mobile-pct-chip" id="hdr-mobile-pct">未診断</span>
-        <button type="button" class="btn btn-sm hdr-util-chip" id="btn-quick-save-draft" data-action="export-local-draft" title="途中保存 (.json)">
-          <span class="dirty-dot" id="hdr-dirty-dot" style="display:none;"></span>💾 保存
+        <button type="button" class="btn btn-sm hdr-util-chip" id="btn-quick-save-draft" data-action="export-local-draft" title="今の入力内容を自分のパソコンへ保存します">
+          <span class="dirty-dot" id="hdr-dirty-dot" style="display:none;"></span>💾 途中保存
         </button>
-        <button type="button" class="btn btn-sm hdr-util-chip" data-action="trigger-handoff-import" title="保存ファイルを読込">
-          📂 読込
+        <button type="button" class="btn btn-sm hdr-util-chip" data-action="trigger-handoff-import" title="前回保存したファイルを開いて続きから再開します">
+          📂 再開
         </button>
-        <button type="button" class="btn btn-sm hdr-util-chip" id="hdr-privacy-chip" data-action="open-telemetry-preview" title="データ保護仕様と送信JSONを確認">
-          🔒 社名送信ゼロ
+        <button type="button" class="btn btn-sm hdr-util-chip" id="hdr-privacy-chip" data-action="open-telemetry-preview" title="会社名や書類データを外部へ送らない仕組みを確認します">
+          🔒 外部保存ゼロ
         </button>
-        <button type="button" class="btn btn-sm" data-action="clear-session" title="入力内容を初期化">
-          初期化
+        <button type="button" class="btn btn-sm" data-action="clear-session" title="入力内容を最初からやり直します">
+          最初から
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 3モード セグメント切替バー -->
-  <div class="workbench-mode-bar" role="navigation" aria-label="利用者モード切替">
+  <!-- 3つの立場別モード切替 -->
+  <div class="workbench-mode-bar" role="navigation" aria-label="あなたの立場を選択">
     <div class="workbench-mode-inner">
-      <button type="button" class="mode-tab-btn active" id="mode-btn-company" data-nav-page="intro">🏢 企業担当</button>
-      <button type="button" class="mode-tab-btn" id="mode-btn-riss" data-nav-page="riss">🛡️ 登録セキスペ</button>
-      <button type="button" class="mode-tab-btn" id="mode-btn-buyer" data-nav-page="buyer">📊 発注元・調達</button>
+      <button type="button" class="mode-tab-btn active" id="mode-btn-company" data-nav-page="intro">🏢 ★3を準備・作成する企業の方</button>
+      <button type="button" class="mode-tab-btn" id="mode-btn-riss" data-nav-page="riss">🛡️ 確認・記名を行う登録セキスペの方</button>
+      <button type="button" class="mode-tab-btn" id="mode-btn-buyer" data-nav-page="buyer">📊 取引先へ案内・集計する発注元の方</button>
     </div>
   </div>
 
-  <!-- 通信遮断モード時のみ表示される控えめな通知バー -->
-  <div class="consent-strip is-hidden" id="consent-strip" role="region" aria-label="通信制限ステータス">
+  <!-- 通信停止モード時のみ表示する案内バー -->
+  <div class="consent-strip is-hidden" id="consent-strip" role="region" aria-label="通信設定のお知らせ">
     <div class="consent-strip-inner">
       <div>
-        <span class="consent-status-badge offline" id="consent-status-badge">通信遮断中</span>
-        <span id="consent-status-text">業界比較・全国ランキングは制限されています。</span>
+        <span class="consent-status-badge offline" id="consent-status-badge">通信停止中</span>
+        <span id="consent-status-text">業界平均との比較や全国ランキングは非表示になっています。</span>
       </div>
       <div class="consent-actions">
-        <button type="button" class="btn btn-sm btn-primary" id="btn-accept-telemetry" data-action="accept-telemetry-consent">標準連携に戻す</button>
-        <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">保護仕様</button>
-        <button type="button" class="btn btn-sm" id="btn-toggle-offline" data-action="toggle-offline-mode" style="display:none;">制限切替</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-accept-telemetry" data-action="accept-telemetry-consent">業界比較を有効に戻す</button>
+        <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">仕組みを見る</button>
+        <button type="button" class="btn btn-sm" id="btn-toggle-offline" data-action="toggle-offline-mode" style="display:none;">切替</button>
       </div>
     </div>
   </div>
 
-  <div class="layout-wrap" id="main-layout-wrap">
-    <aside class="side-nav" aria-label="進行ナビゲーション">
+  <div class="layout-wrap is-intro-landing" id="main-layout-wrap">
+    <aside class="side-nav" aria-label="進め方ナビゲーション">
       <!-- 1. 企業担当モード -->
       <div class="side-mode-panel active" id="side-panel-company">
         <div class="side-progress-box">
           <div class="side-progress-top">
-            <span>★3 達成率</span>
+            <span>★3 準備の進み具合</span>
             <strong id="nav-pct">未診断</strong>
           </div>
           <div class="bar-track">
             <div class="bar-fill" id="nav-bar-fill" style="width:0%;"></div>
           </div>
-          <div class="side-progress-sub" id="nav-frac-text">20問で自動算出</div>
+          <div class="side-progress-sub" id="nav-frac-text">20問に答えると自動で計算します</div>
           <div class="side-nba-hint" id="side-nba-hint"></div>
         </div>
 
@@ -93,223 +93,275 @@
           <li>
             <button type="button" class="step-menu-btn active" data-nav-page="intro" data-step-key="intro">
               <span class="step-num-dot">1</span>
-              <span class="step-label-text">はじめに</span>
+              <span class="step-label-text">全体の流れ・案内</span>
             </button>
           </li>
           <li>
             <button type="button" class="step-menu-btn" data-nav-page="check" data-step-key="check">
               <span class="step-num-dot">2</span>
-              <span class="step-label-text">5分チェック</span>
+              <span class="step-label-text">やさしい5分チェック</span>
               <span class="step-sub-badge">20問</span>
             </button>
           </li>
           <li>
             <button type="button" class="step-menu-btn" data-nav-page="gaps" data-step-key="gaps">
               <span class="step-num-dot">3</span>
-              <span class="step-label-text">対策ToDo</span>
+              <span class="step-label-text">結果カルテ・対策手順</span>
               <span class="step-sub-badge" id="nav-badge-gaps">診断後</span>
             </button>
           </li>
           <li>
             <button type="button" class="step-menu-btn" data-nav-page="policies" data-step-key="policies">
               <span class="step-num-dot">4</span>
-              <span class="step-label-text">規程・台帳</span>
-              <span class="step-sub-badge" id="nav-badge-policies">Word/PDF</span>
+              <span class="step-label-text">社内規程・台帳作成</span>
+              <span class="step-sub-badge" id="nav-badge-policies">5文書</span>
             </button>
           </li>
           <li>
             <button type="button" class="step-menu-btn" data-nav-page="export" data-step-key="export">
               <span class="step-num-dot">5</span>
-              <span class="step-label-text">点検・出力</span>
-              <span class="step-sub-badge">.xlsx</span>
+              <span class="step-label-text">点検・書類出力・次へ</span>
+              <span class="step-sub-badge">完了</span>
             </button>
           </li>
         </ul>
 
         <div class="side-nav-divider"></div>
         <div class="side-sub-actions">
-          <button type="button" class="btn btn-sm side-util-btn" data-action="open-feedback">感想・要望を送る</button>
+          <button type="button" class="btn btn-sm side-util-btn" data-action="open-feedback">感想・改善要望を送る</button>
         </div>
       </div>
 
       <!-- 2. 登録セキスペ確認モード -->
       <div class="side-mode-panel" id="side-panel-riss">
         <div class="side-mode-status" id="side-riss-status">
-          <strong>🛡️ 確認モード</strong>
-          .json を読み込んで実査を開始
+          <strong>🛡️ 登録セキスペ確認モード</strong>
+          企業へ依頼→30分実査→記名発行
         </div>
         <ul class="step-menu">
-          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-load"><span class="step-num-dot">1</span><span class="step-label-text">対象読込</span></button></li>
-          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-linter"><span class="step-num-dot">2</span><span class="step-label-text">プリ監査</span></button></li>
-          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-zoom"><span class="step-num-dot">3</span><span class="step-label-text">Zoom実査</span></button></li>
-          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-criteria"><span class="step-num-dot">4</span><span class="step-label-text">81基準一覧</span></button></li>
-          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-sign"><span class="step-num-dot">5</span><span class="step-label-text">記名・差戻し</span></button></li>
-          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-pdca"><span class="step-num-dot">6</span><span class="step-label-text">10秒PDCA</span></button></li>
+          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-invite"><span class="step-num-dot">1</span><span class="step-label-text">企業へ事前入力を依頼</span></button></li>
+          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-load"><span class="step-num-dot">2</span><span class="step-label-text">ファイル読込</span></button></li>
+          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-linter"><span class="step-num-dot">3</span><span class="step-label-text">記載漏れ自動チェック</span></button></li>
+          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-zoom"><span class="step-num-dot">4</span><span class="step-label-text">30分Zoom実査ガイド</span></button></li>
+          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-criteria"><span class="step-num-dot">5</span><span class="step-label-text">全81基準の確認表</span></button></li>
+          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-sign"><span class="step-num-dot">6</span><span class="step-label-text">記名発行・差戻し</span></button></li>
+          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="riss-sec-pdca"><span class="step-num-dot">7</span><span class="step-label-text">改善フィードバック</span></button></li>
         </ul>
         <div class="side-nav-divider"></div>
         <div class="side-sub-actions">
-          <button type="button" class="btn btn-sm side-util-btn" data-nav-page="intro">← 企業担当へ</button>
+          <button type="button" class="btn btn-sm side-util-btn" data-nav-page="intro">← 企業向け案内へ戻る</button>
         </div>
       </div>
 
       <!-- 3. 発注元・調達モード -->
       <div class="side-mode-panel" id="side-panel-buyer">
         <div class="side-mode-status" id="side-buyer-status">
-          <strong>📊 発注元モード</strong>
-          案内・複数社集計・全国統計
+          <strong>📊 発注元・調達モード</strong>
+          案内→集計→登録セキスペ橋渡し
         </div>
         <ul class="step-menu">
-          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="buyer-sec-kit"><span class="step-num-dot">1</span><span class="step-label-text">案内メール</span></button></li>
-          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="buyer-sec-cohort"><span class="step-num-dot">2</span><span class="step-label-text">複数社集計</span></button></li>
-          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="buyer-sec-bench"><span class="step-num-dot">3</span><span class="step-label-text">全国統計</span></button></li>
+          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="buyer-sec-kit"><span class="step-num-dot">1</span><span class="step-label-text">協力会社へ作成を依頼</span></button></li>
+          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="buyer-sec-cohort"><span class="step-num-dot">2</span><span class="step-label-text">複数社まとめて集計</span></button></li>
+          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="buyer-sec-bridge"><span class="step-num-dot">3</span><span class="step-label-text">フォロー・支援士橋渡し</span></button></li>
+          <li><button type="button" class="step-menu-btn" data-action="scroll-section" data-target="buyer-sec-bench"><span class="step-num-dot">4</span><span class="step-label-text">全国・業種別の統計</span></button></li>
         </ul>
         <div class="side-nav-divider"></div>
         <div class="side-sub-actions">
-          <button type="button" class="btn btn-sm side-util-btn" data-nav-page="intro">← 企業担当へ</button>
+          <button type="button" class="btn btn-sm side-util-btn" data-nav-page="intro">← 企業向け案内へ戻る</button>
         </div>
       </div>
     </aside>
 
     <main>
-      <!-- ==================== 1. はじめに ==================== -->
+      <!-- ==================== Stage 0: はじめに（1カラム図解ガイド） ==================== -->
       <section id="page-intro" class="page-section active">
-        <div class="card intro-hero-card">
-          <div class="page-head">
-            <h1>SCS評価制度（★3）の診断・規程・公式Excelを無料作成</h1>
-            <p>20問に答えるだけで、対策ToDo・標準5大規程（Word/PDF）・公式シート（.xlsx）まで自動生成します。</p>
+        <div class="v4-hero-card">
+          <span class="v4-hero-eyebrow">経産省・IPA「SCS評価制度（★3）」対応｜はじめてでも迷わない無料ガイド</span>
+          <h1>取引先から「SCSの★3」を求められたら。<br />高額コンサルなしで、まずここから無料で準備できます。</h1>
+          <p class="v4-hero-lead">
+            通常は外注すると30〜100万円ほどかかる<strong>現状の棚卸し・社内規程づくり・IPA公式Excelへの回答入力</strong>を、やさしい20問に答えるだけであなたの端末内だけで自動作成できます。専門知識がなくても、「わからない」を選びながら最後まで進めます。
+          </p>
+
+          <div class="intro-trust-strip" aria-label="安心のポイント">
+            <span class="intro-trust-item">✓ 会員登録なし・営業電話ゼロ</span>
+            <span class="intro-trust-item">✓ 会社名や書類データの外部保存ゼロ（端末内のみで作成）</span>
+            <span class="intro-trust-item">✓ 情報処理安全確保支援士（第029779号）監修の無料公開ツール</span>
           </div>
 
-          <div class="hero-cta-box">
-            <button type="button" class="btn btn-primary btn-lg" data-action="start-check">5分診断をはじめる →</button>
-            <button type="button" class="btn" data-action="load-sample">記入例で見る</button>
-            <button type="button" class="btn btn-sm" data-action="trigger-handoff-import">保存データを開く</button>
+          <div class="v4-cta-row">
+            <button type="button" class="btn btn-primary v4-cta-primary" data-action="start-check">まずは5分・現状チェックをはじめる（会社名の入力不要） →</button>
+            <button type="button" class="btn" data-action="load-sample">完成イメージを記入例で見る</button>
+            <button type="button" class="btn btn-sm" data-action="trigger-handoff-import">保存ファイルから再開する</button>
           </div>
 
-          <div class="output-tiles-3">
-            <div class="output-tile">
-              <span class="output-tile-num">01</span>
-              <div>
-                <div class="output-tile-title">対策ToDo・手順</div>
-                <div class="output-tile-sub">対象外の自動免除・環境別ガイド</div>
-              </div>
-            </div>
-            <div class="output-tile">
-              <span class="output-tile-num">02</span>
-              <div>
-                <div class="output-tile-title">標準5大規程</div>
-                <div class="output-tile-sub">Word / PDF で即ダウンロード</div>
-              </div>
-            </div>
-            <div class="output-tile">
-              <span class="output-tile-num">03</span>
-              <div>
-                <div class="output-tile-title">公式Excel・境界図</div>
-                <div class="output-tile-sub">SCS-410AP 全108行を自動入力</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="commons-pledge-note" role="note" aria-label="データ保護ポリシー">
-            <span>🔒 登録不要・営業なし・社名送信ゼロ（業種・基準番号の匿名統計のみ業界比較に利用）</span>
-            <button type="button" class="link-inline-btn" data-action="open-telemetry-preview">保護仕様・通信JSON</button>
+          <div id="intro-invited-callout" class="intro-invited-callout" role="note">
+            <strong>📨 発注元企業（親会社）や登録セキスペから「このサイトで書いて送ってね」と案内された方へ</strong>
+            やり方は同じです。上の「まずは5分・現状チェックをはじめる」から進み、最後の画面で出力される提出用ファイル（対策途中の下書き <code>.scs-draft.json</code> でもOK）をご担当者へお送りください。ご自身の会社名や社内規程がこのサイト運営者へ送信されることはありません。
           </div>
         </div>
 
-        <div class="pro-entry-grid">
-          <div class="pro-entry-card">
-            <div>
-              <div class="pro-entry-title">🛡️ 登録セキスペの方</div>
-              <div class="pro-entry-sub">30分実査・是正メモ・記名Excel</div>
-            </div>
-            <div class="pro-entry-actions">
-              <button type="button" class="btn btn-sm" data-action="load-riss-demo-case">デモ案件</button>
-              <button type="button" class="btn btn-sm" data-nav-page="riss">確認画面へ →</button>
-            </div>
-          </div>
-          <div class="pro-entry-card">
-            <div>
-              <div class="pro-entry-title">📊 発注元・調達の方</div>
-              <div class="pro-entry-sub">案内メール・複数社JSON一括集計</div>
-            </div>
-            <div class="pro-entry-actions">
-              <button type="button" class="btn btn-sm" data-action="open-buyer-demo">3社デモ</button>
-              <button type="button" class="btn btn-sm" data-nav-page="buyer">集計画面へ →</button>
-            </div>
-          </div>
-        </div>
+        <!-- 全体4ステップ図解 -->
+        <div class="card journey-map-card">
+          <h2 class="journey-section-head">そもそもSCS評価（★3）はどうやって取るの？全体4ステップ</h2>
+          <p class="journey-section-sub">
+            このサイトが無料で手伝う範囲（STEP 1〜3）と、最後にサイト外で行う正式手続き（STEP 4）の流れです。自力で進めている方も、取引先からお願いされた方も、ゴールは共通です。
+          </p>
 
-        <details class="card details-card">
-          <summary>監修：中川 紘輔（情報処理安全確保支援士 第029779号）｜よくある質問（FAQ）</summary>
-          <div class="details-card-body">
-            <div class="operator-trust-box" style="margin-top:0;">
-              <div class="operator-trust-header">
-                <span class="operator-badge">運営・監修（公益OSS・営業勧誘なし）</span>
-                <div class="operator-name-row">
-                  <strong>中川 紘輔</strong>
-                  <span class="operator-kana">（ナカガワ コウスケ）</span>
-                  <span class="operator-license">情報処理安全確保支援士 第029779号</span>
+          <div class="journey-zones-split">
+            <div class="journey-zone-box is-site">
+              <div class="journey-zone-label">🟢 このサイトで無料・最短1日でできること（STEP 1〜3）</div>
+              <div class="journey-steps-4">
+                <div class="journey-step-item">
+                  <span class="journey-step-tag">STEP 1</span>
+                  <div class="journey-step-title">5分・現状チェック</div>
+                  <p class="journey-step-desc">使っているメールやパソコンを選ぶだけ。自社に関係ない基準は自動で「対策不要」に仕分けられます。</p>
+                  <div class="journey-step-meta">目安：約5分（会社名不要）</div>
+                </div>
+                <div class="journey-step-item">
+                  <span class="journey-step-tag">STEP 2</span>
+                  <div class="journey-step-title">社内規程・台帳を作成</div>
+                  <p class="journey-step-desc">会社名や担当者名を入れるだけで、必要な5つの社内規程・台帳がWord/PDFで一気に完成します。</p>
+                  <div class="journey-step-meta">約30項目をまとめてクリア</div>
+                </div>
+                <div class="journey-step-item">
+                  <span class="journey-step-tag">STEP 3</span>
+                  <div class="journey-step-title">設定確認・公式Excel完成</div>
+                  <p class="journey-step-desc">手順ガイドや業者宛て質問メールで設定を整え、15分の点検記録をつけて提出用ファイル一式を出力します。</p>
+                  <div class="journey-step-meta">下書き途中保存もOK</div>
                 </div>
               </div>
-              <p class="operator-bio">
-                2021年東京大学工学部卒、2023年同大学院情報理工学系研究科修了。日系大手企業の情シスでセキュリティ業務に従事。「日本のサイバーセキュリティ底上げ」のため無償公開中。
-              </p>
-              <div style="margin-top:0.55rem;">
-                <button type="button" class="btn btn-sm" data-action="copy-share-intro">紹介文をコピー</button>
-              </div>
             </div>
 
-            <section style="margin-top:1rem;" aria-labelledby="faq-heading" itemscope itemtype="https://schema.org/FAQPage">
-              <h2 id="faq-heading" style="font-size:0.95rem;margin:0 0 0.5rem;">よくある質問（FAQ）</h2>
-              <div class="faq-list">
-                <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                  <summary itemprop="name">SCS評価制度（★3）とは何ですか？</summary>
-                  <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                    <p itemprop="text">経産省・IPAが推進するサプライチェーン向けセキュリティ評価制度の標準段階（全26要求事項・81評価基準）です。社内規程と技術設定を整え、専門家の確認と代表者の自己適合宣言で取得します。</p>
-                  </div>
-                </details>
-                <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                  <summary itemprop="name">なぜ無料ですか？営業勧誘はありませんか？</summary>
-                  <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                    <p itemprop="text">登録セキスペ（中川 紘輔・第029779号）による公益OSSプロジェクトです。アカウント登録や連絡先送信がないため、営業電話・メルマガ・有償勧誘は一切ありません。</p>
-                  </div>
-                </details>
-                <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                  <summary itemprop="name">社名や未対策情報を入れても安全ですか？</summary>
-                  <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                    <p itemprop="text">社名・法人番号・連絡先・規程本文・回答シートは端末ブラウザRAM内のみで処理され送信0バイトです。統計連携時も業種・基準番号等の英数字コードのみを扱います。</p>
-                  </div>
-                </details>
-                <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                  <summary itemprop="name">Excel作成後の「専門家確認」はどう進めますか？</summary>
-                  <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                    <p itemprop="text">出力した .scs-handoff.json を契約先の情報処理安全確保支援士へお渡しください。本サイトの「登録セキスペ」モードでプリ監査・30分Zoom実査・記名Excel出力まで完結します。</p>
-                  </div>
-                </details>
+            <div class="journey-zone-box is-outside">
+              <div class="journey-zone-label">🏁 最後にサイト外で行う手続き（全員共通）</div>
+              <div class="journey-step-item">
+                <span class="journey-step-tag">STEP 4</span>
+                <div class="journey-step-title">「登録セキスペ」に確認・記名をもらいIPA申請</div>
+                <p class="journey-step-desc">できた成果物を情報処理安全確保支援士（登録セキスペ）に見せて、約30分の画面確認・記名をもらってから、代表者の自己適合宣言でIPAへ申請します。</p>
+                <div class="journey-step-meta">2027年3月開始予定（特例割引1万円＋専門家確認実費のみ）</div>
               </div>
-            </section>
+            </div>
           </div>
-        </details>
+        </div>
+
+        <!-- 無料で作れる3つの書類 -->
+        <div class="card journey-map-card">
+          <h2 class="journey-section-head">このサイトで無料で作れる3つの成果物</h2>
+          <p class="journey-section-sub">ゼロからWordやExcelを作る手間をなくし、登録セキスペへの確認依頼や取引先への報告にそのまま使える形で出力できます。</p>
+          <div class="deliverables-grid-3">
+            <div class="deliverable-item">
+              <span class="deliverable-num">成果物 01</span>
+              <h3>対策レシピ＆依頼メール</h3>
+              <p>あなたの会社のIT環境に合わせた設定手順と、社長への1枚報告メモ・IT保守業者へそのまま送れる質問メールを自動作成します。</p>
+            </div>
+            <div class="deliverable-item">
+              <span class="deliverable-num">成果物 02</span>
+              <h3>社内規程・台帳 5点セット</h3>
+              <p>基本方針・管理規程・緊急時対応手順書・IT資産統合台帳・点検記録簿の5文書をWord（.docx）とPDFで保存できます。</p>
+            </div>
+            <div class="deliverable-item">
+              <span class="deliverable-num">成果物 03</span>
+              <h3>IPA公式Excel・境界図</h3>
+              <p>IPA配布様式に準拠したアセスメントシート（全108行に回答案を入力済）と、ネットワーク構成図・引継ファイル（.json）を生成します。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 支援士・発注元の専用入口 -->
+        <div class="v4-role-grid">
+          <div class="v4-role-card">
+            <h3>🛡️ 登録セキスペの方（確認・記名を出せる方）</h3>
+            <p>①依頼先企業へ「事前チェックのお願いメール」を送る → ②返ってきたファイルを読み込み自動検査＆30分Zoom実査 → ③確認責任者として記名済Excel・記録票PDFを発行（または是正差戻しメモを作成）できます。</p>
+            <div class="v4-role-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-nav-page="riss">確認画面をひらく →</button>
+              <button type="button" class="btn btn-sm" data-action="load-riss-demo-case">サンプル案件で試す</button>
+            </div>
+          </div>
+          <div class="v4-role-card">
+            <h3>📊 発注元・調達の方（取引先へ案内・集計する方）</h3>
+            <p>発注元企業自身は制度上の認定（記名）は行えませんが、①協力会社へ負担なく無料チェックを案内 → ②複数社の提出ファイルをまとめて集計 → ③完了した取引先を「登録セキスペの確認・★3取得」へ橋渡しできます。</p>
+            <div class="v4-role-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-nav-page="buyer">集計画面をひらく →</button>
+              <button type="button" class="btn btn-sm" data-action="open-buyer-demo">3社サンプルで試す</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 運営・監修者（透明性のため開いた状態で表示） -->
+        <div class="card journey-map-card">
+          <div class="operator-trust-box" style="margin-top:0;">
+            <div class="operator-trust-header">
+              <span class="operator-badge">運営・監修（公益オープンソース・営業勧誘なし）</span>
+              <div class="operator-name-row">
+                <strong>中川 紘輔</strong>
+                <span class="operator-kana">（ナカガワ コウスケ）</span>
+                <span class="operator-license">情報処理安全確保支援士 第029779号</span>
+              </div>
+            </div>
+            <p class="operator-bio">
+              2021年東京大学工学部卒、2023年同大学大学院情報理工学系研究科修了。日系大手企業の情報システム部門でセキュリティ対策業務に従事。「日本のサイバーセキュリティを底上げしたい」という志から、営業電話・製品販売・有償勧誘を一切行わずに無償公開しています。
+            </p>
+            <div class="commons-pledge-note" style="margin-top:0.75rem;" role="note" aria-label="データ保護の説明">
+              <span>🔒 会社名・法人番号・連絡先・規程本文・回答シートはあなたのブラウザ内だけで処理され、運営サーバーへ一切送信されません（業種・規模・基準番号などの匿名統計コードのみ業界平均との比較に利用します）。</span>
+              <button type="button" class="link-inline-btn" data-action="open-telemetry-preview">データ保護の技術仕様を確認</button>
+            </div>
+            <div style="margin-top:0.65rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <button type="button" class="btn btn-sm" data-action="copy-share-intro">社内・取引先向けの紹介文をコピー</button>
+            </div>
+          </div>
+
+          <!-- よくある質問（Schema.org FAQPage 維持） -->
+          <section style="margin-top:1.35rem;" aria-labelledby="faq-heading" itemscope itemtype="https://schema.org/FAQPage">
+            <h2 id="faq-heading" style="font-size:1.05rem;margin:0 0 0.65rem;color:#0f172a;">よくある質問（FAQ）</h2>
+            <div class="faq-list">
+              <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary itemprop="name">SCS評価制度（★3）とは何ですか？</summary>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <p itemprop="text">経産省・IPAが推進する、取引先（サプライチェーン）のセキュリティ対策レベルを共通基準で示す制度です。★3は標準的な到達目標（全26要求事項・81基準）で、社内ルールと機器・クラウド設定を整え、登録セキスペの確認と代表者の自己適合宣言で登録します。</p>
+                </div>
+              </details>
+              <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary itemprop="name">本当に無料ですか？あとから営業電話が来たりしませんか？</summary>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <p itemprop="text">完全無料です。会員登録やメールアドレス送信が不要な仕組みのため、運営者から営業電話・メルマガ・有料プラン勧誘が届くことは物理的にありません。最後に登録セキスペへ実態確認を依頼する場合の実費と、IPAの公的登録料（2028年3月末までの特例割引時1万円）のみ各支払先へ直接お支払いいただきます。</p>
+                </div>
+              </details>
+              <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary itemprop="name">パソコンやネットワークの専門知識がなくても答えられますか？</summary>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <p itemprop="text">はい。各質問に「たとえばどういう状態か」の目安がついています。分からない質問は「？ わからない（後でIT担当・業者に確認）」を選べばそのまま先へ進めて、後からIT保守業者へそのまま送れる確認メールが自動作成されます。</p>
+                </div>
+              </details>
+              <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <summary itemprop="name">書類を作った後は、誰に見せてどう進めればよいですか？</summary>
+                <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                  <p itemprop="text">自力で進めた方も、発注元から案内された方も、最終的な★3登録には「情報処理安全確保支援士（登録セキスペ）」による確認・記名が必要です。最後の画面に「すでに決まっている方」「これから探す方」「まず発注元へ現状報告する方」それぞれの進め方と依頼メールひな形を用意しています。</p>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
       </section>
 
-      <!-- ==================== 2. 5分チェック（全20問） ==================== -->
+      <!-- ==================== Stage 1: やさしい5分チェック（全20問） ==================== -->
       <section id="page-check" class="page-section">
-        <div class="card" style="padding-bottom:1rem;">
+        <div class="card" style="padding-bottom:1.1rem;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.45rem;">
             <span class="page-step-label" id="chk-step-indicator" style="margin:0;">ステップ 2 / 5</span>
-            <span style="font-size:0.78rem;color:var(--text-sub);"><span id="chk-progress-label">1 / 5（20%）</span> ・ <strong id="chk-progress-eta" style="color:var(--accent);">残り約5分</strong></span>
+            <span style="font-size:0.82rem;color:var(--text-sub);"><span id="chk-progress-label">1 / 5（20%）</span> ・ <strong id="chk-progress-eta" style="color:var(--accent);">残り約5分</strong></span>
           </div>
           <div class="bar-track" style="margin-bottom:0.75rem;">
             <div class="bar-fill" id="chk-progress-fill" style="width:20%;"></div>
           </div>
 
-          <div class="substep-pills" id="chk-substep-pills" style="margin-bottom:0.75rem;"></div>
+          <div class="substep-pills" id="chk-substep-pills" style="margin-bottom:0.85rem;"></div>
 
-          <h2 id="chk-stage-title" style="margin:0 0 0.25rem;font-size:1.18rem;">IT環境の確認（6問）</h2>
-          <p id="chk-stage-desc" style="margin:0;font-size:0.84rem;color:var(--text-sub);">環境に合わせて不要項目を自動免除し、手順を切り替えます。</p>
+          <h2 id="chk-stage-title" style="margin:0 0 0.28rem;font-size:1.22rem;">まずは使っているIT環境を教えてください（6問）</h2>
+          <p id="chk-stage-desc" style="margin:0;font-size:0.88rem;color:var(--text-sub);line-height:1.62;">会社名の入力は不要です。あなたの会社に関係ない項目を自動で「対策不要」にし、画面に合った手順に切り替えます。</p>
 
-          <!-- ステージ1専用：コンパクト4列プロフィール（社名不要） -->
+          <!-- ステージ1専用：同じ業種・規模と比較するための基本属性 -->
           <div class="chk-profile-compact" id="chk-stage1-profile">
-            <div class="chk-profile-label">業界比較プロフィール（社名不要）</div>
+            <div class="chk-profile-label">📊 同じ業種・規模の会社と平均点を比べるための基本属性（会社名の入力は不要です）</div>
             <div class="chk-profile-grid-4">
               <div class="form-row">
                 <label for="chk-industry">業種</label>
@@ -333,7 +385,7 @@
                 </select>
               </div>
               <div class="form-row">
-                <label for="chk-employee_band">従業員数</label>
+                <label for="chk-employee_band">従業員の人数</label>
                 <select id="chk-employee_band" data-cfield="employee_band">
                   <option value="1-10">1〜10名</option>
                   <option value="11-20">11〜20名</option>
@@ -344,16 +396,16 @@
                 </select>
               </div>
               <div class="form-row">
-                <label for="chk-supply_tier">SC立場</label>
+                <label for="chk-supply_tier">取引での立場</label>
                 <select id="chk-supply_tier" data-cfield="supply_tier">
-                  <option value="TIER_1">Tier 1（一次受託）</option>
-                  <option value="TIER_2_PLUS">Tier 2以降</option>
-                  <option value="PRIME_BUYER">発注元企業</option>
-                  <option value="INDEPENDENT">自社製品・独立</option>
+                  <option value="TIER_1">発注元から直接受注（一次請け）</option>
+                  <option value="TIER_2_PLUS">協力会社として受注（二次請け以降）</option>
+                  <option value="PRIME_BUYER">主に業務を発注する側（発注元）</option>
+                  <option value="INDEPENDENT">自社製品・消費者向け事業が中心</option>
                 </select>
               </div>
               <div class="form-row">
-                <label for="chk-region_block">地域</label>
+                <label for="chk-region_block">主な地域</label>
                 <select id="chk-region_block" data-cfield="region_block">
                   <option value="HOKKAIDO_TOHOKU">北海道・東北</option>
                   <option value="KANTO">関東</option>
@@ -365,143 +417,159 @@
               </div>
             </div>
           </div>
-          <div id="chk-live-na-preview" class="chk-na-callout" role="status" aria-live="polite" style="display:none;margin-top:0.65rem;margin-bottom:0;padding:0.5rem 0.75rem;font-size:0.8rem;"></div>
+          <div id="chk-live-na-preview" class="chk-na-callout" role="status" aria-live="polite" style="display:none;margin-top:0.75rem;margin-bottom:0;padding:0.65rem 0.9rem;font-size:0.84rem;line-height:1.58;"></div>
         </div>
 
         <div id="chk-questions-container"></div>
 
-        <div class="card" style="padding:0.9rem 1.15rem;">
+        <div class="card" style="padding:0.95rem 1.2rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <button type="button" class="btn" id="btn-chk-prev" data-action="check-prev">← 戻る</button>
-            <button type="button" class="btn btn-primary btn-lg" id="btn-chk-next" data-action="check-next" style="flex:1;max-width:260px;">次へ →</button>
+            <button type="button" class="btn" id="btn-chk-prev" data-action="check-prev">← 前の画面へ</button>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-chk-next" data-action="check-next" style="flex:1;max-width:300px;">次の質問へ進む →</button>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 3. 対策ToDo（診断結果） ==================== -->
+      <!-- ==================== Stage 2: 診断結果カルテ・対策レシピ ==================== -->
       <section id="page-gaps" class="page-section">
         <div class="card">
-          <div class="page-head" style="margin-bottom:0.8rem;">
-            <div class="page-step-label">ステップ 3 / 5</div>
-            <h2>診断結果・対策ToDo</h2>
+          <div class="page-head" style="margin-bottom:0.85rem;">
+            <div class="page-step-label">ステップ 3 / 5｜診断結果カルテ</div>
+            <h2>あなたの会社の現在地と、一番ラクに終わる進め方</h2>
+            <p>「どの順番でやればいいか」を3つのコースに整理しました。まずは一番ラクに一気に進む<strong>順番①（社内規程5点セットの作成）</strong>から始めるのがおすすめです。</p>
           </div>
 
-          <div class="result-summary-grid" style="margin:0;">
-            <div class="summary-stat-box">
-              <div class="summary-stat-label">基準クリア</div>
-              <div class="summary-stat-val" id="res-total-val">0 / 79</div>
-              <div class="summary-stat-note" id="res-na-note">自動免除 2</div>
+          <div class="summary-stat-box" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.65rem;padding:0.85rem 1.1rem;background:#f2fbf9;border-color:#99d5cc;">
+            <div>
+              <div class="summary-stat-label" style="color:var(--accent);">★3取得に必要な項目のクリア状況</div>
+              <div class="summary-stat-val" id="res-total-val" style="font-size:1.55rem;">0 / 79</div>
             </div>
-            <button type="button" class="summary-stat-box kpi-tile-btn" data-nav-page="policies">
-              <div class="summary-stat-label">① 規程・台帳 →</div>
-              <div class="summary-stat-val" id="res-policy-val">残 0</div>
-              <div class="summary-stat-note">5文書で一括解消</div>
-            </button>
-            <div class="summary-stat-box">
-              <div class="summary-stat-label">② 技術設定</div>
-              <div class="summary-stat-val" id="res-tech-val">残 0</div>
-              <div class="summary-stat-note">下の手順・業者依頼</div>
-            </div>
-            <button type="button" class="summary-stat-box kpi-tile-btn" data-nav-page="export">
-              <div class="summary-stat-label">③ 点検・訓練 →</div>
-              <div class="summary-stat-val" id="res-drill-val">残 0</div>
-              <div class="summary-stat-note">15分記録で完了</div>
-            </button>
+            <div class="summary-stat-note" id="res-na-note" style="font-size:0.86rem;font-weight:700;color:#134e4a;">あなたのIT環境により 2 項目が対策不要（対象外）になりました</div>
           </div>
 
-          <!-- 1行 Next-Best-Action バー -->
-          <div id="cs-nba-card" class="nba-hero-card nba-compact" aria-live="polite"></div>
+          <!-- 3ステップ順番ガイド -->
+          <div class="karte-roadmap-grid">
+            <div class="karte-course-card is-step1">
+              <span class="karte-course-step">順番 ①【一番ラク・約10分】</span>
+              <h3 class="karte-course-title">社内規程・台帳5点セットを作る</h3>
+              <div class="karte-course-stat" id="res-policy-val">残 0</div>
+              <p class="karte-course-desc">会社名や担当者名を入れるだけで、必要な5文書が完成して多くの項目を一気にクリアできます。</p>
+              <div class="karte-course-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-nav-page="policies">規程・台帳を自動作成する →</button>
+              </div>
+            </div>
+            <div class="karte-course-card">
+              <span class="karte-course-step">順番 ②【設定確認】</span>
+              <h3 class="karte-course-title">PC・クラウド・ルータの設定を整える</h3>
+              <div class="karte-course-stat" id="res-tech-val">残 0</div>
+              <p class="karte-course-desc">下の対策レシピを見ながら設定します。「わからない」項目は保守業者へメールでまとめて聞けます。</p>
+              <div class="karte-course-actions">
+                <button type="button" class="btn btn-sm" data-action="open-vendor-mail-pack">✉️ 保守業者への確認・依頼メールを作成</button>
+                <button type="button" class="btn btn-sm" data-action="open-exec-briefing">📄 社長・役員向け1枚報告メモ</button>
+              </div>
+            </div>
+            <div class="karte-course-card">
+              <span class="karte-course-step">順番 ③【仕上げ・約15分】</span>
+              <h3 class="karte-course-title">年1回の点検記録＆書類を出力</h3>
+              <div class="karte-course-stat" id="res-drill-val">残 0</div>
+              <p class="karte-course-desc">点検チェックを確定し、公式Excelと提出ファイルを出力して登録セキスペ確認・発注元提出へ進みます。</p>
+              <div class="karte-course-actions">
+                <button type="button" class="btn btn-sm" data-nav-page="export">点検・書類出力へ進む →</button>
+              </div>
+            </div>
+          </div>
 
-          <!-- コンパクト業界比較バー -->
+          <!-- 次の1手ナビ -->
+          <div id="cs-nba-card" class="nba-hero-card nba-compact" aria-live="polite" style="margin-top:0.9rem;"></div>
+
+          <!-- 同じ業種・規模との比較 -->
           <div id="gaps-benchmark-banner" class="inline-benchmark-banner bench-compact"></div>
-
-          <!-- 連携文書バー -->
-          <div id="cs-collab-bar" class="collab-toolkit-bar collab-compact">
-            <span class="collab-toolkit-label">連携文書：</span>
-            <button type="button" class="btn btn-sm" data-action="open-exec-briefing">📄 社長稟議メモ</button>
-            <button type="button" class="btn btn-sm" data-action="open-vendor-mail-pack">✉️ 保守業者へ依頼メール</button>
-          </div>
         </div>
 
         <div class="filter-tabs" id="gap-filter-tabs">
           <button type="button" class="filter-tab active" data-gfilter="GAP_ONLY">未完了のみ</button>
-          <button type="button" class="filter-tab" data-gfilter="TECH">技術設定</button>
-          <button type="button" class="filter-tab" data-gfilter="POLICY">規程・台帳</button>
+          <button type="button" class="filter-tab" data-gfilter="UNKNOWN_ONLY">？ 要確認・不明</button>
+          <button type="button" class="filter-tab" data-gfilter="TECH">PC・クラウド設定</button>
+          <button type="button" class="filter-tab" data-gfilter="POLICY">規程・ルール</button>
           <button type="button" class="filter-tab" data-gfilter="ALL">すべて (14)</button>
         </div>
 
         <div id="gap-task-list"></div>
 
-        <div class="card" style="padding:0.9rem 1.15rem;">
+        <div class="card" style="padding:0.95rem 1.2rem;">
           <div class="page-footer-nav" style="margin:0;padding:0;border:none;">
-            <button type="button" class="btn" data-nav-page="check">← チェック修正</button>
-            <button type="button" class="btn btn-primary" data-nav-page="policies">4. 規程・台帳作成へ →</button>
+            <button type="button" class="btn" data-nav-page="check">← 5分チェックを見直す</button>
+            <button type="button" class="btn btn-primary" data-nav-page="policies">ステップ4：社内規程・台帳を作成する →</button>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 4. 規程・台帳（Word / PDF） ==================== -->
+      <!-- ==================== Stage 3: 社内規程・管理台帳（Word / PDF） ==================== -->
       <section id="page-policies" class="page-section">
         <div class="card">
           <div class="policy-head-row">
             <div class="page-head">
-              <div class="page-step-label">ステップ 4 / 5</div>
-              <h2>社内規程・管理台帳（Word / PDF）</h2>
-              <p>入力内容は全5文書と公式Excelへ即時反映されます。</p>
+              <div class="page-step-label">ステップ 4 / 5｜一番ラクに約30項目をクリア</div>
+              <h2>社内規程・管理台帳5点セット（Word / PDF）</h2>
             </div>
-            <button type="button" class="btn btn-primary" data-action="mark-policies-complete">✓ 5文書を採用して完了にする</button>
+            <button type="button" class="btn btn-primary" data-action="mark-policies-complete">✓ この5文書を採用して完了にする</button>
           </div>
 
-          <div id="policy-sample-notice" class="info-note" style="margin:0 0 0.75rem;padding:0.55rem 0.85rem;font-size:0.8rem;display:none;"></div>
+          <div class="policy-guide-strip">
+            左の欄に会社名や担当者名を入れるだけで、<strong>右の5文書すべてと最後の公式Excelに自動で名前が反映されます</strong>。作成後は社内ポータルや共有フォルダに置いて社員に周知し、必要に応じてWord版を自社流に書き換えてお使いください。<br />
+            <span style="font-size:0.79rem;">①基本方針（社長宣言） ／ ②管理規程（日常ルール・取引先覚書付） ／ ③緊急・復旧手順（攻撃時の動き方） ／ ④統合台帳（PC・ルータ・管理者一覧） ／ ⑤点検記録簿（年1回チェック用）</span>
+          </div>
+
+          <div id="policy-sample-notice" class="info-note" style="margin:0 0 0.75rem;padding:0.55rem 0.85rem;font-size:0.82rem;display:none;"></div>
 
           <div class="mobile-policy-mode-toggle" role="tablist">
-            <button type="button" class="m-mode-btn active" id="m-btn-mode-preview" data-action="policy-mode-preview">プレビュー・保存</button>
-            <button type="button" class="m-mode-btn" id="m-btn-mode-form" data-action="policy-mode-form">会社情報を編集</button>
+            <button type="button" class="m-mode-btn active" id="m-btn-mode-preview" data-action="policy-mode-preview">文書プレビュー・保存</button>
+            <button type="button" class="m-mode-btn" id="m-btn-mode-form" data-action="policy-mode-form">会社名などを入力する</button>
           </div>
 
           <div class="policy-grid mobile-mode-preview" id="policy-grid-wrap">
             <div class="policy-form-pane" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:12px;padding:0.85rem;">
               <div class="sample-helper-bar">
-                <span>記入例を表示中</span>
+                <span>入力例が入っています。書き換えるか白紙から入力できます。</span>
                 <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
-                  <button type="button" class="btn btn-sm" data-action="clear-sample-company-fields">白紙にする</button>
+                  <button type="button" class="btn btn-sm" data-action="clear-sample-company-fields">白紙にして自社入力</button>
                   <button type="button" class="btn btn-sm" data-action="reset-sample-company-fields">記入例に戻す</button>
                 </div>
               </div>
 
               <div class="form-group-card">
-                <div class="form-group-head"><h3>① 法人基本情報</h3></div>
+                <div class="form-group-head"><h3>① 会社の基本情報</h3></div>
                 <div class="form-row">
                   <label for="inp-org_name">会社名</label>
                   <input id="inp-org_name" type="text" data-cfield="org_name" placeholder="株式会社〇〇" />
                 </div>
                 <div class="form-row">
                   <div class="label-with-pill">
-                    <label for="inp-corporate_number">法人番号（13桁）</label>
+                    <label for="inp-corporate_number">法人番号（13桁・登記上の番号）</label>
                     <span id="val-corp-num" class="val-pill"></span>
                   </div>
                   <input id="inp-corporate_number" type="text" inputmode="numeric" maxlength="13" placeholder="1234567890123" data-cfield="corporate_number" />
                 </div>
                 <div class="form-grid-2">
                   <div class="form-row">
-                    <label for="inp-representative_title">代表者役職</label>
+                    <label for="inp-representative_title">代表者の役職</label>
                     <input id="inp-representative_title" type="text" data-cfield="representative_title" />
                   </div>
                   <div class="form-row">
-                    <label for="inp-representative_name">代表者氏名</label>
+                    <label for="inp-representative_name">代表者の氏名</label>
                     <input id="inp-representative_name" type="text" data-cfield="representative_name" placeholder="山田 太郎" />
                   </div>
                 </div>
                 <div class="form-row" style="margin-bottom:0;">
-                  <label for="inp-hq_location">所在地</label>
+                  <label for="inp-hq_location">本社の所在地</label>
                   <input id="inp-hq_location" type="text" data-cfield="hq_location" placeholder="東京都〇〇区..." />
                 </div>
               </div>
 
               <div class="form-group-card">
                 <div class="form-group-head">
-                  <h3>② 責任体制・窓口</h3>
-                  <button type="button" class="btn btn-sm" data-action="copy-rep-to-exec" style="min-height:28px;padding:0.15rem 0.5rem;font-size:0.72rem;">代表者をコピー</button>
+                  <h3>② 責任体制と連絡窓口</h3>
+                  <button type="button" class="btn btn-sm" data-action="copy-rep-to-exec" style="min-height:28px;padding:0.15rem 0.5rem;font-size:0.72rem;">代表者をそのままコピー</button>
                 </div>
                 <div class="form-grid-2">
                   <div class="form-row">
@@ -509,7 +577,7 @@
                     <input id="inp-security_executive_title" type="text" data-cfield="security_executive_title" />
                   </div>
                   <div class="form-row">
-                    <label for="inp-security_executive_name">統括役員 氏名</label>
+                    <label for="inp-security_executive_name">統括役員の氏名</label>
                     <input id="inp-security_executive_name" type="text" data-cfield="security_executive_name" />
                   </div>
                 </div>
@@ -519,29 +587,29 @@
                     <input id="inp-security_dept_name" type="text" data-cfield="security_dept_name" />
                   </div>
                   <div class="form-row">
-                    <label for="inp-security_lead_name">担当者 氏名</label>
+                    <label for="inp-security_lead_name">ご担当者の氏名</label>
                     <input id="inp-security_lead_name" type="text" data-cfield="security_lead_name" />
                   </div>
                 </div>
                 <div class="form-grid-2">
                   <div class="form-row" style="margin-bottom:0;">
                     <div class="label-with-pill">
-                      <label for="inp-dept_email">窓口メール</label>
+                      <label for="inp-dept_email">会社の窓口メール</label>
                       <span id="val-dept-email" class="val-pill"></span>
                     </div>
                     <input id="inp-dept_email" type="email" data-cfield="dept_email" placeholder="sec@example.co.jp" />
                   </div>
                   <div class="form-row" style="margin-bottom:0;">
-                    <label for="inp-dept_phone">緊急電話</label>
+                    <label for="inp-dept_phone">緊急時の電話番号</label>
                     <input id="inp-dept_phone" type="tel" data-cfield="dept_phone" placeholder="03-XXXX-XXXX" />
                   </div>
                 </div>
               </div>
 
               <details class="form-group-card">
-                <summary>③ IT機器・統計属性（オプション）</summary>
+                <summary>③ 使っている機器・統計属性（わかる範囲でOK）</summary>
                 <div class="form-row">
-                  <label for="inp-bcp_business_system">重要システム名</label>
+                  <label for="inp-bcp_business_system">止まると困る重要システム名</label>
                   <input id="inp-bcp_business_system" type="text" data-cfield="bcp_business_system" />
                 </div>
                 <div class="form-grid-2">
@@ -567,7 +635,7 @@
                     </select>
                   </div>
                   <div class="form-row">
-                    <label for="inp-employee_band">従業員規模</label>
+                    <label for="inp-employee_band">従業員の人数</label>
                     <select id="inp-employee_band" data-cfield="employee_band">
                       <option value="1-10">1〜10名</option>
                       <option value="11-20">11〜20名</option>
@@ -580,16 +648,16 @@
                 </div>
                 <div class="form-grid-2">
                   <div class="form-row">
-                    <label for="inp-supply_tier">SC階層</label>
+                    <label for="inp-supply_tier">取引での立場</label>
                     <select id="inp-supply_tier" data-cfield="supply_tier">
-                      <option value="TIER_1">Tier 1（一次受託）</option>
-                      <option value="TIER_2_PLUS">Tier 2以降</option>
-                      <option value="PRIME_BUYER">発注元企業</option>
-                      <option value="INDEPENDENT">自社製品・独立</option>
+                      <option value="TIER_1">発注元から直接受注（一次請け）</option>
+                      <option value="TIER_2_PLUS">協力会社として受注（二次請け以降）</option>
+                      <option value="PRIME_BUYER">主に業務を発注する側（発注元）</option>
+                      <option value="INDEPENDENT">自社製品・消費者向け事業が中心</option>
                     </select>
                   </div>
                   <div class="form-row">
-                    <label for="inp-region_block">地域</label>
+                    <label for="inp-region_block">主な地域</label>
                     <select id="inp-region_block" data-cfield="region_block">
                       <option value="HOKKAIDO_TOHOKU">北海道・東北</option>
                       <option value="KANTO">関東</option>
@@ -602,7 +670,7 @@
                 </div>
                 <div class="form-grid-3">
                   <div class="form-row">
-                    <label for="inp-router_maker">ルータ</label>
+                    <label for="inp-router_maker">ルータ名</label>
                     <input id="inp-router_maker" type="text" data-cfield="router_maker" />
                   </div>
                   <div class="form-row">
@@ -615,28 +683,28 @@
                   </div>
                 </div>
                 <div class="form-row" style="margin-bottom:0;">
-                  <label for="inp-router_maintainer">保守業者名</label>
+                  <label for="inp-router_maintainer">IT保守会社・業者名</label>
                   <input id="inp-router_maintainer" type="text" data-cfield="router_maintainer" />
                 </div>
               </details>
-              <button type="button" class="btn btn-primary mobile-only-preview-btn" data-action="mobile-preview-scroll">プレビューを確認 →</button>
+              <button type="button" class="btn btn-primary mobile-only-preview-btn" data-action="mobile-preview-scroll">できあがりの文書を確認する →</button>
             </div>
 
             <div class="policy-preview-pane" style="min-width:0;">
               <div class="filter-tabs" style="margin-bottom:0.65rem;" id="doc-tabs">
                 <button type="button" class="filter-tab active" data-docid="SCS-DOC-01">① 基本方針</button>
                 <button type="button" class="filter-tab" data-docid="SCS-DOC-02">② 管理規程・覚書</button>
-                <button type="button" class="filter-tab" data-docid="SCS-DOC-03">③ 緊急・復旧</button>
+                <button type="button" class="filter-tab" data-docid="SCS-DOC-03">③ 緊急・復旧手順</button>
                 <button type="button" class="filter-tab" data-docid="SCS-DOC-04">④ 統合台帳</button>
                 <button type="button" class="filter-tab" data-docid="SCS-DOC-05">⑤ 点検記録簿</button>
               </div>
 
               <div class="download-bar">
                 <div style="display:flex;flex-wrap:wrap;gap:0.45rem;width:100%;">
-                  <button type="button" class="btn btn-word btn-sm" data-action="download-all-docx">📦 全5文書 Word</button>
-                  <button type="button" class="btn btn-sm" data-action="print-all-pdf">全5文書 PDF</button>
-                  <button type="button" class="btn btn-word btn-sm" data-action="download-current-docx">この文書 Word</button>
-                  <button type="button" class="btn btn-sm" data-action="print-current-pdf">この文書 PDF</button>
+                  <button type="button" class="btn btn-word btn-sm" data-action="download-all-docx">📦 全5文書をWordで保存</button>
+                  <button type="button" class="btn btn-sm" data-action="print-all-pdf">全5文書をPDFで保存 / 印刷</button>
+                  <button type="button" class="btn btn-word btn-sm" data-action="download-current-docx">表示中の文書だけWord</button>
+                  <button type="button" class="btn btn-sm" data-action="print-current-pdf">表示中の文書だけPDF</button>
                 </div>
               </div>
 
@@ -645,78 +713,81 @@
           </div>
 
           <div class="page-footer-nav">
-            <button type="button" class="btn" data-nav-page="gaps">← 対策ToDo</button>
+            <button type="button" class="btn" data-nav-page="gaps">← 結果カルテ・対策手順へ</button>
             <div class="footer-action-group">
-              <button type="button" class="btn btn-primary" data-action="mark-policies-complete">✓ 5文書を採用して完了にする</button>
-              <button type="button" class="btn" data-nav-page="export">5. 点検・出力へ →</button>
+              <button type="button" class="btn btn-primary" data-action="mark-policies-complete">✓ この5文書を採用して完了にする</button>
+              <button type="button" class="btn" data-nav-page="export">ステップ5：点検・書類出力・次へ →</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 5. 点検・出力 ==================== -->
+      <!-- ==================== Stage 4: 点検・成果物出力・共通の最終ステップ ==================== -->
       <section id="page-export" class="page-section">
         <div class="card" style="padding:0.75rem 1.05rem;">
           <div class="step5-jump-strip">
-            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-1">① 点検記録</button>
-            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-3">② Excel・規程出力</button>
-            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-4">③ 引き継ぎ出力</button>
-            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-2">境界図</button>
-            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-extra">PDFハッシュ・統計</button>
+            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-1">① 15分の年次点検</button>
+            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-3">② 提出Excel・規程</button>
+            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-4">③ 引継・提出ファイル</button>
+            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="finish-line-playbook">④ 完了後の進み方</button>
+            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-2">構成図</button>
+            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-extra">PDF指紋値・統計</button>
           </div>
         </div>
 
+        <!-- STEP 1: 年1回の点検・初動確認 -->
         <div class="card" id="export-card-1">
-          <div class="page-head" style="margin-bottom:0.8rem;">
-            <div class="page-step-label">ステップ 5 / 5</div>
-            <h2>① 年次点検・初動確認（15分）</h2>
+          <div class="page-head" style="margin-bottom:0.75rem;">
+            <div class="page-step-label">ステップ 5 / 5（仕上げ①）</div>
+            <h2>年1回の点検と、緊急時の初動ルールを確認する（約15分）</h2>
+            <p>SCS評価（★3）では「ルールを作って終わり」ではなく、<strong>直近1年以内に社員と緊急時の動きを確認・点検した記録</strong>が必要です。社内で読み合わせをしてチェックし、記録を確定しましょう。</p>
           </div>
 
-          <h3 style="font-size:0.88rem;margin:0 0 0.45rem;">初動確認（4点）</h3>
-          <div style="display:grid;gap:0.4rem;margin-bottom:0.9rem;">
-            <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:center;padding:0.55rem 0.75rem;">
+          <h3 style="font-size:0.9rem;margin:0 0 0.45rem;">もしウイルス感染などが起きたときの初動確認（4点）</h3>
+          <div style="display:grid;gap:0.45rem;margin-bottom:1rem;">
+            <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:center;padding:0.6rem 0.8rem;">
               <input type="checkbox" data-dchk="scene1" style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-              <span style="font-size:0.84rem;">① 異常時は電源を切らず LAN抜線・Wi-Fiオフで隔離する</span>
+              <span style="font-size:0.86rem;">① 異常時は電源を切らず、LANケーブルを抜く・Wi-Fiをオフにして被害拡大を止める</span>
             </label>
-            <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:center;padding:0.55rem 0.75rem;">
+            <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:center;padding:0.6rem 0.8rem;">
               <input type="checkbox" data-dchk="scene2" style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-              <span style="font-size:0.84rem;">② 電話で第一報し、PW変更・強制サインアウトを行う</span>
+              <span style="font-size:0.86rem;">② 責任者へ電話で第一報し、パスワード変更・強制サインアウトを行う</span>
             </label>
-            <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:center;padding:0.55rem 0.75rem;">
+            <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:center;padding:0.6rem 0.8rem;">
               <input type="checkbox" data-dchk="scene3" style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-              <span style="font-size:0.84rem;">③ 社外連絡先（取引先・警察・IPA・JPCERT/CC等）を確認済</span>
+              <span style="font-size:0.86rem;">③ 社外連絡先（主要取引先・警察・IPA・JPCERT/CC等）をすぐに確認できる</span>
             </label>
-            <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:center;padding:0.55rem 0.75rem;">
+            <label class="env-choice-btn" style="display:flex;gap:0.6rem;align-items:center;padding:0.6rem 0.8rem;">
               <input type="checkbox" data-dchk="scene4" style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-              <span style="font-size:0.84rem;">④ 感染PCには挿さずクリーン端末へ分離バックアップから復元</span>
+              <span style="font-size:0.86rem;">④ 感染PCには外付け媒体を挿さず、安全な別端末へ分離バックアップから復元する</span>
             </label>
           </div>
 
-          <h3 style="font-size:0.88rem;margin:0 0 0.45rem;">年次点検（6点）</h3>
+          <h3 style="font-size:0.9rem;margin:0 0 0.45rem;">年次点検チェック（6点）</h3>
           <div class="inspection-grid-6">
-            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.55rem 0.75rem;">
+            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.6rem 0.8rem;">
               <input type="checkbox" data-dchk="insp1" style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-              <span style="font-size:0.81rem;font-weight:700;">統括役員・窓口連絡先 (1-2-1-3)</span>
+              <span style="font-size:0.83rem;font-weight:700;">統括役員・窓口の連絡先が最新か</span>
             </label>
-            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.55rem 0.75rem;">
+            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.6rem 0.8rem;">
               <input type="checkbox" data-dchk="insp2" style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-              <span style="font-size:0.81rem;font-weight:700;">取引先接続・クラウド台帳 (2-1-1-2)</span>
+              <span style="font-size:0.83rem;font-weight:700;">取引先接続・クラウド一覧が最新か</span>
             </label>
-            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.55rem 0.75rem;">
+            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.6rem 0.8rem;">
               <input type="checkbox" data-dchk="insp3" style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-              <span style="font-size:0.81rem;font-weight:700;">機器・期限・不要ID削除 (3-1-1-4)</span>
+              <span style="font-size:0.83rem;font-weight:700;">古い機器や退職者IDが残っていないか</span>
             </label>
-            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.55rem 0.75rem;">
+            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.6rem 0.8rem;">
               <input type="checkbox" data-dchk="insp4" style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-              <span style="font-size:0.81rem;font-weight:700;">機密区分・分離バックアップ (3-1-4-2)</span>
+              <span style="font-size:0.83rem;font-weight:700;">重要データの分離バックアップを確認済か</span>
             </label>
-            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.55rem 0.75rem;">
+            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.6rem 0.8rem;">
               <input type="checkbox" data-dchk="insp5" style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-              <span style="font-size:0.81rem;font-weight:700;">全員への資料共有・受講 (4-2-2-3)</span>
+              <span style="font-size:0.83rem;font-weight:700;">全社員へ規程・ルールを共有したか</span>
             </label>
-            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.55rem 0.75rem;">
+            <label class="env-choice-btn" style="display:flex;gap:0.5rem;align-items:center;padding:0.6rem 0.8rem;">
               <input type="checkbox" data-dchk="insp6" style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-              <span style="font-size:0.81rem;font-weight:700;">緊急連絡網・当局報告先 (6-1-1-4)</span>
+              <span style="font-size:0.83rem;font-weight:700;">緊急連絡網と社外相談先が最新か</span>
             </label>
           </div>
 
@@ -725,31 +796,36 @@
               <strong>参加人数：</strong>
               <label>役員 <input id="drill-count_exec" class="num-input-mobile" type="number" min="0" style="width:62px;display:inline-block;" /> 名</label>
               <label>従業員 <input id="drill-count_emp" class="num-input-mobile" type="number" min="0" style="width:66px;display:inline-block;" /> 名</label>
-              <label>派遣等 <input id="drill-count_temp" class="num-input-mobile" type="number" min="0" style="width:62px;display:inline-block;" /> 名</label>
+              <label>派遣・パート等 <input id="drill-count_temp" class="num-input-mobile" type="number" min="0" style="width:62px;display:inline-block;" /> 名</label>
             </div>
             <div class="drill-actions-group">
-              <button type="button" class="btn btn-primary" data-action="record-drill">✓ 本日付で記録を確定</button>
-              <button type="button" class="btn btn-word btn-sm" data-action="download-doc05-docx">記録簿 Word</button>
+              <button type="button" class="btn btn-primary" data-action="record-drill">✓ 本日付で点検記録を確定する</button>
+              <button type="button" class="btn btn-word btn-sm" data-action="download-doc05-docx">記録簿 Word を保存</button>
             </div>
           </div>
         </div>
 
+        <!-- STEP 2A: Excel・規程ダウンロード -->
         <div class="card" id="export-card-3">
           <div class="page-head" style="margin-bottom:0.75rem;">
-            <h2>② 公式Excel・標準規程の出力</h2>
+            <div class="page-step-label">ステップ 5 / 5（仕上げ②）</div>
+            <h2>完成した書類（公式Excel・社内規程5点セット）を保存する</h2>
+            <p>自社での保管および登録セキスペ確認・IPA申請の元データになります。対策が途中段階でも下書きとしてダウンロードできます。</p>
           </div>
-          <div id="export-check-summary" style="display:grid;gap:0.4rem;margin-bottom:0.9rem;"></div>
+          <div id="export-check-summary" style="display:grid;gap:0.45rem;margin-bottom:0.9rem;"></div>
           <div class="export-btn-grid-2">
-            <button type="button" class="btn btn-primary btn-lg" data-action="download-official-xlsx">📊 公式Excel (.xlsx) を保存</button>
-            <button type="button" class="btn btn-word btn-lg" data-action="download-all-docx">📘 5大規程 Word一式</button>
-            <button type="button" class="btn btn-lg" data-action="print-all-pdf">🖨️ 5大規程 PDF一式</button>
-            <button type="button" class="btn btn-lg" data-action="export-star3-csv">CSV版（全108行）</button>
+            <button type="button" class="btn btn-primary btn-lg" data-action="download-official-xlsx">📊 IPA公式Excel (.xlsx) を保存</button>
+            <button type="button" class="btn btn-word btn-lg" data-action="download-all-docx">📘 社内規程5点セット（Word）</button>
+            <button type="button" class="btn btn-lg" data-action="print-all-pdf">🖨️ 社内規程5点セット（PDF / 印刷）</button>
+            <button type="button" class="btn btn-lg" data-action="export-star3-csv">一覧データCSV（全108行）</button>
           </div>
         </div>
 
+        <!-- STEP 2B: 相手へ渡すファイル出力 -->
         <div class="card" id="export-card-4">
           <div class="page-head" style="margin-bottom:0.75rem;">
-            <h2>③ 支援士・発注元への引き継ぎ（.scs-handoff.json）</h2>
+            <h2>登録セキスペ・発注元へ渡すデータファイル（.json）を出力する</h2>
+            <p><strong>全項目が揃ったら「完成版（.scs-handoff.json）」</strong>を出力できます。まだ未完了が残っている段階での<strong>発注元への現状報告や、翌年更新・一時保存</strong>には「下書き・現状報告ファイル（.scs-draft.json）」をご利用ください。</p>
           </div>
 
           <div class="cert-step-block" style="margin-bottom:0.75rem;">
@@ -763,7 +839,7 @@
                 <input id="exp-corporate_number" type="text" inputmode="numeric" maxlength="13" data-cfield="corporate_number" placeholder="1234567890123" />
               </div>
               <div class="form-row" style="margin-bottom:0;">
-                <label for="exp-dept_email">窓口メール（独自ドメイン）</label>
+                <label for="exp-dept_email">会社の窓口メール（独自ドメイン）</label>
                 <input id="exp-dept_email" type="email" data-cfield="dept_email" placeholder="sec@your-company.co.jp" />
               </div>
             </div>
@@ -772,144 +848,204 @@
           <div id="handoff-preflight-list" class="preflight-box" style="margin:0.7rem 0 0.85rem;"></div>
 
           <div class="export-btn-grid-2">
-            <button type="button" class="btn btn-primary btn-lg" id="btn-export-cert-handoff" data-action="export-cert-handoff" disabled>📦 引継ファイル (.json) 保存</button>
-            <button type="button" class="btn btn-lg" data-action="open-current-in-riss">🛡️ 支援士モードで確認</button>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-export-cert-handoff" data-action="export-cert-handoff" disabled>📦 完成版：登録セキスペ引継ファイル (.scs-handoff.json)</button>
+            <button type="button" class="btn btn-lg" data-action="export-local-draft">💾 下書き・現状報告ファイル (.scs-draft.json)</button>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.55rem;">
-            <button type="button" class="btn btn-sm" data-action="export-local-draft">💾 途中保存</button>
-            <button type="button" class="btn btn-sm" data-action="trigger-handoff-import">📂 .json 復元</button>
+            <button type="button" class="btn btn-sm" data-action="open-current-in-riss">🛡️ 登録セキスペ確認画面で表示してみる</button>
+            <button type="button" class="btn btn-sm" data-action="trigger-handoff-import">📂 保存した .json を読み込んで再開</button>
           </div>
         </div>
 
+        <!-- STEP 3: 全員共通のゴール案内（3つの状況別カード） -->
         <div class="card" id="finish-line-playbook">
-          <div class="page-head" style="margin-bottom:0.5rem;">
-            <h2>④ 出力後の申請3ステップ</h2>
+          <div class="page-head" style="margin-bottom:0.65rem;">
+            <div class="page-step-label">全員共通の最終ステップ｜★3取得までのラストワンマイル</div>
+            <h2>できた成果物を「登録セキスペ」に見せて確認・記名をもらおう！</h2>
           </div>
+
+          <div class="finish-common-goal">
+            <strong>ここが一番大事なポイントです：</strong>このサイトや発注元企業は制度上の「確認責任者（お墨付き）」を出せません。自力でここまで準備した方も、取引先から「これで書いてね」と案内された方も、<strong>最後は「情報処理安全確保支援士（登録セキスペ）」に成果物を見せて確認・記名をもらい、代表者の自己適合宣言でIPAへ申請</strong>します（2027年3月開始予定・特例割引1万円）。
+          </div>
+
           <div class="playbook-steps-grid">
             <div class="playbook-step-card">
-              <span class="playbook-step-num">Step A</span>
-              <h3>登録セキスペへ依頼</h3>
-              <p>引継ファイルと公式Excelを渡し、30分Zoom実査・記名を受けます。</p>
-              <button type="button" class="btn btn-sm btn-primary" data-action="open-riss-request-mail">✉️ 依頼メール作成</button>
+              <span class="playbook-step-num">① 専門家確認</span>
+              <h3>登録セキスペの約30分確認・記名</h3>
+              <p>作成したファイルとExcelを渡し、画面共有で実態を確認して記名してもらいます。</p>
             </div>
             <div class="playbook-step-card">
-              <span class="playbook-step-num">Step B</span>
-              <h3>自己適合宣言＆ハッシュ</h3>
-              <p>代表者記名後にPDF化し、様式-1用SHA-256値を計算して控えます。</p>
-              <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-extra">🔢 ハッシュ計算へ</button>
+              <span class="playbook-step-num">② 自己適合宣言</span>
+              <h3>代表者記名＆PDFの指紋値計算</h3>
+              <p>確認後にPDF化し、下の「PDFの指紋値（SHA-256）計算」で申請用の値を控えます。</p>
             </div>
             <div class="playbook-step-card">
-              <span class="playbook-step-num">Step C</span>
-              <h3>IPA登録・年次更新</h3>
-              <p>2027年3月受付開始（割引1万円）。来年は.json読込で5分更新。</p>
-              <button type="button" class="btn btn-sm" data-action="export-local-draft">💾 控えを保存</button>
+              <span class="playbook-step-num">③ IPA登録申請</span>
+              <h3>公的登録・年1回の5分更新</h3>
+              <p>IPA窓口へ登録（割引時1万円）。来年は保存した .json を開くだけで更新できます。</p>
+            </div>
+          </div>
+
+          <div class="finish-situations-grid">
+            <div class="finish-situation-card is-primary">
+              <span class="finish-situation-tag">A. 先生・担当者が決まっている方</span>
+              <h3>担当の登録セキスペに送って確認・記名をお願いする</h3>
+              <p>案内された先生や顧問の登録セキスペがいる場合は、出力した <code>.scs-handoff.json</code> と公式Excelを添付して確認を依頼しましょう。</p>
+              <button type="button" class="btn btn-primary btn-sm" data-action="open-riss-request-mail">✉️ 担当の登録セキスペへの送付・確認依頼メールを作成</button>
+            </div>
+
+            <div class="finish-situation-card">
+              <span class="finish-situation-tag">B. 自力で進めて、これから探す方</span>
+              <h3>「作成済シートの30分確認」として費用を抑えて頼む</h3>
+              <p>商工会議所・顧問税理士・取引先IT会社や、IPA公式の<a href="https://riss.ipa.go.jp/" target="_blank" rel="noopener noreferrer">情報処理安全確保支援士 検索サービス</a>で探せます。「ゼロからの構築ではなく確認・記名だけ」と伝えると費用を抑えやすくなります。</p>
+              <button type="button" class="btn btn-sm" data-action="open-riss-discovery-mail">✉️ 初めて相談する登録セキスペへの確認・見積依頼メールを作成</button>
+            </div>
+
+            <div class="finish-situation-card">
+              <span class="finish-situation-tag">C. 発注元から提出を頼まれた方</span>
+              <h3>まず発注元のご担当者へ現状ファイルを送る</h3>
+              <p>親会社・取引先から「現状把握のために送って」と言われた場合は、出力した <code>.json</code>（対策途中なら下書き版でOK）を送付しましょう。※本番の★3登録時は、別途登録セキスペの確認・記名へ進みます。</p>
+              <button type="button" class="btn btn-sm" data-action="open-supplier-submit-mail">✉️ 発注元のご担当者へのファイル提出メールを作成</button>
             </div>
           </div>
         </div>
 
         <details class="card details-card" id="export-card-2">
-          <summary>🗺️ 適用範囲・ネットワーク境界概要図（プレビュー・SVG/PDF保存）</summary>
+          <summary>🗺️ 適用範囲・ネットワーク構成図を確認・保存する（SVG / PDF）</summary>
           <div class="details-card-body">
+            <p style="margin:0 0 0.7rem;font-size:0.84rem;color:var(--text-sub);">5分チェックの回答をもとに自動で描いた構成図です。確認面談や社内説明にそのまま添付できます。</p>
             <div id="scope-diagram-container" class="scope-diagram-box"></div>
-            <div class="drill-actions-group" style="margin-top:0.7rem;">
-              <button type="button" class="btn btn-sm" data-action="download-scope-svg">SVG保存</button>
-              <button type="button" class="btn btn-sm" data-action="print-scope-pdf">PDF保存 / 印刷</button>
+            <div class="drill-actions-group" style="margin-top:0.75rem;">
+              <button type="button" class="btn btn-sm" data-action="download-scope-svg">画像（SVG）で保存</button>
+              <button type="button" class="btn btn-sm" data-action="print-scope-pdf">PDFで保存 / 印刷</button>
             </div>
           </div>
         </details>
 
         <details class="card details-card" id="export-card-extra">
-          <summary>🔢 署名後PDFのSHA-256計算（様式-1）・全国ベンチマーク詳細</summary>
+          <summary>🔢 署名後PDFの指紋値（SHA-256）計算 ＆ 全国・業種別の統計比較</summary>
           <div class="details-card-body">
             <div style="padding-bottom:1rem;margin-bottom:1rem;border-bottom:1px solid var(--border);">
-              <label class="btn btn-sm" for="hash-file-input" style="cursor:pointer;">PDFを選択してSHA-256を計算</label>
+              <p style="margin:0 0 0.55rem;font-size:0.84rem;color:var(--text-sub);">IPA提出様式（様式-1）に記入する「改ざんチェック用の値（SHA-256）」を、ファイルの中身を外部に送らずにその場で計算できます。</p>
+              <label class="btn btn-sm" for="hash-file-input" style="cursor:pointer;">PDFファイルを選んで計算する</label>
               <input type="file" id="hash-file-input" style="display:none;" />
               <div id="hash-output" style="display:none;margin-top:0.65rem;padding:0.65rem 0.85rem;background:var(--bg-subtle);border:1px solid var(--border);border-radius:6px;font-family:var(--font-mono);font-size:0.78rem;word-break:break-all;"></div>
             </div>
 
             <div id="company-benchmark-box">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.45rem;margin-bottom:0.55rem;">
-                <strong style="font-size:0.88rem;">📊 全国・同業種ベンチマーク（k≧5）</strong>
+                <strong style="font-size:0.9rem;">📊 全国・同じ業種の平均データ（5社以上で公開）</strong>
                 <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-                  <button type="button" class="btn btn-sm btn-primary" data-action="sync-and-load-benchmarks">統計を更新</button>
-                  <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">保護仕様</button>
+                  <button type="button" class="btn btn-sm btn-primary" data-action="sync-and-load-benchmarks">最新データを読み込む</button>
+                  <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">データ保護の仕組み</button>
                 </div>
               </div>
-              <div id="company-benchmark-content" style="font-size:0.82rem;color:var(--text-sub);">
-                診断または統計更新で全国データと比較できます。
+              <div id="company-benchmark-content" style="font-size:0.84rem;color:var(--text-sub);">
+                診断完了または「最新データを読み込む」で、全国・同業種の平均点と比較できます。
               </div>
             </div>
           </div>
         </details>
       </section>
 
-      <!-- ==================== Mode 2: 登録セキスペ確認コックピット ==================== -->
+      <!-- ==================== Mode 2: 登録セキスペ確認・記名モード ==================== -->
       <section id="page-riss" class="page-section">
-        <div class="mode-quick-jump" aria-label="支援士確認メニュー">
+        <div class="mode-quick-jump" aria-label="登録セキスペ確認メニュー">
+          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="riss-sec-invite">STEP1 依頼</button>
           <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="riss-sec-load">読込</button>
-          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="riss-sec-linter">①プリ監査</button>
-          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="riss-sec-zoom">②Zoom実査</button>
-          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="riss-sec-criteria">③81基準</button>
-          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="riss-sec-sign">④記名</button>
-          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="riss-sec-pdca">⑤PDCA</button>
+          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="riss-sec-linter">自動チェック</button>
+          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="riss-sec-zoom">Zoom実査</button>
+          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="riss-sec-sign">STEP3 記名・差戻し</button>
+          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="riss-sec-pdca">改善意見</button>
         </div>
 
         <div class="card">
           <div class="page-head" style="margin-bottom:0.65rem;">
-            <div class="page-step-label">登録セキスペ確認モード（ログイン不要・RAM完結）</div>
-            <h2>★3 妥当性確認コックピット</h2>
+            <div class="page-step-label">登録セキスペ（確認責任者）専用モード｜ログイン不要・企業データ外部送信ゼロ</div>
+            <h2>事前入力のお願い → 30分実査 → 記名発行・是正差戻し</h2>
           </div>
 
-          <p class="compact-disclaimer">
-            ゼロ認証・道具貸し専用です。企業データは送信されません。資格確認は当事者間で <a href="https://riss.ipa.go.jp/" target="_blank" rel="noopener noreferrer">IPA検索サービス</a> をご利用ください。
-          </p>
+          <div class="role-journey-banner is-riss">
+            <strong>あなたの立場（認定・記名ができる確認責任者）：</strong>お客様にゼロからヒアリングする手間を減らし、短い時間で質の高い実態確認と記名を行うための専用画面です。読み込んだファイルはあなたのブラウザ内だけで開かれ、外部には一切保存されません。資格確認は契約当事者間で <a href="https://riss.ipa.go.jp/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">IPA検索サービス</a> をご利用ください。
+            <div class="role-journey-steps-inline">
+              <span>STEP 1：企業へ「これで書いてね」とメール依頼</span>
+              <span>→</span>
+              <span>STEP 2：返ってきた .json を読込＆30分Zoom実査</span>
+              <span>→</span>
+              <span>STEP 3：記名済Excel・記録票を発行（または是正差戻し）</span>
+            </div>
+          </div>
 
+          <!-- STEP 1: 企業への事前依頼メール -->
+          <div class="v3-panel" id="riss-sec-invite" style="margin-bottom:0.9rem;background:#f2fbf9;border-color:#99d5cc;">
+            <div class="role-step-header">
+              <span class="role-step-badge">STEP 1</span>
+              <h3>打ち合わせ前に、依頼先企業へ「事前チェック＆書類作成」をお願いする</h3>
+            </div>
+            <p style="margin:0 0 0.65rem;font-size:0.84rem;color:var(--text-sub);line-height:1.6;">
+              「わからない項目はそのままでもOKなので、このサイトで現状チェックと社内規程だけ作ってから送ってください」と伝える依頼メールを1クリックで作成できます。
+            </p>
+            <button type="button" class="btn btn-primary btn-sm" data-action="open-riss-client-invite-mail">✉️ 依頼先企業宛て「事前チェック＆ファイル作成のお願いメール」を作成</button>
+          </div>
+
+          <!-- STEP 2: 読込 & 実査 -->
           <div class="v3-panel" id="riss-sec-load" style="margin-bottom:0.9rem;">
-            <div class="file-dropzone" id="riss-dropzone" style="padding:0.85rem;">
-              <p class="file-dropzone-title">.scs-handoff.json / .scs-draft.json をドロップ</p>
+            <div class="role-step-header">
+              <span class="role-step-badge">STEP 2</span>
+              <h3>企業から届いた .json ファイルを読み込んで30分実査する</h3>
+            </div>
+            <div class="file-dropzone" id="riss-dropzone" style="padding:0.95rem;">
+              <p class="file-dropzone-title">.scs-handoff.json / .scs-draft.json をここにドロップ</p>
               <p class="file-dropzone-sub" id="riss-target-summary">表示中：このブラウザの企業モードデータ</p>
               <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.45rem;">
-                <button type="button" class="btn btn-primary btn-sm" data-action="trigger-riss-import">.json を選択</button>
-                <button type="button" class="btn btn-sm" data-action="load-riss-demo-case">デモ案件</button>
-                <button type="button" class="btn btn-sm" data-action="load-current-to-riss">企業モード反映</button>
+                <button type="button" class="btn btn-primary btn-sm" data-action="trigger-riss-import">ファイルを選んで開く</button>
+                <button type="button" class="btn btn-sm" data-action="load-riss-demo-case">🧪 サンプル企業の案件（要確認アラート付）で試す</button>
+                <button type="button" class="btn btn-sm" data-action="load-current-to-riss">企業モードの入力内容を反映</button>
               </div>
             </div>
           </div>
 
           <div class="v3-grid-2">
             <div class="v3-panel" id="riss-sec-linter">
-              <h3>① プリ監査チェック</h3>
+              <h3>記載漏れ・矛盾の自動チェック</h3>
+              <p style="margin:-0.15rem 0 0.55rem;font-size:0.79rem;color:var(--text-sub);">未完了項目、点検日の期限切れ、法人番号やメールの形式不備、対象外（免除）の矛盾を自動で見つけます。</p>
               <div id="riss-linter-box"></div>
             </div>
 
             <div class="v3-panel" id="riss-sec-zoom">
-              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.45rem;">
-                <h3 style="margin:0;">② 30分Zoom実査リスト</h3>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.35rem;">
+                <h3 style="margin:0;">30分Zoom画面共有チェックリスト</h3>
                 <div style="display:flex;align-items:center;gap:0.4rem;">
                   <span class="linter-pill ok" id="riss-zoom-progress">確認済 0 / 6</span>
-                  <button type="button" class="btn btn-sm" data-action="toggle-all-zoom-checks" style="min-height:28px;padding:0.15rem 0.5rem;font-size:0.72rem;">一括チェック</button>
+                  <button type="button" class="btn btn-sm" data-action="toggle-all-zoom-checks" style="min-height:28px;padding:0.15rem 0.5rem;font-size:0.72rem;">すべてチェック</button>
                 </div>
               </div>
+              <p style="margin:0 0 0.5rem;font-size:0.79rem;color:var(--text-sub);">その会社のIT環境に合わせて「どの管理画面を見せてもらうか」を自動表示しています。</p>
               <div id="riss-zoom-guide"></div>
             </div>
           </div>
 
           <details class="v3-panel" id="riss-sec-criteria" style="margin:0.85rem 0;" open>
-            <summary>③ 81基準一覧（絞り込み）</summary>
+            <summary>全81基準の確認一覧（未完了・対象外だけに絞り込み可）</summary>
             <div class="filter-tabs" id="riss-criteria-filters" style="margin:0.6rem 0 0.45rem;">
-              <button type="button" class="filter-tab active" data-rfilter="ISSUES_OR_NA">未完了・対象外</button>
-              <button type="button" class="filter-tab" data-rfilter="GAP_ONLY">未完了</button>
-              <button type="button" class="filter-tab" data-rfilter="NA_ONLY">対象外</button>
-              <button type="button" class="filter-tab" data-rfilter="ALL">全81基準</button>
+              <button type="button" class="filter-tab active" data-rfilter="ISSUES_OR_NA">未完了・対象外のみ</button>
+              <button type="button" class="filter-tab" data-rfilter="GAP_ONLY">未完了のみ</button>
+              <button type="button" class="filter-tab" data-rfilter="NA_ONLY">対象外（免除）のみ</button>
+              <button type="button" class="filter-tab" data-rfilter="ALL">全81基準を表示</button>
             </div>
             <div id="riss-criteria-overview" style="margin-top:0.4rem;overflow-x:auto;"></div>
           </details>
 
+          <!-- STEP 3: 記名発行 または 是正差戻し -->
           <div class="v3-panel" id="riss-sec-sign" style="margin:0.85rem 0;background:#ffffff;">
-            <h3>④ 確認責任者記名・出力</h3>
+            <div class="role-step-header">
+              <span class="role-step-badge">STEP 3</span>
+              <h3>確認責任者として「記名済Excel・記録票」を発行する／または是正依頼で差戻す</h3>
+            </div>
+            <p style="margin:0 0 0.65rem;font-size:0.82rem;color:var(--text-sub);">問題がなければ下の情報を入れて記名済み書類を発行します（お墨付き完了）。不足が見つかった場合は、是正依頼メモを1クリックで作って企業へお戻しください。</p>
             <div class="form-grid-3" style="grid-template-columns:repeat(auto-fit, minmax(195px, 1fr));gap:0.6rem;">
               <div class="form-row" style="margin-bottom:0;">
-                <label for="riss-name-input">氏名</label>
+                <label for="riss-name-input">確認責任者（あなたの氏名）</label>
                 <input id="riss-name-input" type="text" placeholder="山田 太郎" />
               </div>
               <div class="form-row" style="margin-bottom:0;">
@@ -922,48 +1058,61 @@
               </div>
             </div>
             <div class="form-row" style="margin-top:0.6rem;">
-              <label for="riss-comment-input">確認所見・特記事項（任意）</label>
-              <input id="riss-comment-input" type="text" placeholder="M365 MFA・分離バックアップ・5大規程を確認済" />
+              <label for="riss-comment-input">確認所見・コメント（任意）</label>
+              <input id="riss-comment-input" type="text" placeholder="例：M365の2段階認証・分離バックアップ・5大規程の周知を確認済" />
             </div>
-            <div class="export-actions-stack" style="margin-top:0.75rem;margin-bottom:0;">
-              <button type="button" class="btn btn-primary" data-action="download-riss-signed-xlsx">📊 記名済Excelを保存</button>
-              <button type="button" class="btn" data-action="print-riss-record-pdf">🖨️ 確認記録票PDF</button>
-              <button type="button" class="btn" data-action="open-riss-remand-memo">📋 是正差戻しメモ</button>
+            <div class="role-bridge-grid" style="margin-top:0.75rem;">
+              <div class="role-bridge-box is-ready">
+                <strong>✅ 実態確認OK（認定・記名を発行）</strong>
+                <p>記名入りの公式Excelと確認実施記録票（PDF）を出力して企業へお渡しください。企業はこれを使って自己適合宣言・IPA申請へ進めます。</p>
+                <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+                  <button type="button" class="btn btn-primary btn-sm" data-action="download-riss-signed-xlsx">📊 記名済みの公式Excel (.xlsx) を発行</button>
+                  <button type="button" class="btn btn-sm" data-action="print-riss-record-pdf">🖨️ 確認実施記録票 (PDF)</button>
+                </div>
+              </div>
+              <div class="role-bridge-box">
+                <strong>↩️ 不足あり（修正・再提出を依頼）</strong>
+                <p>自動チェックの警告・未完了基準・上のコメントを整理した「是正依頼（差戻し）メモ」を作成します。メールに貼って企業へお送りください。</p>
+                <div>
+                  <button type="button" class="btn btn-sm" data-action="open-riss-remand-memo">📋 企業へ返す是正依頼（差戻し）メモを作成</button>
+                </div>
+              </div>
             </div>
           </div>
 
           <details class="v3-panel" id="riss-sec-pdca" style="border-color:var(--accent-border);background:var(--accent-light);">
-            <summary>⑤ 10秒PDCAフィードバック・全国改善ランキング</summary>
-            <div class="form-grid-3" style="grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:0.55rem;margin-top:0.65rem;">
+            <summary>現場からの改善フィードバック（10秒PDCA投票・全国改善ランキング）</summary>
+            <p style="margin:0.5rem 0 0.6rem;font-size:0.81rem;color:var(--text-sub);">「ここが形骸化しやすい」「画面名が変わっている」など匿名で投票できます。企業名や個人情報は一切送りません。</p>
+            <div class="form-grid-3" style="grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:0.55rem;">
               <div class="form-row" style="margin-bottom:0;">
                 <label for="pdca-target-type">カテゴリ</label>
                 <select id="pdca-target-type">
                   <option value="CRITERION">個別評価基準（81基準）</option>
                   <option value="CLUSTER_GUIDE">対策手順（CL-01〜14）</option>
                   <option value="ZOOM_CHECKLIST">Zoom実査リスト</option>
-                  <option value="LINTER_RULE">プリ監査ルール</option>
+                  <option value="LINTER_RULE">自動チェックルール</option>
                   <option value="WORKBENCH_UI">画面・Excel/Word出力</option>
                 </select>
               </div>
               <div class="form-row" style="margin-bottom:0;">
-                <label for="pdca-target-id">対象ID</label>
+                <label for="pdca-target-id">対象項目</label>
                 <select id="pdca-target-id"></select>
               </div>
               <div class="form-row" style="margin-bottom:0;">
                 <label for="pdca-signal-code">種別</label>
                 <select id="pdca-signal-code">
-                  <option value="COMMON_FAKE_POINT">形骸化・要注意</option>
-                  <option value="CRITERION_AMBIGUOUS">解釈・対象外迷い</option>
+                  <option value="COMMON_FAKE_POINT">形骸化しやすい・要注意</option>
+                  <option value="CRITERION_AMBIGUOUS">解釈・対象外が迷いやすい</option>
                   <option value="GUIDE_NEEDS_UPDATE">手順・画面名の更新要望</option>
-                  <option value="UI_FRICTION">UI・出力改善要望</option>
-                  <option value="TIME_SAVED_GOOD">実査短縮に有効</option>
+                  <option value="UI_FRICTION">画面・出力の改善要望</option>
+                  <option value="TIME_SAVED_GOOD">確認時間の短縮に役立った</option>
                 </select>
               </div>
             </div>
 
             <div class="form-grid-3" style="grid-template-columns:repeat(auto-fit, minmax(190px, 1fr));gap:0.55rem;margin-top:0.55rem;">
               <div class="form-row" style="margin-bottom:0;">
-                <label for="pdca-actor-role">立場</label>
+                <label for="pdca-actor-role">あなたの立場</label>
                 <select id="pdca-actor-role">
                   <option value="RISS">登録セキスペ</option>
                   <option value="COMPANY_IT">企業担当</option>
@@ -971,7 +1120,7 @@
                 </select>
               </div>
               <div class="form-row" style="margin-bottom:0;">
-                <label for="pdca-duration-band">所要時間</label>
+                <label for="pdca-duration-band">かかった時間</label>
                 <select id="pdca-duration-band">
                   <option value="15_30M">15〜30分</option>
                   <option value="UNDER_15M">15分未満</option>
@@ -981,74 +1130,125 @@
                 </select>
               </div>
               <div class="form-row" style="margin-bottom:0;">
-                <label for="pdca-note-input">改善メモ（任意・非公開）</label>
-                <input id="pdca-note-input" type="text" maxlength="240" placeholder="例：既定値群の確認箇所を追記" />
+                <label for="pdca-note-input">ひとことメモ（任意・非公開）</label>
+                <input id="pdca-note-input" type="text" maxlength="240" placeholder="例：既定値群の確認箇所を追記してほしい" />
               </div>
             </div>
 
             <div style="margin-top:0.65rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
-              <button type="button" class="btn btn-primary btn-sm" id="btn-submit-pdca" data-action="submit-pdca-signal">PDCA送信</button>
-              <button type="button" class="btn btn-sm" id="btn-pdca-inline-consent" data-action="accept-telemetry-consent" style="display:none;">連携を有効化</button>
-              <button type="button" class="btn btn-sm" data-action="refresh-pdca-backlog">ランキング更新</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-submit-pdca" data-action="submit-pdca-signal">改善フィードバックを送る</button>
+              <button type="button" class="btn btn-sm" id="btn-pdca-inline-consent" data-action="accept-telemetry-consent" style="display:none;">匿名連携を有効化</button>
+              <button type="button" class="btn btn-sm" data-action="refresh-pdca-backlog">改善ランキングを更新</button>
               <span id="pdca-submit-status" style="font-size:0.78rem;color:var(--text-sub);"></span>
             </div>
 
             <div id="pdca-backlog-board" style="margin-top:0.75rem;background:#ffffff;border:1px solid var(--border);border-radius:8px;padding:0.7rem;">
-              <div style="font-size:0.8rem;color:var(--text-sub);">「ランキング更新」で改善優先項目を表示します。</div>
+              <div style="font-size:0.8rem;color:var(--text-sub);">「改善ランキングを更新」を押すと、全国の優先改善項目を表示します。</div>
             </div>
           </details>
         </div>
       </section>
 
-      <!-- ==================== Mode 3: 発注元・取引先一括集計 ==================== -->
+      <!-- ==================== Mode 3: 発注元・調達モード ==================== -->
       <section id="page-buyer" class="page-section">
-        <div class="mode-quick-jump" aria-label="発注元メニュー">
-          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="buyer-sec-kit">案内メール</button>
-          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="buyer-sec-cohort">①一括集計</button>
-          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="buyer-sec-bench">②全国統計</button>
+        <div class="mode-quick-jump" aria-label="発注元・調達メニュー">
+          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="buyer-sec-kit">STEP1 依頼</button>
+          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="buyer-sec-cohort">STEP2 一括集計</button>
+          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="buyer-sec-bridge">STEP3 フォロー・橋渡し</button>
+          <button type="button" class="btn btn-sm" data-action="scroll-section" data-target="buyer-sec-bench">全国統計</button>
         </div>
 
         <div class="card">
-          <div class="page-head" style="margin-bottom:0.75rem;">
-            <div class="page-step-label">発注元・調達モード（社名送信ゼロ）</div>
-            <h2>取引先一括集計 ＆ 全国匿名統計</h2>
+          <div class="page-head" style="margin-bottom:0.7rem;">
+            <div class="page-step-label">発注元・調達担当専用モード｜社名・回答は端末内のみで集計</div>
+            <h2>協力会社への案内 → 進捗一括集計 → 登録セキスペ確認への橋渡し</h2>
           </div>
 
-          <div class="buyer-kit-bar" id="buyer-sec-kit">
-            <strong>協力会社へ無料チェックを案内</strong>
-            <button type="button" class="btn btn-primary btn-sm" data-action="open-buyer-invite-mail">✉️ 協力会社へ案内メール</button>
+          <div class="role-journey-banner">
+            <strong>発注元としての役割（認定・記名はできません）：</strong>発注元企業自身は制度上の確認責任者（認定者）にはなれません。この画面は<strong>①協力会社に費用負担・情報漏洩の不安なく無料チェックをお願いし、②返ってきたファイルを一括集計して弱点や進捗を把握し、③準備が整った取引先を「登録セキスペの確認・記名（★3取得）」へスムーズに橋渡しする</strong>ためのツールです。
+            <div class="role-journey-steps-inline">
+              <span>STEP 1：協力会社へ無料チェックを案内</span>
+              <span>→</span>
+              <span>STEP 2：複数社の .json をまとめて集計</span>
+              <span>→</span>
+              <span>STEP 3：対策フォロー／登録セキスペ確認へ橋渡し</span>
+            </div>
           </div>
 
+          <!-- STEP 1: 協力会社へ案内 -->
+          <div class="v3-panel" id="buyer-sec-kit" style="margin-bottom:0.9rem;background:var(--info-bg);border-color:var(--info-border);">
+            <div class="role-step-header">
+              <span class="role-step-badge" style="background:#0369a1;">STEP 1</span>
+              <h3>協力会社・委託先に「無料で書いて送ってください」と案内する</h3>
+            </div>
+            <p style="margin:0 0 0.65rem;font-size:0.84rem;color:#0c4a6e;line-height:1.6;">
+              「費用はかかりません・会社名が外部サーバーに保存されることはありません・対策途中の下書き（<code>.scs-draft.json</code>）提出でOKです」という丁寧な依頼メールを1クリックで作成できます。
+            </p>
+            <button type="button" class="btn btn-primary btn-sm" data-action="open-buyer-invite-mail">✉️ 協力会社宛て「無料チェック＆現状ファイル提出のお願いメール」を作成</button>
+          </div>
+
+          <!-- STEP 2: 複数社一括集計 -->
           <div class="v3-panel" id="buyer-sec-cohort" style="margin-bottom:0.9rem;">
-            <div class="file-dropzone" id="buyer-dropzone" style="margin-bottom:0.7rem;padding:0.85rem;">
-              <p class="file-dropzone-title">複数社の .scs-handoff.json をドロップ</p>
-              <p class="file-dropzone-sub">社名・法人番号は端末内のみで集計されます</p>
+            <div class="role-step-header">
+              <span class="role-step-badge" style="background:#0369a1;">STEP 2</span>
+              <h3>集まった複数社の .json ファイルをまとめて集計・健康診断する</h3>
+            </div>
+            <div class="file-dropzone" id="buyer-dropzone" style="margin-bottom:0.7rem;padding:0.95rem;">
+              <p class="file-dropzone-title">複数社の .scs-handoff.json / .scs-draft.json をまとめてドロップ</p>
+              <p class="file-dropzone-sub">読み込んだ取引先の会社名・回答データはあなたのブラウザ内だけで集計されます（外部送信ゼロ）</p>
               <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.45rem;">
-                <button type="button" class="btn btn-primary btn-sm" data-action="trigger-buyer-import">ファイル選択</button>
-                <button type="button" class="btn btn-sm" data-action="load-demo-buyer-cohort">3社デモ</button>
-                <button type="button" class="btn btn-sm" data-action="export-buyer-csv">CSV保存</button>
-                <button type="button" class="btn btn-sm" data-action="clear-buyer-cohort">クリア</button>
+                <button type="button" class="btn btn-primary btn-sm" data-action="trigger-buyer-import">複数ファイルをまとめて選択</button>
+                <button type="button" class="btn btn-sm" data-action="load-demo-buyer-cohort">🧪 3社分のサンプルデータで集計を試す</button>
+                <button type="button" class="btn btn-sm" data-action="export-buyer-csv">集計結果をCSVで保存</button>
+                <button type="button" class="btn btn-sm" data-action="clear-buyer-cohort">一覧をクリア</button>
               </div>
             </div>
 
             <div class="filter-tabs" id="buyer-triage-filters" style="margin-bottom:0.55rem;">
-              <button type="button" class="filter-tab active" data-bfilter="ALL">全社</button>
-              <button type="button" class="filter-tab" data-bfilter="NEEDS_FOLLOWUP">要フォロー</button>
-              <button type="button" class="filter-tab" data-bfilter="READY">完了</button>
+              <button type="button" class="filter-tab active" data-bfilter="ALL">全社を表示</button>
+              <button type="button" class="filter-tab" data-bfilter="NEEDS_FOLLOWUP">要フォロー（対策中）</button>
+              <button type="button" class="filter-tab" data-bfilter="READY">対策完了（次は支援士確認へ）</button>
             </div>
 
             <div id="buyer-cohort-summary"></div>
             <div id="buyer-cohort-table" style="overflow-x:auto;margin-top:0.55rem;">
-              <div style="font-size:0.82rem;color:var(--text-sub);">「ファイル選択」または「3社デモ」で集計できます。</div>
+              <div style="font-size:0.83rem;color:var(--text-sub);">「複数ファイルをまとめて選択」または「3社分のサンプルデータで集計を試す」を押してください。</div>
+            </div>
+          </div>
+
+          <!-- STEP 3: フォロー & 登録セキスペ確認への橋渡し -->
+          <div class="v3-panel" id="buyer-sec-bridge" style="margin-bottom:0.9rem;background:#ffffff;">
+            <div class="role-step-header">
+              <span class="role-step-badge" style="background:#0369a1;">STEP 3</span>
+              <h3>集計結果に合わせて取引先へ返信・登録セキスペ確認へ橋渡しする</h3>
+            </div>
+            <p style="margin:0 0 0.55rem;font-size:0.83rem;color:var(--text-sub);line-height:1.6;">
+              状況確認だけで終わらせず、次に何をしてもらえばよいかを取引先へわかりやすく案内できます。
+            </p>
+            <div class="role-bridge-grid">
+              <div class="role-bridge-box">
+                <strong>まだ未完了の項目が残っている取引先へ</strong>
+                <p>「社内規程5点セットの自動作成や、2段階認証などの設定手順をそのまま進めて、更新できたら再提出してください」という優しいフォロー案内文を作成します。</p>
+                <div>
+                  <button type="button" class="btn btn-sm" data-action="open-buyer-followup-mail">✉️ 未完了項目がある取引先向け：対策フォロー案内メールを作成</button>
+                </div>
+              </div>
+              <div class="role-bridge-box is-ready">
+                <strong>対策が整った取引先へ（★3取得への橋渡し）</strong>
+                <p>発注元では制度上の確認記名（認定）を行えないため、「出力した引継ファイルを『登録セキスペ』へ渡して約30分の確認・記名を受け、★3登録へ進んでください」と案内します。</p>
+                <div>
+                  <button type="button" class="btn btn-primary btn-sm" data-action="open-buyer-bridge-riss-mail">✉️ 対策が完了した取引先向け：「登録セキスペ確認・★3申請」橋渡し案内メールを作成</button>
+                </div>
+              </div>
             </div>
           </div>
 
           <details class="v3-panel" id="buyer-sec-bench" style="background:#ffffff;" open>
-            <summary>全国匿名ベンチマーク（k≧5）</summary>
+            <summary>全国・業種別の匿名ベンチマーク統計（5社以上の集計のみ表示）</summary>
             <div style="display:flex;justify-content:flex-end;margin:0.5rem 0;">
-              <button type="button" class="btn btn-primary btn-sm" data-action="refresh-benchmarks">統計を更新</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="refresh-benchmarks">最新データを読み込む</button>
             </div>
-            <div id="buyer-national-benchmarks" style="font-size:0.82rem;color:var(--text-sub);">「統計を更新」で読み込みます。</div>
+            <div id="buyer-national-benchmarks" style="font-size:0.84rem;color:var(--text-sub);">「最新データを読み込む」を押すと、全国の平均達成率やよくあるつまずき基準を表示します。</div>
           </details>
         </div>
       </section>
@@ -1056,18 +1256,18 @@
       <footer class="app-footer" aria-label="運営情報・免責事項">
         <div class="app-footer-top-bar">
           <div>
-            <div class="app-footer-title">SCS評価ドットコム｜中川 紘輔（情報処理安全確保支援士 第029779号）</div>
-            <div style="font-size:0.75rem;color:var(--text-sub);">
-              OSS: <a href="https://github.com/yazawaking/scs-commons" target="_blank" rel="noopener noreferrer">github.com/yazawaking/scs-commons</a>
+            <div class="app-footer-title">SCS評価ドットコム｜運営・監修：中川 紘輔（情報処理安全確保支援士 第029779号）</div>
+            <div style="font-size:0.76rem;color:var(--text-sub);">
+              公開ソースコード: <a href="https://github.com/yazawaking/scs-commons" target="_blank" rel="noopener noreferrer">github.com/yazawaking/scs-commons</a>
             </div>
           </div>
           <div class="drill-actions-group">
-            <button type="button" class="btn btn-sm" data-nav-page="riss">PDCA送信</button>
-            <button type="button" class="btn btn-sm" data-action="open-feedback">感想・要望</button>
+            <button type="button" class="btn btn-sm" data-nav-page="riss">改善フィードバック</button>
+            <button type="button" class="btn btn-sm" data-action="open-feedback">感想・ご要望</button>
           </div>
         </div>
         <p class="app-footer-disclaimer">
-          非公式の無償支援ツールです（経産省・IPA公式ではありません）。適合保証・支援士本人確認・電子署名代行は行いません。記載内容の最終確認責任は利用組織および契約先の確認責任者に帰属します。
+          本サイトは経済産業省・IPAの公開資料に基づき個人で無償公開している非公式の支援ツールです。運営者は個別企業の適合保証・登録セキスペの本人確認・電子署名代行を行いません。記載内容の実態確認および最終責任は、利用組織および契約先の確認責任者（登録セキスペ等）に帰属します。
         </p>
       </footer>
     </main>
@@ -1080,87 +1280,91 @@
     </button>
     <button type="button" class="m-nav-btn" data-nav-page="check">
       <span class="m-nav-num">2</span>
-      <span class="m-nav-txt">診断</span>
+      <span class="m-nav-txt">5分診断</span>
     </button>
     <button type="button" class="m-nav-btn" data-nav-page="gaps">
       <span class="m-nav-num">3</span>
-      <span class="m-nav-txt">対策</span>
+      <span class="m-nav-txt">対策手順</span>
     </button>
     <button type="button" class="m-nav-btn" data-nav-page="policies">
       <span class="m-nav-num">4</span>
-      <span class="m-nav-txt">規程</span>
+      <span class="m-nav-txt">規程作成</span>
     </button>
     <button type="button" class="m-nav-btn" data-nav-page="export">
       <span class="m-nav-num">5</span>
-      <span class="m-nav-txt">出力</span>
+      <span class="m-nav-txt">出力・次へ</span>
     </button>
   </nav>
 
-  <!-- データ保護仕様（2ゾーン分離証明）モーダル -->
-  <div id="telemetry-preview-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="データ保護仕様">
+  <!-- データ保護の仕組み確認モーダル -->
+  <div id="telemetry-preview-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="データ保護の仕組み">
     <div class="modal-card modal-card-lg">
       <div class="modal-header">
-        <strong>データ保護仕様（2ゾーン分離）</strong>
+        <strong>入力した会社名や書類データを守る仕組み</strong>
         <button type="button" class="btn btn-sm" data-action="close-telemetry-preview">閉じる ✕</button>
       </div>
+      <p style="margin:0.45rem 0 0.7rem;font-size:0.84rem;color:var(--text-sub);line-height:1.6;">
+        あなたの会社が特定される情報と、業界平均を計算するための匿名統計データをプログラム上で完全に切り分けています。
+      </p>
       <div class="zone-compare-grid">
         <div class="zone-box local-only">
-          <strong>🏠 Zone A：端末内のみ（送信0バイト）</strong>
+          <strong>🏠 あなたの端末内だけ（外部への送信ゼロ）</strong>
           <ul>
-            <li>会社名・法人番号・所在地</li>
-            <li>氏名・メール・電話番号</li>
-            <li>5大規程・Excel回答文・証跡・読込ファイル</li>
+            <li>会社名・法人番号・住所</li>
+            <li>担当者名・メールアドレス・電話番号</li>
+            <li>社内規程5点セット・Excel回答・読み込んだファイル</li>
           </ul>
         </div>
         <div class="zone-box anon-code">
-          <strong>📊 Zone B：業界比較・統計（英数字のみ）</strong>
+          <strong>📊 業界平均の比較用（個人・社名なしの統計記号のみ）</strong>
           <ul>
-            <li>業種・規模帯・SC階層・地域ブロック</li>
-            <li>IT環境コード・基準達成／未達ID</li>
-            <li>k-匿名性（5件以上）で還元</li>
+            <li>業種・従業員数の区分・取引の立場・地域</li>
+            <li>IT環境の種類・達成／未達の項目番号</li>
+            <li>5社以上の集計結果としてみんなに還元</li>
           </ul>
         </div>
       </div>
+      <p style="margin:0.6rem 0 0.25rem;font-size:0.78rem;font-weight:700;color:var(--text-sub);">実際に送信される可能性のある匿名データ見本（技術確認用）：</p>
       <pre id="telemetry-preview-json" class="json-preview-pre"></pre>
       <div class="modal-footer" style="flex-wrap:wrap;margin-top:0.7rem;">
         <button type="button" class="btn btn-sm" data-action="close-telemetry-preview">閉じる</button>
-        <button type="button" class="btn btn-primary btn-sm" data-action="accept-telemetry-consent">連携を有効にして閉じる</button>
+        <button type="button" class="btn btn-primary btn-sm" data-action="accept-telemetry-consent">業界比較を有効にして閉じる</button>
       </div>
       <details class="airgap-details">
-        <summary>外部API通信が禁止された組織向けの制限設定</summary>
-        <p style="margin:0.4rem 0 0.5rem;line-height:1.5;">
-          遮断中は業界比較・稟議メモ平均挿入・全国ランキングがロックされます。
+        <summary>社内の規定で外部通信が全面禁止されている場合の設定</summary>
+        <p style="margin:0.4rem 0 0.5rem;line-height:1.55;">
+          通信を完全に止めると、書類作成機能はそのまま使えますが「業界平均との比較・報告メモへの平均点挿入・改善ランキング」が非表示になります。
         </p>
-        <button type="button" class="btn btn-sm" id="btn-modal-toggle-offline" data-action="toggle-offline-mode">通信遮断モードへ切替</button>
+        <button type="button" class="btn btn-sm" id="btn-modal-toggle-offline" data-action="toggle-offline-mode">通信停止モードへ切り替える</button>
       </details>
     </div>
   </div>
 
-  <!-- 汎用連携文書モーダル -->
-  <div id="collab-doc-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="連携文書">
+  <!-- 汎用メール・メモ作成モーダル -->
+  <div id="collab-doc-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="作成したメール・メモ">
     <div class="modal-card modal-card-lg">
       <div class="modal-header">
-        <strong id="collab-doc-title">連携文書</strong>
+        <strong id="collab-doc-title">作成したメール・メモ</strong>
         <button type="button" class="btn btn-sm" data-action="close-collab-doc">閉じる ✕</button>
       </div>
-      <p id="collab-doc-desc" style="margin:0.4rem 0 0.55rem;font-size:0.8rem;color:var(--text-sub);"></p>
-      <textarea id="collab-doc-textarea" class="collab-doc-textarea" aria-label="生成された文書本文"></textarea>
+      <p id="collab-doc-desc" style="margin:0.4rem 0 0.55rem;font-size:0.83rem;color:var(--text-sub);line-height:1.58;"></p>
+      <textarea id="collab-doc-textarea" class="collab-doc-textarea" aria-label="作成された文面"></textarea>
       <div class="modal-footer" style="flex-wrap:wrap;margin-top:0.65rem;">
-        <button type="button" class="btn btn-sm" data-action="print-collab-doc">A4 PDF / 印刷</button>
-        <button type="button" class="btn btn-primary btn-sm" data-action="copy-collab-doc">📋 全文をコピー</button>
+        <button type="button" class="btn btn-sm" data-action="print-collab-doc">A4 PDFで保存 / 印刷</button>
+        <button type="button" class="btn btn-primary btn-sm" data-action="copy-collab-doc">📋 全文をコピーする</button>
       </div>
     </div>
   </div>
 
-  <!-- 感想・要望モーダル -->
-  <div id="feedback-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="感想・要望">
+  <!-- 感想・ご要望モーダル -->
+  <div id="feedback-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="感想・ご要望">
     <div class="modal-card">
       <div class="modal-header">
-        <strong>感想・改善要望（GitHub Issue）</strong>
+        <strong>感想・改善してほしい点をお聞かせください</strong>
         <button type="button" class="btn btn-sm" data-action="close-feedback">閉じる ✕</button>
       </div>
       <div class="form-row" style="margin-top:0.6rem;">
-        <label>評価（5段階）</label>
+        <label>わかりやすさ（5段階）</label>
         <div class="star-rating-row" id="fb-star-row">
           <button type="button" class="star-btn active" data-star="1" data-action="set-rating">★</button>
           <button type="button" class="star-btn active" data-star="2" data-action="set-rating">★</button>
@@ -1172,7 +1376,7 @@
       </div>
 
       <div class="form-row">
-        <label for="fb-role">立場</label>
+        <label for="fb-role">お立場</label>
         <select id="fb-role" class="form-select">
           <option value="中小企業の総務・兼任システム担当">中小企業の総務・兼任システム担当</option>
           <option value="企業の専任情シス・セキュリティ担当">企業の専任情シス・セキュリティ担当</option>
@@ -1184,15 +1388,15 @@
       </div>
 
       <div class="form-row">
-        <label for="fb-comment">コメント（機密情報は書かないでください）</label>
-        <textarea id="fb-comment" rows="3" class="form-textarea" placeholder="使いやすかった点・改善してほしい点"></textarea>
+        <label for="fb-comment">コメント（会社名や個人情報は書かないでください）</label>
+        <textarea id="fb-comment" rows="3" class="form-textarea" placeholder="例：〇〇の質問の意味がわかりにくかった／ここが助かった 等"></textarea>
       </div>
 
       <div id="fb-status-msg" style="display:none;margin-bottom:0.7rem;"></div>
 
       <div class="modal-footer" style="flex-wrap:wrap;">
-        <a id="fb-github-link" href="https://github.com/yazawaking/scs-commons/issues/new" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub Issueを開く</a>
-        <button type="button" class="btn btn-primary" id="btn-fb-submit" data-action="submit-feedback">投稿リンクを作成</button>
+        <a id="fb-github-link" href="https://github.com/yazawaking/scs-commons/issues/new" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHubで投稿画面を開く</a>
+        <button type="button" class="btn btn-primary" id="btn-fb-submit" data-action="submit-feedback">投稿用リンクを作成する</button>
       </div>
     </div>
   </div>
@@ -1205,6 +1409,6 @@
   <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
 
   <script src="./scs_bundle_data.js?v=ef2bad78" defer></script>
-  <script src="./app.js?v=6dd0c3a0" defer></script>
+  <script src="./app.js?v=e11c14e3" defer></script>
 </body>
 </html>
