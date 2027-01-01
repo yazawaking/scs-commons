@@ -2671,3 +2671,454 @@ a:focus-visible {
   }
 }
 
+/* ==================== v3.2 Radical De-Wordification & Visual Intuitiveness ==================== */
+.workbench-mode-bar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.45rem 1.25rem;
+}
+
+.workbench-mode-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  background: #e2e8f0;
+  padding: 0.22rem;
+  border-radius: 10px;
+  width: auto;
+  max-width: 100%;
+}
+
+.workbench-mode-bar .mode-tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.42rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  min-height: 34px;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.workbench-mode-bar .mode-tab-btn:hover {
+  color: var(--text-main);
+}
+
+.workbench-mode-bar .mode-tab-btn.active {
+  background: #ffffff;
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+/* Crisp Hero & 3 Output Tiles */
+.intro-hero-card {
+  padding: 2rem 2rem 1.5rem;
+}
+
+.intro-hero-card h1 {
+  font-size: 1.58rem;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  margin: 0 0 0.55rem;
+}
+
+.intro-hero-card > .page-head {
+  margin-bottom: 1.2rem;
+}
+
+.intro-hero-card > .page-head p {
+  font-size: 0.95rem;
+  color: var(--text-sub);
+  max-width: 44rem;
+}
+
+.intro-hero-card .hero-cta-box {
+  margin: 0 0 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.output-tiles-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0 0 1rem;
+}
+
+.output-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.output-tile-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  padding: 0.18rem 0.42rem;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.output-tile-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+.output-tile-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.14rem;
+  line-height: 1.35;
+}
+
+.intro-hero-card .commons-pledge-note {
+  margin: 0;
+  padding: 0.62rem 0.85rem;
+  font-size: 0.78rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+/* Slim 2-column Pro Entry Strip (RISS & Buyer) */
+.pro-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
+}
+
+.pro-entry-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.1rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pro-entry-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.pro-entry-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 0.12rem;
+}
+
+.pro-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+/* Collapsible Details Card (FAQ, Supervisor, Scope Diagram, Hash/Bench) */
+details.details-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+details.details-card > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.95rem 1.25rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  transition: background-color 0.12s ease;
+}
+
+details.details-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.details-card > summary::after {
+  content: "開く ＋";
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+details.details-card[open] > summary::after {
+  content: "閉じる −";
+}
+
+details.details-card > summary:hover {
+  background: var(--bg-subtle);
+}
+
+details.details-card[open] > summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.details-card-body {
+  padding: 1.05rem 1.25rem;
+}
+
+/* Compact 4-column Step 2 Profile Bar */
+.chk-profile-compact {
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+
+.chk-profile-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-sub);
+  margin-bottom: 0.4rem;
+}
+
+.chk-profile-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.chk-profile-grid-4 .form-row {
+  margin-bottom: 0;
+}
+
+.chk-profile-grid-4 label {
+  font-size: 0.72rem;
+  margin-bottom: 0.2rem;
+}
+
+/* Step 3: Compact KPI Tiles (clickable) & Slim NBA Bar */
+.kpi-tile-btn {
+  appearance: none;
+  font-family: inherit;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+}
+
+.kpi-tile-btn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 3px 10px rgba(15, 118, 110, 0.1);
+  transform: translateY(-1px);
+}
+
+.kpi-tile-btn .summary-stat-label {
+  color: var(--accent);
+}
+
+.nba-hero-card.nba-compact {
+  padding: 0.72rem 1rem;
+  margin: 0.85rem 0 0.7rem;
+  border-width: 1px;
+  border-color: var(--accent-border);
+  background: var(--accent-light);
+  box-shadow: none;
+  gap: 0.65rem;
+}
+
+.nba-hero-card.nba-compact .nba-hero-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+}
+
+.nba-hero-card.nba-compact .nba-badge {
+  margin: 0;
+  font-size: 0.69rem;
+}
+
+.nba-hero-card.nba-compact h3 {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.inline-benchmark-banner.bench-compact {
+  margin: 0 0 0.7rem;
+  padding: 0.68rem 0.85rem;
+}
+
+.collab-toolkit-bar.collab-compact {
+  margin: 0;
+  padding: 0.58rem 0.8rem;
+}
+
+/* Step 3 Task Card: Steps-first hierarchy & subtle details toggle */
+.task-extra-details {
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+}
+
+.task-extra-details > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text-sub);
+  padding: 0.25rem 0;
+}
+
+.task-extra-box {
+  margin-top: 0.4rem;
+  padding: 0.68rem 0.8rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.81rem;
+  line-height: 1.55;
+  color: var(--text-sub);
+}
+
+/* Step 5: 2-column Output Button Grid */
+.export-btn-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.export-btn-grid-2 .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Step 4 Policy top bar alignment */
+.policy-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.policy-head-row .page-head {
+  margin-bottom: 0;
+  flex: 1 1 280px;
+}
+
+/* Compact Mode 2 / Mode 3 headers & disclaimer */
+.compact-disclaimer {
+  margin: 0 0 0.85rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.77rem;
+  color: var(--text-sub);
+}
+
+.compact-disclaimer a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+details.v3-panel > summary {
+  list-style-position: inside;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.buyer-kit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem 0.95rem;
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.85rem;
+}
+
+.buyer-kit-bar strong {
+  font-size: 0.86rem;
+  color: var(--info-text);
+}
+
+@media (max-width: 860px) {
+  .workbench-mode-bar {
+    padding: 0.4rem 0.75rem;
+  }
+
+  .workbench-mode-inner {
+    display: flex;
+    width: 100%;
+  }
+
+  .workbench-mode-bar .mode-tab-btn {
+    flex: 1 1 0;
+    font-size: 0.74rem;
+    padding: 0.38rem 0.32rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .intro-hero-card {
+    padding: 1.25rem 1.1rem 1.05rem;
+  }
+
+  .intro-hero-card h1 {
+    font-size: 1.28rem;
+  }
+
+  .output-tiles-3 {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .pro-entry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chk-profile-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .export-btn-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .nba-hero-card.nba-compact {
+    padding: 0.68rem 0.8rem;
+  }
+}
+

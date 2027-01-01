@@ -98,41 +98,41 @@
 
   const CHECK_STAGES = [
     {
-      pillLabel: "1. IT環境 (6問)",
-      title: "利用中のIT環境の確認（6問）",
-      desc: "お使いのメール・クラウド、パソコンOS、ルータ環境を選んでください。該当しない審査項目を自動で対象外にし、後半の手順案内と適用範囲図を自社向けに切り替えます。",
+      pillLabel: "1. IT環境",
+      title: "IT環境（6問）",
+      desc: "環境に合わせて不要項目を自動免除します。",
       type: "ENV"
     },
     {
-      pillLabel: "2. ログイン認証 (3問)",
-      title: "クラウドとパソコンのログイン・認証状況（3問）",
-      desc: "不正ログインを防ぐための多要素認証・画面ロック・管理者IDに関する確認です。各質問の「OKの目安」を参考に選んでください。",
+      pillLabel: "2. 認証",
+      title: "ログイン・認証（3問）",
+      desc: "多要素認証・画面ロック・管理者IDの確認です。",
       clusterIds: ["CL-01", "CL-06", "CL-08"]
     },
     {
-      pillLabel: "3. PC・ルータ (4問)",
-      title: "パソコンとルータの防御設定（4問）",
-      desc: "オフィスの出入口にあるルータや、各パソコンの更新・ウイルス対策に関する確認です。保守業者に任せている項目は「一部のみ・確認が必要」を選んでおけば、後で業者宛ての確認メール文例が使えます。",
+      pillLabel: "3. PC・ルータ",
+      title: "PC・ルータ設定（4問）",
+      desc: "不明な項目は「一部・要確認」で進めばOKです。",
       clusterIds: ["CL-03", "CL-04", "CL-05", "CL-07"]
     },
     {
-      pillLabel: "4. 規程・台帳 (5問)",
-      title: "社内規程・管理台帳・取引先との取り決め（5問）",
-      desc: "文書化されたルールや台帳があるかの確認です。まだ作っていない項目は、ステップ4の「社内規程・台帳作成」でWord／PDFとして作成できます。",
+      pillLabel: "4. 規程・台帳",
+      title: "規程・台帳（5問）",
+      desc: "未整備の文書はステップ4で自動作成できます。",
       clusterIds: ["CL-09", "CL-10", "CL-11", "CL-12", "CL-13"]
     },
     {
-      pillLabel: "5. 復旧・訓練 (2問)",
-      title: "バックアップと緊急時の手順・訓練記録（2問）",
-      desc: "サイバー攻撃を受けた際にデータを復旧できるか、年1回の点検・訓練記録があるかの確認です。これで簡易チェックは完了です。",
+      pillLabel: "5. 復旧・訓練",
+      title: "バックアップ・訓練（2問）",
+      desc: "これで簡易チェックは完了です。",
       clusterIds: ["CL-02", "CL-14"]
     }
   ];
 
   const CHOICE_LABELS = {
-    TECH: { DONE: "設定できている", PARTIAL: "一部のみ・確認が必要", NO: "まだ・手順を見たい" },
-    RULE: { DONE: "文書・台帳がある", PARTIAL: "あるが項目不足かも", NO: "まだ作っていない" },
-    DRILL: { DONE: "1年以内に実施し記録がある", PARTIAL: "実施したが記録がない", NO: "まだ実施していない" }
+    TECH: { DONE: "✓ 設定済", PARTIAL: "△ 一部・要確認", NO: "− まだ" },
+    RULE: { DONE: "✓ 整備済", PARTIAL: "△ 項目不足かも", NO: "− 未作成" },
+    DRILL: { DONE: "✓ 記録あり", PARTIAL: "△ 記録なし", NO: "− 未実施" }
   };
 
   function todayStr() {
@@ -1407,49 +1407,49 @@
         ok: stats.remainingGaps === 0,
         label:
           stats.remainingGaps === 0
-            ? `対象となる全★3評価基準の完了（${stats.totalCleared} / ${stats.totalApplicable} 基準クリア・免除 ${stats.totalNa} 基準）`
-            : `対象となる全★3評価基準の完了（残り ${stats.remainingGaps} 基準が未完了：ステップ3〜5で完了にしてください）`,
+            ? `全★3基準クリア（${stats.totalCleared}/${stats.totalApplicable}・免除${stats.totalNa}）`
+            : `未完了の★3基準あり（残 ${stats.remainingGaps}）`,
         fixType: "nav",
         fixTarget: "gaps",
-        fixLabel: "対策画面へ →"
+        fixLabel: "修正 →"
       },
       {
         ok: orgOk,
         label: !orgOk
-          ? "会社名（法人名）の入力（空欄または初期プレースホルダのままです）"
+          ? "会社名（未入力）"
           : isSampleOrg
-          ? `会社名（法人名）の入力：${orgName}（※本番申請時は自社の正式法人名への変更を推奨）`
-          : `会社名（法人名）の入力：${orgName}`,
+          ? `会社名：${orgName}（記入例）`
+          : `会社名：${orgName}`,
         fixType: "focus",
         fixTarget: "exp-org_name",
-        fixLabel: "入力欄へ →"
+        fixLabel: "入力 →"
       },
       {
         ok: corpOk,
         label: corpOk
-          ? `国税庁 法人番号（13桁チェックデジット適合）：${String(c.corporate_number || "").replace(/[-\s]/g, "")}`
-          : "国税庁 法人番号（13桁チェックデジット適合）：未入力または桁数・検査数字が一致しません",
+          ? `法人番号：${String(c.corporate_number || "").replace(/[-\s]/g, "")}`
+          : "法人番号（13桁チェックデジット）",
         fixType: "focus",
         fixTarget: "exp-corporate_number",
-        fixLabel: "入力欄へ →"
+        fixLabel: "入力 →"
       },
       {
         ok: emailOk,
         label: emailOk
-          ? `法人独自ドメインの担当者メールアドレス：${String(c.dept_email || "").trim()}`
-          : "法人独自ドメインの担当者メールアドレス：フリーメール不可・会社の独自ドメインを入力してください",
+          ? `独自ドメインメール：${String(c.dept_email || "").trim()}`
+          : "法人独自ドメインメール（フリー不可）",
         fixType: "focus",
         fixTarget: "exp-dept_email",
-        fixLabel: "入力欄へ →"
+        fixLabel: "入力 →"
       },
       {
         ok: inspOk,
         label: inspOk
-          ? `直近365日以内の初動確認・年次点検実施日：${String(c.last_inspection_date || "").trim()}`
-          : "直近365日以内の初動確認・年次点検実施日：上の「本日の日付で実施記録を確定する」を押して記録してください",
+          ? `直近点検日：${String(c.last_inspection_date || "").trim()}`
+          : "直近365日以内の点検実施日",
         fixType: "scroll",
         fixTarget: "export-card-1",
-        fixLabel: "点検記録へ ↑"
+        fixLabel: "記録へ ↑"
       }
     ];
 
@@ -1886,13 +1886,12 @@
     if (stats.gapPolicy > 0) {
       return {
         stageKey: "ADOPT_POLICIES",
-        badge: "おすすめの次の1手（最高ROI）",
-        title: `まずは「標準5大規程・台帳」を作成・採用する（一括 -${stats.gapPolicy} 基準）`,
-        desc: "未完了項目の多くは社内規程と管理台帳の整備でまとめて解消できます。会社名を入れてWord/PDFを確認し、「この規程・台帳を採用」を押すのが最短ルートです。",
-        btnLabel: "4. 規程作成（Word/PDF）を開く →",
+        badge: "次の1手",
+        title: `5大規程を採用して一括 -${stats.gapPolicy} 基準`,
+        btnLabel: "規程を作成 →",
         btnType: "nav",
         btnTarget: "policies",
-        shortHint: `次の一手：規程採用で -${stats.gapPolicy} 基準`
+        shortHint: `次：規程採用 (-${stats.gapPolicy})`
       };
     }
 
@@ -1909,51 +1908,47 @@
       const clusterId = topTech ? topTech.clusterId : "";
       return {
         stageKey: "RESOLVE_TECH",
-        badge: "おすすめの次の1手（技術対策）",
-        title: `優先設定「${techTitle}」を確認する（残り ${stats.gapTech} 基準）`,
-        desc: "自社で設定画面を確認するか、上の「IT保守業者宛て一括確認・依頼メール」をコピーして担当業者へまとめて確認を依頼できます。",
-        btnLabel: "この対策手順を開く ↓",
+        badge: "次の1手",
+        title: `「${techTitle}」（残 ${stats.gapTech}）`,
+        btnLabel: "手順を開く ↓",
         btnType: "open-cluster",
         btnTarget: clusterId,
-        shortHint: `次の一手：技術設定 残${stats.gapTech}基準`
+        shortHint: `次：技術設定 (残${stats.gapTech})`
       };
     }
 
     if (stats.gapDrill > 0 || !pf.inspOk) {
       return {
         stageKey: "RECORD_DRILL",
-        badge: "おすすめの次の1手（仕上げ）",
-        title: `15分の初動確認・年次点検を記録する（残り ${stats.gapDrill} 基準）`,
-        desc: "あと一息です！ステップ5の「本日の日付で実施記録を確定する」を押すと、適時性要件と点検・訓練記録が一括で整います。",
-        btnLabel: "5. 点検・訓練記録へ進む →",
+        badge: "次の1手",
+        title: `15分の点検記録を確定（残 ${stats.gapDrill}）`,
+        btnLabel: "点検・記録へ →",
         btnType: "nav",
         btnTarget: "export",
-        shortHint: "次の一手：15分点検を記録"
+        shortHint: "次：15分点検を記録"
       };
     }
 
     if (!pf.allPassed) {
       return {
         stageKey: "COMPLETE_PREFLIGHT",
-        badge: "おすすめの次の1手（最終確認）",
-        title: "法人番号・独自ドメインメールを入力して引き継ぎ検証を完了する",
-        desc: "評価基準はすべてクリア済みです。ステップ5で不足している法人情報（チェックデジット適合）を整えると .scs-handoff.json が出力できます。",
-        btnLabel: "5. 法人情報・プレフライトを確認 →",
+        badge: "次の1手",
+        title: "法人番号・独自メールを入力して検証完了",
+        btnLabel: "最終確認へ →",
         btnType: "nav",
         btnTarget: "export",
-        shortHint: "次の一手：法人情報の最終確認"
+        shortHint: "次：法人情報を確認"
       };
     }
 
     return {
       stageKey: "READY_FOR_HANDOFF",
-      badge: "準備完了（★3全基準クリア）",
-      title: "引き継ぎパッケージ（.scs-handoff.json）と公式Excelを出力できます",
-      desc: "対象となる全基準のクリアとプレフライト検証に合格しました。ステップ5の「残り3ステップ」に沿って登録セキスペ確認・IPA申請へ進んでください。",
-      btnLabel: "5. 出力・申請3ステップへ進む →",
+      badge: "準備完了",
+      title: "★3全基準クリア。Excelと引継書を出力できます",
+      btnLabel: "出力へ進む →",
       btnType: "nav",
       btnTarget: "export",
-      shortHint: "準備完了：Excel・引継書を出力"
+      shortHint: "完了：出力可能"
     };
   }
 
@@ -1962,7 +1957,7 @@
       document.getElementById("nav-pct").textContent = "未診断";
       document.getElementById("hdr-mobile-pct").textContent = "未診断";
       document.getElementById("nav-bar-fill").style.width = "0%";
-      document.getElementById("nav-frac-text").textContent = "20問の簡易チェックで達成率を算出";
+      document.getElementById("nav-frac-text").textContent = "20問で自動算出";
       document.getElementById("nav-badge-gaps").textContent = "診断後";
       document.getElementById("nav-badge-policies").textContent = "Word/PDF";
     } else {
@@ -1970,7 +1965,7 @@
       document.getElementById("hdr-mobile-pct").textContent = `達成 ${stats.pct}%`;
       document.getElementById("nav-bar-fill").style.width = `${stats.pct}%`;
       document.getElementById("nav-frac-text").textContent =
-        `対象 ${stats.totalApplicable} 基準中 ${stats.totalCleared} 基準完了（免除 ${stats.totalNa}）`;
+        `${stats.totalCleared} / ${stats.totalApplicable} 完了（免除 ${stats.totalNa}）`;
       document.getElementById("nav-badge-gaps").textContent =
         stats.remainingGaps === 0 ? "完了" : `残${stats.remainingGaps}`;
       document.getElementById("nav-badge-policies").textContent =
@@ -1981,7 +1976,7 @@
     if (nbaHintEl) {
       nbaHintEl.textContent = state.diagnosticStarted
         ? computeNextBestActionFor(state).shortHint
-        : "まずは20問の簡易チェックから開始";
+        : "20問チェックから開始";
     }
 
     const pf = evaluateHandoffPreflightFor(state);
@@ -2026,22 +2021,21 @@
       const rTarget = getActiveRissState();
       const rLinter = evaluateRissPreAuditLinter(rTarget);
       rissStatusEl.innerHTML =
-        `<strong>🛡️ 確認コックピット</strong>` +
-        `対象：${xmlEscape((rTarget.company && rTarget.company.org_name) || "未入力")}<br/>` +
-        `達成率 <strong>${rLinter.stats.pct}%</strong> ／ Linter警告 <strong>${rLinter.items.length}件</strong>`;
+        `<strong>🛡️ 確認モード</strong>` +
+        `${xmlEscape((rTarget.company && rTarget.company.org_name) || "未入力")}<br/>` +
+        `達成 <strong>${rLinter.stats.pct}%</strong> ／ 警告 <strong>${rLinter.items.length}</strong>`;
     }
 
     const buyerStatusEl = document.getElementById("side-buyer-status");
     if (buyerStatusEl) {
       if (buyerCohortItems.length === 0) {
-        buyerStatusEl.innerHTML =
-          `<strong>📊 発注元・調達モード</strong>取引先案内から複数社一括集計・全国統計比較までブラウザRAM内で完結。`;
+        buyerStatusEl.innerHTML = `<strong>📊 発注元モード</strong>案内・複数社集計・全国統計`;
       } else {
         const bAvg = Math.round(buyerCohortItems.reduce((a, x) => a + x.stats.pct, 0) / buyerCohortItems.length);
         const bReady = buyerCohortItems.filter((x) => x.stats.remainingGaps === 0).length;
         buyerStatusEl.innerHTML =
-          `<strong>📊 集計中：${buyerCohortItems.length} 社</strong>` +
-          `平均達成率 <strong>${bAvg}%</strong> ／ 全基準完了 <strong>${bReady}社</strong>`;
+          `<strong>📊 ${buyerCohortItems.length}社 集計中</strong>` +
+          `平均 <strong>${bAvg}%</strong> ／ 完了 <strong>${bReady}社</strong>`;
       }
     }
 
@@ -2065,11 +2059,7 @@
     });
     const applicable = DATA.star3.rules.length - naIds.length;
     naBox.style.display = "block";
-    naBox.innerHTML =
-      `<strong>自動仕分けプレビュー：</strong>現在の選択では <strong>${naIds.length} 基準が対象外（免除）</strong>になり、実質確認対象は <strong>${applicable} / ${DATA.star3.rules.length} 基準</strong>です。` +
-      (naIds.length > 0
-        ? ` <span style="font-size:0.78rem;color:var(--text-sub);">（免除ID：${xmlEscape(naIds.join(", "))}）</span>`
-        : ` <span style="font-size:0.78rem;color:var(--text-sub);">（全基準が適用対象として確認されます）</span>`);
+    naBox.innerHTML = `✓ 自動免除：<strong>${naIds.length} 基準</strong>（確認対象 <strong>${applicable} / ${DATA.star3.rules.length} 基準</strong>）`;
   }
 
   function renderCheckPage() {
@@ -2078,7 +2068,7 @@
     const stage = CHECK_STAGES[idx];
 
     document.getElementById("chk-step-indicator").textContent =
-      `ステップ 2 / 5 ・ 5分簡易チェック（${idx + 1} / ${CHECK_STAGES.length}）`;
+      `ステップ 2 / 5 ・ ${idx + 1} / ${CHECK_STAGES.length}`;
     document.getElementById("chk-stage-title").textContent = stage.title;
     document.getElementById("chk-stage-desc").textContent = stage.desc;
 
@@ -2087,8 +2077,8 @@
     const progFill = document.getElementById("chk-progress-fill");
     const pctDone = Math.round(((idx + 1) / CHECK_STAGES.length) * 100);
     const remainMins = [5, 4, 3, 2, 1][idx] || 1;
-    if (progLabel) progLabel.textContent = `確認進行度：${idx + 1} / ${CHECK_STAGES.length} ステップ（${pctDone}%）`;
-    if (progEta) progEta.textContent = idx === CHECK_STAGES.length - 1 ? "あと約1分で結果表示" : `残り約${remainMins}分`;
+    if (progLabel) progLabel.textContent = `${idx + 1} / ${CHECK_STAGES.length}（${pctDone}%）`;
+    if (progEta) progEta.textContent = idx === CHECK_STAGES.length - 1 ? "あと約1分" : `残り約${remainMins}分`;
     if (progFill) progFill.style.width = `${pctDone}%`;
 
     const profileCard = document.getElementById("chk-stage1-profile");
@@ -2116,7 +2106,7 @@
 
     document.getElementById("btn-chk-prev").textContent = idx === 0 ? "← 案内へ" : "← 前へ";
     document.getElementById("btn-chk-next").textContent =
-      idx === CHECK_STAGES.length - 1 ? "診断結果を見る →" : "次のページへ →";
+      idx === CHECK_STAGES.length - 1 ? "結果を見る →" : "次へ →";
 
     const container = document.getElementById("chk-questions-container");
 
@@ -2128,18 +2118,17 @@
             return `
               <div class="q-card">
                 <div class="q-meta-row">
-                  <span class="q-num-tag">問 ${xmlEscape(q.stepNo)} / 20</span>
-                  <span class="q-who-tag">対象範囲・免除判定</span>
+                  <span class="q-num-tag">Q${xmlEscape(q.stepNo)} / 20</span>
+                  <span class="q-who-tag">対象外判定</span>
                 </div>
                 <p class="q-main-text">${xmlEscape(q.title)}</p>
-                <p style="margin:0 0 0.75rem;font-size:0.8rem;color:var(--text-muted);">${xmlEscape(q.hint)}</p>
-                <div style="display:grid;gap:0.5rem;">
+                <div style="display:grid;gap:0.45rem;">
                   ${q.options
                     .map(
                       (opt) => `
-                    <label class="env-choice-btn ${flags[opt.value] ? "selected" : ""}" style="display:flex;align-items:center;gap:0.65rem;">
-                      <input type="checkbox" data-env-flag="${xmlEscape(opt.value)}" ${flags[opt.value] ? "checked" : ""} style="width:18px;height:18px;accent-color:var(--accent);flex-shrink:0;" />
-                      <span style="font-size:0.86rem;font-weight:700;">${xmlEscape(opt.label)}</span>
+                    <label class="env-choice-btn ${flags[opt.value] ? "selected" : ""}" style="display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.8rem;">
+                      <input type="checkbox" data-env-flag="${xmlEscape(opt.value)}" ${flags[opt.value] ? "checked" : ""} style="width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
+                      <span style="font-size:0.85rem;font-weight:700;">${xmlEscape(opt.label)}</span>
                     </label>`
                     )
                     .join("")}
@@ -2150,11 +2139,10 @@
           return `
             <div class="q-card">
               <div class="q-meta-row">
-                <span class="q-num-tag">問 ${xmlEscape(q.stepNo)} / 20</span>
-                <span class="q-who-tag">IT環境の確認</span>
+                <span class="q-num-tag">Q${xmlEscape(q.stepNo)} / 20</span>
+                <span class="q-who-tag">IT環境</span>
               </div>
               <p class="q-main-text">${xmlEscape(q.title)}</p>
-              <p style="margin:0 0 0.75rem;font-size:0.8rem;color:var(--text-muted);">${xmlEscape(q.hint)}</p>
               <div class="env-options-grid">
                 ${q.options
                   .map(
@@ -2200,8 +2188,8 @@
         return `
           <div class="q-card">
             <div class="q-meta-row">
-              <span class="q-num-tag">問 ${xmlEscape(cl.qNo)} / 20</span>
-              <span class="q-who-tag">確認先：${xmlEscape(cl.whoAnswers || "総務・システム担当")}</span>
+              <span class="q-num-tag">Q${xmlEscape(cl.qNo)} / 20</span>
+              <span class="q-who-tag">${xmlEscape(cl.whoAnswers || "担当者")}</span>
             </div>
             <p class="q-main-text">${xmlEscape(cl.question)}</p>
             <div class="q-criteria-note">${xmlEscape(cl.okCriteriaNote || "")}</div>
@@ -2233,22 +2221,21 @@
       const nba = computeNextBestActionFor(state);
       const btnHtml =
         nba.btnType === "open-cluster"
-          ? `<button type="button" class="btn btn-primary" data-action="open-nba-cluster" data-cluster-id="${xmlEscape(nba.btnTarget)}">${xmlEscape(nba.btnLabel)}</button>`
-          : `<button type="button" class="btn btn-primary" data-nav-page="${xmlEscape(nba.btnTarget)}">${xmlEscape(nba.btnLabel)}</button>`;
+          ? `<button type="button" class="btn btn-primary btn-sm" data-action="open-nba-cluster" data-cluster-id="${xmlEscape(nba.btnTarget)}">${xmlEscape(nba.btnLabel)}</button>`
+          : `<button type="button" class="btn btn-primary btn-sm" data-nav-page="${xmlEscape(nba.btnTarget)}">${xmlEscape(nba.btnLabel)}</button>`;
       nbaEl.innerHTML = `
         <div class="nba-hero-main">
           <span class="nba-badge">${xmlEscape(nba.badge)}</span>
           <h3>${xmlEscape(nba.title)}</h3>
-          <p>${xmlEscape(nba.desc)}</p>
         </div>
         ${btnHtml}`;
     }
 
-    document.getElementById("res-total-val").textContent = `${stats.totalCleared} / ${stats.totalApplicable} 基準`;
-    document.getElementById("res-na-note").textContent = `IT環境に基づき ${stats.totalNa} 基準を対象外として免除`;
-    document.getElementById("res-policy-val").textContent = stats.gapPolicy === 0 ? "完了" : `残り ${stats.gapPolicy} 基準`;
-    document.getElementById("res-tech-val").textContent = stats.gapTech === 0 ? "完了" : `残り ${stats.gapTech} 基準`;
-    document.getElementById("res-drill-val").textContent = stats.gapDrill === 0 ? "完了" : `残り ${stats.gapDrill} 基準`;
+    document.getElementById("res-total-val").textContent = `${stats.totalCleared} / ${stats.totalApplicable}`;
+    document.getElementById("res-na-note").textContent = `自動免除 ${stats.totalNa}`;
+    document.getElementById("res-policy-val").textContent = stats.gapPolicy === 0 ? "完了" : `残 ${stats.gapPolicy}`;
+    document.getElementById("res-tech-val").textContent = stats.gapTech === 0 ? "完了" : `残 ${stats.gapTech}`;
+    document.getElementById("res-drill-val").textContent = stats.gapDrill === 0 ? "完了" : `残 ${stats.gapDrill}`;
 
     renderBenchmarkBoxes();
 
@@ -2273,7 +2260,7 @@
         const steps = resolveClusterSteps(cl);
 
         const badgeHtml = isComplete
-          ? `<span class="task-badge b-ok">完了（${activeIds.length}/${activeIds.length}基準）</span>`
+          ? `<span class="task-badge b-ok">完了</span>`
           : cl.priority === "CRITICAL"
           ? `<span class="task-badge b-high">${xmlEscape(cl.priorityLabel)}</span>`
           : cl.howType === "POLICY"
@@ -2281,17 +2268,17 @@
           : `<span class="task-badge b-info">${xmlEscape(cl.priorityLabel)}</span>`;
 
         const vendorMailHtml = cl.vendorMailNote
-          ? `<div class="vendor-mail-box">
-               <strong>外部のIT保守業者・管理会社に確認する場合のメール文例：</strong>
-               <div style="margin-top:0.3rem;color:var(--text-sub);">${xmlEscape(cl.vendorMailNote)}</div>
+          ? `<div class="vendor-mail-box" style="margin-top:0.55rem;">
+               <strong>業者確認文例：</strong>
+               <div style="margin-top:0.2rem;color:var(--text-sub);">${xmlEscape(cl.vendorMailNote)}</div>
              </div>`
           : "";
 
         const jumpLinkHtml =
           cl.howType === "POLICY" && !isComplete
-            ? `<button type="button" class="btn btn-sm" data-nav-page="policies">4. 規程作成（Word/PDF）を開く →</button>`
+            ? `<button type="button" class="btn btn-sm" data-nav-page="policies">4. 規程作成へ →</button>`
             : cl.howType === "DRILL" && !isComplete
-            ? `<button type="button" class="btn btn-sm" data-nav-page="export">5. 点検・公式Excelを開く →</button>`
+            ? `<button type="button" class="btn btn-sm" data-nav-page="export">5. 点検・出力へ →</button>`
             : "";
 
         const subCriteriaHtml = cl.criteriaIds
@@ -2299,24 +2286,23 @@
             const r = rulesById[cid];
             const na = getCriterionNaInfo(cid);
             if (na.isNa) {
-              return `<div style="padding:0.5rem 0.7rem;background:var(--bg-subtle);border-radius:6px;font-size:0.79rem;color:var(--text-muted);margin-bottom:0.4rem;">
-                [${xmlEscape(cid)}] 対象外（理由：${xmlEscape(na.reason)}）
+              return `<div style="padding:0.45rem 0.65rem;background:var(--bg-subtle);border-radius:6px;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.35rem;">
+                [${xmlEscape(cid)}] 対象外：${xmlEscape(na.reason)}
               </div>`;
             }
             const cDone = !!state.criterionDone[cid];
             const ansArr = resolveCriterionAnswers(r);
             const joinedAns = ansArr.join(" ／ ");
             return `
-              <div style="padding:0.65rem 0.75rem;border:1px solid var(--border);border-radius:6px;margin-bottom:0.45rem;background:${cDone ? "var(--ok-bg)" : "#fff"};">
-                <label style="display:flex;align-items:flex-start;gap:0.55rem;cursor:pointer;font-size:0.83rem;font-weight:700;">
-                  <input type="checkbox" data-crit-chk="${xmlEscape(cid)}" ${cDone ? "checked" : ""} style="margin-top:0.2rem;width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" />
-                  <span>[基準 ${xmlEscape(cid)}] ${xmlEscape(r.plainQuestion)}</span>
+              <div style="padding:0.55rem 0.7rem;border:1px solid var(--border);border-radius:6px;margin-bottom:0.4rem;background:${cDone ? "var(--ok-bg)" : "#fff"};">
+                <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;font-size:0.82rem;font-weight:700;">
+                  <input type="checkbox" data-crit-chk="${xmlEscape(cid)}" ${cDone ? "checked" : ""} style="margin-top:0.2rem;width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;" />
+                  <span>[${xmlEscape(cid)}] ${xmlEscape(r.plainQuestion)}</span>
                 </label>
                 ${
                   r.excelAnswerCells.length > 0
-                    ? `<div style="padding-left:1.5rem;margin-top:0.35rem;font-size:0.76rem;color:var(--text-sub);">
-                        <div>提出Excel（${xmlEscape(r.excelAnswerCells.join(", "))}）記載文（自社独自運用の場合は直接編集可）：</div>
-                        <input type="text" class="form-textarea" style="font-size:0.78rem;padding:0.35rem 0.5rem;margin-top:0.2rem;"
+                    ? `<div style="padding-left:1.4rem;margin-top:0.3rem;font-size:0.75rem;color:var(--text-sub);">
+                        <input type="text" class="form-textarea" style="font-size:0.77rem;padding:0.3rem 0.45rem;"
                           data-custom-ans="${xmlEscape(cid)}" value="${xmlEscape(joinedAns)}" />
                        </div>`
                     : ""
@@ -2331,47 +2317,45 @@
               <div style="min-width:0;">
                 <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
                   ${badgeHtml}
-                  <span style="font-size:0.74rem;color:var(--text-muted);">${doneIds.length}/${activeIds.length}基準 ・ 目安${xmlEscape(cl.estimatedMinutes)}分</span>
+                  <span style="font-size:0.73rem;color:var(--text-muted);">${doneIds.length}/${activeIds.length}基準 ・ 約${xmlEscape(cl.estimatedMinutes)}分</span>
                 </div>
                 <h3 class="task-title">${xmlEscape(cl.title)}</h3>
               </div>
-              <span style="font-size:0.8rem;font-weight:700;color:var(--accent);white-space:nowrap;flex-shrink:0;">
+              <span style="font-size:0.78rem;font-weight:700;color:var(--accent);white-space:nowrap;flex-shrink:0;">
                 ${isOpen ? "閉じる ▲" : "手順 ▼"}
               </span>
             </div>
 
             <div class="task-card-body">
-              <p style="margin:0 0 0.65rem;font-size:0.86rem;color:var(--text-sub);">
-                <strong>求められる理由：</strong>${xmlEscape(cl.whyItMatters)}
-              </p>
-              <div class="info-note" style="margin:0 0 0.85rem;">
-                <strong>既存環境での対応ポイント：</strong>${xmlEscape(cl.zeroCostNote)}
-              </div>
-
-              <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:8px;padding:0.95rem 1.05rem;">
-                <strong style="font-size:0.88rem;">具体的な対応手順（選択したIT環境向け）</strong>
-                <ol class="step-ol">
+              <div style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:8px;padding:0.8rem 0.95rem;">
+                <ol class="step-ol" style="margin:0;">
                   ${steps.map((s) => `<li>${xmlEscape(s)}</li>`).join("")}
                 </ol>
               </div>
 
-              ${vendorMailHtml}
-
-              <div class="task-card-footer">
-                <div class="task-card-details-wrap">
+              <div class="task-card-footer" style="margin-top:0.75rem;padding-top:0.65rem;">
+                <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
                   ${jumpLinkHtml}
-                  <details style="font-size:0.8rem;width:100%;">
-                    <summary style="cursor:pointer;color:var(--text-sub);font-weight:700;padding:0.25rem 0;">
-                      内訳のIPA評価基準（${activeIds.length}項目）とExcel回答文を確認・編集する
-                    </summary>
-                    <div style="margin-top:0.55rem;">${subCriteriaHtml}</div>
-                  </details>
                 </div>
-                <button type="button" class="btn ${isComplete ? "" : "btn-primary"} task-complete-action-btn"
+                <button type="button" class="btn btn-sm ${isComplete ? "" : "btn-primary"} task-complete-action-btn"
                   data-task-complete="${xmlEscape(cl.clusterId)}" data-task-val="${isComplete ? "0" : "1"}">
-                  ${isComplete ? "未完了に戻す" : "この項目の対策を「完了」にする"}
+                  ${isComplete ? "未完了に戻す" : "✓ 完了にする"}
                 </button>
               </div>
+
+              <details class="task-extra-details">
+                <summary>💡 背景・ポイント・業者依頼文例</summary>
+                <div class="task-extra-box">
+                  <div><strong>理由：</strong>${xmlEscape(cl.whyItMatters)}</div>
+                  <div style="margin-top:0.35rem;"><strong>ポイント：</strong>${xmlEscape(cl.zeroCostNote)}</div>
+                  ${vendorMailHtml}
+                </div>
+              </details>
+
+              <details class="task-extra-details">
+                <summary>📝 IPA評価基準（${activeIds.length}項目）・Excel回答編集</summary>
+                <div style="margin-top:0.45rem;">${subCriteriaHtml}</div>
+              </details>
             </div>
           </article>`;
       })
@@ -2380,10 +2364,9 @@
     const listEl = document.getElementById("gap-task-list");
     listEl.innerHTML =
       cardsHtml ||
-      `<div class="card" style="text-align:center;padding:1.8rem;">
-         <h3 style="margin:0 0 0.4rem;color:var(--ok-text);">選択中の条件で未完了の項目はありません</h3>
-         <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--text-sub);">「5. 点検・Excel・申請準備」へ進み、公式Excelシート・適用範囲図と引き継ぎパッケージ（.scs-handoff.json）を出力してください。</p>
-         <button type="button" class="btn btn-primary" data-nav-page="export">ステップ 5：点検記録・公式Excel出力へ →</button>
+      `<div class="card" style="text-align:center;padding:1.5rem;">
+         <h3 style="margin:0 0 0.4rem;color:var(--ok-text);">未完了の項目はありません</h3>
+         <button type="button" class="btn btn-primary" data-nav-page="export">5. 点検・出力へ →</button>
        </div>`;
 
     listEl.querySelectorAll("[data-task-toggle]").forEach((hdr) => {
@@ -2441,7 +2424,7 @@
     const isSample = String(state.company.org_name || "").trim() === "株式会社サンプル製作所";
     if (isSample) {
       notice.style.display = "block";
-      notice.textContent = "現在は記入例「株式会社サンプル製作所」でプレビュー表示中です。「白紙にして自社情報の入力を始める」または各欄の書き換えで全5文書と公式Excelへ即時反映されます。";
+      notice.textContent = "記入例を表示中（「白紙にする」または入力変更で全5文書・Excelに反映）";
     } else {
       notice.style.display = "none";
       notice.textContent = "";
@@ -2583,18 +2566,11 @@
     if (diagEl) diagEl.innerHTML = buildScopeDiagramSvgFor(state);
 
     const box = document.getElementById("export-check-summary");
+    const isAllClear = stats.remainingGaps === 0;
     box.innerHTML = `
-      <div style="padding:0.7rem 0.9rem;border-radius:8px;font-size:0.83rem;border:1px solid ${stats.remainingGaps === 0 ? "var(--ok-border)" : "var(--warn-border)"};background:${stats.remainingGaps === 0 ? "var(--ok-bg)" : "var(--warn-bg)"};">
-        <strong>網羅性チェック（SCS-410 表3）：</strong>
-        ${
-          stats.remainingGaps === 0
-            ? `対象となる全 ${stats.totalApplicable} 評価基準が完了しています（自動免除 ${stats.totalNa} 基準）。下のカードから引き継ぎパッケージ（.scs-handoff.json）を出力できます。`
-            : `現在 ${stats.totalApplicable} 基準中 ${stats.totalCleared} 基準が完了しています（未完了 ${stats.remainingGaps} 基準も回答案の下書き入りで公式Excel出力可能です）。`
-        }
-      </div>
-      <div style="padding:0.7rem 0.9rem;border-radius:8px;font-size:0.83rem;border:1px solid var(--ok-border);background:var(--ok-bg);">
-        <strong>一貫性・適時性チェック（SCS-410 表3）：</strong>
-        適用範囲（Sheet 1 Q1〜Q12）・概要図・各基準回答（Sheet 2 全108行）が自動同期されており、点検・訓練実施日（${xmlEscape(state.company.last_inspection_date)}）が記録されています。
+      <div style="padding:0.55rem 0.85rem;border-radius:8px;font-size:0.83rem;border:1px solid ${isAllClear ? "var(--ok-border)" : "var(--warn-border)"};background:${isAllClear ? "var(--ok-bg)" : "var(--warn-bg)"};">
+        <strong>${isAllClear ? "✓ 全基準完了" : `未完了 ${stats.remainingGaps} 基準`}：</strong>
+        ${stats.totalCleared}/${stats.totalApplicable} 基準完了・免除 ${stats.totalNa}・点検日 ${xmlEscape(state.company.last_inspection_date || "未記録")}（下書きでもExcel出力可）
       </div>`;
 
     renderHandoffPreflight(stats);
@@ -2687,15 +2663,15 @@
 
     if (hdrPrivacyChip) {
       hdrPrivacyChip.textContent = state.offlineMode
-        ? "📴 エアギャップ制限中"
+        ? "📴 通信遮断中"
         : state.telemetryConsent
         ? "🔒 社名送信ゼロ（比較ON）"
-        : "🔒 社名送信ゼロ・保護仕様";
+        : "🔒 社名送信ゼロ";
     }
     if (modalToggleOffline) {
       modalToggleOffline.textContent = state.offlineMode
-        ? "エアギャップ制限を解除し、標準ベンチマーク連携に戻す"
-        : "エアギャップ制限モード（通信完全遮断）に切り替える";
+        ? "通信遮断モードを解除"
+        : "通信遮断モードへ切替";
     }
     if (pdcaInlineConsent) {
       pdcaInlineConsent.style.display = !state.telemetryConsent && !state.offlineMode ? "" : "none";
@@ -2709,10 +2685,10 @@
     if (state.offlineMode) {
       strip.classList.add("is-offline");
       badge.className = "consent-status-badge offline";
-      badge.textContent = "エアギャップ制限モード";
-      text.textContent = "外部API通信を全面遮断中です（同業ベンチマーク比較・稟議メモの業界平均挿入・全国ランキングは制限されています）。";
+      badge.textContent = "通信遮断中";
+      text.textContent = "業界比較・全国ランキングは制限されています。";
       if (btnAccept) btnAccept.style.display = "";
-      if (btnOffline) btnOffline.textContent = "制限を解除する";
+      if (btnOffline) btnOffline.textContent = "解除する";
       return;
     }
 
@@ -2909,8 +2885,8 @@
     if (state.offlineMode) {
       const lockHtml = `
         <div class="give-to-get-lock">
-          <span>📴 <strong>エアギャップ制限モード中：</strong>同業他社ベンチマーク比較・稟議メモへの業界平均自動挿入・全国弱点TOPランキングはロックされています。</span>
-          <button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">制限を解除して比較を表示</button>
+          <span>📴 通信遮断中のため比較はロックされています。</span>
+          <button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">解除して比較</button>
         </div>`;
       if (gapsBox) gapsBox.innerHTML = lockHtml;
       if (compBox) compBox.innerHTML = lockHtml;
@@ -2921,10 +2897,10 @@
     if (!state.telemetryConsent) {
       const lockHtml = `
         <div class="give-to-get-lock">
-          <span>🔒 <strong>Give-to-Get 同業ベンチマーク比較（社名送信ゼロ）：</strong>匿名統計コード（業種・規模・基準番号のみ）の相互還元を有効にすると、自社達成率と業界平均・差戻し頻出基準の比較が即時にアンロックされます。</span>
+          <span>🔒 匿名統計コード（社名送信ゼロ）を有効にすると業界比較を表示できます。</span>
           <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-            <button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">連携を有効にして比較を見る</button>
-            <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">保護仕様・JSON確認</button>
+            <button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">連携を有効化</button>
+            <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">JSON確認</button>
           </div>
         </div>`;
       if (gapsBox) gapsBox.innerHTML = lockHtml;
@@ -2936,8 +2912,8 @@
     if (!cachedBenchmarks) {
       const promptHtml = `
         <div class="give-to-get-lock">
-          <span>📊 <strong>同業ベンチマーク連携は有効です（社名送信ゼロ）：</strong>最新の全国・業種別統計を読み込んで自社達成率と比較できます。</span>
-          <button type="button" class="btn btn-sm btn-primary" data-action="sync-and-load-benchmarks">最新ベンチマークを比較する</button>
+          <span>📊 業界比較（社名送信ゼロ）を読み込めます。</span>
+          <button type="button" class="btn btn-sm btn-primary" data-action="sync-and-load-benchmarks">最新統計を比較</button>
         </div>`;
       if (gapsBox) gapsBox.innerHTML = promptHtml;
       if (compBox) compBox.innerHTML = promptHtml;
@@ -3145,22 +3121,22 @@
       steps.push({
         id: "ZOOM_01_CLOUD_MFA",
         slot: "0〜5分",
-        title: "Google Workspace 管理コンソールの2段階認証・退職者ID確認",
-        detail: "画面共有で「Google 管理コンソール ＞ ディレクトリ ＞ ユーザー」を表示してもらい、特権管理者・全ユーザーの2段階認証プロセス強制（有効）と退職者アカウントの停止・削除状態を目視確認（基準 4-1-1-1, 4-1-2-1）。"
+        title: "Google Workspace 2段階認証・退職者ID",
+        detail: "管理コンソール ＞ ディレクトリ ＞ ユーザーで全ユーザーの2段階認証強制・退職者削除を確認（4-1-1-1, 4-1-2-1）。"
       });
     } else if (env.cloudSuite === "OTHER_SAAS") {
       steps.push({
         id: "ZOOM_01_CLOUD_MFA",
         slot: "0〜5分",
-        title: "主要クラウド・メール管理画面でのMFA強制・不要ID削除確認",
-        detail: "利用中のグループウェア・メール管理画面を共有してもらい、管理者・利用者への多要素認証（MFA）有効化と退職者アカウントが残存していないことを目視確認（基準 4-1-1-1, 4-1-2-1）。"
+        title: "クラウド・メール MFA強制・不要ID削除",
+        detail: "グループウェア管理画面で管理者・利用者のMFA有効化と退職者ID削除を確認（4-1-1-1, 4-1-2-1）。"
       });
     } else {
       steps.push({
         id: "ZOOM_01_CLOUD_MFA",
         slot: "0〜5分",
-        title: "Microsoft 365 / Entra 管理センターでのMFA強制・管理者ID分離確認",
-        detail: "画面共有で「Microsoft 365 管理センター ＞ アクティブユーザー（および Entra セキュリティ既定値群／条件付きアクセス）」を開いてもらい、全ユーザーのMFA有効化・全体管理者数の最小化・退職者ID削除済を目視確認（基準 4-1-1-1, 4-1-2-1）。"
+        title: "M365 / Entra MFA強制・管理者分離",
+        detail: "M365 管理センター ＞ アクティブユーザー／Entraで全MFA有効化・全体管理者最小化・退職者削除を確認（4-1-1-1, 4-1-2-1）。"
       });
     }
 
@@ -3168,47 +3144,47 @@
       steps.push({
         id: "ZOOM_02_ENDPOINT",
         slot: "5〜10分",
-        title: "代表Mac端末のOS自動更新・XProtect保護・5分画面ロック確認",
-        detail: "代表Mac 1台で「システム設定 ＞ 一般 ＞ ソフトウェアアップデート（自動更新オン）」および「ロック画面（5分以内のパスワード要求）」を目視確認（基準 3-1-1-1, 4-3-1-1）。"
+        title: "代表Mac 自動更新・5分画面ロック",
+        detail: "システム設定 ＞ 一般 ＞ ソフトウェアアップデート（自動オン）とロック画面（5分以内）を確認（3-1-1-1, 4-3-1-1）。"
       });
     } else {
       steps.push({
         id: "ZOOM_02_ENDPOINT",
         slot: "5〜10分",
-        title: "代表Windows PCのWindows Update・Defender保護・画面ロック確認",
-        detail: "代表PC 1台で「設定 ＞ Windows Update（最新状態）」「Windows セキュリティ ＞ ウイルスと脅威の防止（リアルタイム保護オン）」「サインインオプション（5分以内ロック）」を目視確認（基準 3-1-1-1, 4-3-1-1）。"
+        title: "代表Windows 更新・Defender・5分ロック",
+        detail: "Windows Update最新・Defenderリアルタイム保護オン・サインインオプション5分以内を確認（3-1-1-1, 4-3-1-1）。"
       });
     }
 
     steps.push({
       id: "ZOOM_03_BOUNDARY",
       slot: "10〜15分",
-      title: `境界ルータ／UTM（${c.router_maker || "機器"} ${c.router_model || ""}）のWAN非公開・ファーム更新確認`,
-      detail: `ルータ／UTM管理画面または保守事業者（${c.router_maintainer || "担当業者"}）の設定報告書を画面共有してもらい、WAN側管理画面閉鎖・初期パスワード変更・最新ファーム適用${env.scopeFlags && env.scopeFlags.hasGuestWifi ? "・来客用ゲストWi-Fi分離" : ""}を確認（基準 4-1-2-3, 4-3-2-1）。`
+      title: `境界ルータ／UTM（${c.router_maker || "機器"} ${c.router_model || ""}）`,
+      detail: `管理画面または${c.router_maintainer || "保守業者"}報告書でWAN閉鎖・初期PW変更・最新ファーム${env.scopeFlags && env.scopeFlags.hasGuestWifi ? "・ゲストWi-Fi分離" : ""}を確認（4-1-2-3, 4-3-2-1）。`
     });
 
     steps.push({
       id: "ZOOM_04_BACKUP",
       slot: "15〜20分",
-      title: "重要機密フォルダのアクセス権限制限と分離バックアップ稼働確認",
-      detail: `クラウド共有ストレージの機密フォルダ権限（役職・担当者限定）および、ランサムウェア感染端末から上書きされない分離バックアップ（${c.bcp_business_system || "重要業務データ"}含む）の直近成功日時を目視確認（基準 3-1-4-1, 7-1-1-2）。`
+      title: "機密フォルダ権限・分離バックアップ",
+      detail: `共有ストレージの権限制限と分離バックアップ（${c.bcp_business_system || "重要データ"}）の直近成功日時を確認（3-1-4-1, 7-1-1-2）。`
     });
 
     steps.push({
       id: "ZOOM_05_NA_SCOPE",
       slot: "20〜25分",
-      title: `対象外（免除 ${gaps.naCriteriaIds.length} 基準）とネットワーク境界図の実態整合確認`,
+      title: `対象外（免除 ${gaps.naCriteriaIds.length} 基準）・境界図整合`,
       detail:
         gaps.naCriteriaIds.length > 0
-          ? `対象外宣言された基準（${gaps.naCriteriaIds.join(", ")}）について、実際にオンプレサーバ・自社開発環境・該当データ共有が存在しないことを境界概要図と突き合わせて確認（SCS-410 第2章）。`
-          : "対象外（免除）宣言は 0 件（全81基準を適用対象として評価）。適用範囲概要図と拠点・端末台数（" + (c.pc_count_1 || "—") + "台）の一致を確認。"
+          ? `免除基準（${gaps.naCriteriaIds.join(", ")}）の該当環境非存在を境界図と突合確認（SCS-410 第2章）。`
+          : `対象外 0 件（全81基準適用）。境界図と端末台数（${c.pc_count_1 || "—"}台）の一致を確認。`
     });
 
     steps.push({
       id: "ZOOM_06_DOCS_DRILL",
       slot: "25〜30分",
-      title: "標準5大規程の周知状態と年次点検・初動訓練記録の確認",
-      detail: `社内ポータル等に掲示された基本方針・管理規程・緊急対応手順書・統合台帳と、年次点検・初動確認記録簿（実施日：${c.last_inspection_date || "未記録"}）の承認状態を確認し、講評完了。`
+      title: "標準5大規程・年次点検訓練記録",
+      detail: `社内ポータル掲示済の5文書と点検・訓練記録簿（実施日：${c.last_inspection_date || "未記録"}）の承認を確認。`
     });
 
     return steps;
@@ -3265,7 +3241,7 @@
     const board = document.getElementById("pdca-backlog-board");
     if (!board) return;
     if (state.offlineMode) {
-      board.innerHTML = `<div class="give-to-get-lock"><span>📴 エアギャップ制限モード中のため全国PDCAランキングはロックされています。</span><button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">制限を解除</button></div>`;
+      board.innerHTML = `<div class="give-to-get-lock"><span>📴 通信遮断中のため全国PDCAランキングはロックされています。</span><button type="button" class="btn btn-sm btn-primary" data-action="accept-telemetry-consent">解除</button></div>`;
       return;
     }
     if (!cachedPdcaBacklog) return;
@@ -3845,7 +3821,7 @@
               ${warnCnt > 0 ? `<span class="linter-pill warn">Linter ${warnCnt}件</span>` : ""}
             </td>
             <td style="padding:0.45rem;border-bottom:1px solid var(--border);">
-              <button type="button" class="btn btn-sm" data-buyer-inspect="${origIdx}">支援士モードで詳細確認</button>
+              <button type="button" class="btn btn-sm" data-buyer-inspect="${origIdx}">詳細確認</button>
             </td>
           </tr>`;
       })
@@ -4456,8 +4432,13 @@
       case "scroll-export-sec": {
         const targetId = target.dataset.target;
         const secEl = targetId ? document.getElementById(targetId) : null;
-        if (secEl && typeof secEl.scrollIntoView === "function") {
-          secEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (secEl) {
+          if (secEl.tagName === "DETAILS") secEl.open = true;
+          const parentDetails = typeof secEl.closest === "function" ? secEl.closest("details") : null;
+          if (parentDetails) parentDetails.open = true;
+          if (typeof secEl.scrollIntoView === "function") {
+            secEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         }
         break;
       }
