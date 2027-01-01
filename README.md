@@ -1,43 +1,30 @@
-# SCS評価ドットコム（`yazawaking/scs-commons`）
+# SCS評価ドットコム（`yazawaking/scs-commons` — v3.0 3者共通オープンワークベンチ）
 
-> **経産省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」の5分簡易チェック、環境別対策手順、標準5大規程（Word/PDF）、公式形式Excel（`SCS-410AP.xlsx`）、適用範囲図を、ブラウザ内完結・外部通信ゼロで無料提供する非公式・公益オープンソース支援ポータル。**
+> **経産省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」の①受託企業向け自走支援（5分診断・標準5大規程Word/PDF・公式Excel生成）、②登録セキスペ向け妥当性確認コックピット（プリ監査・Zoom実査カンペ・記名出力・10秒PDCA）、③発注元向け複数社一括集計＆全国匿名ベンチマークを、ログイン不要・社名/証跡の外部送信ゼロで無料提供する公益オープンソースワークベンチ。**
 
-- **公開Webポータル（Product 1 / PC・スマホ対応・登録不要・完全無料）**：**https://yazawaking.github.io/scs-commons/** （独自ドメイン移行先：`scs-hyoka.com`）
+- **公開Webワークベンチ（PC・スマホ対応・ログイン不要・完全無料）**：**https://yazawaking.github.io/scs-commons/** （独自ドメイン移行先：`scs-hyoka.com`）
 
 ---
 
-## v2.0 アーキテクチャ：2プロダクト完全分離（Security by Design）
+## v3.0 アーキテクチャ：ゼロ認証・個人情報非保持の「道具貸し＋匿名統計・PDCA」設計
 
-本リポジトリは **Product 1（完全静的・外部通信ゼロのセルフ診断＆書類作成MVP）** です。個人情報・証跡画像・専門家の署名権限を扱う **Product 2（`cert.scs-hyoka.com`）** とはリポジトリ・オリジン・データ境界を物理的に分離しています。
+当プロジェクトは、運営者が個別企業の審査保証・支援士本人確認・アカウント認証・個人情報/証跡保管を行わない **ゼロ認証（Zero-Auth / Zero-PII）オープンワークベンチ** として設計されています。
 
-| プロダクト | 役割 | 通信・データ保持 |
+| モード / コンポーネント | 対象利用者・主な機能 | データ境界・プライバシー保護 |
 | :--- | :--- | :--- |
-| **Product 1（本リポジトリ）**<br/>`scs-hyoka.com` | 5分簡易診断・対策手順・標準5大規程（Word/PDF）・公式 `SCS-410AP.xlsx`・適用範囲図生成・引き継ぎパッケージ（`.scs-handoff.json`）出力 | **`Content-Security-Policy: connect-src 'none'`**<br/>外部通信0件・DB0個・タブを閉じると消去 |
-| **Product 2（別リポジトリ・開発予定）**<br/>`cert.scs-hyoka.com` | Cloudflare Turnstile＋法人メールOTP＋社名と回答を結合保持しない **Split-Vault二重盲検DB**＋保持ゼロAI一次採点＋登録セキスペ最終確認＆署名（2027年3月IPA申請開始に合わせ本稼働） | `.scs-handoff.json` のみ受付（白紙フォームなし） |
-
----
-
-## 主な機能（5ステップ完結）
-
-1. **はじめに・全体像**：登録不要・営業勧誘なし・3つの成果物・情シス/調達部門向け検証仕様・よくある質問（Microdata FAQPage）。
-2. **5分簡易チェック（全20問・5分割）**：IT環境6問＋現状対策14問で、全81評価基準のうち「対象外（自動免除）項目」と「対応が必要な項目」を自動仕分け。
-3. **診断結果と対策手順**：Microsoft 365 / Google Workspace / Windows 11 / Mac / 法人ルータ別に、追加費用なしで基準を満たす手順と保守業者確認メール文例を提示。
-4. **標準5大規程・台帳メーカー（純正 Word `.docx` ／ PDF 出力）**：会社名を入れるだけで、SCS ★3全条項に対応した5文書（取引先覚書ひな形つき）をブラウザ内で直接生成。
-5. **点検記録・公式Excel（`SCS-410AP.xlsx`）・適用範囲図・引き継ぎ出力**：
-   - 年次点検6項目＋初動確認4ステップの記録確定
-   - `SCS-410 図1` 準拠ネットワーク境界概要図（SVG/PDF）
-   - `SCS-410AP v1.0.1` 準拠2シート全108行 `.xlsx` および `.csv`（数式インジェクション対策済）
-   - 署名後PDFの `SHA-256` ハッシュ値計算（様式-1用）
-   - 全5項目プレフライト合格時のみ出力できる **引き継ぎパッケージ（`.scs-handoff.json`）** と途中保存・再開（`.scs-draft.json`）
+| **Mode 1：受託・中小企業モード**<br/>（ステップ 1〜5） | 20問簡易チェック、環境別対策手順、標準5大規程・台帳（`.docx` / PDF）、公式 `SCS-410AP.xlsx`、適用範囲図（SVG/PDF）、引き継ぎファイル（`.scs-handoff.json`）出力 | 会社名・法人番号・メール・規程本文・回答シートは **100%ブラウザRAM内完結**（サーバー送信ゼロ） |
+| **Mode 2：登録セキスペ確認モード**<br/>（`#page-riss`） | 受領した `.scs-handoff.json` のブラウザRAM読込、矛盾・対象外濫用プリ監査Linter、IT環境別「30分Zoom画面共有・実査カンペ」、確認責任者記名済 `SCS-410AP.xlsx` ＆実施記録票PDF出力、10秒PDCA改善シグナル送信 | ログイン不要・支援士資格確認は契約当事者間（IPA検索サービス等）で実施。企業データは外部送信ゼロ |
+| **Mode 3：発注元一括集計 ＆ 全国統計**<br/>（`#page-buyer`） | 取引先複数社の `.scs-handoff.json` ブラウザRAM一括集計・ボトルネック抽出・CSV出力、16業種×規模帯×SC階層の全国匿名ベンチマーク閲覧 | 取引先社名はブラウザRAM内のみで集計（外部送信ゼロ）。全国統計は `k ≧ 5` 匿名化 |
+| **透明な統計協力同意 ＆ 完全オフライン切替** | 上部バーで「送信データ中身（実物JSON）を確認」した上で1クリック同意、または「完全オフライン（通信ゼロ）」へ即時切替可能 | 明示同意時のみ **100% ASCII統計コード**（業種・規模・未達基準ID等）のみ通信。オフライン時は `fetch` 0件 |
 
 ---
 
 ## セキュリティ保証（CIで毎回自動検証）
 
-- **厳格CSP強制**：`default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'`
-- **インラインJS・`on*=` 属性・外部通信API（`fetch` 等）すべて0件**（開発者ツールの Network タブで外部送信0件を即座に確認可能）
-- **XSS・数式インジェクション・Prototype Pollution 防御**：全 `innerHTML`/Markdown/SVG エスケープ、`.xlsx`/`.csv` の `= + - @ \t \r`（全角含む）無害化、インポートJSONの512KB上限・SHA-256改ざん検知・`__proto__`/`constructor` 拒否
-- **GitHub Actions 40桁コミットSHA固定** および `scripts/verify_static_security.py` によるデプロイ前自動ゲート
+- **厳格CSP強制**：`default-src 'none'; script-src 'self'` と単一統計エンドポイント固定の `connect-src` により、サードパーティスクリプト読込や意図しない外部送信をブラウザレベルで遮断
+- **インラインJS・`on*=` 属性・`localStorage.setItem` すべて0件**
+- **明示同意ゲート＆完全オフライン遮断の自動検証**：未同意時およびオフラインモード時のネットワーク呼び出し 0 件、同意時の送信ペイロードが 100% ASCII かつ社名・法人番号・メール等を一切含まないことを `scripts/verify_static_security.py` で自動検証
+- **XSS・数式インジェクション・Prototype Pollution 防御**：全7画面＋3種PDF印刷ビューのHTML/SVGエスケープ検証、企業版・支援士記名版 `.xlsx` および `.csv` の `= + - @ \t \r` 無害化、512KB上限・SHA-256改ざん検知・`__proto__`/`constructor` 拒否
 
 ---
 
@@ -49,17 +36,19 @@
 
 ---
 
-## ビルド・自動セキュリティ検証コマンド
+## ビルド・自動セキュリティ検証・週次PDCAレポート取得コマンド
 
 ```bash
+# ルール辞書ビルド・仕様検証・Webバンドル生成・全自動セキュリティ検査
 python3 scripts/build_rules_dictionary.py
 python3 scripts/validate_commons_spec.py
 python3 scripts/build_webapp_data.py
 python3 scripts/verify_static_security.py
-```
 
-独自ドメイン（`scs-hyoka.com`）のGitHub Pages接続手順は [`docs/DOMAIN_AND_FEEDBACK_SETUP.md`](docs/DOMAIN_AND_FEEDBACK_SETUP.md) を参照してください。
+# 全国の登録セキスペから寄せられたPDCA優先バックログ＆匿名統計をMarkdown出力
+python3 scripts/pull_pdca_backlog.py
+```
 
 ## 免責事項
 
-当サイト（SCS評価ドットコム）および本リポジトリは、経済産業省・IPA公開資料（SCS-400 Ver.1.1 / SCS-410 v1.0.1 / SCS-710 等）に基づき個人で開発・無償公開している非公式の支援ツールであり、経済産業省・IPAの公式ツールではありません。各組織の実態に合わせた確認および記載内容の真実性に関する責任は利用組織に帰属し、本ツールの利用により完全なセキュリティ確保や審査適合を保証するものではありません。
+当サイト（SCS評価ドットコム）および本リポジトリは、経済産業省・IPA公開資料（SCS-400 Ver.1.1 / SCS-410 v1.0.1 / SCS-710 等）に基づき個人で開発・無償公開している非公式の支援ワークベンチであり、経済産業省・IPAの公式ツールではありません。当サイト運営者は個別企業の評価適合保証・支援士本人確認・電子署名代行を行いません。各組織の実態に合わせた確認および記載内容の真実性に関する責任は利用組織および契約先の確認責任者に帰属します。

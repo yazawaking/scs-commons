@@ -81,14 +81,15 @@ def check_static_rules():
     parser = HtmlSecurityParser()
     parser.feed(html)
 
-    # 1. Strict CSP
+    # 1. Strict CSP (pinned exclusively to the v3.0 zero-PII telemetry hub)
+    expected_api_origin = "https://scs-cert-portal-779828330890.asia-east1.run.app"
     if len(parser.csp_values) != 1:
         fail(f"Expected exactly 1 Content-Security-Policy meta tag, found {len(parser.csp_values)}")
     csp = parser.csp_values[0]
     required_directives = [
         "default-src 'none'",
         "script-src 'self'",
-        "connect-src 'none'",
+        f"connect-src {expected_api_origin}",
         "form-action 'none'",
         "base-uri 'none'",
         "object-src 'none'",
@@ -96,9 +97,13 @@ def check_static_rules():
     for d in required_directives:
         if d not in csp:
             fail(f"CSP missing required directive: {d} (got: {csp})")
+    # Ensure connect-src has NO extra origins or wildcards
+    m_conn = re.search(r"connect-src\s+([^;]+)", csp)
+    if not m_conn or m_conn.group(1).strip() != expected_api_origin:
+        fail(f"CSP connect-src must be pinned solely to {expected_api_origin}, got: {csp}")
     if "frame-ancestors" in csp.lower():
         fail(f"CSP meta tag must not contain frame-ancestors (got: {csp})")
-    print("[PASS] 1. Strict CSP meta tag verified")
+    print("[PASS] 1. Strict CSP meta tag (single pinned telemetry origin, script-src 'self') verified")
 
     # 2. Zero inline scripts and zero inline on*= event attributes
     if not parser.scripts:
@@ -108,7 +113,7 @@ def check_static_rules():
         if not src:
             fail("Found inline <script> tag without src attribute in web/index.html")
         if src.startswith("http://") or src.startswith("https://") or src.startswith("//"):
-            fail(f"External origin <script src={src}> forbidden in Product 1")
+            fail(f"External origin <script src={src}> forbidden")
         if body.strip():
             fail(f"Found inline body inside <script src={src}>")
     if parser.inline_event_attrs:
@@ -121,21 +126,26 @@ def check_static_rules():
         fail(f"Regex found inline on*= pattern in web/app.js: {js_on_hits[:5]}")
     print("[PASS] 2. Zero inline <script> tags and zero on*= handlers verified")
 
-    # 3. Zero network egress APIs
-    egress_patterns = [
-        (r"\bfetch\s*\(", "fetch("),
+    # 3. Controlled network egress APIs (zero XHR/Beacon/WS/SSE; fetch strictly pinned to TELEMETRY_API_BASE)
+    forbidden_egress = [
         (r"\bXMLHttpRequest\b", "XMLHttpRequest"),
         (r"\bsendBeacon\b", "sendBeacon"),
         (r"\bWebSocket\b", "WebSocket"),
         (r"\bEventSource\b", "EventSource"),
     ]
     for target_name, content in [("web/index.html", html), ("web/app.js", app_js)]:
-        for pat, label in egress_patterns:
+        for pat, label in forbidden_egress:
             if re.search(pat, content):
                 fail(f"Forbidden network egress API '{label}' found in {target_name}")
-    print("[PASS] 3. Zero network egress APIs verified")
+    if re.search(r"\bfetch\s*\(", html):
+        fail("fetch( forbidden in web/index.html")
+    fetch_calls = re.findall(r"\bfetch\s*\(\s*([^,\)]+)", app_js)
+    for target_expr in fetch_calls:
+        if not target_expr.strip().startswith("`${TELEMETRY_API_BASE}/api/v3/"):
+            fail(f"Unapproved fetch() destination in web/app.js: {target_expr}")
+    print(f"[PASS] 3. Controlled egress verified ({len(fetch_calls)} fetch calls strictly pinned to TELEMETRY_API_BASE/api/v3/*)")
 
-    # 4. Zero residual Step 6 / Reviewer / Redactor / ClickFix / localStorage.setItem
+    # 4. Zero residual legacy Step 6 / Redactor / ClickFix / localStorage.setItem
     forbidden_tokens = [
         (r"powershell", "powershell", re.I),
         (r"Get-MpComputerStatus", "Get-MpComputerStatus", re.I),
@@ -153,7 +163,7 @@ def check_static_rules():
                 hit = bool(re.search(pat, content, flags))
             if hit:
                 fail(f"Forbidden residual token '{label}' found in {target_name}")
-    print("[PASS] 4. Zero Step 6/Reviewer/Redactor/ClickFix/localStorage.setItem tokens verified")
+    print("[PASS] 4. Zero legacy Step 6/Reviewer/Redactor/ClickFix/localStorage.setItem tokens verified")
 
     # 8. GitHub Actions SHA pinning
     uses_lines = re.findall(r"^\s*-?\s*uses:\s*(.+?)\s*$", workflow, re.M)
@@ -203,6 +213,8 @@ function makeEl(id) {
     disabled: false,
     textContent: "",
     innerHTML: "",
+    className: "",
+    options: [],
     href: "",
     download: "",
     style: {},
@@ -222,6 +234,7 @@ ids.forEach((id) => elMap.set(id, makeEl(id)));
 
 const domReadyHandlers = [];
 const capturedBlobs = [];
+const fetchSpyCalls = [];
 let lastDownloadName = "";
 
 class FakeBlob {
@@ -265,6 +278,28 @@ const sandbox = {
   TextEncoder,
   TextDecoder,
   Blob: FakeBlob,
+  fetch: async (url, init) => {
+    fetchSpyCalls.push({ url, init: init || {} });
+    return {
+      ok: true,
+      status: 201,
+      json: async () => ({
+        ok: true,
+        benchmarks: {
+          total_samples: 12,
+          avg_readiness_pct: 84,
+          top_initial_gap_criteria: [{ criterionId: "4-1-1-1", count: 7, pct: 58 }],
+          cloud_suite_share: { M365_BIZ_STANDARD: 8 },
+          industry_readiness_k_safe: { MACHINERY_METAL: { sampleCount: 6, avgReadinessPct: 86 } }
+        },
+        backlog: {
+          total_signals: 3,
+          duration_distribution: { "15_30M": 3 },
+          priority_items: [{ target_type: "CRITERION", target_id: "4-1-1-1", total_signals: 3, riss_signals: 2, by_signal: { COMMON_FAKE_POINT: 3 } }]
+        }
+      })
+    };
+  },
   URL: {
     createObjectURL: () => "blob:test",
     revokeObjectURL: () => {}
@@ -295,10 +330,13 @@ const api = sandbox.SCS_APP_TEST;
 if (!api) throw new Error("Missing SCS_APP_TEST hooks");
 
 async function run() {
-  // ----- Check 0 (UX): Initial fresh load shows 未診断, switches to % on sample load -----
+  // ----- Check 0 (UX & Zero Initial Network): Initial fresh load shows 未診断 & 0 fetch calls -----
   const initState = api.getState();
-  if (initState.diagnosticStarted !== false) {
-    throw new Error("Fresh state must start with diagnosticStarted === false");
+  if (initState.diagnosticStarted !== false || initState.telemetryConsent !== false || initState.offlineMode !== false) {
+    throw new Error("Fresh state must start with diagnosticStarted=false, telemetryConsent=false, offlineMode=false");
+  }
+  if (fetchSpyCalls.length !== 0) {
+    throw new Error(`Expected 0 fetch calls on initial load, got ${fetchSpyCalls.length}`);
   }
   if (doc.getElementById("nav-pct").textContent !== "未診断") {
     throw new Error(`Expected initial #nav-pct === '未診断', got '${doc.getElementById("nav-pct").textContent}'`);
@@ -308,9 +346,56 @@ async function run() {
     throw new Error(`Expected #nav-pct to show percentage after loadSampleCompany(), got '${doc.getElementById("nav-pct").textContent}'`);
   }
 
-  // ----- Check 5: XSS payload resilience across all 5 pages -----
+  // ----- Check 3B: Consent Gate, Offline Hard-Kill & 100%-ASCII Zero-PII Telemetry Proof -----
+  // 1) Without consent, telemetry & PDCA must NOT call fetch()
+  await api.sendTelemetryIfConsented("COMPANY_DIAG", api.getState(), true);
+  await sandbox.submitPdcaSignal();
+  if (fetchSpyCalls.length !== 0) {
+    throw new Error(`Unconsented calls must produce 0 network requests, got ${fetchSpyCalls.length}`);
+  }
+
+  // 2) Even WITH consent, offlineMode=true must hard-block all fetch() calls (including GETs)
+  const stOffline = JSON.parse(JSON.stringify(api.getState()));
+  stOffline.telemetryConsent = true;
+  stOffline.offlineMode = true;
+  stOffline.company.org_name = "極秘重工業株式会社";
+  stOffline.company.corporate_number = api.makeValidSampleCorpNumber();
+  stOffline.company.dept_email = "top-secret@example.co.jp";
+  api.setState(stOffline);
+  await api.sendTelemetryIfConsented("COMPANY_DIAG", api.getState(), true);
+  await sandbox.submitPdcaSignal();
+  await sandbox.fetchPdcaBacklog();
+  if (fetchSpyCalls.length !== 0) {
+    throw new Error(`offlineMode=true must produce 0 network requests, got ${fetchSpyCalls.length}`);
+  }
+
+  // 3) With consent=true and offlineMode=false, telemetry sends 100% ASCII & ZERO PII + valid 12-bit PoW
+  const stConsented = JSON.parse(JSON.stringify(api.getState()));
+  stConsented.telemetryConsent = true;
+  stConsented.offlineMode = false;
+  api.setState(stConsented);
+  await api.sendTelemetryIfConsented("COMPANY_DIAG", api.getState(), true);
+  if (fetchSpyCalls.length !== 1) {
+    throw new Error(`Expected exactly 1 consented telemetry POST, got ${fetchSpyCalls.length}`);
+  }
+  const postedBodyStr = fetchSpyCalls[0].init.body;
+  if (/[^\x20-\x7E]/.test(postedBodyStr) || postedBodyStr.includes("@")) {
+    throw new Error(`Non-ASCII or '@' found in telemetry body: ${postedBodyStr}`);
+  }
+  for (const forbiddenLeak of ["極秘", stOffline.company.corporate_number, "top-secret", "org_name", "representative_name"]) {
+    if (postedBodyStr.includes(forbiddenLeak)) {
+      throw new Error(`PII leak detected in telemetry payload: ${forbiddenLeak}`);
+    }
+  }
+  const parsedPost = JSON.parse(postedBodyStr);
+  if (!parsedPost.powNonce || parsedPost.payload.consentConfirmed !== true || parsedPost.payload.industry !== "MACHINERY_METAL") {
+    throw new Error("Malformed telemetry envelope or missing powNonce");
+  }
+
+  // ----- Check 5: XSS payload resilience across all 7 pages (incl. Mode 2 RISS & Mode 3 Buyer) -----
   const xssPayload = '<img src=x onerror=alert(1)>';
   const stXss = JSON.parse(JSON.stringify(api.getState()));
+  stXss.offlineMode = true;
   stXss.company.org_name = xssPayload;
   stXss.company.hq_location = xssPayload;
   stXss.company.router_maker = xssPayload;
@@ -321,12 +406,31 @@ async function run() {
   stXss.gapFilter = "ALL";
   stXss.openTasks = { "CL-01": true, "CL-03": true };
 
-  for (const p of ["intro", "check", "gaps", "policies", "export"]) {
+  api.upsertBuyerCohortEntry("evil.json", stXss, "LOCAL_DRAFT", false);
+  doc.getElementById("riss-name-input").value = xssPayload;
+  doc.getElementById("riss-regno-input").value = xssPayload;
+  doc.getElementById("riss-comment-input").value = xssPayload;
+
+  for (const p of ["intro", "check", "gaps", "policies", "export", "riss", "buyer"]) {
     stXss.page = p;
     api.setState(stXss);
   }
   sandbox.printOrSavePdf(true);
+  const printPoliciesHtml = doc.getElementById("print-only-container").innerHTML;
   sandbox.printScopeDiagramPdf();
+  const printScopeHtml = doc.getElementById("print-only-container").innerHTML;
+  sandbox.printRissRecordPdf();
+  const printRissHtml = doc.getElementById("print-only-container").innerHTML;
+
+  for (const [label, htmlChunk] of [
+    ["printPolicies", printPoliciesHtml],
+    ["printScope", printScopeHtml],
+    ["printRissRecord", printRissHtml]
+  ]) {
+    if (/<img\b/i.test(htmlChunk)) {
+      throw new Error(`Unescaped <img tag detected in ${label}!`);
+    }
+  }
 
   const inspectedIds = [
     "gap-task-list",
@@ -335,6 +439,11 @@ async function run() {
     "export-check-summary",
     "handoff-preflight-list",
     "chk-questions-container",
+    "riss-target-summary",
+    "riss-linter-box",
+    "riss-zoom-guide",
+    "riss-criteria-overview",
+    "buyer-cohort-table",
     "print-only-container"
   ];
   for (const id of inspectedIds) {
@@ -346,14 +455,14 @@ async function run() {
   if (!doc.getElementById("gap-task-list").innerHTML.includes("&lt;img")) {
     throw new Error("Expected escaped &lt;img payload inside #gap-task-list");
   }
-  if (!doc.getElementById("doc-preview-sheet").innerHTML.includes("&lt;img")) {
-    throw new Error("Expected escaped &lt;img payload inside #doc-preview-sheet");
+  if (!doc.getElementById("riss-target-summary").innerHTML.includes("&lt;img")) {
+    throw new Error("Expected escaped &lt;img payload inside #riss-target-summary");
   }
-  if (!doc.getElementById("scope-diagram-container").innerHTML.includes("&lt;img")) {
-    throw new Error("Expected escaped &lt;img payload inside #scope-diagram-container");
+  if (!doc.getElementById("buyer-cohort-table").innerHTML.includes("&lt;img")) {
+    throw new Error("Expected escaped &lt;img payload inside #buyer-cohort-table");
   }
 
-  // ----- Check 6: Formula injection sanitization for .xlsx and .csv -----
+  // ----- Check 6: Formula injection sanitization for Company/RISS .xlsx, Star3 .csv & Buyer .csv -----
   const stFormula = JSON.parse(JSON.stringify(api.getState()));
   stFormula.company.org_name = '=CMD|"/C calc"!A0';
   stFormula.company.hq_location = '+SUM(1,1)';
@@ -368,11 +477,21 @@ async function run() {
   stFormula.customAnswers[rWithQ[3].criterionId] = '-1+1';
   api.setState(stFormula);
 
-  const xlsxBytes = api.buildOfficialXlsxBytes(stFormula, null);
+  const xlsxBytes = api.buildOfficialXlsxBytes(stFormula, {
+    name: "=RISS_FORMULA()",
+    expertId: "@RISS_ID",
+    date: "-2027-01-01"
+  });
   capturedBlobs.length = 0;
   sandbox.exportStar3SheetCsv();
   const csvBlob = capturedBlobs[capturedBlobs.length - 1];
   const csvText = csvBlob.parts.join("");
+
+  sandbox.clearBuyerCohort();
+  api.upsertBuyerCohortEntry("formula.json", stFormula, "LOCAL_DRAFT", false);
+  sandbox.exportBuyerCohortCsv();
+  const buyerCsvBlob = capturedBlobs[capturedBlobs.length - 1];
+  const buyerCsvText = buyerCsvBlob.parts.join("");
 
   // ----- Check 7: Handoff gate, round-trip, tamper, prototype pollution & 512KB checks -----
   const stIncomplete = JSON.parse(JSON.stringify(api.getState()));
@@ -397,6 +516,8 @@ async function run() {
     stReady.criterionDone[r.criterionId] = true;
   });
   stReady.company.org_name = "テスト製作所株式会社";
+  stReady.company.industry = "AUTO_TRANSPORT";
+  stReady.company.supply_tier = "TIER_1";
   stReady.company.corporate_number = api.makeValidSampleCorpNumber();
   stReady.company.dept_email = "security@test-mfg.example.jp";
   const now = new Date();
@@ -416,8 +537,8 @@ async function run() {
 
   const validJson = JSON.stringify(pkg);
   const restored = await api.parseAndValidateHandoffJson(validJson);
-  if (restored.mergedState.company.org_name !== "テスト製作所株式会社") {
-    throw new Error("Round-trip import did not preserve org_name");
+  if (restored.mergedState.company.org_name !== "テスト製作所株式会社" || restored.mergedState.company.industry !== "AUTO_TRANSPORT") {
+    throw new Error("Round-trip import did not preserve org_name or v3.0 industry");
   }
 
   // Tamper test (1 char flip in payload)
@@ -458,7 +579,8 @@ async function run() {
   console.log(JSON.stringify({
     ok: true,
     xlsxB64: Buffer.from(xlsxBytes).toString("base64"),
-    csvText
+    csvText,
+    buyerCsvText
   }));
 }
 
@@ -476,9 +598,10 @@ run().catch((err) => {
         fail(f"Node runtime security tests failed:\n{proc.stderr}\n{proc.stdout}")
 
     res = json.loads(proc.stdout.strip().splitlines()[-1])
-    print("[PASS] 5. XSS payload escaping verified across all 5 pages & print/SVG views")
+    print("[PASS] 3B. Consent-only egress, Offline hard-kill & 100%-ASCII zero-PII telemetry verified")
+    print("[PASS] 5. XSS payload escaping verified across all 7 pages (incl. RISS & Buyer) & 3 PDF print views")
 
-    # Verify XLSX ZIP CRC32, XML parsing & formula sanitization
+    # Verify XLSX ZIP CRC32, XML parsing & formula sanitization (including RISS reviewer cells!)
     xlsx_bytes = base64.b64decode(res["xlsxB64"])
     zf = zipfile.ZipFile(io.BytesIO(xlsx_bytes), "r")
     bad_crc = zf.testzip()
@@ -500,24 +623,27 @@ run().catch((err) => {
         "'+SUM(1,1)",
         "'@evil",
         "'-1+1",
+        "'=RISS_FORMULA()",
+        "'@RISS_ID",
     ]
     for marker in expected_sanitized:
         if marker not in joined_xlsx:
             fail(f"Expected sanitized formula string {marker!r} missing in .xlsx XML")
     for txt in sheet_texts:
-        if txt.startswith('=CMD|"/C calc"!A0') or txt.startswith("+SUM(1,1)") or txt.startswith("@evil") or txt.startswith("-1+1"):
+        if txt.startswith(('=CMD|"/C calc"!A0', "+SUM(1,1)", "@evil", "-1+1", "=RISS_FORMULA()", "@RISS_ID")):
             fail(f"Unsanitized formula cell found in .xlsx XML: {txt!r}")
 
-    # Verify CSV formula sanitization
-    csv_text = res["csvText"].lstrip("\ufeff")
-    reader = csv.reader(io.StringIO(csv_text))
-    csv_cells = [cell for row in reader for cell in row]
-    if not any('\'=CMD|"/C calc"!A0' in c for c in csv_cells):
-        fail("Expected sanitized '=CMD... cell missing in exported CSV")
-    for cell in csv_cells:
-        if cell.startswith(('=CMD|"/C calc"!A0', "+SUM(1,1)", "@evil", "-1+1")):
-            fail(f"Unsanitized formula cell found in CSV: {cell!r}")
-    print("[PASS] 6. Formula-injection sanitization & ECMA-376 .xlsx/.csv integrity verified")
+    # Verify CSV formula sanitization (both Star3 CSV and Buyer Cohort CSV)
+    for csv_label, raw_csv in [("Star3 CSV", res["csvText"]), ("Buyer Cohort CSV", res["buyerCsvText"])]:
+        csv_text = raw_csv.lstrip("\ufeff")
+        reader = csv.reader(io.StringIO(csv_text))
+        csv_cells = [cell for row in reader for cell in row]
+        if not any('\'=CMD|"/C calc"!A0' in c for c in csv_cells):
+            fail(f"Expected sanitized '=CMD... cell missing in {csv_label}")
+        for cell in csv_cells:
+            if cell.startswith(('=CMD|"/C calc"!A0', "+SUM(1,1)", "@evil", "-1+1")):
+                fail(f"Unsanitized formula cell found in {csv_label}: {cell!r}")
+    print("[PASS] 6. Formula-injection sanitization & ECMA-376 .xlsx/.csv (Company + RISS + Buyer) verified")
     print("[PASS] 7. scs-handoff/v1 gate, round-trip, tamper, __proto__/constructor & 512KB checks verified")
 
 
@@ -534,7 +660,7 @@ def main():
     print("[PASS] SEO: web/robots.txt present and web/sitemap.xml valid XML")
     check_runtime_security(element_ids)
     print("[PASS] UX: Fresh load '未診断' -> sample load '%' transition verified")
-    print("=== ALL 8 STATIC SECURITY ACCEPTANCE CHECKS PASSED ===")
+    print("=== ALL v3.0 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
 
 
 if __name__ == "__main__":

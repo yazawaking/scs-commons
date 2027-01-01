@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://scs-cert-portal-779828330890.asia-east1.run.app; form-action 'none'; base-uri 'none'; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SCS評価ドットコム｜経産省SCS評価制度（★3）無料診断・規程作成・公式Excel生成ポータル</title>
   <meta name="description" content="経産省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」の無料支援ポータル『SCS評価ドットコム』。5分簡易チェック、対策手順、標準5大規程（Word/PDF）、公式アセスメントシート（Excel .xlsx）、適用範囲図の自動生成から専門家確認引き継ぎパッケージ出力まで完全ローカル完結。" />
@@ -30,14 +30,14 @@
       <button type="button" class="site-title-btn" data-nav-page="intro">
         <span class="site-logo" aria-hidden="true">SCS</span>
         <span>
-          <span class="site-name">SCS評価ドットコム <span class="site-unofficial-pill">非公式・無料支援</span></span>
-          <span class="site-sub">経産省・IPA「SCS評価制度（★3）」簡易診断・規程Word/PDF・公式Excel作成ポータル（外部通信ゼロ設計）</span>
+          <span class="site-name">SCS評価ドットコム <span class="site-unofficial-pill">非公式・無料ワークベンチ</span></span>
+          <span class="site-sub">経産省・IPA「SCS評価制度（★3）」企業自走・登録セキスペ確認・発注元一括集計ワークベンチ（ログイン不要・社名/証跡ローカル完結）</span>
         </span>
       </button>
       <div class="header-actions">
         <span class="mobile-pct-chip" id="hdr-mobile-pct">未診断</span>
-        <button type="button" class="btn btn-sm btn-feedback-hdr" data-action="open-feedback" title="30秒で感想・改善要望を送れます">
-          感想・要望
+        <button type="button" class="btn btn-sm btn-feedback-hdr" data-nav-page="riss" title="登録セキスペ向け確認コックピット・PDCA送信">
+          支援士モード
         </button>
         <button type="button" class="btn btn-sm" data-action="clear-session" title="入力中の内容を初期状態にリセットします">
           入力クリア
@@ -45,6 +45,42 @@
       </div>
     </div>
   </header>
+
+  <!-- 3者共通ワークベンチ モード切替バー（ログイン不要・ブラウザ完結） -->
+  <div class="workbench-mode-bar" role="navigation" aria-label="利用者モード切替">
+    <div class="workbench-mode-inner">
+      <button type="button" class="mode-tab-btn active" id="mode-btn-company" data-nav-page="intro">
+        🏢 受託・中小企業モード（診断・規程・評価シート作成）
+      </button>
+      <button type="button" class="mode-tab-btn" id="mode-btn-riss" data-nav-page="riss">
+        🛡️ 登録セキスペ確認モード（プリ監査・実査カンペ・記名出力）
+      </button>
+      <button type="button" class="mode-tab-btn" id="mode-btn-buyer" data-nav-page="buyer">
+        📊 発注元一括集計 ＆ 全国ベンチマーク統計
+      </button>
+    </div>
+  </div>
+
+  <!-- 透明な匿名統計・PDCA協力同意 ＆ 完全オフライン切替バー -->
+  <div class="consent-strip" id="consent-strip" role="region" aria-label="匿名統計データ取扱設定">
+    <div class="consent-strip-inner">
+      <div>
+        <span class="consent-status-badge pending" id="consent-status-badge">統計協力：未選択</span>
+        <span id="consent-status-text">社名・個人情報を一切含まない匿名対策傾向（業種・規模・未達基準コードのみ）の統計・ツール改善活用にご協力ください。</span>
+      </div>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-sm btn-primary" id="btn-accept-telemetry" data-action="accept-telemetry-consent">
+          同意して業界ベンチマーク比較を有効化
+        </button>
+        <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">
+          送信データ中身を確認
+        </button>
+        <button type="button" class="btn btn-sm" id="btn-toggle-offline" data-action="toggle-offline-mode">
+          完全オフライン（通信ゼロ）にする
+        </button>
+      </div>
+    </div>
+  </div>
 
   <div class="layout-wrap">
     <!-- PC用 左サイドメニュー（5ステップ） -->
@@ -99,6 +135,12 @@
 
       <div class="side-nav-divider"></div>
       <div class="side-sub-actions">
+        <button type="button" class="btn btn-sm side-util-btn" data-nav-page="riss">
+          🛡️ 登録セキスペ確認コックピット
+        </button>
+        <button type="button" class="btn btn-sm side-util-btn" data-nav-page="buyer">
+          📊 発注元一括集計・全国統計
+        </button>
         <button type="button" class="btn btn-sm side-util-btn" data-action="trigger-handoff-import">
           保存データ（.json）から再開
         </button>
@@ -158,9 +200,9 @@
             </div>
           </div>
 
-          <h3 style="font-size:0.96rem;margin:1.25rem 0 0.35rem;">SCS ★3取得までの4ステップと当サイトの対応範囲</h3>
+          <h3 style="font-size:0.96rem;margin:1.25rem 0 0.35rem;">SCS ★3取得までの4ステップと3者共通オープンワークベンチ</h3>
           <p style="font-size:0.83rem;color:var(--text-sub);margin:0 0 0.6rem;">
-            ★3は全26要求事項（81の評価基準）からなる「専門家確認付きの自己評価制度」です。簡易チェックだけの利用でも、無料確認への引き継ぎパッケージ作成までのどちらにも対応しています。
+            ★3は全26要求事項（81の評価基準）からなる「専門家確認付きの自己評価制度」です。受託企業の自走準備だけでなく、契約先の情報処理安全確保支援士（登録セキスペ）による30分実査・記名出力、発注元企業の一括集計までログイン不要で完結します。
           </p>
 
           <div class="guide-timeline">
@@ -179,20 +221,20 @@
               <h3>SCS-410AP.xlsx ＆ 境界図出力</h3>
               <p>15分の初動確認・点検を記録し、公式Excelとネットワーク境界図を出力します。</p>
             </div>
-            <div class="timeline-item upcoming">
-              <span class="timeline-tag">④ 登録セキスペ無料確認（別システム）</span>
-              <h3>引き継ぎパックで無料確認・署名</h3>
-              <p>全基準クリア後に <code>.scs-handoff.json</code> を出力し、別システム（<code>cert.scs-hyoka.com</code>・2027年3月本稼働）へ提出して無料確認を受けられます。</p>
+            <div class="timeline-item covered">
+              <span class="timeline-tag">④ 支援士確認モード・発注元集計</span>
+              <h3>.scs-handoff.json で直接引き継ぎ</h3>
+              <p>引き継ぎファイルを契約先の登録セキスペへ直接渡し、本サイト内蔵の「支援士確認モード」でプリ監査・Zoom実査カンペ・記名Excel出力まで完結できます。</p>
             </div>
           </div>
 
           <div class="info-note">
-            <strong>安心して入力いただける理由：入力データは外部へ1バイトも送信されません</strong><br />
-            会社名・診断回答・規程データはすべてお使いのブラウザ内だけで処理され、タブを閉じると自動消去されます（途中保存したい場合のみ手元にファイル保存できます）。
+            <strong>安心して入力いただける理由：会社名・連絡先・証跡は外部へ1バイトも送信されません</strong><br />
+            会社名・法人番号・メールアドレス・規程本文・回答シートはすべてお使いのブラウザRAM上だけで処理され、サーバーへ保存・送信されることはありません（上部の「完全オフライン」ボタンを押せば一切の通信を物理遮断できます）。
             <details class="tech-proof-details">
-              <summary>情シス・発注元調達部門向けの技術検証仕様を見る（CSP外部通信遮断・OSS監査）</summary>
+              <summary>情シス・登録セキスペ・発注元調達部門向けの技術検証仕様を見る（CSP・匿名統計透明化・OSS監査）</summary>
               <p style="margin:0.45rem 0 0;font-size:0.79rem;line-height:1.6;">
-                当サイトは <code>Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'</code> を強制し、インラインスクリプトおよびブラウザからの外部通信APIを0件に制限しています。ブラウザ開発者ツールの Network タブで外部送信 0 件を確認でき、全ソースコード・ビルド時の自動セキュリティ検証（<code>scripts/verify_static_security.py</code>）も GitHub で公開監査可能です。
+                当サイトは認証・アカウントDB・支援士本人確認DBを一切持たない「ゼロ認証・道具貸しアーキテクチャ」を採用しています。上部バーで統計協力に明示同意いただいた場合のみ、社名や自由記述を一切含まないASCII統計コード（16業種・従業員規模帯・サプライチェーン階層・未達基準IDのみ）を送受信し、業界ベンチマーク比較と登録セキスペ主導のPDCA改善に活用します（「送信データ中身を確認」から実際のJSONをいつでも検査でき、「完全オフライン」選択時は <code>fetch</code> 通信自体が0件になります）。
               </p>
             </details>
           </div>
@@ -236,13 +278,13 @@
               <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
                 <summary itemprop="name">自社の未対策項目や会社名を入力しても情報漏洩リスクはありませんか？</summary>
                 <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                  <p itemprop="text">ありません。当サイトは外部サーバーやデータベースを一切持たず、ブラウザのセキュリティ機能（Content-Security-Policy: connect-src 'none'）によって外部へのデータ送信を物理的に禁止しています。入力内容は端末内のブラウザメモリ上だけで処理され、タブを閉じると消去されます。</p>
+                  <p itemprop="text">会社名・法人番号・連絡先・規程本文・回答シートはブラウザのメモリ上だけで処理され、サーバーへ一切送信されません。上部バーで統計協力に明示同意した場合のみ、社名を一切含まない業種・規模・未達基準IDのASCII統計コードのみが業界ベンチマーク集計に使われます（「完全オフライン」ボタンで外部通信を完全ゼロに固定することも可能です）。</p>
                 </div>
               </details>
               <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                <summary itemprop="name">公式Excelを作った後、★3取得に必要な「SCSセキュリティ専門家の確認・署名」はどう受けられますか？</summary>
+                <summary itemprop="name">公式Excelを作った後、★3取得に必要な「SCSセキュリティ専門家の確認・署名」はどう進めればよいですか？</summary>
                 <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                  <p itemprop="text">ステップ5で全基準クリア等の条件を満たすと出力できる引き継ぎパッケージ（.scs-handoff.json）を使い、2027年3月のIPA申請開始に合わせて本稼働する別システム（cert.scs-hyoka.com）にて登録セキスペによる無料確認・署名を受けられる構成で開発を進めています（社名と回答を物理分離する安全設計）。</p>
+                  <p itemprop="text">ステップ5で出力できる引き継ぎファイル（.scs-handoff.json）を、貴社が依頼する情報処理安全確保支援士（顧問セキスペ・商工会議所紹介の専門家等）へ直接お渡しください。支援士側が本サイトの「登録セキスペ確認モード」にそのファイルを読み込むだけで、自動プリ監査・IT環境別の30分Zoom画面確認カンペ・確認責任者記名済SCS-410AP.xlsxの出力までブラウザ内で完結できるため、確認工数と費用を大幅に圧縮できます（当サイト運営者による個別企業の審査代行・支援士本人確認は行っていません）。</p>
                 </div>
               </details>
             </div>
@@ -422,32 +464,52 @@
                 <label for="inp-bcp_business_system">事業継続上重要なシステム名</label>
                 <input id="inp-bcp_business_system" type="text" data-cfield="bcp_business_system" />
               </div>
-              <div class="form-grid-3">
+              <div class="form-grid-2">
                 <div class="form-row">
-                  <label for="inp-industry_coarse">業種大分類（匿名統計用・任意）</label>
-                  <select id="inp-industry_coarse" data-cfield="industry_coarse">
-                    <option value="MANUFACTURING">製造業</option>
-                    <option value="IT_SOFTWARE">IT・ソフトウェア</option>
-                    <option value="CONSTRUCTION">建設業</option>
-                    <option value="LOGISTICS">運輸・物流</option>
-                    <option value="WHOLESALE_RETAIL">卸売・小売</option>
-                    <option value="MEDICAL_WELFARE">医療・福祉</option>
-                    <option value="SERVICES">サービス業</option>
+                  <label for="inp-industry">業種区分（16分類・業界ベンチマーク統計用）</label>
+                  <select id="inp-industry" data-cfield="industry">
+                    <option value="AUTO_TRANSPORT">自動車・輸送機器製造</option>
+                    <option value="MACHINERY_METAL">一般機械・金属加工・金型</option>
+                    <option value="ELECTRONICS_PRECISION">電機・電子部品・精密機器</option>
+                    <option value="CHEMICAL_MATERIAL">化学・素材・樹脂・窯業</option>
+                    <option value="FOOD_DAILY">食品・飲料・日用品製造</option>
+                    <option value="CONSTRUCTION_FACILITY">建設・設備工事・エンジニアリング</option>
+                    <option value="IT_SAAS">情報通信・受託開発・SaaS</option>
+                    <option value="TELECOM_MEDIA">通信・放送・メディア</option>
+                    <option value="LOGISTICS_WAREHOUSE">運輸・物流・倉庫</option>
+                    <option value="WHOLESALE_TRADING">商社・卸売</option>
+                    <option value="RETAIL_EC">小売・EC</option>
+                    <option value="MEDICAL_WELFARE">医療・介護・福祉</option>
+                    <option value="FINANCE_INSURANCE">金融・保険</option>
+                    <option value="PRO_SERVICES">専門サービス・人材・BPO</option>
+                    <option value="PUBLIC_EDUCATION">自治体関連・教育・非営利</option>
                     <option value="OTHER">その他</option>
                   </select>
                 </div>
                 <div class="form-row">
-                  <label for="inp-employee_band">従業員規模帯（匿名統計用・任意）</label>
+                  <label for="inp-employee_band">従業員規模帯（ベンチマーク統計用）</label>
                   <select id="inp-employee_band" data-cfield="employee_band">
-                    <option value="1-20">1〜20名</option>
+                    <option value="1-10">1〜10名</option>
+                    <option value="11-20">11〜20名</option>
                     <option value="21-50">21〜50名</option>
                     <option value="51-100">51〜100名</option>
                     <option value="101-300">101〜300名</option>
                     <option value="301+">301名以上</option>
                   </select>
                 </div>
+              </div>
+              <div class="form-grid-2">
                 <div class="form-row">
-                  <label for="inp-region_block">地域ブロック（匿名統計用・任意）</label>
+                  <label for="inp-supply_tier">サプライチェーン上の立場（統計用）</label>
+                  <select id="inp-supply_tier" data-cfield="supply_tier">
+                    <option value="TIER_1">Tier 1（大手発注元との直接取引・一次受託）</option>
+                    <option value="TIER_2_PLUS">Tier 2以降（二次・三次以降の協力会社）</option>
+                    <option value="PRIME_BUYER">発注元企業（委託元・調達側）</option>
+                    <option value="INDEPENDENT">自社製品・独立事業中心</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="inp-region_block">地域ブロック（統計用）</label>
                   <select id="inp-region_block" data-cfield="region_block">
                     <option value="HOKKAIDO_TOHOKU">北海道・東北</option>
                     <option value="KANTO">関東</option>
@@ -536,7 +598,7 @@
             <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-1">① 15分点検・訓練の記録</button>
             <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-2">② 適用範囲・境界図（SVG/PDF）</button>
             <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-3">③ 公式Excel（SCS-410AP.xlsx）出力</button>
-            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-4">④ 無料確認引き継ぎ・途中保存</button>
+            <button type="button" class="btn btn-sm" data-action="scroll-export-sec" data-target="export-card-4">④ 支援士引き継ぎ・業界比較・保存</button>
           </div>
         </div>
 
@@ -675,18 +737,18 @@
           </div>
         </div>
 
-        <!-- 新設：プロダクト2連携ゲート ＆ 作業データローカル保存・再開 -->
+        <!-- ステップ 5-4：支援士・発注元引き継ぎパッケージ ＆ 同業ベンチマーク比較 ＆ ローカル保存 -->
         <div class="card" id="export-card-4">
           <div class="page-head">
-            <div class="page-step-label">ステップ 5 / 5（完了後・任意）・ 専門家確認システム連携 ＆ 作業データのローカル保存</div>
-            <h2>登録セキスペ無料★3確認（別システム）への引き継ぎ・作業データのローカル保存</h2>
+            <div class="page-step-label">ステップ 5 / 5（支援士・発注元への引き継ぎ ＆ 業界ベンチマーク比較）</div>
+            <h2>契約先の登録セキスペ・発注元への引き継ぎファイル出力 ＆ 同業他社ベンチマーク比較</h2>
             <p>
-              別システムとして提供予定の無料★3確認・署名基盤（<code>cert.scs-hyoka.com</code>）には白紙の手入力フォームを設けず、本ツールで全基準をクリアした際に出力できる <strong>引き継ぎパッケージ（<code>.scs-handoff.json</code>）</strong> を唯一の正規入り口とします。途中保存（<code>.scs-draft.json</code>）を使えば、後日このサイトで作業を再開することもできます。
+              本ツールで作成した対策状況を <strong>引き継ぎパッケージ（<code>.scs-handoff.json</code>）</strong> として手元に保存し、貴社が依頼する情報処理安全確保支援士（登録セキスペ）や発注元企業へ直接お渡しください（当サイトのサーバーへ社名付きファイルがアップロードされることはありません）。途中保存（<code>.scs-draft.json</code>）を使えば後日作業を再開できます。
             </p>
           </div>
 
           <div class="cert-step-block" style="margin-bottom:0.85rem;">
-            <h3>引き継ぎ用・法人情報の最終確認（ステップ4の入力と自動連動）</h3>
+            <h3>引き継ぎ用・法人情報の最終確認（ステップ4の入力と自動連動・端末内のみ保持）</h3>
             <div class="form-grid-3" style="grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:0.6rem;">
               <div class="form-row" style="margin-bottom:0;">
                 <label for="exp-org_name">会社名（法人名）</label>
@@ -707,18 +769,15 @@
 
           <div class="cert-submit-box">
             <div style="margin-bottom:0.65rem;font-size:0.82rem;color:var(--text-sub);">
-              全5項目のプレフライト検証に合格すると、<code>readyForCertification: true</code> と <code>SHA-256</code> 整合性ダイジェストを刻印した <code>.scs-handoff.json</code> を出力できます（このサイトから外部へ送信されることはありません）。
+              全5項目のプレフライト検証に合格すると、<code>readyForCertification: true</code> と <code>SHA-256</code> 整合性ダイジェストを刻印した <code>.scs-handoff.json</code> を出力できます。契約先の登録セキスペはこのファイルを「登録セキスペ確認モード」に読み込むだけで30分実査と記名済Excel出力を行えます。
             </div>
             <div class="export-actions-stack" style="margin-bottom:0;">
               <button type="button" class="btn btn-primary btn-lg" id="btn-export-cert-handoff" data-action="export-cert-handoff" disabled>
-                専門家確認用の引き継ぎパッケージ（.scs-handoff.json）を保存
+                登録セキスペ・発注元引き継ぎパッケージ（.scs-handoff.json）を保存
               </button>
-              <a class="btn btn-outline" href="https://scs-cert-portal-779828330890.asia-east1.run.app/" target="_blank" rel="noopener noreferrer">
-                専門家確認ポータルを開いて引き継ぎファイルを提出する →
-              </a>
-              <a class="btn" href="https://scs-cert-portal-779828330890.asia-east1.run.app/verify" target="_blank" rel="noopener noreferrer">
-                耐量子ハイブリッド電子署名（Ed25519 + ML-DSA-65）を検証する
-              </a>
+              <button type="button" class="btn btn-lg" data-action="open-current-in-riss">
+                🛡️ この内容で「登録セキスペ確認モード（プリ監査・実査カンペ）」を開く →
+              </button>
               <button type="button" class="btn" data-action="export-local-draft">
                 作業途中データを手元に保存（後日このサイトで再開用 .scs-draft.json）
               </button>
@@ -728,8 +787,264 @@
             </div>
           </div>
 
+          <!-- 同業他社・全国匿名ベンチマーク比較カード -->
+          <div class="v3-panel" id="company-benchmark-box" style="margin-top:1.1rem;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.55rem;">
+              <div>
+                <h3 style="margin:0;">📊 同業他社・全国匿名セキュリティ対策ベンチマーク比較</h3>
+                <div style="font-size:0.77rem;color:var(--text-sub);">
+                  社名・連絡先を一切含まないASCII統計コードに基づき、全国および同業種の平均達成率・つまずきやすい基準TOPを比較します（k-匿名性保護：5件以上の業種のみ業種別平均を表示）。
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                <button type="button" class="btn btn-sm btn-primary" data-action="sync-and-load-benchmarks">
+                  匿名統計を同期して最新ベンチマークを表示
+                </button>
+                <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">
+                  送信JSONを確認
+                </button>
+              </div>
+            </div>
+            <div id="company-benchmark-content" style="font-size:0.82rem;color:var(--text-sub);">
+              上部バーで「同意して業界ベンチマーク比較を有効化」を選択するか、上のボタンを押すと全国の匿名統計データと比較できます（完全オフライン時は通信を行いません）。
+            </div>
+          </div>
+
           <div class="page-footer-nav">
             <button type="button" class="btn" data-nav-page="policies">← 4. 規程作成へ戻る</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== Mode 2: 登録セキスペ確認コックピット（ゼロログイン・ブラウザRAM完結） ==================== -->
+      <section id="page-riss" class="page-section">
+        <div class="card">
+          <div class="page-head">
+            <div class="page-step-label">登録セキスペ確認モード（ログイン不要・ブラウザRAM完結・道具貸し専用）</div>
+            <h2>情報処理安全確保支援士（登録セキスペ）向け ★3妥当性確認コックピット</h2>
+            <p>
+              評価対象企業から受け取った引き継ぎファイル（<code>.scs-handoff.json</code> または <code>.scs-draft.json</code>）を読み込むだけで、<strong>① 矛盾・形骸化プリ監査Linter</strong>、<strong>② IT環境別の30分Zoom実画面確認カンペ</strong>、<strong>③ 確認責任者記名済 <code>SCS-410AP.xlsx</code> ＆ 実施記録票PDF出力</strong>をブラウザ内メモリだけで完結できます。
+            </p>
+          </div>
+
+          <div class="info-note" style="margin-top:0;">
+            <strong>【重要】独立性・個人情報非保持・資格確認に関する免責事項（ゼロ認証設計）</strong><br />
+            当サイトは確認作業を効率化する「ブラウザ実行型の道具」を無償貸与するものであり、<strong>当サイト運営者が個別企業の審査を保証したり、支援士の本人確認・資格認証・署名鍵保管を行うことは一切ありません</strong>。読み込んだ企業データはサーバーへ送信されずブラウザメモリ上のみで処理されます。評価対象企業と確認責任者の双方は、契約時に必ず <a href="https://riss.ipa.go.jp/" target="_blank" rel="noopener noreferrer">IPA「情報処理安全確保支援士 検索サービス」</a> 等で登録番号・氏名を確認してください。
+          </div>
+
+          <div class="v3-panel" style="margin-bottom:1rem;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
+              <div>
+                <h3 style="margin:0 0 0.2rem;">評価対象データの読み込み（サーバーアップロード一切なし）</h3>
+                <div id="riss-target-summary" style="font-size:0.81rem;color:var(--text-sub);">
+                  現在表示中：このブラウザの企業モード入力データ（別企業のファイルを確認する場合は右のボタンから読み込んでください）
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+                <button type="button" class="btn btn-primary btn-sm" data-action="trigger-riss-import">
+                  企業から受領した .json ファイルを読み込む
+                </button>
+                <button type="button" class="btn btn-sm" data-action="load-current-to-riss">
+                  現在の企業モード入力データを反映
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="v3-grid-2">
+            <!-- ① 自動プリ監査Linter -->
+            <div class="v3-panel">
+              <h3>① 自動プリ監査Linter（矛盾・対象外濫用・形骸化チェック）</h3>
+              <p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 0.6rem;">
+                SCS-410の審査観点に基づき、対象外（免除）宣言とIT環境の矛盾、未完了基準、点検日未記録、規程プレースホルダ残存を自動検査します。
+              </p>
+              <div id="riss-linter-box"></div>
+            </div>
+
+            <!-- ② 30分Zoom実画面確認カンペ -->
+            <div class="v3-panel">
+              <h3>② IT環境連動「30分Zoom画面共有・実画面確認カンペ」</h3>
+              <p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 0.6rem;">
+                対象企業の選択環境（M365 / Google Workspace / Windows / ルータ・UTM / サーバ有無）に合わせ、画面共有で目視確認すべき急所だけを抽出しています。
+              </p>
+              <div id="riss-zoom-guide"></div>
+            </div>
+          </div>
+
+          <!-- 全81基準 適合・対象外ステータス早見表 -->
+          <details class="v3-panel" style="margin:0.85rem 0;">
+            <summary style="cursor:pointer;font-weight:700;font-size:0.88rem;">
+              全81評価基準の回答・対象外根拠一覧を展開して確認する（クリックで開閉）
+            </summary>
+            <div id="riss-criteria-overview" style="margin-top:0.75rem;overflow-x:auto;"></div>
+          </details>
+
+          <!-- ③ 確認責任者記名 ＆ ローカル出力 -->
+          <div class="v3-panel" style="margin:0.95rem 0;background:#ffffff;">
+            <h3>③ 確認責任者（SCSセキュリティ専門家）記名 ＆ 公式Excel・実施記録票出力</h3>
+            <p style="font-size:0.79rem;color:var(--text-sub);margin:0 0 0.75rem;">
+              入力された氏名・登録番号はブラウザ内でのExcel（Sheet 2 確認責任者欄）・PDF生成にのみ使用され、外部へは一切送信されません。
+            </p>
+            <div class="form-grid-3" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:0.65rem;">
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="riss-name-input">確認責任者 氏名</label>
+                <input id="riss-name-input" type="text" placeholder="例：山田 太郎" />
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="riss-regno-input">資格名称・登録番号（情報処理安全確保支援士 等）</label>
+                <input id="riss-regno-input" type="text" placeholder="例：情報処理安全確保支援士 第000000号" />
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="riss-date-input">妥当性確認 完了日</label>
+                <input id="riss-date-input" type="date" />
+              </div>
+            </div>
+            <div class="form-row" style="margin-top:0.65rem;">
+              <label for="riss-comment-input">確認所見・特記事項（実施記録票PDFに記載・任意・端末内のみ）</label>
+              <input id="riss-comment-input" type="text" placeholder="例：Zoom画面共有にてM365管理者MFA・分離バックアップ設定および標準5大規程の承認記録を確認済。" />
+            </div>
+            <div class="export-actions-stack" style="margin-top:0.8rem;margin-bottom:0;">
+              <button type="button" class="btn btn-primary btn-lg" data-action="download-riss-signed-xlsx">
+                確認責任者記名済 公式Excel（SCS-410AP.xlsx）を保存
+              </button>
+              <button type="button" class="btn btn-lg" data-action="print-riss-record-pdf">
+                妥当性確認実施記録票（チェック結果付）を PDF保存 / 印刷
+              </button>
+            </div>
+          </div>
+
+          <!-- ④ 現場支援士10秒PDCAフィードバック ＆ 全国PDCA優先バックログ -->
+          <div class="v3-panel" id="riss-pdca-panel" style="border-color:var(--accent-border);background:var(--accent-light);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+              <div>
+                <h3 style="margin:0;">④ 支援士コミュニティ主導・10秒PDCA改善シグナル送信（ツール進化ループ）</h3>
+                <div style="font-size:0.78rem;color:var(--text-sub);">
+                  「この基準は現場で形骸化しやすい」「この確認手順をアップデートすべき」等の構造化シグナルをお寄せください。支援士のシグナルは優先度2倍で集計され、対策ガイドとLinterの改善に直結します。
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm" data-action="refresh-pdca-backlog">
+                最新PDCAランキングを取得
+              </button>
+            </div>
+
+            <div class="form-grid-3" style="grid-template-columns:repeat(auto-fit, minmax(195px, 1fr));gap:0.6rem;margin-top:0.65rem;">
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="pdca-target-type">改善対象カテゴリ</label>
+                <select id="pdca-target-type">
+                  <option value="CRITERION">個別評価基準（全81基準）</option>
+                  <option value="CLUSTER_GUIDE">対策クラスタ手順（CL-01〜14）</option>
+                  <option value="ZOOM_CHECKLIST">Zoom実画面確認カンペ</option>
+                  <option value="LINTER_RULE">プリ監査Linter検知ルール</option>
+                  <option value="WORKBENCH_UI">ワークベンチ画面・Excel/Word出力</option>
+                </select>
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="pdca-target-id">対象項目ID</label>
+                <select id="pdca-target-id"></select>
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="pdca-signal-code">現場シグナル種別</label>
+                <select id="pdca-signal-code">
+                  <option value="COMMON_FAKE_POINT">形骸化・勘違い回答が多い要注意箇所</option>
+                  <option value="CRITERION_AMBIGUOUS">基準の解釈・対象外判定に迷いやすい</option>
+                  <option value="GUIDE_NEEDS_UPDATE">対策手順・管理画面名を最新化すべき</option>
+                  <option value="UI_FRICTION">ツールの使い勝手・出力様式を改善希望</option>
+                  <option value="TIME_SAVED_GOOD">実査時間の短縮に有効だった（高評価）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-3" style="grid-template-columns:repeat(auto-fit, minmax(195px, 1fr));gap:0.6rem;margin-top:0.6rem;">
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="pdca-actor-role">送信者の立場</label>
+                <select id="pdca-actor-role">
+                  <option value="RISS">情報処理安全確保支援士（登録セキスペ）</option>
+                  <option value="COMPANY_IT">受託企業の情シス・総務担当者</option>
+                  <option value="BUYER_AUDITOR">発注元企業の調達・監査担当者</option>
+                </select>
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="pdca-duration-band">今回の確認所要時間（任意統計）</label>
+                <select id="pdca-duration-band">
+                  <option value="15_30M">15〜30分</option>
+                  <option value="UNDER_15M">15分未満</option>
+                  <option value="30_60M">30〜60分</option>
+                  <option value="OVER_60M">60分超</option>
+                  <option value="NA">未計測・該当なし</option>
+                </select>
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <label for="pdca-note-input">改善メモ（任意・社名/連絡先は自動マスキング・非公開）</label>
+                <input id="pdca-note-input" type="text" maxlength="240" placeholder="例：M365セキュリティ既定値群の確認箇所を追記すると良い" />
+              </div>
+            </div>
+
+            <div style="margin-top:0.7rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-submit-pdca" data-action="submit-pdca-signal">
+                匿名PDCAシグナルを送信してツール改善に反映する
+              </button>
+              <span id="pdca-submit-status" style="font-size:0.78rem;color:var(--text-sub);"></span>
+            </div>
+
+            <div id="pdca-backlog-board" style="margin-top:0.85rem;background:#ffffff;border:1px solid var(--border);border-radius:8px;padding:0.75rem;">
+              <div style="font-size:0.8rem;color:var(--text-sub);">「最新PDCAランキングを取得」を押すと、全国の支援士から寄せられた改善優先項目を表示します。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== Mode 3: 発注元一括集計 ＆ 全国ベンチマーク統計（ブラウザRAM完結） ==================== -->
+      <section id="page-buyer" class="page-section">
+        <div class="card">
+          <div class="page-head">
+            <div class="page-step-label">発注元一括集計 ＆ 全国ベンチマークモード（ログイン不要・社名外部送信ゼロ）</div>
+            <h2>取引先（サプライヤー）複数ファイル一括集計 ＆ 全国匿名セキュリティ統計</h2>
+            <p>
+              協力会社・委託先から回収した複数の <code>.scs-handoff.json</code>（または <code>.scs-draft.json</code>）をまとめて選択するだけで、ブラウザメモリ上だけで<strong>各社の★3基準達成率・未達ボトルネック基準TOP10・プリ監査アラート有無</strong>を一括集計し、調達管理用CSVとして出力できます（取引先社名は外部へ一切送信されません）。
+            </p>
+          </div>
+
+          <div class="v3-panel" style="margin-bottom:1rem;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.7rem;">
+              <h3 style="margin:0;">① 取引先（サプライヤー）複数JSON一括集計（ブラウザRAM内処理）</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+                <button type="button" class="btn btn-primary btn-sm" data-action="trigger-buyer-import">
+                  複数社の .json ファイルを一括選択
+                </button>
+                <button type="button" class="btn btn-sm" data-action="load-demo-buyer-cohort">
+                  3社サンプルデータで集計を試す
+                </button>
+                <button type="button" class="btn btn-sm" data-action="export-buyer-csv">
+                  取引先一覧CSVを保存
+                </button>
+                <button type="button" class="btn btn-sm" data-action="clear-buyer-cohort">
+                  一覧クリア
+                </button>
+              </div>
+            </div>
+            <div id="buyer-cohort-summary"></div>
+            <div id="buyer-cohort-table" style="overflow-x:auto;margin-top:0.65rem;">
+              <div style="font-size:0.82rem;color:var(--text-sub);">
+                取引先から提出された <code>.scs-handoff.json</code> を複数選択するか、「3社サンプルデータで集計を試す」を押してください。
+              </div>
+            </div>
+          </div>
+
+          <div class="v3-panel" style="background:#ffffff;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.6rem;">
+              <div>
+                <h3 style="margin:0;">② 全国リアルタイム匿名セキュリティ対策ベンチマーク（16業種・k-匿名性保護）</h3>
+                <div style="font-size:0.78rem;color:var(--text-sub);">
+                  統計協力に同意いただいた利用組織の匿名ASCIIコードから集計された、全国の★3平均達成率・初期未達が多い弱点基準ランキング・クラウド基盤シェアです。
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-action="refresh-benchmarks">
+                最新ベンチマークを取得
+              </button>
+            </div>
+            <div id="buyer-national-benchmarks" style="font-size:0.82rem;color:var(--text-sub);">
+              「最新ベンチマークを取得」を押すと集計データを読み込みます（完全オフライン時は通信を行いません）。
+            </div>
           </div>
         </div>
       </section>
@@ -738,20 +1053,23 @@
         <div class="app-footer-top-bar">
           <div>
             <div class="app-footer-title">
-              SCS評価ドットコム（非公式・無料支援ポータル）｜運営・監修：中川 紘輔（情報処理安全確保支援士 登録番号：第029779号）
+              SCS評価ドットコム（非公式・無料ワークベンチ）｜運営・監修：中川 紘輔（情報処理安全確保支援士 登録番号：第029779号）
             </div>
             <div style="font-size:0.75rem;color:var(--text-sub);">
               オープンソースリポジトリ：<a href="https://github.com/yazawaking/scs-commons" target="_blank" rel="noopener noreferrer">github.com/yazawaking/scs-commons</a>
             </div>
           </div>
           <div class="drill-actions-group">
+            <button type="button" class="btn btn-sm" data-nav-page="riss">
+              支援士PDCA改善シグナルを送る
+            </button>
             <button type="button" class="btn btn-sm" data-action="open-feedback">
-              ツールの感想・改善要望を送る（30秒）
+              GitHub Issueで感想・要望を送る
             </button>
           </div>
         </div>
         <p class="app-footer-disclaimer">
-          免責事項：当サイト（SCS評価ドットコム）は経済産業省・IPA公開の「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS-400 Ver.1.1 / SCS-410 v1.0.1 / SCS-710 等）」に基づき個人で開発・無償公開している非公式の支援サイトであり、経済産業省・IPAの公式ツールではありません。出力される規程ひな形・回答シート・概要図は標準例であり、各組織の実態に合わせた確認および記載内容の真実性に関する責任は利用組織に帰属します。当サイトの利用により完全なセキュリティ確保や審査適合を保証するものではなく、生じたいかなる損害についても運営者は責任を負いません。
+          免責事項：当サイト（SCS評価ドットコム）は経済産業省・IPA公開の「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS-400 Ver.1.1 / SCS-410 v1.0.1 / SCS-710 等）」に基づき個人で開発・無償公開している非公式の支援ワークベンチであり、経済産業省・IPAの公式ツールではありません。当サイト運営者は個別企業の評価適合保証・支援士本人確認・電子署名代行を行いません。出力される規程ひな形・回答シート・概要図は標準例であり、各組織の実態に合わせた確認および記載内容の真実性に関する責任は利用組織および契約先の確認責任者に帰属します。
         </p>
       </footer>
     </main>
@@ -781,15 +1099,37 @@
     </button>
   </nav>
 
-  <!-- ログイン不要：30秒レビューコメント・改善要望モーダル（外部タブ遷移・通信ゼロ） -->
+  <!-- 匿名統計ペイロード透明性プレビューモーダル（社名・PIIゼロの証明） -->
+  <div id="telemetry-preview-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="送信される匿名統計データの確認">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>送信される匿名統計データ（実物JSONプレビュー）</strong>
+        <button type="button" class="btn btn-sm" data-action="close-telemetry-preview">閉じる ✕</button>
+      </div>
+      <p style="margin:0.45rem 0 0.7rem;font-size:0.81rem;color:var(--text-sub);">
+        統計協力に同意いただいた場合のみ送信されるデータの<strong>実際の全フィールド</strong>です。会社名・法人番号・担当者名・メールアドレス・電話番号・規程本文・自由記述は物理的に含まれず、サーバー側でもASCII統計コード以外は自動拒否（400エラー遮断）されます。
+      </p>
+      <pre id="telemetry-preview-json" class="json-preview-pre"></pre>
+      <div class="modal-footer" style="flex-wrap:wrap;margin-top:0.75rem;">
+        <button type="button" class="btn btn-sm" data-action="toggle-offline-mode">
+          完全オフライン（通信ゼロ）に切り替える
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" data-action="accept-telemetry-consent">
+          この匿名形式で統計協力・ベンチマーク比較に同意する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ログイン不要：30秒レビューコメント・改善要望モーダル（GitHub Issueリンク生成） -->
   <div id="feedback-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-label="ツールの感想・改善要望フォーム">
     <div class="modal-card">
       <div class="modal-header">
-        <strong>『SCS評価ドットコム』への感想・改善要望（登録不要・30秒）</strong>
+        <strong>『SCS評価ドットコム』への感想・改善要望（GitHub Issue連携）</strong>
         <button type="button" class="btn btn-sm" data-action="close-feedback">閉じる ✕</button>
       </div>
       <p style="margin:0.4rem 0 0.8rem;font-size:0.82rem;color:var(--text-sub);">
-        実際に触ってみて分かりにくかった箇所や、「このクラウド／ルータの手順も追加してほしい」といったご意見をお寄せください。当サイトは外部通信を行わないため、送信ボタンを押すと内容を整形し、GitHub Issue投稿リンク（別タブ）を準備します。
+        実際に触ってみて分かりにくかった箇所や追加要望をお寄せください（登録セキスペの基準別改善シグナルは「支援士モード」から10秒で直接送信できます）。
       </p>
 
       <div class="form-row">
@@ -835,6 +1175,8 @@
   </div>
 
   <input type="file" id="handoff-import-input" accept=".json,application/json" style="display:none;" />
+  <input type="file" id="riss-file-input" accept=".json,application/json" style="display:none;" />
+  <input type="file" id="buyer-files-input" accept=".json,application/json" multiple style="display:none;" />
 
   <!-- ポップアップブロックされない印刷・PDF出力専用コンテナ -->
   <div id="print-only-container" aria-hidden="true"></div>
