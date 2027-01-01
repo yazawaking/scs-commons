@@ -175,6 +175,25 @@ def check_static_rules():
             fail(f"GitHub Action not pinned to 40-char commit SHA: {u}")
     print(f"[PASS] 8. All {len(uses_lines)} GitHub Actions pinned to 40-char commit SHAs")
 
+    # 8B. Static UI integrity (CSS brace balance, DOM ID coverage, data-action handler coverage)
+    css_path = os.path.join(REPO, "web", "styles.css")
+    with open(css_path, encoding="utf-8") as f:
+        css = f.read()
+    if not css.strip() or css.count("{") != css.count("}"):
+        fail(f"CSS empty or unbalanced braces in web/styles.css ({css.count('{')} vs {css.count('}')})")
+    js_ids = set(re.findall(r'getElementById\("([^"]+)"\)', app_js))
+    dyn_ids = set(re.findall(r'id="([^"]+)"', app_js))
+    missing_ids = sorted(js_ids - parser.element_ids - dyn_ids)
+    if missing_ids:
+        fail(f"Missing DOM element IDs referenced by web/app.js: {missing_ids}")
+    html_actions = set(re.findall(r'data-action="([^"]+)"', html))
+    js_dyn_actions = set(re.findall(r'data-action="([^"]+)"', app_js))
+    handled_actions = set(re.findall(r'case\s+"([^"]+)":', app_js))
+    unhandled_actions = sorted((html_actions | js_dyn_actions) - handled_actions)
+    if unhandled_actions:
+        fail(f"Unhandled data-action values: {unhandled_actions}")
+    print(f"[PASS] UI-Static. CSS braces balanced ({css.count('{')}), {len(js_ids)} DOM IDs & {len(html_actions | js_dyn_actions)} data-actions verified")
+
     return sorted(parser.element_ids)
 
 
@@ -346,7 +365,7 @@ async function run() {
     throw new Error(`Expected #nav-pct to show percentage after loadSampleCompany(), got '${doc.getElementById("nav-pct").textContent}'`);
   }
 
-  // ----- Check 3B: Consent Gate, Offline Hard-Kill & 100%-ASCII Zero-PII Telemetry Proof -----
+  // ----- Check 3B: Consent Gate, Sample Pollution Guard, Offline Hard-Kill & 100%-ASCII Zero-PII Telemetry Proof -----
   // 1) Without consent, telemetry & PDCA must NOT call fetch()
   await api.sendTelemetryIfConsented("COMPANY_DIAG", api.getState(), true);
   await sandbox.submitPdcaSignal();
@@ -354,10 +373,22 @@ async function run() {
     throw new Error(`Unconsented calls must produce 0 network requests, got ${fetchSpyCalls.length}`);
   }
 
-  // 2) Even WITH consent, offlineMode=true must hard-block all fetch() calls (including GETs)
+  // 2) Even WITH consent=true and offlineMode=false, isSampleData=true must NOT POST telemetry (sample pollution guard)
+  const stSampleConsented = JSON.parse(JSON.stringify(api.getState()));
+  stSampleConsented.telemetryConsent = true;
+  stSampleConsented.offlineMode = false;
+  stSampleConsented.isSampleData = true;
+  api.setState(stSampleConsented);
+  await api.sendTelemetryIfConsented("COMPANY_DIAG", api.getState(), true);
+  if (fetchSpyCalls.length !== 0) {
+    throw new Error(`isSampleData=true must produce 0 telemetry POSTs, got ${fetchSpyCalls.length}`);
+  }
+
+  // 3) Even WITH consent and isSampleData=false, offlineMode=true must hard-block all fetch() calls (including GETs)
   const stOffline = JSON.parse(JSON.stringify(api.getState()));
   stOffline.telemetryConsent = true;
   stOffline.offlineMode = true;
+  stOffline.isSampleData = false;
   stOffline.company.org_name = "極秘重工業株式会社";
   stOffline.company.corporate_number = api.makeValidSampleCorpNumber();
   stOffline.company.dept_email = "top-secret@example.co.jp";
@@ -369,10 +400,11 @@ async function run() {
     throw new Error(`offlineMode=true must produce 0 network requests, got ${fetchSpyCalls.length}`);
   }
 
-  // 3) With consent=true and offlineMode=false, telemetry sends 100% ASCII & ZERO PII + valid 12-bit PoW
+  // 4) With consent=true, offlineMode=false and isSampleData=false, telemetry sends 100% ASCII & ZERO PII + valid 12-bit PoW
   const stConsented = JSON.parse(JSON.stringify(api.getState()));
   stConsented.telemetryConsent = true;
   stConsented.offlineMode = false;
+  stConsented.isSampleData = false;
   api.setState(stConsented);
   await api.sendTelemetryIfConsented("COMPANY_DIAG", api.getState(), true);
   if (fetchSpyCalls.length !== 1) {
@@ -392,10 +424,11 @@ async function run() {
     throw new Error("Malformed telemetry envelope or missing powNonce");
   }
 
-  // ----- Check 5: XSS payload resilience across all 7 pages (incl. Mode 2 RISS & Mode 3 Buyer) -----
+  // ----- Check 5: XSS payload resilience across all 7 pages (incl. Mode 2 RISS, Mode 3 Buyer & v3.1 CS views) -----
   const xssPayload = '<img src=x onerror=alert(1)>';
   const stXss = JSON.parse(JSON.stringify(api.getState()));
   stXss.offlineMode = true;
+  stXss.checkSubstep = 0;
   stXss.company.org_name = xssPayload;
   stXss.company.hq_location = xssPayload;
   stXss.company.router_maker = xssPayload;
@@ -415,25 +448,60 @@ async function run() {
     stXss.page = p;
     api.setState(stXss);
   }
+  // Test benchmark banner XSS escaping when online & consented
+  const stBenchXss = JSON.parse(JSON.stringify(stXss));
+  stBenchXss.offlineMode = false;
+  stBenchXss.telemetryConsent = true;
+  stBenchXss.page = "gaps";
+  api.setState(stBenchXss);
+  api.setCachedBenchmarks({
+    total_samples: 10,
+    avg_readiness_pct: 80,
+    top_initial_gap_criteria: [{ criterionId: xssPayload, count: 2, pct: 20 }],
+    cloud_suite_share: {},
+    industry_readiness_k_safe: {}
+  });
+  stXss.offlineMode = true;
+  stXss.page = "gaps";
+  // Keep cached benchmark rendering checked while testing printCollabDoc escaping
+  const benchCompHtml = doc.getElementById("company-benchmark-content").innerHTML;
+  const benchGapsHtml = doc.getElementById("gaps-benchmark-banner").innerHTML;
+  if (/<img\b/i.test(benchCompHtml) || /<img\b/i.test(benchGapsHtml)) {
+    throw new Error("Unescaped <img tag detected in benchmark boxes!");
+  }
+  if (!benchCompHtml.includes("&lt;img")) {
+    throw new Error("Expected escaped &lt;img payload inside #company-benchmark-content");
+  }
+
   sandbox.printOrSavePdf(true);
   const printPoliciesHtml = doc.getElementById("print-only-container").innerHTML;
   sandbox.printScopeDiagramPdf();
   const printScopeHtml = doc.getElementById("print-only-container").innerHTML;
   sandbox.printRissRecordPdf();
   const printRissHtml = doc.getElementById("print-only-container").innerHTML;
+  api.openCollabDocModal(xssPayload, xssPayload, api.buildExecutiveBriefingText(stXss));
+  api.printCollabDoc();
+  const printCollabHtml = doc.getElementById("print-only-container").innerHTML;
 
   for (const [label, htmlChunk] of [
     ["printPolicies", printPoliciesHtml],
     ["printScope", printScopeHtml],
-    ["printRissRecord", printRissHtml]
+    ["printRissRecord", printRissHtml],
+    ["printCollabDoc", printCollabHtml]
   ]) {
     if (/<img\b/i.test(htmlChunk)) {
       throw new Error(`Unescaped <img tag detected in ${label}!`);
     }
   }
+  if (!printCollabHtml.includes("&lt;img")) {
+    throw new Error("Expected escaped &lt;img payload inside printCollabDoc HTML");
+  }
 
   const inspectedIds = [
     "gap-task-list",
+    "cs-nba-card",
+    "gaps-benchmark-banner",
+    "chk-live-na-preview",
     "doc-preview-sheet",
     "scope-diagram-container",
     "export-check-summary",
@@ -443,6 +511,8 @@ async function run() {
     "riss-linter-box",
     "riss-zoom-guide",
     "riss-criteria-overview",
+    "side-riss-status",
+    "side-buyer-status",
     "buyer-cohort-table",
     "print-only-container"
   ];
@@ -576,6 +646,140 @@ async function run() {
   try { await api.parseAndValidateHandoffJson(JSON.stringify(badFlag)); } catch (_) { rejectedFlag = true; }
   if (!rejectedFlag) throw new Error("Mismatched LOCAL_DRAFT + readyForCertification:true was NOT rejected!");
 
+  // ----- Check 9: v3.1 CS Next-Best-Action & Give-to-Get lifecycle -----
+  sandbox.clearSessionData();
+  const stAfterClear = api.getState();
+  if (stAfterClear.telemetryConsent !== false || stAfterClear.isSampleData !== false) {
+    throw new Error("clearSessionData() must reset telemetryConsent=false and isSampleData=false");
+  }
+  sandbox.startCheckAt(0);
+  const stAfterStart = api.getState();
+  if (stAfterStart.telemetryConsent !== true || stAfterStart.isSampleData !== false) {
+    throw new Error("startCheckAt(0) must enable telemetryConsent=true and keep isSampleData=false when not offline");
+  }
+  if (api.computeNextBestActionFor(api.getState()).stageKey !== "ADOPT_POLICIES") {
+    throw new Error("Expected initial NBA stageKey to be ADOPT_POLICIES");
+  }
+  sandbox.markPoliciesComplete();
+  if (api.computeNextBestActionFor(api.getState()).stageKey !== "RESOLVE_TECH") {
+    throw new Error("Expected NBA stageKey to become RESOLVE_TECH after markPoliciesComplete()");
+  }
+  const stTechDone = JSON.parse(JSON.stringify(api.getState()));
+  sandbox.SCS_COMMONS_DATA.actionClusters.forEach((cl) => {
+    if (cl.howType === "TECH") {
+      cl.criteriaIds.forEach((cid) => {
+        stTechDone.criterionDone[cid] = true;
+      });
+    }
+  });
+  api.setState(stTechDone);
+  if (api.computeNextBestActionFor(api.getState()).stageKey !== "RECORD_DRILL") {
+    throw new Error("Expected NBA stageKey to become RECORD_DRILL after all TECH items done");
+  }
+  sandbox.recordDrillCompletion();
+  const stFinalReady = JSON.parse(JSON.stringify(api.getState()));
+  sandbox.SCS_COMMONS_DATA.star3.rules.forEach((r) => {
+    stFinalReady.criterionDone[r.criterionId] = true;
+  });
+  stFinalReady.company.org_name = "自社テスト株式会社";
+  stFinalReady.company.corporate_number = api.makeValidSampleCorpNumber();
+  stFinalReady.company.dept_email = "sec@own-company.example.jp";
+  const tdNow = new Date();
+  stFinalReady.company.last_inspection_date = `${tdNow.getFullYear()}年${tdNow.getMonth() + 1}月${tdNow.getDate()}日`;
+  api.setState(stFinalReady);
+  if (api.computeNextBestActionFor(api.getState()).stageKey !== "READY_FOR_HANDOFF") {
+    throw new Error("Expected NBA stageKey to become READY_FOR_HANDOFF when all preflight checks pass");
+  }
+
+  // Test clearSampleCompanyFields & copyRepToExec
+  const origOrgBeforeDemo = api.getState().company.org_name;
+  api.loadRissDemoCase();
+  if (api.getState().page !== "riss" || api.getState().company.org_name !== origOrgBeforeDemo) {
+    throw new Error("loadRissDemoCase() must open page='riss' without overwriting company state.org_name");
+  }
+  api.clearSampleCompanyFields();
+  if (api.getState().company.org_name !== "" || api.getState().isSampleData !== false) {
+    throw new Error("clearSampleCompanyFields() must clear org_name and set isSampleData=false");
+  }
+  const stCopy = JSON.parse(JSON.stringify(api.getState()));
+  stCopy.company.representative_title = "代表取締役社長";
+  stCopy.company.representative_name = "鈴木 一郎";
+  stCopy.company.security_executive_title = "";
+  stCopy.company.security_executive_name = "";
+  api.setState(stCopy);
+  api.copyRepToExec();
+  if (api.getState().company.security_executive_name !== "鈴木 一郎" || api.getState().company.security_executive_title !== "代表取締役社長") {
+    throw new Error("copyRepToExec() did not copy representative title/name to security executive");
+  }
+
+  // Test consent-strip visibility & airgap trade-off toggle
+  const stOnline = JSON.parse(JSON.stringify(api.getState()));
+  stOnline.offlineMode = false;
+  stOnline.telemetryConsent = true;
+  stOnline.page = "gaps";
+  api.setState(stOnline);
+  const stripEl = doc.getElementById("consent-strip");
+  if (!stripEl.classList.contains("is-hidden")) {
+    throw new Error("#consent-strip must have class is-hidden when offlineMode=false");
+  }
+  sandbox.toggleOfflineMode();
+  if (stripEl.classList.contains("is-hidden") || !stripEl.classList.contains("is-restricted")) {
+    throw new Error("#consent-strip must be visible with is-restricted when offlineMode=true");
+  }
+  sandbox.toggleOfflineMode();
+  if (!stripEl.classList.contains("is-hidden")) {
+    throw new Error("#consent-strip must hide again after disabling offlineMode");
+  }
+
+  // Test mode-adaptive sidebar panels & mobile bottom nav visibility
+  const spComp = doc.getElementById("side-panel-company");
+  const spRiss = doc.getElementById("side-panel-riss");
+  const spBuyer = doc.getElementById("side-panel-buyer");
+  const mobNav = doc.getElementById("mobile-bottom-nav");
+  if (!spComp.classList.contains("active") || spRiss.classList.contains("active") || mobNav.classList.contains("is-hidden-mode")) {
+    throw new Error("Company mode sidebar/mobile-nav state mismatch on page='gaps'");
+  }
+  api.loadRissDemoCase();
+  if (!spRiss.classList.contains("active") || spComp.classList.contains("active") || !mobNav.classList.contains("is-hidden-mode")) {
+    throw new Error("RISS mode sidebar/mobile-nav state mismatch on page='riss'");
+  }
+  api.openBuyerDemo();
+  if (!spBuyer.classList.contains("active") || !mobNav.classList.contains("is-hidden-mode")) {
+    throw new Error("Buyer mode sidebar/mobile-nav state mismatch on page='buyer'");
+  }
+  const demoCohort = api.getBuyerCohortItems();
+  if (demoCohort.length !== 3 || !demoCohort.every((x) => x.state && x.state.isSampleData === true)) {
+    throw new Error("openBuyerDemo() must load 3 buyer entries all marked isSampleData=true");
+  }
+
+  // Test all 5 stakeholder collaboration document builders (incl. live benchmark insertion)
+  api.setCachedBenchmarks({
+    total_samples: 10,
+    avg_readiness_pct: 80,
+    top_initial_gap_criteria: [{ criterionId: "4-1-1-1", count: 5, pct: 50 }],
+    cloud_suite_share: { M365_BIZ_STANDARD: 6 },
+    industry_readiness_k_safe: { MACHINERY_METAL: { sampleCount: 6, avgReadinessPct: 82 } }
+  });
+  const docExec = api.buildExecutiveBriefingText(api.getState());
+  const docVendor = api.buildVendorRequestMailText(api.getState());
+  const docRissReq = api.buildRissRequestMailText(api.getState());
+  const docRemand = api.buildRissRemandMemoText(api.getState());
+  const docInvite = api.buildBuyerInviteMailText();
+  if (!docExec.includes("全国平均達成率：80%")) {
+    throw new Error("buildExecutiveBriefingText() did not embed cached benchmark avg_readiness_pct");
+  }
+  for (const [label, txt, needle] of [
+    ["execBriefing", docExec, "推進稟議メモ"],
+    ["vendorMail", docVendor, "ご確認・お見積り依頼"],
+    ["rissRequest", docRissReq, ".scs-handoff.json"],
+    ["rissRemand", docRemand, "是正依頼"],
+    ["buyerInvite", docInvite, "お取引先様各位"]
+  ]) {
+    if (!txt || !txt.includes(needle)) {
+      throw new Error(`Collaboration doc '${label}' missing expected marker '${needle}'`);
+    }
+  }
+
   console.log(JSON.stringify({
     ok: true,
     xlsxB64: Buffer.from(xlsxBytes).toString("base64"),
@@ -598,8 +802,8 @@ run().catch((err) => {
         fail(f"Node runtime security tests failed:\n{proc.stderr}\n{proc.stdout}")
 
     res = json.loads(proc.stdout.strip().splitlines()[-1])
-    print("[PASS] 3B. Consent-only egress, Offline hard-kill & 100%-ASCII zero-PII telemetry verified")
-    print("[PASS] 5. XSS payload escaping verified across all 7 pages (incl. RISS & Buyer) & 3 PDF print views")
+    print("[PASS] 3B. Consent-only egress, sample pollution guard, Offline hard-kill & 100%-ASCII zero-PII telemetry verified")
+    print("[PASS] 5. XSS payload escaping verified across all 7 pages (incl. RISS, Buyer & v3.1 CS) & 4 PDF print views")
 
     # Verify XLSX ZIP CRC32, XML parsing & formula sanitization (including RISS reviewer cells!)
     xlsx_bytes = base64.b64decode(res["xlsxB64"])
@@ -645,6 +849,7 @@ run().catch((err) => {
                 fail(f"Unsanitized formula cell found in {csv_label}: {cell!r}")
     print("[PASS] 6. Formula-injection sanitization & ECMA-376 .xlsx/.csv (Company + RISS + Buyer) verified")
     print("[PASS] 7. scs-handoff/v1 gate, round-trip, tamper, __proto__/constructor & 512KB checks verified")
+    print("[PASS] 9. v3.1 CS Next-Best-Action lifecycle, Give-to-Get startCheckAt, form helpers & RISS demo isolation verified")
 
 
 def main():
@@ -660,7 +865,7 @@ def main():
     print("[PASS] SEO: web/robots.txt present and web/sitemap.xml valid XML")
     check_runtime_security(element_ids)
     print("[PASS] UX: Fresh load '未診断' -> sample load '%' transition verified")
-    print("=== ALL v3.0 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
+    print("=== ALL v3.1 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
 
 
 if __name__ == "__main__":
