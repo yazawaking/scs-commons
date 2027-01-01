@@ -194,6 +194,32 @@ def check_static_rules():
         fail(f"Unhandled data-action values: {unhandled_actions}")
     print(f"[PASS] UI-Static. CSS braces balanced ({css.count('{')}), {len(js_ids)} DOM IDs & {len(html_actions | js_dyn_actions)} data-actions verified")
 
+    # 8C. v3.2 Copy-density gate (radical de-wordification check)
+    import html as html_mod
+    m_intro = re.search(r'<section\s+id="page-intro"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not m_intro:
+        fail("Missing <section id=\"page-intro\"> in web/index.html")
+    intro_body = m_intro.group(1)
+    while True:
+        stripped = re.sub(r"<details\b[^>]*>(?:(?!<details\b).)*?</details>", "", intro_body, flags=re.S | re.I)
+        if stripped == intro_body:
+            break
+        intro_body = stripped
+    intro_text = re.sub(r"\s+", " ", html_mod.unescape(re.sub(r"<[^>]+>", " ", intro_body))).strip()
+    if len(intro_text) > 650:
+        fail(f"#page-intro visible copy (excluding <details>) is too long: {len(intro_text)} chars > 650")
+    long_buttons = []
+    max_btn_len = 0
+    for bm in re.finditer(r"<button\b[^>]*>(.*?)</button>", html, re.S | re.I):
+        btext = re.sub(r"\s+", " ", html_mod.unescape(re.sub(r"<[^>]+>", " ", bm.group(1)))).strip()
+        if len(btext) > max_btn_len:
+            max_btn_len = len(btext)
+        if len(btext) > 22:
+            long_buttons.append((len(btext), btext))
+    if long_buttons:
+        fail(f"Found <button> labels exceeding 22 chars: {long_buttons}")
+    print(f"[PASS] UI-Concise. Intro visible copy ({len(intro_text)} chars <= 650) & max button label ({max_btn_len} chars <= 22) verified")
+
     return sorted(parser.element_ids)
 
 
@@ -865,7 +891,7 @@ def main():
     print("[PASS] SEO: web/robots.txt present and web/sitemap.xml valid XML")
     check_runtime_security(element_ids)
     print("[PASS] UX: Fresh load '未診断' -> sample load '%' transition verified")
-    print("=== ALL v3.1 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
+    print("=== ALL v3.2 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
 
 
 if __name__ == "__main__":
