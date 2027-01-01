@@ -183,6 +183,9 @@
         count_exec: "3",
         count_emp: "24",
         count_temp: "3",
+        industry_coarse: "MANUFACTURING",
+        employee_band: "21-50",
+        region_block: "KANTO",
         last_inspection_date: todayStr(),
         last_drill_date: todayStr()
       },

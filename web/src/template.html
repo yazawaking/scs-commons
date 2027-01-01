@@ -424,6 +424,42 @@
               </div>
               <div class="form-grid-3">
                 <div class="form-row">
+                  <label for="inp-industry_coarse">業種大分類（匿名統計用・任意）</label>
+                  <select id="inp-industry_coarse" data-cfield="industry_coarse">
+                    <option value="MANUFACTURING">製造業</option>
+                    <option value="IT_SOFTWARE">IT・ソフトウェア</option>
+                    <option value="CONSTRUCTION">建設業</option>
+                    <option value="LOGISTICS">運輸・物流</option>
+                    <option value="WHOLESALE_RETAIL">卸売・小売</option>
+                    <option value="MEDICAL_WELFARE">医療・福祉</option>
+                    <option value="SERVICES">サービス業</option>
+                    <option value="OTHER">その他</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="inp-employee_band">従業員規模帯（匿名統計用・任意）</label>
+                  <select id="inp-employee_band" data-cfield="employee_band">
+                    <option value="1-20">1〜20名</option>
+                    <option value="21-50">21〜50名</option>
+                    <option value="51-100">51〜100名</option>
+                    <option value="101-300">101〜300名</option>
+                    <option value="301+">301名以上</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="inp-region_block">地域ブロック（匿名統計用・任意）</label>
+                  <select id="inp-region_block" data-cfield="region_block">
+                    <option value="HOKKAIDO_TOHOKU">北海道・東北</option>
+                    <option value="KANTO">関東</option>
+                    <option value="CHUBU">中部</option>
+                    <option value="KINKI">近畿</option>
+                    <option value="CHUGOKU_SHIKOKU">中国・四国</option>
+                    <option value="KYUSHU_OKINAWA">九州・沖縄</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid-3">
+                <div class="form-row">
                   <label for="inp-router_maker">ルータメーカー</label>
                   <input id="inp-router_maker" type="text" data-cfield="router_maker" />
                 </div>
@@ -677,6 +713,12 @@
               <button type="button" class="btn btn-primary btn-lg" id="btn-export-cert-handoff" data-action="export-cert-handoff" disabled>
                 専門家確認用の引き継ぎパッケージ（.scs-handoff.json）を保存
               </button>
+              <a class="btn btn-outline" href="https://scs-cert-portal-779828330890.asia-east1.run.app/" target="_blank" rel="noopener noreferrer">
+                専門家確認ポータルを開いて引き継ぎファイルを提出する →
+              </a>
+              <a class="btn" href="https://scs-cert-portal-779828330890.asia-east1.run.app/verify" target="_blank" rel="noopener noreferrer">
+                耐量子ハイブリッド電子署名（Ed25519 + ML-DSA-65）を検証する
+              </a>
               <button type="button" class="btn" data-action="export-local-draft">
                 作業途中データを手元に保存（後日このサイトで再開用 .scs-draft.json）
               </button>
