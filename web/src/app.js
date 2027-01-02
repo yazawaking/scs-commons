@@ -2167,7 +2167,7 @@
     const ghBody = encodeURIComponent(
       `**評価**: ${"★".repeat(feedbackRating)} (${feedbackRating}/5)\n**立場**: ${role}\n**画面**: ${state.page}\n\n**コメント**:\n${comment}\n`
     );
-    const ghUrl = `https://github.com/yazawaking/scs-commons/issues/new?title=${ghTitle}&body=${ghBody}`;
+    const ghUrl = `https://github.com/scs-hyoka/scs-commons/issues/new?title=${ghTitle}&body=${ghBody}`;
     const ghLink = document.getElementById("fb-github-link");
     if (ghLink) ghLink.href = ghUrl;
 

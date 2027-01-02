@@ -1,0 +1,25 @@
+name: Verify SCS Commons Build & Security Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Build Bundle Data & Run Full Security / UX Gate
+        run: |
+          python3 scripts/build_rules_dictionary.py
+          python3 scripts/validate_commons_spec.py
+          python3 scripts/build_webapp_data.py
+          node --check web/app.js
+          python3 scripts/verify_static_security.py

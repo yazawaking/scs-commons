@@ -1,21 +1,15 @@
 # 『SCS評価ドットコム』独自ドメイン・レビュー受信・本番鍵セットアップ手順（維持費最小・サーバー代0円）
 
-## 1. 独自ドメイン（例：`scs-hyoka.com`）を GitHub Pages に接続する手順
+## 1. 独自ドメイン（`scs-hyoka.com`）を GitHub Org (`scs-hyoka`) ＋ Cloudflare Pages で運用する構成
 
-『応用情報技術者試験ドットコム（`ap-siken.com`）』と同様、検索結果でのクリック率とデファクト感を最大化するには独自ドメインの接続が効果的です（Cloudflare Registrar や お名前.com / Value-Domain 等で `.com` は年額約1,500円前後、ホスティング代は GitHub Pages のまま永久0円です）。
+公開OSSとしての監査可能性（誰でもコードを確認できる透明性）と、最高水準のHTTPセキュリティヘッダ（`frame-ancestors 'none'`・`HSTS`・`X-Frame-Options`・`nosniff`・`COOP/CORP`）および DDoS/DNSSEC 保護を **月額0円** で両立するため、以下の構成を採用しています。
 
-1. **ドメイン取得**：`scs-hyoka.com`（または `scs-seido.com`）を取得します。
-2. **DNSレコード設定**：ドメイン管理画面で以下のレコードを設定します。
-   - `A` レコード（`@`）：
-     - `185.199.108.153`
-     - `185.199.109.153`
-     - `185.199.110.153`
-     - `185.199.111.153`
-   - `CNAME` レコード（`www`）：`yazawaking.github.io`
-3. **リポジトリ設定**：
-   - `web/CNAME` というファイル名で `scs-hyoka.com` と1行だけ書いたファイルを追加して `main` にマージします。
-   - GitHubリポジトリの **Settings → Pages → Custom domain** に `scs-hyoka.com` を入力し、**Enforce HTTPS** にチェックを入れます。
-   - `web/src/template.html` 内の `og:url` / `og:image` / `canonical` を `https://scs-hyoka.com/` に書き換えれば完了です。
+1. **公開リポジトリ（GitHub Organization）**：`https://github.com/scs-hyoka/scs-commons`（Orgメンバー公開設定を Private にし、専用メンテナー名義のクリーンな履歴で公開）。
+2. **DNS ＆ SSL ＆ エッジ配信（Cloudflare 無料プラン）**：
+   - Cloudflare に `scs-hyoka.com` ゾーンを追加し、お名前.com のネームサーバーを Cloudflare 指定の2本へ切り替え（DNSSEC 有効化・SSL/TLS モードは Full (Strict)）。
+   - Cloudflare Pages を `scs-hyoka/scs-commons`（`main` ブランチ）に接続し、公開ディレクトリを `web` に設定。
+   - `web/_headers` により全HTTPレスポンスへ厳格CSP・HSTS・クリックジャッキング防止ヘッダを自動付与。
+   - Custom domain に `scs-hyoka.com`（および必要に応じて `www.scs-hyoka.com` → `https://scs-hyoka.com` リダイレクト）を接続。
 
 ---
 

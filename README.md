@@ -1,8 +1,9 @@
-# SCS評価ドットコム（`yazawaking/scs-commons` — v5.3 ペルソナUX検証・専門用語ゼロ化 ＆ IPA `SCS-610`・`様式-1` 完全準拠）
+# SCS評価ドットコム（`scs-hyoka/scs-commons` — v5.3 ペルソナUX検証・専門用語ゼロ化 ＆ IPA `SCS-610`・`様式-1` 完全準拠）
 
 > **経産省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」の現状診断・対策リスト＆依頼メール作成・社内規程5点セット（Word/PDF）・アセスメントシート（`SCS-410AP`）・IPA提出用「様式-1 ハッシュ値報告書（`SCS-610` 2026/12/24版準拠）」までを一気通貫で作成できる無料Webツール。5ペルソナ評価に基づき、IT非専門の総務・経営層・調達担当から登録セキスペまで迷わず使える表現・動線に磨き上げています。**
 
 - **公開Webツール（PC・スマホ対応・登録不要・完全無料）**：**https://scs-hyoka.com/**
+- **配信・セキュリティ構成**：GitHub Organization（`scs-hyoka/scs-commons`）による公開OSS監査可能性 × **Cloudflare Pages（無料枠）** のエッジ配信（`web/_headers` で `frame-ancestors 'none'`・`HSTS`・`X-Frame-Options: DENY`・`X-Content-Type-Options: nosniff`・`Referrer-Policy`・`Permissions-Policy`・`COOP/CORP` を全HTTPレスポンスへ強制付与）
 
 ---
 
@@ -30,7 +31,7 @@ v5.2 で確立した IPA公式手引（`SCS-610` / `様式-1`）完全準拠と1
 
 ## セキュリティ・適合性品質保証（CIで毎回自動検証）
 
-- **厳格CSP強制**：`default-src 'none'; script-src 'self'` と単一統計エンドポイント固定の `connect-src`
+- **厳格CSP ＆ Cloudflare Pages フルHTTPセキュリティヘッダ強制**：`<meta>` CSP に加え、`web/_headers` で `frame-ancestors 'none'`・`upgrade-insecure-requests`・`Strict-Transport-Security`・`X-Frame-Options: DENY`・`X-Content-Type-Options: nosniff`・`Referrer-Policy: no-referrer`・`Permissions-Policy`・`COOP/CORP` を強制配信
 - **インラインJS・`on*=` 属性・`localStorage.setItem` すべて0件**
 - **2ゾーン分離・サンプル汚染防止・通信停止の自動検証**：`scripts/verify_static_security.py` で送信ペイロード100% ASCII・PII非含有・未同意/サンプル/通信停止時0送信を自動検証
 - **XSS・数式インジェクション・Prototype Pollution 防御**：全8画面＋**5種PDF印刷ビュー（`様式-1` 含む）**、`SCS-410AP` / **`様式-1` `.xlsx`** / `.csv` の数式無害化、512KB上限・SHA-256改ざん検知・`__proto__`/`constructor` 拒否
