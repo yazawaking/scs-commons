@@ -4682,4 +4682,201 @@ button.v5-breakdown-card .v5-breakdown-title {
   }
 }
 
+/* ==================== v5.2 Simple 1-File Exchange & 様式-1 Hash Report ==================== */
+.simple-exchange-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  padding: 0.65rem 0.85rem;
+  margin: 0 0 0.85rem;
+  background: #f0fdfa;
+  border: 1px solid #99d5cc;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #115e59;
+  line-height: 1.5;
+}
 
+.simple-exchange-strip.is-amber {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.simple-exchange-strip.is-blue {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+  color: #0c4a6e;
+}
+
+.simple-exchange-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.simple-exchange-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.32rem;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.simple-exchange-strip.is-amber .simple-exchange-badge {
+  background: #b45309;
+}
+
+.simple-exchange-strip.is-blue .simple-exchange-badge {
+  background: #0369a1;
+}
+
+.simple-exchange-arrow {
+  color: #64748b;
+  font-weight: 800;
+}
+
+.smart-file-hero-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.2rem;
+  padding: 1rem 1.15rem;
+  margin-bottom: 0.75rem;
+  background: #f8fafc;
+  border: 2px solid #0f766e;
+  border-radius: 12px;
+}
+
+.smart-file-hero-main {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.smart-file-status-line {
+  font-size: 0.84rem;
+  color: #0f172a;
+  line-height: 1.55;
+}
+
+.smart-file-status-line .status-chip {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.smart-file-status-line .status-chip.is-ready {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.smart-file-status-line .status-chip.is-draft {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.smart-file-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ipa-trap-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0 0 0.85rem;
+}
+
+.ipa-trap-pill {
+  padding: 0.58rem 0.72rem;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #78350f;
+  line-height: 1.48;
+}
+
+.hash-report-builder {
+  padding: 0.95rem 1rem;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.hash-report-builder h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+.hash-builder-step {
+  padding: 0.7rem 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.hash-builder-step:first-of-type {
+  border-top: none;
+  padding-top: 0.2rem;
+}
+
+.hash-builder-step-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0f766e;
+  margin-bottom: 0.45rem;
+}
+
+.hash-builder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.hash-builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+@media (max-width: 860px) {
+  .ipa-trap-pills,
+  .hash-builder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .smart-file-hero-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .smart-file-hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .simple-exchange-arrow {
+    display: none;
+  }
+}

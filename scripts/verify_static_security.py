@@ -537,12 +537,24 @@ async function run() {
   api.openCollabDocModal(xssPayload, xssPayload, api.buildExecutiveBriefingText(stXss));
   api.printCollabDoc();
   const printCollabHtml = doc.getElementById("print-only-container").innerHTML;
+  const stHashXss = JSON.parse(JSON.stringify(stXss));
+  stHashXss.offlineMode = false;
+  stHashXss.page = "apply";
+  stHashXss.company.hash_report_author = xssPayload;
+  stHashXss.company.riss_reviewer_name = xssPayload;
+  stHashXss.company.riss_expert_id = xssPayload;
+  stHashXss.company.hash_target_pdf_name = xssPayload;
+  stHashXss.company.hash_target_sha256 = xssPayload;
+  api.setState(stHashXss);
+  api.printHashReportPdf();
+  const printHashReportHtml = doc.getElementById("print-only-container").innerHTML;
 
   for (const [label, htmlChunk] of [
     ["printPolicies", printPoliciesHtml],
     ["printScope", printScopeHtml],
     ["printRissRecord", printRissHtml],
-    ["printCollabDoc", printCollabHtml]
+    ["printCollabDoc", printCollabHtml],
+    ["printHashReport", printHashReportHtml]
   ]) {
     if (/<img\b/i.test(htmlChunk)) {
       throw new Error(`Unescaped <img tag detected in ${label}!`);
@@ -550,6 +562,9 @@ async function run() {
   }
   if (!printCollabHtml.includes("&lt;img")) {
     throw new Error("Expected escaped &lt;img payload inside printCollabDoc HTML");
+  }
+  if (!printHashReportHtml.includes("&lt;img")) {
+    throw new Error("Expected escaped &lt;img payload inside printHashReport HTML");
   }
 
   const inspectedIds = [
@@ -561,6 +576,7 @@ async function run() {
     "scope-diagram-container",
     "export-check-summary",
     "handoff-preflight-list",
+    "apply-riss-sync-banner",
     "chk-questions-container",
     "riss-target-summary",
     "riss-linter-box",
@@ -587,7 +603,7 @@ async function run() {
     throw new Error("Expected escaped &lt;img payload inside #buyer-cohort-table");
   }
 
-  // ----- Check 6: Formula injection sanitization for Company/RISS .xlsx, Star3 .csv & Buyer .csv -----
+  // ----- Check 6: Formula injection sanitization for Company/RISS .xlsx, 様式-1 .xlsx, Star3 .csv & Buyer .csv -----
   const stFormula = JSON.parse(JSON.stringify(api.getState()));
   stFormula.company.org_name = '=CMD|"/C calc"!A0';
   stFormula.company.hq_location = '+SUM(1,1)';
@@ -606,6 +622,12 @@ async function run() {
     name: "=RISS_FORMULA()",
     expertId: "@RISS_ID",
     date: "-2027-01-01"
+  });
+  const hashXlsxBytes = api.buildOfficialHashReportXlsxBytes(stFormula, {
+    authorName: '=CMD|"/C calc"!A0',
+    expertName: '+SUM(1,1)',
+    expertId: '@evil',
+    pdfFileName: '-1+1'
   });
   capturedBlobs.length = 0;
   sandbox.exportStar3SheetCsv();
@@ -877,9 +899,68 @@ async function run() {
     throw new Error("Unescaped HTML detected when printing new bridge collaboration doc!");
   }
 
+  // ----- Check 10: v5.2 IPA SCS-610 Conformity, Clean Sample Wipe & RISS Return JSON Round-Trip -----
+  api.clearSampleCompanyFields();
+  let stClean = JSON.parse(JSON.stringify(api.getState()));
+  stClean.company.org_name = "クリーン工業株式会社";
+  stClean.company.corporate_number = api.makeValidSampleCorpNumber();
+  stClean.company.representative_name = "佐藤 健一";
+  stClean.company.hq_location = "愛知県名古屋市熱田区1-2-3";
+  stClean.company.security_executive_name = "佐藤 健一";
+  stClean.company.security_dept_name = "総務部";
+  stClean.company.security_lead_name = "高橋 誠";
+  stClean.company.dept_email = "sec@clean-kogyo.co.jp";
+  stClean.company.dept_phone = "052-000-0000";
+  api.setState(stClean);
+  sandbox.markPoliciesComplete();
+  sandbox.SCS_COMMONS_DATA.actionClusters.forEach((cl) => api.syncClusterToCriteria(cl.clusterId, "DONE"));
+  sandbox.recordDrillCompletion();
+  const stCleanDone = api.getState();
+  const cleanDraftXlsxBytes = api.buildOfficialXlsxBytes(stCleanDone, null);
+  const cleanSignedXlsxBytes = api.buildOfficialXlsxBytes(stCleanDone, {
+    name: "支援士 次郎",
+    expertId: "A01234567",
+    date: "2027-03-10"
+  });
+
+  // Verify RISS 4-field return JSON round-trip via scs-handoff/v1
+  const stRissReturn = JSON.parse(JSON.stringify(stCleanDone));
+  stRissReturn.company.riss_reviewer_name = "支援士 次郎";
+  stRissReturn.company.riss_expert_id = "A01234567";
+  stRissReturn.company.riss_affiliation = "社内";
+  stRissReturn.company.riss_involvement = "関与あり";
+  stRissReturn.company.riss_confirm_date = "2027-03-10";
+  const rissReturnPkg = await api.buildHandoffPackageFor(stRissReturn, "CERTIFICATION_HANDOFF");
+  const rissReturnRestored = await api.parseAndValidateHandoffJson(JSON.stringify(rissReturnPkg));
+  if (
+    rissReturnRestored.mergedState.company.riss_reviewer_name !== "支援士 次郎" ||
+    rissReturnRestored.mergedState.company.riss_expert_id !== "A01234567" ||
+    rissReturnRestored.mergedState.company.riss_affiliation !== "社内" ||
+    rissReturnRestored.mergedState.company.riss_involvement !== "関与あり" ||
+    rissReturnRestored.mergedState.company.riss_confirm_date !== "2027-03-10"
+  ) {
+    throw new Error("RISS 様式-1 4-field metadata lost on scs-handoff/v1 round-trip!");
+  }
+
+  // Test HOME_OR_UNKNOWN linter warning
+  const stHomeRouter = JSON.parse(JSON.stringify(stCleanDone));
+  stHomeRouter.env.networkBoundary = "HOME_OR_UNKNOWN";
+  const homeLinter = api.evaluateRissPreAuditLinter(stHomeRouter);
+  if (!homeLinter.flags.includes("HOME_OR_UNKNOWN_ROUTER")) {
+    throw new Error("Expected HOME_OR_UNKNOWN_ROUTER linter warning for HOME_OR_UNKNOWN boundary");
+  }
+
+  capturedBlobs.length = 0;
+  sandbox.downloadAllDocx();
+  const cleanDocxBytes = capturedBlobs[0].parts[0];
+
   console.log(JSON.stringify({
     ok: true,
     xlsxB64: Buffer.from(xlsxBytes).toString("base64"),
+    hashXlsxB64: Buffer.from(hashXlsxBytes).toString("base64"),
+    cleanDraftXlsxB64: Buffer.from(cleanDraftXlsxBytes).toString("base64"),
+    cleanSignedXlsxB64: Buffer.from(cleanSignedXlsxBytes).toString("base64"),
+    cleanDocxB64: Buffer.from(cleanDocxBytes).toString("base64"),
     csvText,
     buyerCsvText
   }));
@@ -900,7 +981,7 @@ run().catch((err) => {
 
     res = json.loads(proc.stdout.strip().splitlines()[-1])
     print("[PASS] 3B. Consent-only egress, sample pollution guard, Offline hard-kill & 100%-ASCII zero-PII telemetry verified")
-    print("[PASS] 5. XSS payload escaping verified across all 8 pages (incl. STEP 5 Apply, RISS, Buyer & v3.1 CS) & 4 PDF print views")
+    print("[PASS] 5. XSS payload escaping verified across all 8 pages (incl. STEP 5 Apply, RISS, Buyer & v3.1 CS) & 5 PDF print views")
 
     # Verify XLSX ZIP CRC32, XML parsing & formula sanitization (including RISS reviewer cells!)
     xlsx_bytes = base64.b64decode(res["xlsxB64"])
@@ -934,6 +1015,65 @@ run().catch((err) => {
         if txt.startswith(('=CMD|"/C calc"!A0', "+SUM(1,1)", "@evil", "-1+1", "=RISS_FORMULA()", "@RISS_ID")):
             fail(f"Unsanitized formula cell found in .xlsx XML: {txt!r}")
 
+    # Verify 様式-1 Hash Report XLSX ZIP CRC32, strict XML, required headers & formula sanitization
+    hash_zf = zipfile.ZipFile(io.BytesIO(base64.b64decode(res["hashXlsxB64"])), "r")
+    if hash_zf.testzip() is not None:
+        fail("Generated 様式-1 .xlsx ZIP CRC32 failure")
+    hash_texts = []
+    for name in hash_zf.namelist():
+        raw = hash_zf.read(name)
+        ET.fromstring(raw)
+        if name == "xl/worksheets/sheet1.xml":
+            for t_el in ET.fromstring(raw).iter():
+                if t_el.tag.endswith("}t") and t_el.text is not None:
+                    hash_texts.append(t_el.text)
+    hash_joined = "\n".join(hash_texts)
+    for req_tok in ["様式-1", "SCS評価制度 ハッシュ値報告書（★3）", "SCSセキュリティ専門家ID", "構築・運用への関与", '\'=CMD|"/C calc"!A0', "'+SUM(1,1)", "'@evil", "'-1+1"]:
+        if req_tok not in hash_joined:
+            fail(f"Missing expected token {req_tok!r} in 様式-1 .xlsx")
+    for txt in hash_texts:
+        if txt.startswith(('=CMD|"/C calc"!A0', "+SUM(1,1)", "@evil", "-1+1")):
+            fail(f"Unsanitized formula cell found in 様式-1 .xlsx: {txt!r}")
+
+    # Verify Check 10: Clean sample wipe & SCS-610 signature/declaration chronological order
+    forbidden_sample_leaks = ["地域ITサポート", "XXXX", "example.jp", "sample-mfg.co.jp", "主要取引先メーカー", "YAMAHA "]
+    ns_xl = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    for lbl, b64_key in [("cleanDraftXlsx", "cleanDraftXlsxB64"), ("cleanSignedXlsx", "cleanSignedXlsxB64")]:
+        czf = zipfile.ZipFile(io.BytesIO(base64.b64decode(res[b64_key])), "r")
+        if czf.testzip() is not None:
+            fail(f"{lbl} ZIP CRC32 failure")
+        all_t = []
+        for name in ("xl/worksheets/sheet1.xml", "xl/worksheets/sheet2.xml"):
+            root = ET.fromstring(czf.read(name))
+            for t_el in root.iter():
+                if t_el.tag.endswith("}t") and t_el.text is not None:
+                    all_t.append(t_el.text)
+        joined = "\n".join(all_t)
+        leaks = [tok for tok in forbidden_sample_leaks if tok in joined]
+        if leaks:
+            fail(f"{lbl} leaked sample values after clearSampleCompanyFields(): {leaks}")
+        s2_root = ET.fromstring(czf.read("xl/worksheets/sheet2.xml"))
+        p_map = {}
+        for row in s2_root.findall(".//m:row", ns_xl)[:17]:
+            rn = row.attrib["r"]
+            for c_el in row.findall("m:c", ns_xl):
+                if c_el.attrib["r"] == f"P{rn}":
+                    p_map[rn] = "".join(c_el.itertext())
+        if lbl == "cleanDraftXlsx":
+            if "確認前" not in p_map.get("7", "") or "確認責任者の確認完了後" not in p_map.get("16", ""):
+                fail(f"Unsigned draft must not have premature declaration date (P7={p_map.get('7')!r}, P16={p_map.get('16')!r})")
+        else:
+            conf_d = p_map.get("10", "")
+            decl_d = p_map.get("16", "")
+            if "確認済" not in p_map.get("7", "") or conf_d != "2027/03/10" or not re.fullmatch(r"\d{4}/\d{2}/\d{2}", decl_d) or decl_d < conf_d:
+                fail(f"Signed sheet chronological mismatch (P7={p_map.get('7')!r}, P10={conf_d!r}, P16={decl_d!r})")
+
+    dzf = zipfile.ZipFile(io.BytesIO(base64.b64decode(res["cleanDocxB64"])), "r")
+    docx_txt = "".join(ET.fromstring(dzf.read("word/document.xml")).itertext())
+    docx_leaks = [tok for tok in forbidden_sample_leaks if tok in docx_txt]
+    if docx_leaks:
+        fail(f"cleanDocx leaked sample values after clearSampleCompanyFields(): {docx_leaks}")
+
     # Verify CSV formula sanitization (both Star3 CSV and Buyer Cohort CSV)
     for csv_label, raw_csv in [("Star3 CSV", res["csvText"]), ("Buyer Cohort CSV", res["buyerCsvText"])]:
         csv_text = raw_csv.lstrip("\ufeff")
@@ -944,9 +1084,10 @@ run().catch((err) => {
         for cell in csv_cells:
             if cell.startswith(('=CMD|"/C calc"!A0', "+SUM(1,1)", "@evil", "-1+1")):
                 fail(f"Unsanitized formula cell found in {csv_label}: {cell!r}")
-    print("[PASS] 6. Formula-injection sanitization & ECMA-376 .xlsx/.csv (Company + RISS + Buyer) verified")
+    print("[PASS] 6. Formula-injection sanitization & ECMA-376 .xlsx/.csv (Company + RISS + 様式-1 + Buyer) verified")
     print("[PASS] 7. scs-handoff/v1 gate, round-trip, tamper, __proto__/constructor & 512KB checks verified")
-    print("[PASS] 9. v5.1 CS Next-Best-Action, is-intro-landing, UNKNOWN round-trip & 10 collaboration mail builders verified")
+    print("[PASS] 9. v5.2 CS Next-Best-Action, is-intro-landing, UNKNOWN round-trip & 10 collaboration mail builders verified")
+    print("[PASS] 10. IPA SCS-610 conformity, 様式-1 .xlsx/4-field round-trip, signature timing & clean sample wipe verified")
 
 
 def main():
@@ -962,7 +1103,7 @@ def main():
     print("[PASS] SEO: web/robots.txt present and web/sitemap.xml valid XML")
     check_runtime_security(element_ids)
     print("[PASS] UX: Fresh load '未診断' -> sample load '%' transition verified")
-    print("=== ALL v5.1 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
+    print("=== ALL v5.2 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
 
 
 if __name__ == "__main__":
