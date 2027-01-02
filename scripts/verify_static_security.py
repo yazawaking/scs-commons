@@ -194,14 +194,40 @@ def check_static_rules():
         fail(f"Unhandled data-action values: {unhandled_actions}")
     print(f"[PASS] UI-Static. CSS braces balanced ({css.count('{')}), {len(js_ids)} DOM IDs & {len(html_actions | js_dyn_actions)} data-actions verified")
 
-    # 8C. v4.0 Customer-Journey Structure Gate (replaces v3.2 mechanical truncation)
+    # 8C. v5.0 Customer-Value-First UI & Anti-Maker-Logic Gate
+    if 'id="global-tool-nav"' not in html:
+        fail('Missing global product navigation bar (#global-tool-nav) in web/index.html')
     m_intro = re.search(r'<section\s+id="page-intro"[^>]*>(.*?)</section>', html, re.S | re.I)
     if not m_intro:
         fail('Missing <section id="page-intro"> in web/index.html')
     intro_html = m_intro.group(1)
-    for token in ["STEP 1", "STEP 2", "STEP 3", "STEP 4", 'id="intro-invited-callout"', "第029779号", 'data-nav-page="riss"', 'data-nav-page="buyer"']:
+    required_intro_tokens = [
+        'data-action="start-check"',
+        'data-nav-page="gaps"',
+        'data-nav-page="policies"',
+        'data-nav-page="export"',
+        'id="intro-invited-callout"',
+        "第029779号",
+        'data-nav-page="riss"',
+        'data-nav-page="buyer"',
+    ]
+    for token in required_intro_tokens:
         if token not in intro_html:
-            fail(f"#page-intro missing required v4.0 journey element: {token}")
+            fail(f"#page-intro missing required v5.0 value-first element: {token}")
+    forbidden_intro_jargon = [
+        ".scs-draft.json",
+        ".scs-handoff.json",
+        "ブラウザRAM",
+        "匿名統計コード",
+        "プリ監査",
+        "10秒PDCA",
+        "ゼロ認証",
+        "道具貸し",
+        "全108行",
+    ]
+    found_jargon = [tok for tok in forbidden_intro_jargon if tok in intro_html]
+    if found_jargon:
+        fail(f"#page-intro contains forbidden maker jargon: {found_jargon}")
     m_riss = re.search(r'<section\s+id="page-riss"[^>]*>(.*?)</section>', html, re.S | re.I)
     if not m_riss or 'id="riss-sec-invite"' not in m_riss.group(1) or 'data-action="open-riss-client-invite-mail"' not in m_riss.group(1):
         fail("#page-riss missing STEP 1 client invite panel (#riss-sec-invite / open-riss-client-invite-mail)")
@@ -212,7 +238,7 @@ def check_static_rules():
     for token in ['id="buyer-sec-bridge"', 'data-action="open-buyer-followup-mail"', 'data-action="open-buyer-bridge-riss-mail"']:
         if token not in buyer_html:
             fail(f"#page-buyer missing STEP 3 follow-up/bridge element: {token}")
-    print("[PASS] UI-Journey. v4.0 3-role customer journey structure (4-step map, invited callout, RISS invite & Buyer bridge) verified")
+    print("[PASS] UI-ValueFirst. v5.0 #global-tool-nav, 4-screen launcher, zero maker jargon on #page-intro & pro journeys verified")
 
     return sorted(parser.element_ids)
 
@@ -911,7 +937,7 @@ run().catch((err) => {
                 fail(f"Unsanitized formula cell found in {csv_label}: {cell!r}")
     print("[PASS] 6. Formula-injection sanitization & ECMA-376 .xlsx/.csv (Company + RISS + Buyer) verified")
     print("[PASS] 7. scs-handoff/v1 gate, round-trip, tamper, __proto__/constructor & 512KB checks verified")
-    print("[PASS] 9. v4.0 CS Next-Best-Action, is-intro-landing, UNKNOWN round-trip & 10 collaboration mail builders verified")
+    print("[PASS] 9. v5.0 CS Next-Best-Action, is-intro-landing, UNKNOWN round-trip & 10 collaboration mail builders verified")
 
 
 def main():
@@ -927,7 +953,7 @@ def main():
     print("[PASS] SEO: web/robots.txt present and web/sitemap.xml valid XML")
     check_runtime_security(element_ids)
     print("[PASS] UX: Fresh load '未診断' -> sample load '%' transition verified")
-    print("=== ALL v4.0 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
+    print("=== ALL v5.0 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
 
 
 if __name__ == "__main__":
