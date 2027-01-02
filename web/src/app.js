@@ -1901,12 +1901,12 @@
     if (stats.gapPolicy > 0) {
       return {
         stageKey: "ADOPT_POLICIES",
-        badge: "次の1手",
-        title: `5大規程を採用して一括 -${stats.gapPolicy} 基準`,
-        btnLabel: "規程を作成 →",
+        badge: "おすすめの次の1手",
+        title: `まずは規程5文書を作成（一括 -${stats.gapPolicy} 項目）`,
+        btnLabel: "STEP 3：規程メーカーへ →",
         btnType: "nav",
         btnTarget: "policies",
-        shortHint: `次：規程採用 (-${stats.gapPolicy})`
+        shortHint: `次：規程作成 (-${stats.gapPolicy})`
       };
     }
 
@@ -1923,21 +1923,21 @@
       const clusterId = topTech ? topTech.clusterId : "";
       return {
         stageKey: "RESOLVE_TECH",
-        badge: "次の1手",
-        title: `「${techTitle}」（残 ${stats.gapTech}）`,
-        btnLabel: "手順を開く ↓",
+        badge: "おすすめの次の1手",
+        title: `「${techTitle}」（残り ${stats.gapTech} 項目）`,
+        btnLabel: "対策手順をひらく ↓",
         btnType: "open-cluster",
         btnTarget: clusterId,
-        shortHint: `次：技術設定 (残${stats.gapTech})`
+        shortHint: `次：設定確認 (残${stats.gapTech})`
       };
     }
 
     if (stats.gapDrill > 0 || !pf.inspOk) {
       return {
         stageKey: "RECORD_DRILL",
-        badge: "次の1手",
-        title: `15分の点検記録を確定（残 ${stats.gapDrill}）`,
-        btnLabel: "点検・記録へ →",
+        badge: "おすすめの次の1手",
+        title: `15分の年次点検記録を確定（残り ${stats.gapDrill} 項目）`,
+        btnLabel: "STEP 4：点検記録へ →",
         btnType: "nav",
         btnTarget: "export",
         shortHint: "次：15分点検を記録"
@@ -1947,9 +1947,9 @@
     if (!pf.allPassed) {
       return {
         stageKey: "COMPLETE_PREFLIGHT",
-        badge: "次の1手",
-        title: "法人番号・独自メールを入力して検証完了",
-        btnLabel: "最終確認へ →",
+        badge: "おすすめの次の1手",
+        title: "会社名・法人番号・窓口メールを確認して出力準備",
+        btnLabel: "STEP 4：出力画面へ →",
         btnType: "nav",
         btnTarget: "export",
         shortHint: "次：法人情報を確認"
@@ -1959,8 +1959,8 @@
     return {
       stageKey: "READY_FOR_HANDOFF",
       badge: "準備完了",
-      title: "★3全基準クリア。Excelと引継書を出力できます",
-      btnLabel: "出力へ進む →",
+      title: "★3全基準クリア。公式Excelと共有データを出力できます",
+      btnLabel: "STEP 4：出力画面へ →",
       btnType: "nav",
       btnTarget: "export",
       shortHint: "完了：出力可能"
@@ -1968,30 +1968,33 @@
   }
 
   function renderNavAndStats(stats) {
+    const topBadgeGaps = document.getElementById("top-badge-gaps");
     if (!state.diagnosticStarted) {
       document.getElementById("nav-pct").textContent = "未診断";
       document.getElementById("hdr-mobile-pct").textContent = "未診断";
       document.getElementById("nav-bar-fill").style.width = "0%";
-      document.getElementById("nav-frac-text").textContent = "20問で自動算出";
+      document.getElementById("nav-frac-text").textContent = "STEP 1の20問で自動計算";
       document.getElementById("nav-badge-gaps").textContent = "診断後";
-      document.getElementById("nav-badge-policies").textContent = "Word/PDF";
+      document.getElementById("nav-badge-policies").textContent = "5文書";
+      if (topBadgeGaps) topBadgeGaps.textContent = "未診断";
     } else {
+      const gapBadgeText = stats.remainingGaps === 0 ? "完了" : `残${stats.remainingGaps}`;
       document.getElementById("nav-pct").textContent = `${stats.pct}%`;
       document.getElementById("hdr-mobile-pct").textContent = `達成 ${stats.pct}%`;
       document.getElementById("nav-bar-fill").style.width = `${stats.pct}%`;
       document.getElementById("nav-frac-text").textContent =
         `${stats.totalCleared} / ${stats.totalApplicable} 完了（免除 ${stats.totalNa}）`;
-      document.getElementById("nav-badge-gaps").textContent =
-        stats.remainingGaps === 0 ? "完了" : `残${stats.remainingGaps}`;
+      document.getElementById("nav-badge-gaps").textContent = gapBadgeText;
       document.getElementById("nav-badge-policies").textContent =
-        stats.gapPolicy === 0 ? "作成済" : "Word/PDF";
+        stats.gapPolicy === 0 ? "作成済" : "5文書";
+      if (topBadgeGaps) topBadgeGaps.textContent = gapBadgeText;
     }
 
     const nbaHintEl = document.getElementById("side-nba-hint");
     if (nbaHintEl) {
       nbaHintEl.textContent = state.diagnosticStarted
         ? computeNextBestActionFor(state).shortHint
-        : "20問チェックから開始";
+        : "STEP 1から開始";
     }
 
     const pf = evaluateHandoffPreflightFor(state);
@@ -2002,20 +2005,24 @@
       policies: Boolean(state.diagnosticStarted && stats.gapPolicy === 0),
       export: Boolean(pf.allPassed)
     };
-    document.querySelectorAll(".step-menu-btn[data-step-key]").forEach((btn) => {
+    document.querySelectorAll(".step-menu-btn[data-step-key], .pnav-step-btn[data-step-key]").forEach((btn) => {
       const k = btn.dataset.stepKey;
       btn.classList.toggle("is-done", Boolean(doneSteps[k]));
     });
 
+    const isCompanyPage = state.page !== "riss" && state.page !== "buyer";
     document.querySelectorAll("[data-nav-page]").forEach((btn) => {
-      if (btn.classList.contains("mode-tab-btn")) return;
+      if (btn.classList.contains("mode-tab-btn") || btn.classList.contains("pnav-pro-btn")) return;
       btn.classList.toggle("active", btn.dataset.navPage === state.page);
     });
-    const isCompanyPage = state.page !== "riss" && state.page !== "buyer";
     const mComp = document.getElementById("mode-btn-company");
     const mRiss = document.getElementById("mode-btn-riss");
     const mBuyer = document.getElementById("mode-btn-buyer");
-    if (mComp) mComp.classList.toggle("active", isCompanyPage);
+    if (mComp) {
+      mComp.classList.toggle("active", isCompanyPage);
+      mComp.classList.toggle("is-company-subtle", isCompanyPage);
+      mComp.classList.toggle("is-return", !isCompanyPage);
+    }
     if (mRiss) mRiss.classList.toggle("active", state.page === "riss");
     if (mBuyer) mBuyer.classList.toggle("active", state.page === "buyer");
 
@@ -2051,7 +2058,7 @@
     const buyerStatusEl = document.getElementById("side-buyer-status");
     if (buyerStatusEl) {
       if (buyerCohortItems.length === 0) {
-        buyerStatusEl.innerHTML = `<strong>📊 発注元・調達モード</strong>案内→集計→登録セキスペ橋渡し`;
+        buyerStatusEl.innerHTML = `<strong>📊 発注元・調達モード</strong>案内 → 一括集計 → 支援士案内`;
       } else {
         const bAvg = Math.round(buyerCohortItems.reduce((a, x) => a + x.stats.pct, 0) / buyerCohortItems.length);
         const bReady = buyerCohortItems.filter((x) => x.stats.remainingGaps === 0).length;
@@ -2099,7 +2106,7 @@
     const stage = CHECK_STAGES[idx];
 
     document.getElementById("chk-step-indicator").textContent =
-      `ステップ 2 / 5 ・ パート ${idx + 1} / ${CHECK_STAGES.length}`;
+      `STEP 1 / 4 ・ パート ${idx + 1} / ${CHECK_STAGES.length}`;
     document.getElementById("chk-stage-title").textContent = stage.title;
     document.getElementById("chk-stage-desc").textContent = stage.desc;
 
@@ -2321,9 +2328,9 @@
 
         const jumpLinkHtml =
           cl.howType === "POLICY" && !isComplete
-            ? `<button type="button" class="btn btn-sm" data-nav-page="policies">ステップ4：規程・台帳を作成する →</button>`
+            ? `<button type="button" class="btn btn-sm" data-nav-page="policies">STEP 3：規程メーカーへ →</button>`
             : cl.howType === "DRILL" && !isComplete
-            ? `<button type="button" class="btn btn-sm" data-nav-page="export">ステップ5：点検・書類出力へ →</button>`
+            ? `<button type="button" class="btn btn-sm" data-nav-page="export">STEP 4：点検・出力へ →</button>`
             : "";
 
         const subCriteriaHtml = cl.criteriaIds
@@ -2418,7 +2425,7 @@
       `<div class="card" style="text-align:center;padding:1.5rem;">
          <h3 style="margin:0 0 0.45rem;color:var(--ok-text);">${state.gapFilter === "UNKNOWN_ONLY" ? "「わからない」を選んだ項目はありません" : "この条件に該当する未完了項目はありません"}</h3>
          <p style="margin:0 0 0.85rem;font-size:0.85rem;color:var(--text-sub);">${state.gapFilter === "UNKNOWN_ONLY" ? "タブを「未完了のみ」に戻すと、残りの進め方を確認できます。" : "すべての対策が整いました。点検記録と書類出力へ進みましょう。"}</p>
-         <button type="button" class="btn btn-primary" data-nav-page="export">ステップ5：点検・書類出力へ進む →</button>
+         <button type="button" class="btn btn-primary" data-nav-page="export">STEP 4：点検・Excel出力へ進む →</button>
        </div>`;
 
     listEl.querySelectorAll("[data-task-toggle]").forEach((hdr) => {
@@ -2715,10 +2722,8 @@
 
     if (hdrPrivacyChip) {
       hdrPrivacyChip.textContent = state.offlineMode
-        ? "📴 通信停止中"
-        : state.telemetryConsent
-        ? "🔒 外部保存ゼロ（比較ON）"
-        : "🔒 外部保存ゼロ";
+        ? "📴 通信停止モード中"
+        : "🔒 入力データの保護について";
     }
     if (modalToggleOffline) {
       modalToggleOffline.textContent = state.offlineMode
@@ -4141,7 +4146,7 @@
       `■ ご対応手順（目安：約10〜15分）`,
       `1. 下記URLへアクセスし「5分簡易チェック（全20問）」をご回答ください。`,
       `   ${siteUrl}`,
-      `2. ステップ5で「下書き・現状報告ファイル（.scs-draft.json）」または全項目完了後の「.scs-handoff.json」を保存してください。`,
+      `2. STEP 4で「途中経過・取引先提出用データ（.scs-draft.json）」または全項目完了後の「.scs-handoff.json」を保存してください。`,
       `   （※社内規程のWord/PDFひな形や公式Excelも無料で作成いただけます）`,
       `3. 保存した .json ファイルを、本メールへの返信（または弊社指定提出窓口）にて 20XX年XX月XX日 までにご提出ください。`,
       ``,
@@ -4170,7 +4175,7 @@
       ``,
       `ゼロからのコンサル構築ではなく、「作成済シートの妥当性確認（約30分のZoom画面共有）と確認責任者の記名」のみをご相談したく、お見積りとご対応可否をご教示いただけますでしょうか。`,
       ``,
-      `なお、下記サイト（登録セキスペ確認モード）にお送りする .scs-handoff.json を読み込んでいただくと、自動チェックと確認用チェックリストがそのまま表示されます。`,
+      `なお、下記サイト（支援士用画面）にお送りする .scs-handoff.json を読み込んでいただくと、自動チェックと確認用チェックリストがそのまま表示されます。`,
       `${siteUrl}`,
       ``,
       `ご検討のほどよろしくお願い申し上げます。`,
@@ -4185,7 +4190,7 @@
     const c = st.company || {};
     const stats = computeStatsFor(st);
     const isAllReady = stats.remainingGaps === 0;
-    const fileLabel = isAllReady ? ".scs-handoff.json（完成版）" : ".scs-draft.json（現状報告・下書き版）";
+    const fileLabel = isAllReady ? ".scs-handoff.json（完成版）" : ".scs-draft.json（途中経過・提出用）";
     return [
       `件名：【ご提出】SCS評価制度（★3）自己点検ファイルのご送付（${c.org_name || "弊社"}）`,
       ``,
@@ -4223,10 +4228,10 @@
       `※パソコン設定などで分からない項目は「？ わからない」のまま進んでいただいて問題ございません。`,
       ``,
       `■ 事前ご準備の手順（目安：約15〜20分）`,
-      `1. 下記URLを開き、「まずは5分・現状チェックをはじめる」からご回答ください。`,
+      `1. 下記URLを開き、「STEP 1：5分診断」からご回答ください。`,
       `   ${siteUrl}`,
-      `2. ステップ4で会社名等を入力し、社内規程5点セットを作成してください。`,
-      `3. ステップ5で保存できる「.scs-handoff.json」（または途中の「.scs-draft.json」）を本メールへの返信でお送りください。`,
+      `2. STEP 3「規程メーカー」で会社名等を入力し、社内規程5点セットを作成してください。`,
+      `3. STEP 4「点検・Excel出力」で保存できる確認用データ（または途中経過版）を本メールへの返信でお送りください。`,
       ``,
       `いただいたファイルを拝見した上で、お打ち合わせ（Zoom画面共有・約30分）にて実態確認と記名へ進めさせていただきます。`,
       `ご不明な点がございましたら、いつでもご連絡ください。よろしくお願いいたします。`
@@ -4246,10 +4251,10 @@
       `内容を拝見いたしましたところ、まだ一部に未完了・要確認の項目が見受けられましたので、お手数ですが下記の手順にて引き続きご対応をご検討いただけますでしょうか。`,
       ``,
       `■ 残りの進め方`,
-      `1. 前回保存された .json ファイルを下記サイトの「再開」ボタンから読み込んでください。`,
+      `1. 前回保存された .json ファイルを下記サイトの「保存データを開く」ボタンから読み込んでください。`,
       `   ${siteUrl}`,
-      `2. 「結果カルテ」の順番①（社内規程5点セットの自動作成）→ 順番②（PC・クラウド設定の確認／業者への質問メール作成）に沿って対応を進めてください。`,
-      `3. 更新後、改めてステップ5で .json ファイルを保存し、20XX年XX月XX日 目安でご返信ください。`,
+      `2. STEP 2「対策リスト」の案内（社内規程5点セットの作成 → PC・クラウド設定の確認／業者への質問メール作成）に沿って対応を進めてください。`,
+      `3. 更新後、改めてSTEP 4でデータを保存し、20XX年XX月XX日 目安でご返信ください。`,
       ``,
       `※社内でご不明な点やスケジュールのご相談がございましたら、遠慮なくお知らせください。`,
       `引き続きよろしくお願い申し上げます。`
@@ -4272,7 +4277,7 @@
       `つきましては、ご準備いただいた「.scs-handoff.json」と「公式Excel（SCS-410AP.xlsx）」を、「情報処理安全確保支援士（登録セキスペ）」へお見せいただき、約30分の実態確認・記名をお受けいただいた上で、IPAへの登録申請へお進みいただけますでしょうか。`,
       ``,
       `※登録セキスペのご心当たりがない場合は、商工会議所・顧問税理士・お付き合いのIT会社へのご相談のほか、IPA公式「情報処理安全確保支援士 検索サービス（ https://riss.ipa.go.jp/ ）」でも探せます。`,
-      `※下記サイトのステップ5「完了後の進み方」に、初めて相談する登録セキスペ向けの確認依頼メールひな形もご用意しています。`,
+      `※下記サイトのSTEP 4「書類完成後の進め方」に、初めて相談する登録セキスペ向けの確認依頼メールひな形もご用意しています。`,
       `  ${siteUrl}`,
       ``,
       `引き続き、サプライチェーン全体のセキュリティ向上にご協力のほどよろしくお願い申し上げます。`
