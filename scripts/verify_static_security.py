@@ -194,18 +194,24 @@ def check_static_rules():
         fail(f"Unhandled data-action values: {unhandled_actions}")
     print(f"[PASS] UI-Static. CSS braces balanced ({css.count('{')}), {len(js_ids)} DOM IDs & {len(html_actions | js_dyn_actions)} data-actions verified")
 
-    # 8C. v5.0 Customer-Value-First UI & Anti-Maker-Logic Gate
-    if 'id="global-tool-nav"' not in html:
-        fail('Missing global product navigation bar (#global-tool-nav) in web/index.html')
+    # 8C. v5.1 First-View ★3 Visual Master Map & Anti-Maker-Logic Gate
+    if 'id="global-tool-nav"' not in html or 'data-nav-page="apply"' not in html:
+        fail('Missing global product navigation bar (#global-tool-nav) or STEP 5 tab (data-nav-page="apply") in web/index.html')
     m_intro = re.search(r'<section\s+id="page-intro"[^>]*>(.*?)</section>', html, re.S | re.I)
     if not m_intro:
         fail('Missing <section id="page-intro"> in web/index.html')
     intro_html = m_intro.group(1)
     required_intro_tokens = [
+        'class="star3-pipeline-board"',
+        'class="star3-breakdown-meter"',
         'data-action="start-check"',
         'data-nav-page="gaps"',
         'data-nav-page="policies"',
         'data-nav-page="export"',
+        'data-nav-page="apply"',
+        '32基準',
+        '36基準',
+        '13基準',
         'id="intro-invited-callout"',
         "第029779号",
         'data-nav-page="riss"',
@@ -213,7 +219,7 @@ def check_static_rules():
     ]
     for token in required_intro_tokens:
         if token not in intro_html:
-            fail(f"#page-intro missing required v5.0 value-first element: {token}")
+            fail(f"#page-intro missing required v5.1 master-map element: {token}")
     forbidden_intro_jargon = [
         ".scs-draft.json",
         ".scs-handoff.json",
@@ -228,6 +234,9 @@ def check_static_rules():
     found_jargon = [tok for tok in forbidden_intro_jargon if tok in intro_html]
     if found_jargon:
         fail(f"#page-intro contains forbidden maker jargon: {found_jargon}")
+    m_apply = re.search(r'<section\s+id="page-apply"[^>]*>(.*?)</section>', html, re.S | re.I)
+    if not m_apply or 'id="finish-line-playbook"' not in m_apply.group(1) or 'id="company-benchmark-box"' not in m_apply.group(1):
+        fail('Missing <section id="page-apply"> or required STEP 5 finish-line playbook / benchmark box in web/index.html')
     m_riss = re.search(r'<section\s+id="page-riss"[^>]*>(.*?)</section>', html, re.S | re.I)
     if not m_riss or 'id="riss-sec-invite"' not in m_riss.group(1) or 'data-action="open-riss-client-invite-mail"' not in m_riss.group(1):
         fail("#page-riss missing STEP 1 client invite panel (#riss-sec-invite / open-riss-client-invite-mail)")
@@ -238,7 +247,7 @@ def check_static_rules():
     for token in ['id="buyer-sec-bridge"', 'data-action="open-buyer-followup-mail"', 'data-action="open-buyer-bridge-riss-mail"']:
         if token not in buyer_html:
             fail(f"#page-buyer missing STEP 3 follow-up/bridge element: {token}")
-    print("[PASS] UI-ValueFirst. v5.0 #global-tool-nav, 4-screen launcher, zero maker jargon on #page-intro & pro journeys verified")
+    print("[PASS] UI-MasterMap. v5.1 First-View 5-step pipeline, 81-criteria breakdown bar, #page-apply & zero maker jargon verified")
 
     return sorted(parser.element_ids)
 
@@ -470,7 +479,7 @@ async function run() {
     throw new Error("Malformed telemetry envelope or missing powNonce");
   }
 
-  // ----- Check 5: XSS payload resilience across all 7 pages (incl. Mode 2 RISS, Mode 3 Buyer & v3.1 CS views) -----
+  // ----- Check 5: XSS payload resilience across all 8 pages (incl. STEP 5 Apply, Mode 2 RISS, Mode 3 Buyer & v3.1 CS views) -----
   const xssPayload = '<img src=x onerror=alert(1)>';
   const stXss = JSON.parse(JSON.stringify(api.getState()));
   stXss.offlineMode = true;
@@ -490,7 +499,7 @@ async function run() {
   doc.getElementById("riss-regno-input").value = xssPayload;
   doc.getElementById("riss-comment-input").value = xssPayload;
 
-  for (const p of ["intro", "check", "gaps", "policies", "export", "riss", "buyer"]) {
+  for (const p of ["intro", "check", "gaps", "policies", "export", "apply", "riss", "buyer"]) {
     stXss.page = p;
     api.setState(stXss);
   }
@@ -891,7 +900,7 @@ run().catch((err) => {
 
     res = json.loads(proc.stdout.strip().splitlines()[-1])
     print("[PASS] 3B. Consent-only egress, sample pollution guard, Offline hard-kill & 100%-ASCII zero-PII telemetry verified")
-    print("[PASS] 5. XSS payload escaping verified across all 7 pages (incl. RISS, Buyer & v3.1 CS) & 4 PDF print views")
+    print("[PASS] 5. XSS payload escaping verified across all 8 pages (incl. STEP 5 Apply, RISS, Buyer & v3.1 CS) & 4 PDF print views")
 
     # Verify XLSX ZIP CRC32, XML parsing & formula sanitization (including RISS reviewer cells!)
     xlsx_bytes = base64.b64decode(res["xlsxB64"])
@@ -937,7 +946,7 @@ run().catch((err) => {
                 fail(f"Unsanitized formula cell found in {csv_label}: {cell!r}")
     print("[PASS] 6. Formula-injection sanitization & ECMA-376 .xlsx/.csv (Company + RISS + Buyer) verified")
     print("[PASS] 7. scs-handoff/v1 gate, round-trip, tamper, __proto__/constructor & 512KB checks verified")
-    print("[PASS] 9. v5.0 CS Next-Best-Action, is-intro-landing, UNKNOWN round-trip & 10 collaboration mail builders verified")
+    print("[PASS] 9. v5.1 CS Next-Best-Action, is-intro-landing, UNKNOWN round-trip & 10 collaboration mail builders verified")
 
 
 def main():
@@ -953,7 +962,7 @@ def main():
     print("[PASS] SEO: web/robots.txt present and web/sitemap.xml valid XML")
     check_runtime_security(element_ids)
     print("[PASS] UX: Fresh load '未診断' -> sample load '%' transition verified")
-    print("=== ALL v5.0 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
+    print("=== ALL v5.1 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
 
 
 if __name__ == "__main__":

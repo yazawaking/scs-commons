@@ -4249,3 +4249,437 @@ button.v5-breakdown-card .v5-breakdown-title {
   }
 }
 
+/* ==========================================================================
+   v5.1 First-View Visual ★3 Master Map & End-to-End 5-Step Pipeline
+   ========================================================================== */
+
+/* Wider 1-column canvas on Home so the 5-step horizontal pipeline breathes */
+.layout-wrap.is-intro-landing {
+  max-width: 1120px;
+  padding-top: 1.15rem;
+}
+
+/* Goal Step Tab in Global Nav */
+.pnav-step-btn.is-goal-step {
+  color: #92400e;
+}
+
+.pnav-step-btn.is-goal-step:hover {
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.pnav-step-btn.is-goal-step.active {
+  color: #92400e;
+  border-bottom-color: #d97706;
+  background: #fffbeb;
+}
+
+/* Compact First-View Master Board (targets < 620px height on desktop) */
+.star3-overview-hero {
+  padding: 1.25rem 1.45rem 1.15rem;
+  margin-bottom: 1.05rem;
+  background: #ffffff;
+  border-color: #cfdbe5;
+}
+
+.master-map-head {
+  margin-bottom: 0.85rem;
+}
+
+.master-map-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.master-map-head h1 {
+  margin: 0 0 0.28rem;
+  font-size: clamp(1.24rem, 2.25vw, 1.56rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #0f172a;
+}
+
+.master-map-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+/* Visual Diagram A: 4 Free Steps + 1 Goal Step Horizontal Pipeline */
+.star3-pipeline-board {
+  display: grid;
+  grid-template-columns: minmax(0, 3.8fr) auto minmax(215px, 1.25fr);
+  gap: 0.65rem;
+  align-items: stretch;
+  margin-bottom: 0.85rem;
+}
+
+.pipeline-zone {
+  border-radius: 12px;
+  padding: 0.68rem 0.75rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pipeline-zone.is-free {
+  background: #f0faf8;
+  border: 1px solid #96d4ca;
+}
+
+.pipeline-zone.is-goal {
+  background: #fffbeb;
+  border: 1px solid #ecc96e;
+}
+
+.pipeline-zone-head {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0f766e;
+  letter-spacing: 0.01em;
+}
+
+.pipeline-zone.is-goal .pipeline-zone-head {
+  color: #92400e;
+}
+
+.pipeline-steps-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.52rem;
+  flex: 1;
+}
+
+.pipeline-step {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 10px;
+  padding: 0.65rem 0.68rem 0.62rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  min-width: 0;
+  transition: border-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
+}
+
+.pipeline-step:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+
+.pipeline-zone.is-goal .pipeline-step {
+  flex: 1;
+  border-color: #eab308;
+  background: #ffffff;
+}
+
+.pipeline-zone.is-goal .pipeline-step:hover {
+  border-color: #b45309;
+}
+
+.pipeline-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.pipeline-step-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+.pipeline-zone.is-goal .pipeline-step-num {
+  color: #b45309;
+}
+
+.pipeline-step-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.08rem 0.36rem;
+  border-radius: 5px;
+  background: #eef2f6;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.pipeline-zone.is-goal .pipeline-step-pill {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.pipeline-step-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.32;
+}
+
+.pipeline-step-desc {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.44;
+  color: #475569;
+  flex: 1;
+}
+
+.pipeline-step-btn {
+  appearance: none;
+  margin-top: 0.35rem;
+  width: 100%;
+  min-height: 30px;
+  padding: 0.26rem 0.48rem;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.pipeline-step-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #f0fdfa;
+}
+
+.pipeline-step-btn.is-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.pipeline-step-btn.is-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+.pipeline-step-btn.is-goal {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #78350f;
+}
+
+.pipeline-step-btn.is-goal:hover {
+  background: #fde68a;
+  border-color: #b45309;
+  color: #78350f;
+}
+
+.pipeline-zone-arrow {
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #b45309;
+}
+
+/* Visual Diagram B: 81-Criteria 3-Segment Stacked Breakdown Meter */
+.star3-breakdown-meter {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.72rem 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.breakdown-meter-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3rem 0.75rem;
+  margin-bottom: 0.48rem;
+  font-size: 0.82rem;
+  color: #0f172a;
+}
+
+.breakdown-meter-note {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.breakdown-bar-track {
+  display: flex;
+  width: 100%;
+  height: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e2e8f0;
+  gap: 2px;
+}
+
+.breakdown-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.4rem;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breakdown-seg.is-policy {
+  background: #0f766e;
+}
+
+.breakdown-seg.is-drill {
+  background: #059669;
+}
+
+.breakdown-seg.is-tech {
+  background: #0369a1;
+}
+
+.breakdown-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 0.44rem;
+  font-size: 0.75rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+/* Compact CTA & Invited Row inside First-View Board */
+.master-cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.master-cta-bar .btn-primary {
+  padding: 0.58rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.master-invited-line {
+  margin: 0.55rem 0 0;
+  font-size: 0.77rem;
+  color: #075985;
+  line-height: 1.45;
+}
+
+/* STEP 5 (#page-apply): 3 Visual Milestones */
+.apply-milestones-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.apply-milestone-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.apply-milestone-box.is-finish {
+  background: #fffbeb;
+  border-color: #eab308;
+}
+
+.apply-milestone-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.apply-milestone-box.is-finish .apply-milestone-tag {
+  color: #b45309;
+}
+
+.apply-milestone-box h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.38;
+}
+
+.apply-milestone-box p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  line-height: 1.58;
+}
+
+@media (max-width: 860px) {
+  .layout-wrap.is-intro-landing {
+    padding-top: 0.8rem;
+  }
+
+  .star3-overview-hero {
+    padding: 1.05rem 0.95rem;
+  }
+
+  .star3-pipeline-board,
+  .apply-milestones-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .pipeline-steps-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pipeline-zone-arrow {
+    transform: rotate(90deg);
+    padding: 0;
+  }
+
+  .breakdown-bar-track {
+    height: 26px;
+  }
+
+  .breakdown-seg {
+    font-size: 0.62rem;
+    padding: 0 0.25rem;
+  }
+
+  .master-cta-bar .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mobile-bottom-nav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .m-nav-txt {
+    font-size: 0.64rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pipeline-steps-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+

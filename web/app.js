@@ -10,7 +10,7 @@
 
   const DATA = window.SCS_COMMONS_DATA;
   const SESSION_KEY = "scs_hyoka_session_v5";
-  const ALLOWED_PAGES = new Set(["intro", "check", "gaps", "policies", "export", "riss", "buyer"]);
+  const ALLOWED_PAGES = new Set(["intro", "check", "gaps", "policies", "export", "apply", "riss", "buyer"]);
   const HANDOFF_MAX_BYTES = 512 * 1024;
   const TELEMETRY_API_BASE = "https://scs-cert-portal-779828330890.asia-east1.run.app";
 
@@ -2003,7 +2003,8 @@
       check: Boolean(state.diagnosticStarted),
       gaps: Boolean(state.diagnosticStarted && stats.remainingGaps === 0),
       policies: Boolean(state.diagnosticStarted && stats.gapPolicy === 0),
-      export: Boolean(pf.allPassed)
+      export: Boolean(pf.allPassed),
+      apply: false
     };
     document.querySelectorAll(".step-menu-btn[data-step-key], .pnav-step-btn[data-step-key]").forEach((btn) => {
       const k = btn.dataset.stepKey;
@@ -2106,7 +2107,7 @@
     const stage = CHECK_STAGES[idx];
 
     document.getElementById("chk-step-indicator").textContent =
-      `STEP 1 / 4 ・ パート ${idx + 1} / ${CHECK_STAGES.length}`;
+      `STEP 1 / 5 ・ パート ${idx + 1} / ${CHECK_STAGES.length}`;
     document.getElementById("chk-stage-title").textContent = stage.title;
     document.getElementById("chk-stage-desc").textContent = stage.desc;
 
@@ -4277,7 +4278,7 @@
       `つきましては、ご準備いただいた「.scs-handoff.json」と「公式Excel（SCS-410AP.xlsx）」を、「情報処理安全確保支援士（登録セキスペ）」へお見せいただき、約30分の実態確認・記名をお受けいただいた上で、IPAへの登録申請へお進みいただけますでしょうか。`,
       ``,
       `※登録セキスペのご心当たりがない場合は、商工会議所・顧問税理士・お付き合いのIT会社へのご相談のほか、IPA公式「情報処理安全確保支援士 検索サービス（ https://riss.ipa.go.jp/ ）」でも探せます。`,
-      `※下記サイトのSTEP 4「書類完成後の進め方」に、初めて相談する登録セキスペ向けの確認依頼メールひな形もご用意しています。`,
+      `※下記サイトのSTEP 5「専門家確認・★3申請」に、初めて相談する登録セキスペ向けの確認依頼メールひな形もご用意しています。`,
       `  ${siteUrl}`,
       ``,
       `引き続き、サプライチェーン全体のセキュリティ向上にご協力のほどよろしくお願い申し上げます。`
@@ -4338,6 +4339,7 @@
       renderExportPage(stats);
       renderBenchmarkBoxes();
     }
+    if (state.page === "apply") renderBenchmarkBoxes();
     if (state.page === "riss") renderRissPage();
     if (state.page === "buyer") renderBuyerPage();
   }

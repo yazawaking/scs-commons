@@ -24,7 +24,7 @@
   <meta name="keywords" content="SCS評価制度,SCS,★3,星3,サプライチェーン強化に向けたセキュリティ対策評価制度,アセスメントシート,規程ひな形,無料診断,情報処理安全確保支援士" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="canonical" href="https://yazawaking.github.io/scs-commons/" />
-  <link rel="stylesheet" href="./styles.css?v=f66171e8" />
+  <link rel="stylesheet" href="./styles.css?v=520ce670" />
 </head>
 <body>
   <header class="app-header">
@@ -51,18 +51,19 @@
     </div>
   </header>
 
-  <!-- 常時表示のグローバル製品ナビゲーション（4画面＋ホーム＋右端にプロ向け2画面） -->
+  <!-- 常時表示のグローバル製品ナビゲーション（全体マップ＋5ステップ完了まで＋右端にプロ向け2画面） -->
   <nav class="product-nav-bar" id="global-tool-nav" aria-label="画面ナビゲーション">
     <div class="product-nav-inner">
       <div class="product-nav-steps">
-        <button type="button" class="pnav-step-btn active" data-nav-page="intro" data-step-key="intro">ホーム</button>
-        <button type="button" class="pnav-step-btn" data-nav-page="check" data-step-key="check">STEP 1：5分診断</button>
+        <button type="button" class="pnav-step-btn active" data-nav-page="intro" data-step-key="intro">🗺️ 全体マップ</button>
+        <button type="button" class="pnav-step-btn" data-nav-page="check" data-step-key="check">1. 現状診断</button>
         <button type="button" class="pnav-step-btn" data-nav-page="gaps" data-step-key="gaps">
-          STEP 2：対策リスト
+          2. 設定対策
           <span class="pnav-badge" id="top-badge-gaps">未診断</span>
         </button>
-        <button type="button" class="pnav-step-btn" data-nav-page="policies" data-step-key="policies">STEP 3：規程メーカー</button>
-        <button type="button" class="pnav-step-btn" data-nav-page="export" data-step-key="export">STEP 4：点検・Excel出力</button>
+        <button type="button" class="pnav-step-btn" data-nav-page="policies" data-step-key="policies">3. 規程作成</button>
+        <button type="button" class="pnav-step-btn" data-nav-page="export" data-step-key="export">4. 点検・Excel</button>
+        <button type="button" class="pnav-step-btn is-goal-step" data-nav-page="apply" data-step-key="apply">🏁 5. 専門家確認・★3申請</button>
       </div>
       <div class="product-nav-pros">
         <button type="button" class="pnav-pro-btn is-company-subtle" id="mode-btn-company" data-nav-page="intro">← 企業向けツール</button>
@@ -89,7 +90,7 @@
 
   <div class="layout-wrap is-intro-landing" id="main-layout-wrap">
     <aside class="side-nav" aria-label="進め方メニュー">
-      <!-- 1. 企業向けツール サイドバー（STEP 1〜4 に統一） -->
+      <!-- 1. 企業向けツール サイドバー（全体図＋STEP 1〜5） -->
       <div class="side-mode-panel active" id="side-panel-company">
         <div class="side-progress-box">
           <div class="side-progress-top">
@@ -107,35 +108,42 @@
           <li>
             <button type="button" class="step-menu-btn active" data-nav-page="intro" data-step-key="intro">
               <span class="step-num-dot">H</span>
-              <span class="step-label-text">ホーム（全体像）</span>
+              <span class="step-label-text">全体マップ</span>
             </button>
           </li>
           <li>
             <button type="button" class="step-menu-btn" data-nav-page="check" data-step-key="check">
               <span class="step-num-dot">1</span>
-              <span class="step-label-text">5分診断</span>
+              <span class="step-label-text">現状診断</span>
               <span class="step-sub-badge">20問</span>
             </button>
           </li>
           <li>
             <button type="button" class="step-menu-btn" data-nav-page="gaps" data-step-key="gaps">
               <span class="step-num-dot">2</span>
-              <span class="step-label-text">対策リスト</span>
+              <span class="step-label-text">設定対策</span>
               <span class="step-sub-badge" id="nav-badge-gaps">診断後</span>
             </button>
           </li>
           <li>
             <button type="button" class="step-menu-btn" data-nav-page="policies" data-step-key="policies">
               <span class="step-num-dot">3</span>
-              <span class="step-label-text">規程メーカー</span>
+              <span class="step-label-text">規程作成</span>
               <span class="step-sub-badge" id="nav-badge-policies">5文書</span>
             </button>
           </li>
           <li>
             <button type="button" class="step-menu-btn" data-nav-page="export" data-step-key="export">
               <span class="step-num-dot">4</span>
-              <span class="step-label-text">点検・Excel出力</span>
+              <span class="step-label-text">点検・Excel</span>
               <span class="step-sub-badge">.xlsx</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-menu-btn" data-nav-page="apply" data-step-key="apply">
+              <span class="step-num-dot">5</span>
+              <span class="step-label-text">専門家確認・★3申請</span>
+              <span class="step-sub-badge">Goal</span>
             </button>
           </li>
         </ul>
@@ -187,134 +195,125 @@
     </aside>
 
     <main>
-      <!-- ==================== ホーム（価値訴求 ＋ 4画面ランチャー） ==================== -->
+      <!-- ==================== ホーム（ファーストビュー★3全体マップ） ==================== -->
       <section id="page-intro" class="page-section active">
-        <!-- Block 1: コア価値ヒーロー -->
-        <div class="v4-hero-card">
-          <span class="v4-hero-eyebrow">経産省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（★3）」対応</span>
-          <h1>SCS評価（★3）の現状診断・規程作成・公式Excel出力を、これひとつで無料自動化。</h1>
-          <p class="v4-hero-lead">
-            81項目の基準書を一から読み解く必要はありません。20問の質問に答えるだけで、自社に必要な対策の洗い出しから「社内規程・台帳5点セット（Word/PDF）」「回答入りのIPA公式Excelシート」の作成まで一気に完了します。
-          </p>
+        <div class="card star3-overview-hero">
+          <div class="master-map-head">
+            <span class="master-map-eyebrow">経産省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（★3）」無料作成ツール</span>
+            <h1>★3取得までにやること全体マップ（全81基準 → 5ステップで完了）</h1>
+            <p class="master-map-sub">STEP 1〜4（書類作成・設定整理・公式Excel出力）はこのサイトで無料完結。最後にSTEP 5（登録セキスペの30分確認＋IPA申請）で★3取得となります。</p>
+          </div>
 
-          <div class="v5-value-pills" aria-label="導入メリット">
-            <div class="v5-value-pill">
-              <span class="v5-value-main">💰 コンサル外注費 0円</span>
-              <span class="v5-value-sub">相場30〜100万円の規程・申請シート作成を自動化</span>
+          <!-- 図解A: 5ステップ全体パイプライン -->
+          <div class="star3-pipeline-board" role="region" aria-label="★3取得までの5ステップ全体図">
+            <div class="pipeline-zone is-free">
+              <div class="pipeline-zone-head">🟢 このサイトで無料完結（コンサル外注費 0円・登録不要）</div>
+              <div class="pipeline-steps-4">
+                <div class="pipeline-step">
+                  <div class="pipeline-step-top">
+                    <span class="pipeline-step-num">STEP 1</span>
+                    <span class="pipeline-step-pill">約5分・20問</span>
+                  </div>
+                  <div class="pipeline-step-title">現状診断</div>
+                  <p class="pipeline-step-desc">不要項目を自動免除し今の達成率を算出</p>
+                  <button type="button" class="pipeline-step-btn is-primary" data-action="start-check">▶ ここから開始</button>
+                </div>
+
+                <div class="pipeline-step">
+                  <div class="pipeline-step-top">
+                    <span class="pipeline-step-num">STEP 2</span>
+                    <span class="pipeline-step-pill">36基準</span>
+                  </div>
+                  <div class="pipeline-step-title">設定対策</div>
+                  <p class="pipeline-step-desc">PC・クラウド設定手順＆業者確認メール</p>
+                  <button type="button" class="pipeline-step-btn" data-nav-page="gaps">対策リスト →</button>
+                </div>
+
+                <div class="pipeline-step">
+                  <div class="pipeline-step-top">
+                    <span class="pipeline-step-num">STEP 3</span>
+                    <span class="pipeline-step-pill">32基準・約10分</span>
+                  </div>
+                  <div class="pipeline-step-title">規程作成</div>
+                  <p class="pipeline-step-desc">会社名入力で必須5文書（Word/PDF）完成</p>
+                  <button type="button" class="pipeline-step-btn" data-nav-page="policies">規程メーカー →</button>
+                </div>
+
+                <div class="pipeline-step">
+                  <div class="pipeline-step-top">
+                    <span class="pipeline-step-num">STEP 4</span>
+                    <span class="pipeline-step-pill">13基準・約15分</span>
+                  </div>
+                  <div class="pipeline-step-title">点検・Excel</div>
+                  <p class="pipeline-step-desc">年1回の点検記録＆回答入り公式Excel出力</p>
+                  <button type="button" class="pipeline-step-btn" data-nav-page="export">Excel出力 →</button>
+                </div>
+              </div>
             </div>
-            <div class="v5-value-pill">
-              <span class="v5-value-main">⏱️ 診断5分・規程作成10分</span>
-              <span class="v5-value-sub">会社名を入れるだけで必須5文書を即時出力</span>
-            </div>
-            <div class="v5-value-pill">
-              <span class="v5-value-main">🔓 登録不要・営業電話なし</span>
-              <span class="v5-value-sub">メールアドレス登録なしで今すぐ利用可能</span>
+
+            <div class="pipeline-zone-arrow" aria-hidden="true">→</div>
+
+            <div class="pipeline-zone is-goal">
+              <div class="pipeline-zone-head">🏁 最後の社外手続き（実費のみ）</div>
+              <div class="pipeline-step">
+                <div class="pipeline-step-top">
+                  <span class="pipeline-step-num">STEP 5</span>
+                  <span class="pipeline-step-pill">2027年3月〜</span>
+                </div>
+                <div class="pipeline-step-title">専門家確認 → IPA申請 ＝ ★3取得！</div>
+                <p class="pipeline-step-desc">登録セキスペの約30分画面確認・記名 → 代表者署名でIPA登録（申請料 割引1万円＋確認実費）</p>
+                <button type="button" class="pipeline-step-btn is-goal" data-nav-page="apply">申請手順・依頼メール →</button>
+              </div>
             </div>
           </div>
 
-          <div class="v4-cta-row">
-            <button type="button" class="btn btn-primary v4-cta-primary" data-action="start-check">STEP 1：まずは5分・無料診断をはじめる →</button>
-            <button type="button" class="btn" data-action="load-sample">完成書類のサンプル（記入例）を見る</button>
-            <button type="button" class="btn btn-sm" data-action="trigger-handoff-import">前回の保存データから再開</button>
+          <!-- 図解B: 全81基準 3色内訳バー -->
+          <div class="star3-breakdown-meter" role="region" aria-label="★3全81基準の内訳">
+            <div class="breakdown-meter-head">
+              <strong>📊 ★3（全81基準）の内訳：実は半分以上（45基準＝56%）がこのサイトで作る「規程と点検記録」です</strong>
+              <span class="breakdown-meter-note">※社内サーバ・自社開発なし等の会社はさらに自動免除</span>
+            </div>
+            <div class="breakdown-bar-track" aria-hidden="true">
+              <div class="breakdown-seg is-policy" style="width:39.5%;">📘 規程・台帳 32基準 (40%)</div>
+              <div class="breakdown-seg is-drill" style="width:16.0%;">✅ 点検 13基準</div>
+              <div class="breakdown-seg is-tech" style="width:44.5%;">💻 PC・クラウド・ルータ基本設定 36基準 (44%)</div>
+            </div>
+            <div class="breakdown-legend-row">
+              <span><strong>📘＋✅ 計45基準（56%）</strong>：STEP 3の会社名入力＆STEP 4の15分チェックだけで完了（0円）</span>
+              <span><strong>💻 残り36基準（44%）</strong>：普段のM365/Google・Windows・ルータの基本設定（高額機器の購入不要）</span>
+            </div>
           </div>
 
-          <p id="intro-invited-callout" class="v5-invited-note" role="note">
-            💡 取引先（発注元）や登録セキスペから案内された方も、上の「無料診断」から進めて最後の画面で提出データを出力できます（対策途中の状態でも提出可能）。
+          <div class="master-cta-bar">
+            <button type="button" class="btn btn-primary" data-action="start-check">▶ STEP 1：5分無料診断をはじめる</button>
+            <button type="button" class="btn btn-sm" data-action="load-sample">サンプル（記入例）で完成書類を見る</button>
+            <button type="button" class="btn btn-sm" data-action="trigger-handoff-import">保存データを開く</button>
+          </div>
+          <p id="intro-invited-callout" class="master-invited-line" role="note">
+            💡 取引先（発注元）や登録セキスペから案内された方も、STEP 1〜4で提出データを作成できます。
           </p>
         </div>
 
-        <!-- Block 2: 4画面インタラクティブ・ランチャー -->
-        <div class="card v5-launcher-section">
-          <h2 class="journey-section-head">このツールで使える4つの画面（どこからでも開けます）</h2>
-          <p class="journey-section-sub">はじめての方は <strong>STEP 1</strong> から順番に進めるのが最短です。すでに状況が分かっている方は、使いたい画面を直接開けます。</p>
-
-          <div class="v5-launcher-grid">
-            <div class="v5-launcher-card is-recommended">
-              <div class="v5-launcher-head">
-                <span class="v5-launcher-step">STEP 1｜まずはここから</span>
-                <span class="v5-launcher-time">目安 約5分</span>
-              </div>
-              <h3>5分現状診断</h3>
-              <p>20問に答えるだけで、全81基準から自社に不要な項目（対象外）を自動除外し、今の達成率を算出。「わからない」を選んでも先へ進めます。</p>
-              <div class="v5-launcher-cta">
-                <button type="button" class="btn btn-primary btn-sm" data-action="start-check">診断画面をひらく →</button>
-              </div>
+        <!-- ダウンロードできる3つの完成書類（重複のない整理された補足） -->
+        <div class="card journey-map-card" style="padding:1.25rem 1.45rem;">
+          <h2 class="journey-section-head" style="font-size:1.08rem;margin-bottom:0.75rem;">ダウンロードできる3つの完成書類</h2>
+          <div class="deliverables-grid-3">
+            <div class="deliverable-item">
+              <span class="deliverable-num">STEP 4</span>
+              <h3>IPA公式Excel（.xlsx）</h3>
+              <p>診断と規程作成の内容を自動で流し込んだ公式提出シート。ネットワーク構成図も一緒に保存できます。</p>
             </div>
-
-            <div class="v5-launcher-card">
-              <div class="v5-launcher-head">
-                <span class="v5-launcher-step">STEP 2｜やることが明確に</span>
-                <span class="v5-launcher-time">手順・メール自動生成</span>
-              </div>
-              <h3>対策リスト＆依頼メール作成</h3>
-              <p>不足している対策だけを優先順に表示。追加費用0円の設定手順に加え、IT保守業者への確認メール・社長への1枚報告メモを自動作成します。</p>
-              <div class="v5-launcher-cta">
-                <button type="button" class="btn btn-sm" data-nav-page="gaps">対策リスト画面を見る →</button>
-              </div>
+            <div class="deliverable-item">
+              <span class="deliverable-num">STEP 3</span>
+              <h3>社内規程5点セット（Word / PDF）</h3>
+              <p>基本方針・管理規程・緊急手順書・IT資産統合台帳・点検記録簿の必須5文書が会社名入りで出力されます。</p>
             </div>
-
-            <div class="v5-launcher-card">
-              <div class="v5-launcher-head">
-                <span class="v5-launcher-step">STEP 3｜約30項目を一気に解決</span>
-                <span class="v5-launcher-time">目安 約10分</span>
-              </div>
-              <h3>社内規程・台帳メーカー</h3>
-              <p>会社名と担当者名を入れるだけで、必須の「基本方針・管理規程・緊急手順書・IT資産台帳・点検記録簿」5文書をWord/PDFで即座に出力できます。</p>
-              <div class="v5-launcher-cta">
-                <button type="button" class="btn btn-sm" data-nav-page="policies">規程メーカーをひらく →</button>
-              </div>
-            </div>
-
-            <div class="v5-launcher-card">
-              <div class="v5-launcher-head">
-                <span class="v5-launcher-step">STEP 4｜提出書類を一括作成</span>
-                <span class="v5-launcher-time">目安 約15分</span>
-              </div>
-              <h3>年次点検・IPA公式Excel出力</h3>
-              <p>15分の点検記録をつけ、回答案が自動入力されたIPA公式提出シート（.xlsx）・ネットワーク構成図・専門家への共有データを一括出力します。</p>
-              <div class="v5-launcher-cta">
-                <button type="button" class="btn btn-sm" data-nav-page="export">Excel出力画面をひらく →</button>
-              </div>
+            <div class="deliverable-item">
+              <span class="deliverable-num">STEP 2・5</span>
+              <h3>業者依頼メール・社長報告1枚メモ</h3>
+              <p>IT保守業者への設定確認メール、経営層への1枚報告メモ、登録セキスペへの確認・見積依頼メールを自動作成。</p>
             </div>
           </div>
-        </div>
-
-        <!-- Block 3: ★3取得までの流れと費用イメージ（2フェーズ） -->
-        <div class="card journey-map-card">
-          <h2 class="journey-section-head">★3取得までの流れと費用イメージ</h2>
-          <p class="journey-section-sub">書類づくりと現状整理はこのツールで無料完了します。最後に専門家確認とIPA申請へ進むだけで正式登録できます。</p>
-
-          <div class="v5-roadmap-2phase">
-            <div class="v5-phase-box is-free">
-              <span class="v5-phase-label">Phase 1｜このツールで完了すること（無料・最短1日）</span>
-              <h3>書類・対策・公式Excelを一式そろえる</h3>
-              <div class="v5-phase-flow">
-                <span class="v5-phase-chip">1. 診断</span>
-                <span>→</span>
-                <span class="v5-phase-chip">2. 規程5文書作成</span>
-                <span>→</span>
-                <span class="v5-phase-chip">3. 設定・点検</span>
-                <span>→</span>
-                <span class="v5-phase-chip">4. 公式Excel完成</span>
-              </div>
-              <p class="v5-phase-desc">コンサル外注費ゼロのまま、専門家確認にそのまま渡せる完成度の資料がそろいます。</p>
-            </div>
-
-            <div class="v5-phase-arrow" aria-hidden="true">→</div>
-
-            <div class="v5-phase-box is-official">
-              <span class="v5-phase-label">Phase 2｜最後の仕上げ（実費のみ）</span>
-              <h3>登録セキスペ確認・IPAへ申請</h3>
-              <div class="v5-phase-flow">
-                <span class="v5-phase-chip">約30分の画面確認・記名</span>
-                <span>→</span>
-                <span class="v5-phase-chip">代表者署名でIPA申請</span>
-              </div>
-              <p class="v5-phase-desc">2027年3月開始予定。公的申請料は特例割引で1万円（＋登録セキスペの確認実費）のみです。</p>
-            </div>
-          </div>
-
-          <p class="v5-phase-footnote">※登録セキスペに心当たりがない方向けの「探し方ガイド」や「30分確認のみを安く頼む見積依頼メール」もSTEP 4に用意しています。</p>
         </div>
 
         <!-- Block 4: プロ向け専用画面 & 監修・FAQ -->
@@ -392,7 +391,7 @@
       <section id="page-check" class="page-section">
         <div class="card" style="padding-bottom:1.1rem;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;margin-bottom:0.45rem;">
-            <span class="page-step-label" id="chk-step-indicator" style="margin:0;">STEP 1 / 4 ・ パート 1 / 5</span>
+            <span class="page-step-label" id="chk-step-indicator" style="margin:0;">STEP 1 / 5 ・ パート 1 / 5</span>
             <span style="font-size:0.82rem;color:var(--text-sub);"><span id="chk-progress-label">1 / 5（20%）</span> ・ <strong id="chk-progress-eta" style="color:var(--accent);">残り約5分</strong></span>
           </div>
           <div class="bar-track" style="margin-bottom:0.75rem;">
@@ -481,7 +480,7 @@
       <section id="page-gaps" class="page-section">
         <div class="card">
           <div class="page-head" style="margin-bottom:0.85rem;">
-            <div class="page-step-label">STEP 2 / 4｜自社専用の対策リスト</div>
+            <div class="page-step-label">STEP 2 / 5｜PC・クラウド設定と対策リスト</div>
             <h2>診断結果と、一番ラクに終わる進め方</h2>
             <p>あなたの会社で対応が必要な項目だけを優先順にまとめました。まずは一番効果が大きい<strong>「社内規程・台帳メーカー（STEP 3）」</strong>から進めるのが近道です。</p>
           </div>
@@ -545,7 +544,7 @@
         <div class="card">
           <div class="policy-head-row">
             <div class="page-head">
-              <div class="page-step-label">STEP 3 / 4｜社内規程・台帳メーカー（全5文書）</div>
+              <div class="page-step-label">STEP 3 / 5｜社内規程・台帳メーカー（32基準を一括解決）</div>
               <h2>会社名を入れるだけで、必須の社内規程・台帳5点セットをWord/PDF出力</h2>
             </div>
             <button type="button" class="btn btn-primary" data-action="mark-policies-complete">✓ この5文書を採用して完了にする</button>
@@ -763,7 +762,7 @@
         <!-- ① 年次点検 -->
         <div class="card" id="export-card-1">
           <div class="page-head" style="margin-bottom:0.75rem;">
-            <div class="page-step-label">STEP 4 / 4｜年次点検・IPA公式Excel出力</div>
+            <div class="page-step-label">STEP 4 / 5｜年次点検・IPA公式Excel出力</div>
             <h2>① 年1回の点検・緊急時の初動チェック（約15分）</h2>
             <p>★3では直近1年以内に点検・初動確認を行った記録が必要です。社内で読み合わせてチェックし、記録を確定しましょう。</p>
           </div>
@@ -882,11 +881,59 @@
           </div>
         </div>
 
-        <!-- ④ 書類完成後の進め方・依頼メール作成 -->
+        <details class="card details-card" id="export-card-2">
+          <summary>🗺️ ネットワーク構成図の確認・保存（SVG / PDF）</summary>
+          <div class="details-card-body">
+            <p style="margin:0 0 0.7rem;font-size:0.84rem;color:var(--text-sub);">STEP 1の回答をもとに自動生成した構成図です。確認面談や社内説明資料にそのまま添付できます。</p>
+            <div id="scope-diagram-container" class="scope-diagram-box"></div>
+            <div class="drill-actions-group" style="margin-top:0.75rem;">
+              <button type="button" class="btn btn-sm" data-action="download-scope-svg">画像（SVG）で保存</button>
+              <button type="button" class="btn btn-sm" data-action="print-scope-pdf">PDFで保存 / 印刷</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="card" style="padding:0.95rem 1.2rem;">
+          <div class="page-footer-nav" style="margin:0;padding:0;border:none;">
+            <button type="button" class="btn" data-nav-page="policies">← STEP 3：規程作成へ戻る</button>
+            <button type="button" class="btn btn-primary" data-nav-page="apply">🏁 STEP 5：専門家確認・★3申請手順へ進む →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 5: 専門家確認・IPA申請（★3取得ゴール） ==================== -->
+      <section id="page-apply" class="page-section">
+        <div class="card">
+          <div class="page-head" style="margin-bottom:0.85rem;">
+            <div class="page-step-label" style="color:#b45309;">🏁 STEP 5 / 5｜登録セキスペ確認・IPA申請ガイド（★3取得ゴール）</div>
+            <h2>ここまでの書類を提出して、★3取得を完了させる3ステップ</h2>
+            <p>STEP 1〜4で作成した書類一式を使えば、ゼロからコンサルを頼まずに最短・低コストで公式登録まで進めます。</p>
+          </div>
+
+          <div class="apply-milestones-3">
+            <div class="apply-milestone-box">
+              <span class="apply-milestone-tag">① 専門家確認（約30分）</span>
+              <h3>登録セキスペによる画面確認・記名</h3>
+              <p>STEP 4で出力した公式Excelと確認用データを渡し、Zoom等の画面共有で実態確認・記名を受けます。</p>
+            </div>
+            <div class="apply-milestone-box">
+              <span class="apply-milestone-tag">② 自己適合宣言</span>
+              <h3>代表者署名 ＆ PDFハッシュ値の控え</h3>
+              <p>記名済シートを確認のうえ代表者が自己適合宣言書に署名し、下のツールでSHA-256ハッシュ値を計算して控えます。</p>
+            </div>
+            <div class="apply-milestone-box is-finish">
+              <span class="apply-milestone-tag">③ ゴール：★3取得完了！</span>
+              <h3>IPA窓口へ登録申請</h3>
+              <p>2027年3月受付開始予定。公的申請料は2028年3月末まで特例割引 <strong>10,000円</strong>（通常20,000円）。有効1年・翌年はデータ読込で5分更新できます。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 状況別の3カード（依頼メール自動作成） -->
         <div class="card" id="finish-line-playbook">
           <div class="page-head" style="margin-bottom:0.65rem;">
-            <h2>④ 書類完成後の進め方・依頼メール作成</h2>
-            <p>書類ができあがったら、あとは国家資格者「登録セキスペ」による約30分の確認・記名を受けてIPAへ申請するだけです。あなたの状況に合うメールを1クリックで作成できます。</p>
+            <h2>あなたの状況に合う進め方・依頼メール作成</h2>
+            <p>当てはまるカードを選ぶと、そのまま送れる依頼メール・提出メールを1クリックで作成できます。</p>
           </div>
 
           <div class="finish-situations-grid">
@@ -913,42 +960,38 @@
           </div>
         </div>
 
-        <details class="card details-card" id="export-card-2">
-          <summary>🗺️ ネットワーク構成図の確認・保存（SVG / PDF）</summary>
-          <div class="details-card-body">
-            <p style="margin:0 0 0.7rem;font-size:0.84rem;color:var(--text-sub);">STEP 1の回答をもとに自動生成した構成図です。確認面談や社内説明資料にそのまま添付できます。</p>
-            <div id="scope-diagram-container" class="scope-diagram-box"></div>
-            <div class="drill-actions-group" style="margin-top:0.75rem;">
-              <button type="button" class="btn btn-sm" data-action="download-scope-svg">画像（SVG）で保存</button>
-              <button type="button" class="btn btn-sm" data-action="print-scope-pdf">PDFで保存 / 印刷</button>
-            </div>
+        <!-- 申請用PDFハッシュ計算 ＆ 同業種平均データ -->
+        <div class="card" id="export-card-extra">
+          <div class="page-head" style="margin-bottom:0.75rem;">
+            <h2>申請用PDFハッシュ値の計算 ＆ 同業種平均データ</h2>
           </div>
-        </details>
+          <div style="padding-bottom:1rem;margin-bottom:1rem;border-bottom:1px solid var(--border);">
+            <p style="margin:0 0 0.55rem;font-size:0.84rem;color:var(--text-sub);">IPA申請様式（様式-1）に記入するハッシュ値（SHA-256）を、ファイルを手元から出さずに計算できます。</p>
+            <label class="btn btn-sm" for="hash-file-input" style="cursor:pointer;">PDFファイルを選んで計算する</label>
+            <input type="file" id="hash-file-input" style="display:none;" />
+            <div id="hash-output" style="display:none;margin-top:0.65rem;padding:0.65rem 0.85rem;background:var(--bg-subtle);border:1px solid var(--border);border-radius:6px;font-family:var(--font-mono);font-size:0.78rem;word-break:break-all;"></div>
+          </div>
 
-        <details class="card details-card" id="export-card-extra">
-          <summary>🔢 申請用PDFハッシュ値の計算・同業種平均データ詳細</summary>
-          <div class="details-card-body">
-            <div style="padding-bottom:1rem;margin-bottom:1rem;border-bottom:1px solid var(--border);">
-              <p style="margin:0 0 0.55rem;font-size:0.84rem;color:var(--text-sub);">IPA申請様式（様式-1）に記入するハッシュ値（SHA-256）を、ファイルを手元から出さずに計算できます。</p>
-              <label class="btn btn-sm" for="hash-file-input" style="cursor:pointer;">PDFファイルを選んで計算する</label>
-              <input type="file" id="hash-file-input" style="display:none;" />
-              <div id="hash-output" style="display:none;margin-top:0.65rem;padding:0.65rem 0.85rem;background:var(--bg-subtle);border:1px solid var(--border);border-radius:6px;font-family:var(--font-mono);font-size:0.78rem;word-break:break-all;"></div>
-            </div>
-
-            <div id="company-benchmark-box">
-              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.45rem;margin-bottom:0.55rem;">
-                <strong style="font-size:0.9rem;">📊 全国・同じ業種の平均データ（5社以上で公開）</strong>
-                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-                  <button type="button" class="btn btn-sm btn-primary" data-action="sync-and-load-benchmarks">最新データを読み込む</button>
-                  <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">保護仕様を確認</button>
-                </div>
-              </div>
-              <div id="company-benchmark-content" style="font-size:0.84rem;color:var(--text-sub);">
-                診断完了または「最新データを読み込む」で、全国・同業種の平均達成率と比較できます。
+          <div id="company-benchmark-box">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.45rem;margin-bottom:0.55rem;">
+              <strong style="font-size:0.9rem;">📊 全国・同じ業種の平均データ（5社以上で公開）</strong>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                <button type="button" class="btn btn-sm btn-primary" data-action="sync-and-load-benchmarks">最新データを読み込む</button>
+                <button type="button" class="btn btn-sm" data-action="open-telemetry-preview">保護仕様を確認</button>
               </div>
             </div>
+            <div id="company-benchmark-content" style="font-size:0.84rem;color:var(--text-sub);">
+              診断完了または「最新データを読み込む」で、全国・同業種の平均達成率と比較できます。
+            </div>
           </div>
-        </details>
+        </div>
+
+        <div class="card" style="padding:0.95rem 1.2rem;">
+          <div class="page-footer-nav" style="margin:0;padding:0;border:none;">
+            <button type="button" class="btn" data-nav-page="export">← STEP 4：点検・Excel出力へ戻る</button>
+            <button type="button" class="btn" data-nav-page="intro">🗺️ 全体マップ（ホーム）へ戻る</button>
+          </div>
+        </div>
       </section>
 
       <!-- ==================== プロ向け: 登録セキスペ確認画面 ==================== -->
@@ -1259,11 +1302,11 @@
     </main>
   </div>
 
-  <!-- スマホ用ボトムナビ（ホーム＋1〜4に統一） -->
+  <!-- スマホ用ボトムナビ（全体図＋1〜5に統一） -->
   <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="スマホ用ステップ切替">
     <button type="button" class="m-nav-btn active" data-nav-page="intro">
       <span class="m-nav-num">H</span>
-      <span class="m-nav-txt">ホーム</span>
+      <span class="m-nav-txt">全体図</span>
     </button>
     <button type="button" class="m-nav-btn" data-nav-page="check">
       <span class="m-nav-num">1</span>
@@ -1280,6 +1323,10 @@
     <button type="button" class="m-nav-btn" data-nav-page="export">
       <span class="m-nav-num">4</span>
       <span class="m-nav-txt">4.出力</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-nav-page="apply">
+      <span class="m-nav-num">5</span>
+      <span class="m-nav-txt">5.申請</span>
     </button>
   </nav>
 
@@ -1396,6 +1443,6 @@
   <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
 
   <script src="./scs_bundle_data.js?v=ef2bad78" defer></script>
-  <script src="./app.js?v=bf278a42" defer></script>
+  <script src="./app.js?v=684d5ffa" defer></script>
 </body>
 </html>
