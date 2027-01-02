@@ -160,6 +160,25 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
 
+  function formatSlashDate(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    let m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) return `${m[1]}/${m[2]}/${m[3]}`;
+    m = s.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日$/);
+    if (m) return `${m[1]}/${String(m[2]).padStart(2, "0")}/${String(m[3]).padStart(2, "0")}`;
+    return s;
+  }
+
+  function calcOneMonthLaterSlash(raw) {
+    const norm = formatSlashDate(raw);
+    const m = norm.match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
+    if (!m) return "確認日から原則1か月以内";
+    const dt = new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+    dt.setMonth(dt.getMonth() + 1);
+    return `${dt.getFullYear()}/${String(dt.getMonth() + 1).padStart(2, "0")}/${String(dt.getDate()).padStart(2, "0")}`;
+  }
+
   // Official NTA 13-digit Corporate Number Check-Digit Calculator & Validator
   function calcCorpNumCheckDigit(twelveDigits) {
     let sum = 0;
@@ -270,7 +289,16 @@
         supply_tier: "TIER_1",
         region_block: "KANTO",
         last_inspection_date: todayStr(),
-        last_drill_date: todayStr()
+        last_drill_date: todayStr(),
+        riss_reviewer_name: "",
+        riss_expert_id: "",
+        riss_affiliation: "社外",
+        riss_involvement: "関与なし",
+        riss_confirm_date: "",
+        hash_report_author: "",
+        hash_target_pdf_name: "",
+        hash_target_sha256: "",
+        hash_calc_date: ""
       },
       drillChecks: {
         scene1: true, scene2: true, scene3: true, scene4: true,
@@ -405,6 +433,7 @@
   function buildTemplateVarsFor(targetState) {
     const c = targetState.company;
     const env = targetState.env;
+    const isSample = Boolean(targetState.isSampleData) || String(c.org_name || "").trim() === "株式会社サンプル製作所";
     const cloudMap = {
       M365_BIZ_STANDARD: "Microsoft 365",
       M365_BIZ_PREMIUM: "Microsoft 365 Business Premium",
@@ -428,23 +457,100 @@
       (parseInt(c.count_emp, 10) || 0) +
       (parseInt(c.count_temp, 10) || 0);
 
+    const rawHq = String(c.hq_location || "").trim();
+    const cleanHq = !isSample && rawHq === "東京都大田区蒲田X-X-X" ? "本社・各事業所" : (rawHq || "本社・各事業所");
+    const rawOrg = String(c.org_name || "").trim();
+    const cleanOrg = rawOrg || "当社";
+    const rawMaker = String(c.router_maker || "").trim();
+    const rawModel = String(c.router_model || "").trim();
+    const cleanRouterMaker = !isSample && rawMaker === "YAMAHA" && !rawModel
+      ? ""
+      : rawMaker;
+    const cleanRouterModel = rawModel;
+    const defaultRouterLabel = env.networkBoundary === "UTM_MANAGED" ? "業務用UTM（FW機能付）" : "業務用ルータ（FW機能付標準機）";
+    const routerFullLabel = [cleanRouterMaker, cleanRouterModel].filter(Boolean).join(" ") || defaultRouterLabel;
+    const cleanRouterMaintainer = String(c.router_maintainer || "").trim() || "社内管理担当（および保守契約先）";
+    const rawVendor = String(c.it_vendor_name || "").trim();
+    const cleanVendorName = !isSample && rawVendor === "地域ITサポート株式会社"
+      ? cleanRouterMaintainer
+      : (rawVendor || cleanRouterMaintainer);
+    const rawVendorPhone = String(c.it_vendor_phone || "").trim();
+    const cleanVendorPhone = !isSample && /XXXX/.test(rawVendorPhone)
+      ? "（保守契約窓口一覧に記載）"
+      : (rawVendorPhone || "（保守契約窓口一覧に記載）");
+    const rawVendorContact = String(c.it_vendor_contact || "").trim();
+    const cleanVendorContact = !isSample && /example\.jp/.test(rawVendorContact)
+      ? "（保守契約窓口一覧に記載）"
+      : (rawVendorContact || "（保守契約窓口一覧に記載）");
+    const rawExecPhone = String(c.exec_phone || "").trim();
+    const cleanDeptPhone = String(c.dept_phone || "").trim() || "（社内緊急連絡網に記載）";
+    const cleanExecPhone = !isSample && /XXXX/.test(rawExecPhone)
+      ? cleanDeptPhone
+      : (rawExecPhone || cleanDeptPhone);
+    const rawExecEmail = String(c.exec_email || "").trim();
+    const cleanDeptEmail = String(c.dept_email || "").trim() || "（社内緊急連絡網に記載）";
+    const cleanExecEmail = !isSample && /sample-mfg\.co\.jp/.test(rawExecEmail)
+      ? cleanDeptEmail
+      : (rawExecEmail || cleanDeptEmail);
+    const rawPartner = String(c.partner_1_name || "").trim();
+    const cleanPartner = !isSample && rawPartner === "主要取引先メーカー株式会社"
+      ? "主要取引先各社"
+      : (rawPartner || "主要取引先各社");
+    const cleanPcMaker = String(c.pc_maker_1 || "").trim() || "業務用標準PC";
+    const cleanPcCount = String(c.pc_count_1 || "").trim() || "全対象";
+    const cleanBcpSys = String(c.bcp_business_system || "").trim() || "基幹業務・受発注管理システム";
+    const cleanDept = String(c.security_dept_name || "").trim() || "情報セキュリティ担当部署";
+    const cleanLead = String(c.security_lead_name || "").trim() || "情報セキュリティ実務担当者";
+    const cleanRepTitle = String(c.representative_title || "").trim() || "代表取締役";
+    const cleanRepName = String(c.representative_name || "").trim() || "代表者";
+    const cleanExecTitle = String(c.security_executive_title || "").trim() || cleanRepTitle;
+    const cleanExecName = String(c.security_executive_name || "").trim() || cleanRepName;
+    const cloudLabel = cloudMap[env.cloudSuite] || "業務クラウドサービス";
+
     return Object.assign({}, c, {
+      org_name: cleanOrg,
+      hq_location: cleanHq,
+      representative_title: cleanRepTitle,
+      representative_name: cleanRepName,
+      security_executive_title: cleanExecTitle,
+      security_executive_name: cleanExecName,
+      security_dept_name: cleanDept,
+      security_lead_name: cleanLead,
+      dept_phone: cleanDeptPhone,
+      dept_email: cleanDeptEmail,
+      exec_phone: cleanExecPhone,
+      exec_email: cleanExecEmail,
+      it_vendor_name: cleanVendorName,
+      it_vendor_phone: cleanVendorPhone,
+      it_vendor_contact: cleanVendorContact,
+      partner_1_name: cleanPartner,
+      bcp_business_system: cleanBcpSys,
+      router_maker: cleanRouterMaker,
+      router_model: cleanRouterModel,
+      router_full_label: routerFullLabel,
+      router_maintainer: cleanRouterMaintainer,
+      pc_maker_1: cleanPcMaker,
+      pc_count_1: cleanPcCount,
       doc_version: "1.0",
       established_date: c.last_inspection_date || todayStr(),
       updated_date: c.last_inspection_date || todayStr(),
       declaration_date: todayStr(),
       fiscal_year: String(new Date().getFullYear()),
-      primary_cloud_suite: cloudMap[env.cloudSuite] || "Microsoft 365",
+      primary_cloud_suite: cloudLabel,
       approved_storage_name:
         env.cloudSuite === "GOOGLE_WORKSPACE"
           ? "Google Workspace 共有ドライブ（アクセス権限制限フォルダ）"
+          : env.cloudSuite === "OTHER_SAAS"
+          ? "業務クラウドストレージ（アクセス権限制限フォルダ）"
           : "Microsoft 365 SharePoint / OneDrive（アクセス権限制限サイト）",
       policy_portal_location:
         env.cloudSuite === "GOOGLE_WORKSPACE"
           ? "Google Workspace 全社共有ドライブおよび事業所内掲示"
+          : env.cloudSuite === "OTHER_SAAS"
+          ? "社内ポータル・業務クラウドおよび事業所内掲示"
           : "Microsoft 365 SharePoint 全社ポータルおよび事業所内掲示",
       policy_notify_method: "全社メール・社内チャット通知および定例会議",
-      scope_summary: `${c.hq_location}の社内業務ネットワーク、全業務端末（${c.pc_count_1}台）、および${cloudMap[env.cloudSuite] || "業務クラウド"}一式`,
+      scope_summary: `${cleanHq}の社内業務ネットワーク、全業務端末（${cleanPcCount}台）、および${cloudLabel}一式`,
       excluded_scope_summary: env.scopeFlags && env.scopeFlags.hasGuestWifi
         ? "来客用ゲストWi-Fi（VLAN分離済）および多要素認証アプリ・通話のみに用いる個人所有スマートフォン"
         : "多要素認証アプリ・通話のみに用いる個人所有スマートフォン",
@@ -463,20 +569,20 @@
       mobile_clause: "",
       detection_mechanism:
         env.networkBoundary === "UTM_MANAGED"
-          ? `境界UTM（${c.router_maker} ${c.router_model}）不正通信遮断＋端末保護`
-          : `境界FW（${c.router_maker} ${c.router_model}）＋端末Microsoft Defenderリアルタイム・ネットワーク保護`,
-      backup_targets: `重要な機密情報（図面・顧客・受発注・人事財務）および${c.bcp_business_system}データ`,
+          ? `境界UTM（${routerFullLabel}）不正通信遮断＋端末保護`
+          : `境界FW（${routerFullLabel}）＋端末${avMap[env.endpointOs] || "標準保護"}リアルタイム・ネットワーク保護`,
+      backup_targets: `重要な機密情報（図面・顧客・受発注・人事財務）および${cleanBcpSys}データ`,
       backup_frequency: "日次自動取得",
       backup_retention: "30日以上の世代保持",
       backup_location_high_conf: "業務ネットワークから分離された専用クラウドバックアップ領域および施錠保管の外付けSSD",
-      bcp_system_1_name: `${cloudMap[env.cloudSuite] || "Microsoft 365"} 及び ${c.bcp_business_system}`,
-      asset_owner_1: c.security_lead_name,
-      asset_dept_1: c.security_dept_name,
-      asset_contact_1: c.dept_email,
-      asset_owner_2: c.security_lead_name,
-      asset_contact_2: c.dept_email,
+      bcp_system_1_name: `${cloudLabel} 及び ${cleanBcpSys}`,
+      asset_owner_1: cleanLead,
+      asset_dept_1: cleanDept,
+      asset_contact_1: cleanDeptEmail,
+      asset_owner_2: cleanLead,
+      asset_contact_2: cleanDeptEmail,
       admin_count: "2",
-      high_conf_cloud_list: `${cloudMap[env.cloudSuite] || "Microsoft 365"}、${c.bcp_business_system}`,
+      high_conf_cloud_list: `${cloudLabel}、${cleanBcpSys}`,
       count_total: String(totalStaff),
       sample_onboard_date: todayStr()
     });
@@ -488,7 +594,11 @@
 
   function interpolate(text, vars) {
     if (!text) return "";
-    return text.replace(/\{\{([a-zA-Z0-9_]+)\}\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : `{{${k}}}`));
+    const normalized =
+      vars && vars.router_full_label !== undefined
+        ? text.replace(/\{\{router_maker\}\}\s+\{\{router_model\}\}/g, vars.router_full_label)
+        : text;
+    return normalized.replace(/\{\{([a-zA-Z0-9_]+)\}\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : `{{${k}}}`));
   }
 
   function resolveStandardCriterionAnswersFor(targetState, rule) {
@@ -981,23 +1091,32 @@
 
     // --- Sheet 2: 【★3用】アセスメントシート (Header O1:P16 + Table A18:R126) ---
     const sigStyle = reviewerSig ? 5 : 4;
+    const repLabel = `${c.representative_title || "代表取締役"} ${c.representative_name || ""}`.trim();
+    const confSlash = reviewerSig ? formatSlashDate(reviewerSig.date) : "";
+    const todaySlash = formatSlashDate(isoDateStr());
+    const isIsoConf = /^\d{4}\/\d{2}\/\d{2}$/.test(confSlash);
+    const declSlash = reviewerSig
+      ? (reviewerSig.declarationDate
+          ? formatSlashDate(reviewerSig.declarationDate)
+          : (isIsoConf && todaySlash < confSlash ? confSlash : todaySlash))
+      : "";
     const headerPairs = [
       [1, "1.登録組織に関する情報", "", 2],
-      [2, "登録組織の名称", `${c.org_name}${c.corporate_number ? `（法人番号：${c.corporate_number}）` : ""}`, 4],
-      [3, "登録組織の住所", c.hq_location, 4],
+      [2, "登録組織の名称", `${vars.org_name}${c.corporate_number ? `（法人番号：${c.corporate_number}）` : ""}`, 4],
+      [3, "登録組織の住所", vars.hq_location, 4],
       [4, "取得単位", "a. 法人全体", 4],
       [5, "適用範囲", vars.scope_summary, 4],
       [6, "2.★3確認責任者による確認", "", 2],
       [7, "第4章に基づく妥当性確認結果", reviewerSig ? "適用される★3要求事項・評価基準を全て満たしていると判断した（確認済）" : "（★3確認責任者による確認前）", sigStyle],
       [8, "★3確認責任者の氏名（署名または記名）", reviewerSig ? reviewerSig.name : "", sigStyle],
       [9, "セキュリティ専門家ID", reviewerSig ? reviewerSig.expertId : "", sigStyle],
-      [10, "確認日", reviewerSig ? reviewerSig.date : "", sigStyle],
+      [10, "確認日", reviewerSig ? confSlash : "", sigStyle],
       [11, "3.自己適合宣言", "", 2],
       [12, "自己適合宣言文", "上記の取得単位及び適用範囲は、★3要求事項・評価基準に適合していることを宣言する。", 3],
       [13, "参照した要求事項・評価基準のバージョン", "SCS-400 Ver.1.1", 4],
       [14, "参照した自己評価等ガイドのバージョン", "SCS-410 v1.0.1", 4],
-      [15, "宣言者の役職・氏名（署名または記名）", `${c.representative_title} ${c.representative_name}`, 4],
-      [16, "宣言日", vars.declaration_date, 4]
+      [15, "宣言者の役職・氏名（署名または記名）", reviewerSig ? repLabel : `（★3確認責任者の確認完了後に代表者が確認・記名予定：${repLabel}）`, 4],
+      [16, "宣言日", reviewerSig ? declSlash : "（確認責任者の確認完了後に記入）", 4]
     ];
 
     const s2RowsXml = [];
@@ -1188,8 +1307,244 @@
     const blob = new Blob([bytes], {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     });
-    triggerBlobDownload(blob, `SCS-410AP_星3アセスメントシート_${state.company.org_name}.xlsx`);
-    notify("公式形式アセスメントシート（.xlsx / 2シート全回答入力済）を保存しました。");
+    triggerBlobDownload(blob, `SCS-410AP_星3アセスメントシート_${state.company.org_name || "評価対象組織"}.xlsx`);
+    notify("確認・保管用アセスメントシート（.xlsx / 2シート全回答入力済・確認責任者確認前）を保存しました。");
+  };
+
+  // =========================================================================
+  // Official IPA SCS-610 (2026/12/24) 様式-1: ハッシュ値報告書（★3） Generator
+  // =========================================================================
+  function getHashReportDataFor(targetState, overrides) {
+    const st = targetState || state;
+    const c = st.company || {};
+    const vars = buildTemplateVarsFor(st);
+    const ov = overrides || {};
+    const todaySlash = formatSlashDate(isoDateStr());
+    const shaRaw = ov.sha256 !== undefined ? ov.sha256 : (c.hash_target_sha256 || "");
+    const shaClean = String(shaRaw || "").replace(/\s+/g, "");
+    const rawPdfName = ov.pdfFileName !== undefined ? ov.pdfFileName : (c.hash_target_pdf_name || "");
+    const rawAuthor = ov.authorName !== undefined ? ov.authorName : (c.hash_report_author || c.security_lead_name || c.representative_name || "");
+    const rawExpert = ov.expertName !== undefined ? ov.expertName : (c.riss_reviewer_name || "");
+    const rawExpertId = ov.expertId !== undefined ? ov.expertId : (c.riss_expert_id || "");
+    const rawAff = ov.affiliation !== undefined ? ov.affiliation : (c.riss_affiliation || "社外");
+    const rawInv = ov.involvement !== undefined ? ov.involvement : (c.riss_involvement || "関与なし");
+    const rawCalcDate = ov.calcDate !== undefined ? ov.calcDate : (c.hash_calc_date || todaySlash);
+    const rawReportDate = ov.reportDate !== undefined ? ov.reportDate : todaySlash;
+    const rawOrgName = ov.orgName !== undefined ? ov.orgName : (String(c.org_name || "").trim() || vars.org_name);
+    const rawScope = ov.scopeSummary !== undefined ? ov.scopeSummary : vars.scope_summary;
+    const rawTool = ov.toolName !== undefined ? ov.toolName : "Webブラウザ標準 Web Crypto API (SHA-256)";
+    return {
+      reportDate: formatSlashDate(rawReportDate),
+      authorName: String(rawAuthor || ""),
+      orgName: String(rawOrgName || ""),
+      scopeUnit: "全社（a. 法人全体）",
+      scopeSummary: String(rawScope || ""),
+      expertName: String(rawExpert || ""),
+      expertId: String(rawExpertId || ""),
+      affiliation: rawAff === "社内" ? "社内" : "社外",
+      involvement: rawInv === "関与あり" ? "関与あり" : "関与なし",
+      pdfFileName: String(rawPdfName || ""),
+      sha256: shaClean,
+      sha256Length: String(shaClean.length),
+      calcDate: formatSlashDate(rawCalcDate),
+      toolName: String(rawTool || "")
+    };
+  }
+
+  function buildOfficialHashReportXlsxBytes(targetState, overrides) {
+    const d = getHashReportDataFor(targetState, overrides);
+    const rowsXml = [
+      `<row r="2" ht="24" customHeight="1">${xlsxInlineCell("B", 2, "様式-1", 1)}</row>`,
+      `<row r="4" ht="28" customHeight="1">${xlsxInlineCell("B", 4, "SCS評価制度 ハッシュ値報告書（★3）", 1)}</row>`,
+      `<row r="5" ht="20" customHeight="1">${xlsxInlineCell("B", 5, "（2026/12/24版）", 3)}</row>`,
+      `<row r="8" ht="24" customHeight="1">${xlsxInlineCell("B", 8, "記入日", 2)}${xlsxInlineCell("C", 8, d.reportDate, 4)}</row>`,
+      `<row r="9" ht="24" customHeight="1">${xlsxInlineCell("B", 9, "記入者名", 2)}${xlsxInlineCell("C", 9, d.authorName, 4)}</row>`,
+      `<row r="12" ht="24" customHeight="1">${xlsxInlineCell("B", 12, "1. 登録希望組織の情報", 2)}${xlsxInlineCell("C", 12, "", 2)}${xlsxInlineCell("D", 12, "", 2)}${xlsxInlineCell("E", 12, "", 2)}</row>`,
+      `<row r="13" ht="24" customHeight="1">${xlsxInlineCell("B", 13, "登録希望組織名", 2)}${xlsxInlineCell("C", 13, d.orgName, 4)}</row>`,
+      `<row r="14" ht="24" customHeight="1">${xlsxInlineCell("B", 14, "取得単位", 2)}${xlsxInlineCell("C", 14, d.scopeUnit, 4)}</row>`,
+      `<row r="15" ht="40" customHeight="1">${xlsxInlineCell("B", 15, "適用範囲", 2)}${xlsxInlineCell("C", 15, d.scopeSummary, 4)}</row>`,
+      `<row r="17" ht="24" customHeight="1">${xlsxInlineCell("B", 17, "2. ★３確認責任者の情報", 2)}${xlsxInlineCell("C", 17, "", 2)}${xlsxInlineCell("D", 17, "", 2)}${xlsxInlineCell("E", 17, "", 2)}</row>`,
+      `<row r="18" ht="24" customHeight="1">${xlsxInlineCell("B", 18, "★３確認責任者氏名", 2)}${xlsxInlineCell("C", 18, d.expertName, 4)}</row>`,
+      `<row r="19" ht="24" customHeight="1">${xlsxInlineCell("B", 19, "SCSセキュリティ専門家ID", 2)}${xlsxInlineCell("C", 19, d.expertId, 4)}</row>`,
+      `<row r="20" ht="24" customHeight="1">${xlsxInlineCell("B", 20, "社内／社外", 2)}${xlsxInlineCell("C", 20, d.affiliation, 4)}</row>`,
+      `<row r="21" ht="24" customHeight="1">${xlsxInlineCell("B", 21, "構築・運用への関与", 2)}${xlsxInlineCell("C", 21, d.involvement, 4)}</row>`,
+      `<row r="23" ht="24" customHeight="1">${xlsxInlineCell("B", 23, "3. ハッシュ値の情報", 2)}${xlsxInlineCell("C", 23, "", 2)}${xlsxInlineCell("D", 23, "", 2)}${xlsxInlineCell("E", 23, "", 2)}</row>`,
+      `<row r="24" ht="26" customHeight="1">${xlsxInlineCell("B", 24, "対象のPDFファイル名", 2)}${xlsxInlineCell("C", 24, d.pdfFileName, 4)}</row>`,
+      `<row r="25" ht="34" customHeight="1">${xlsxInlineCell("B", 25, "ハッシュ値（※）（SHA-256）", 2)}${xlsxInlineCell("C", 25, d.sha256, 4)}${xlsxInlineCell("D", 25, "文字数", 2)}${xlsxInlineCell("E", 25, d.sha256Length, 4)}</row>`,
+      `<row r="26" ht="24" customHeight="1">${xlsxInlineCell("B", 26, "ハッシュ値算出日", 2)}${xlsxInlineCell("C", 26, d.calcDate, 4)}</row>`,
+      `<row r="27" ht="24" customHeight="1">${xlsxInlineCell("B", 27, "算出に使用したツール（任意）", 2)}${xlsxInlineCell("C", 27, d.toolName, 4)}</row>`,
+      `<row r="28" ht="20" customHeight="1">${xlsxInlineCell("B", 28, "※ハッシュ値は、対象PDFファイルに対して算出された値を、空白や改行を加えずに記入してください。", 3)}</row>`,
+      `<row r="29" ht="20" customHeight="1">${xlsxInlineCell("B", 29, "※ハッシュ値が64文字であることを確認してください。", 3)}</row>`,
+      `<row r="30" ht="20" customHeight="1">${xlsxInlineCell("B", 30, "※ハッシュ値の算出に使用したPDFファイルは、ハッシュ値計算日から登録有効期間の満了日まで、", 3)}</row>`,
+      `<row r="31" ht="20" customHeight="1">${xlsxInlineCell("B", 31, "組織内で保管してください。", 3)}</row>`
+    ];
+
+    const sheetXml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+      `<cols>` +
+      `<col min="1" max="1" width="4" customWidth="1"/>` +
+      `<col min="2" max="2" width="30" customWidth="1"/>` +
+      `<col min="3" max="3" width="66" customWidth="1"/>` +
+      `<col min="4" max="4" width="10" customWidth="1"/>` +
+      `<col min="5" max="5" width="8" customWidth="1"/>` +
+      `</cols>` +
+      `<sheetData>${rowsXml.join("")}</sheetData>` +
+      `<mergeCells count="3">` +
+      `<mergeCell ref="B12:E12"/><mergeCell ref="B17:E17"/><mergeCell ref="B23:E23"/>` +
+      `</mergeCells>` +
+      `</worksheet>`;
+
+    const stylesXml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+      `<fonts count="3">` +
+      `<font><sz val="10"/><name val="Yu Gothic"/></font>` +
+      `<font><b/><sz val="10"/><name val="Yu Gothic"/></font>` +
+      `<font><b/><sz val="14"/><name val="Yu Gothic"/></font>` +
+      `</fonts>` +
+      `<fills count="4">` +
+      `<fill><patternFill patternType="none"/></fill>` +
+      `<fill><patternFill patternType="gray125"/></fill>` +
+      `<fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>` +
+      `<fill><patternFill patternType="solid"><fgColor rgb="FFF0FDFA"/></patternFill></fill>` +
+      `</fills>` +
+      `<borders count="2">` +
+      `<border><left/><right/><top/><bottom/><diagonal/></border>` +
+      `<border><left style="thin"><color rgb="FF94A3B8"/></left><right style="thin"><color rgb="FF94A3B8"/></right><top style="thin"><color rgb="FF94A3B8"/></top><bottom style="thin"><color rgb="FF94A3B8"/></bottom><diagonal/></border>` +
+      `</borders>` +
+      `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>` +
+      `<cellXfs count="5">` +
+      `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>` +
+      `<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>` +
+      `<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>` +
+      `<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyFont="1"/>` +
+      `<xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>` +
+      `</cellXfs>` +
+      `</styleSheet>`;
+
+    const workbookXml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+      `<sheets><sheet name="★3" sheetId="1" r:id="rId1"/></sheets>` +
+      `</workbook>`;
+
+    const wbRelsXml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+      `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>` +
+      `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>` +
+      `</Relationships>`;
+
+    const rootRelsXml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+      `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>` +
+      `</Relationships>`;
+
+    const contentTypesXml =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+      `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+      `<Default Extension="xml" ContentType="application/xml"/>` +
+      `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>` +
+      `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>` +
+      `<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>` +
+      `</Types>`;
+
+    return buildStoreZipBytes([
+      { name: "[Content_Types].xml", content: contentTypesXml },
+      { name: "_rels/.rels", content: rootRelsXml },
+      { name: "xl/workbook.xml", content: workbookXml },
+      { name: "xl/_rels/workbook.xml.rels", content: wbRelsXml },
+      { name: "xl/styles.xml", content: stylesXml },
+      { name: "xl/worksheets/sheet1.xml", content: sheetXml }
+    ]);
+  }
+
+  window.downloadHashReportXlsx = function () {
+    const d = getHashReportDataFor(state);
+    if (!/^[0-9a-fA-F]{64}$/.test(d.sha256)) {
+      notify("先に手順1で記名・宣言済PDFを選択し、64文字のSHA-256ハッシュ値を算出してください。");
+      return;
+    }
+    const bytes = buildOfficialHashReportXlsxBytes(state);
+    const blob = new Blob([bytes], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    });
+    triggerBlobDownload(blob, `SCS-610_様式-1_ハッシュ値報告書_星3_${state.company.org_name || "申請組織"}.xlsx`);
+    notify("IPA提出用「様式-1 ハッシュ値報告書（★3）.xlsx」を保存しました。内容を確認のうえPDF化してIPAへ提出してください。");
+  };
+
+  window.printHashReportPdf = function () {
+    const d = getHashReportDataFor(state);
+    const printEl = document.getElementById("print-only-container");
+    if (!printEl) return;
+    printEl.innerHTML = `
+      <div>
+        <div style="font-size:10pt;color:#475569;margin-bottom:4px;">様式-1（SCS-610 2026/12/24版準拠）</div>
+        <h1 style="margin:0 0 10px;">SCS評価制度 ハッシュ値報告書（★3）</h1>
+        <table style="margin-bottom:14px;">
+          <tbody>
+            <tr><th style="width:30%;">記入日</th><td>${xmlEscape(d.reportDate)}</td></tr>
+            <tr><th>記入者名</th><td>${xmlEscape(d.authorName)}</td></tr>
+          </tbody>
+        </table>
+        <h2>1. 登録希望組織の情報</h2>
+        <table>
+          <tbody>
+            <tr><th style="width:30%;">登録希望組織名</th><td>${xmlEscape(d.orgName)}</td></tr>
+            <tr><th>取得単位</th><td>${xmlEscape(d.scopeUnit)}</td></tr>
+            <tr><th>適用範囲</th><td>${xmlEscape(d.scopeSummary)}</td></tr>
+          </tbody>
+        </table>
+        <h2>2. ★３確認責任者の情報</h2>
+        <table>
+          <tbody>
+            <tr><th style="width:30%;">★３確認責任者氏名</th><td>${xmlEscape(d.expertName || "（未記入）")}</td></tr>
+            <tr><th>SCSセキュリティ専門家ID</th><td>${xmlEscape(d.expertId || "（未記入）")}</td></tr>
+            <tr><th>社内／社外</th><td>${xmlEscape(d.affiliation)}</td></tr>
+            <tr><th>構築・運用への関与</th><td>${xmlEscape(d.involvement)}</td></tr>
+          </tbody>
+        </table>
+        <h2>3. ハッシュ値の情報</h2>
+        <table>
+          <tbody>
+            <tr><th style="width:30%;">対象のPDFファイル名</th><td>${xmlEscape(d.pdfFileName || "（未記入）")}</td></tr>
+            <tr><th>ハッシュ値（※）（SHA-256）</th><td style="font-family:monospace;font-size:9pt;word-break:break-all;">${xmlEscape(d.sha256 || "（未算出）")}（${xmlEscape(d.sha256Length)}文字）</td></tr>
+            <tr><th>ハッシュ値算出日</th><td>${xmlEscape(d.calcDate)}</td></tr>
+            <tr><th>算出に使用したツール（任意）</th><td>${xmlEscape(d.toolName)}</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:8.5pt;color:#334155;line-height:1.65;margin-top:14px;">
+          ※ハッシュ値は、対象PDFファイルに対して算出された値を、空白や改行を加えずに記入してください。<br/>
+          ※ハッシュ値が64文字であることを確認してください。<br/>
+          ※ハッシュ値の算出に使用したPDFファイルは、ハッシュ値計算日から登録有効期間の満了日まで、組織内で保管してください。
+        </p>
+      </div>`;
+    notify("様式-1 ハッシュ値報告書（★3）のPDF保存・印刷画面を開きます。");
+    setTimeout(() => window.print(), 120);
+  };
+
+  window.downloadFinalDeclaredXlsx = function () {
+    const c = state.company || {};
+    const rName = String(c.riss_reviewer_name || "").trim();
+    const rId = String(c.riss_expert_id || "").trim();
+    if (!rName || !rId) {
+      notify("先に支援士からの記名済ファイル（.json）を読み込むか、下の確認責任者氏名・SCSセキュリティ専門家IDを入力してください。");
+      return;
+    }
+    const rDate = String(c.riss_confirm_date || isoDateStr()).trim();
+    const bytes = buildOfficialXlsxBytes(state, {
+      name: rName,
+      expertId: rId,
+      date: rDate
+    });
+    const blob = new Blob([bytes], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    });
+    triggerBlobDownload(blob, `SCS-410AP_最終自己適合宣言済_${c.org_name || "評価対象組織"}.xlsx`);
+    notify("確認責任者記名・代表者自己適合宣言日入りの最終アセスメントシート（.xlsx）を保存しました。全2シートを1つのPDFにしてSHA-256を計算してください。");
   };
 
   // =========================================================================
@@ -1416,6 +1771,9 @@
     const corpOk = isValidCorporateNumber(c.corporate_number);
     const emailOk = isCorporateDomainEmail(c.dept_email);
     const inspOk = isInspectionWithin365Days(c.last_inspection_date);
+    const repVal = String(c.representative_name || "").trim();
+    const hqVal = String(c.hq_location || "").trim();
+    const repHqOk = repVal.length > 0 && hqVal.length > 0;
 
     const checks = [
       {
@@ -1449,6 +1807,15 @@
         fixLabel: "入力 →"
       },
       {
+        ok: repHqOk,
+        label: repHqOk
+          ? `代表者・所在地：${repVal} ／ ${hqVal}`
+          : "代表者氏名・本社所在地（自己適合宣言・公式Excel必須）",
+        fixType: "focus",
+        fixTarget: repVal.length === 0 ? "exp-representative_name" : "exp-hq_location",
+        fixLabel: "入力 →"
+      },
+      {
         ok: emailOk,
         label: emailOk
           ? `独自ドメインメール：${String(c.dept_email || "").trim()}`
@@ -1474,6 +1841,7 @@
       stats,
       orgOk,
       corpOk,
+      repHqOk,
       emailOk,
       inspOk
     };
@@ -1734,10 +2102,10 @@
       const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
       triggerBlobDownload(blob, `SCS_支援士確認引き継ぎ_${state.company.org_name}_${isoDateStr()}.scs-handoff.json`);
       clearDirty();
-      notify("支援士・発注元への引き継ぎパッケージ（.scs-handoff.json）を保存しました。");
+      notify("共有ファイル（完成版 .scs-handoff.json）を保存しました。登録セキスペ・取引先への送付、または後日の再開に使えます。");
       sendTelemetryIfConsented("COMPANY_EXPORT", state, false).catch(() => {});
     } catch (err) {
-      notify(err && err.message ? err.message : "引き継ぎパッケージの出力に失敗しました。");
+      notify(err && err.message ? err.message : "共有ファイルの出力に失敗しました。");
     }
   };
 
@@ -1748,9 +2116,18 @@
       const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
       triggerBlobDownload(blob, `SCS_作業途中データ_${state.company.org_name}_${isoDateStr()}.scs-draft.json`);
       clearDirty();
-      notify("作業途中データ（.scs-draft.json）を手元に保存しました。");
+      notify("共有ファイル（途中経過版 .scs-draft.json）を保存しました。取引先への報告や後日の作業再開に使えます。");
     } catch (err) {
-      notify(err && err.message ? err.message : "途中データの保存に失敗しました。");
+      notify(err && err.message ? err.message : "共有ファイルの保存に失敗しました。");
+    }
+  };
+
+  window.exportSmartPackage = async function () {
+    const pf = evaluateHandoffPreflightFor(state);
+    if (pf.allPassed) {
+      await window.exportCertificationHandoff();
+    } else {
+      await window.exportLocalDraft();
     }
   };
 
@@ -2527,29 +2904,29 @@
       "org_name", "corporate_number", "representative_name", "hq_location",
       "security_executive_name", "security_dept_name", "security_lead_name",
       "exec_phone", "exec_email", "dept_phone", "dept_email",
-      "bcp_business_system", "router_model", "router_maintainer"
+      "it_vendor_name", "it_vendor_phone", "it_vendor_contact",
+      "bcp_business_system", "router_maker", "router_model", "router_maintainer",
+      "pc_maker_1", "partner_1_name",
+      "riss_reviewer_name", "riss_expert_id", "riss_confirm_date",
+      "hash_report_author", "hash_target_pdf_name", "hash_target_sha256", "hash_calc_date"
     ];
     clearKeys.forEach((k) => {
       state.company[k] = "";
     });
+    state.company.riss_affiliation = "社外";
+    state.company.riss_involvement = "関与なし";
     state.isSampleData = false;
     markDirty();
     saveSessionState();
     renderAll();
     const firstInp = document.getElementById("inp-org_name");
     if (firstInp && typeof firstInp.focus === "function") firstInp.focus();
-    notify("サンプルの会社・担当者情報を白紙にしました。自社情報をご入力ください。");
+    notify("サンプルの会社・取引先・機器情報を白紙にしました。自社情報をご入力ください。");
   }
 
   function resetSampleCompanyFields() {
     const sampleCo = defaultState().company;
-    const restoreKeys = [
-      "org_name", "corporate_number", "representative_title", "representative_name", "hq_location",
-      "security_executive_title", "security_executive_name", "security_dept_name", "security_lead_name",
-      "exec_phone", "exec_email", "dept_phone", "dept_email",
-      "bcp_business_system", "router_maker", "router_model", "router_maintainer", "pc_count_1"
-    ];
-    restoreKeys.forEach((k) => {
+    Object.keys(sampleCo).forEach((k) => {
       state.company[k] = sampleCo[k];
     });
     saveSessionState();
@@ -2632,6 +3009,31 @@
         <strong>${isAllClear ? "✓ 全基準完了" : `未完了 ${stats.remainingGaps} 基準`}：</strong>
         ${stats.totalCleared}/${stats.totalApplicable} 基準完了・免除 ${stats.totalNa}・点検日 ${xmlEscape(state.company.last_inspection_date || "未記録")}（下書きでもExcel出力可）
       </div>`;
+
+    const pf = evaluateHandoffPreflightFor(state);
+    const smartLine = document.getElementById("smart-package-status-line");
+    const smartBtn = document.getElementById("btn-export-smart-package");
+    const pfDetails = document.getElementById("export-preflight-details");
+    if (smartLine) {
+      if (pf.allPassed) {
+        smartLine.innerHTML =
+          `<span class="status-chip is-ready">確認提出OK（完成版）</span>` +
+          `全6項目クリア。このファイル1つで<strong>登録セキスペの確認・記名</strong>と<strong>取引先提出</strong>の両方に使えます。`;
+      } else {
+        const ngCount = pf.checks.filter((ch) => !ch.ok).length;
+        smartLine.innerHTML =
+          `<span class="status-chip is-draft">途中経過版（未完了 ${ngCount}項目）</span>` +
+          `今のままでも<strong>取引先への現状報告</strong>や<strong>後日の再開用</strong>として保存できます（完成版は下の6項目クリアで解放）。`;
+      }
+    }
+    if (smartBtn) {
+      smartBtn.textContent = pf.allPassed
+        ? "📤 提出・確認用ファイルを保存する（完成版 .json）"
+        : "📤 提出・共有ファイルを保存する（途中経過版 .json）";
+    }
+    if (pfDetails) {
+      pfDetails.open = !pf.allPassed;
+    }
 
     renderHandoffPreflight(stats);
   }
@@ -2851,6 +3253,28 @@
         severity: "warn",
         title: "ルータ機器型番が初期サンプル値（YAMAHA RTX830）のままです",
         detail: "実際にYAMAHA RTX830を運用しているか、台帳の書き換え忘れでないか口頭確認してください。"
+      });
+    }
+
+    const repName = String(c.representative_name || "").trim();
+    const hqAddr = String(c.hq_location || "").trim();
+    if (!repName || !hqAddr || (orgName !== "株式会社サンプル製作所" && hqAddr === "東京都大田区蒲田X-X-X")) {
+      flags.push("REP_OR_ADDRESS_UNSET");
+      items.push({
+        code: "REP_OR_ADDRESS_UNSET",
+        severity: "warn",
+        title: "代表者氏名または本社所在地が未設定・サンプル値のままです",
+        detail: "自己適合宣言欄およびSheet 2ヘッダ（住所）にそのまま反映されるため、正式な代表者氏名・登記住所へ修正してください。"
+      });
+    }
+
+    if (env.networkBoundary === "HOME_OR_UNKNOWN") {
+      flags.push("HOME_OR_UNKNOWN_ROUTER");
+      items.push({
+        code: "HOME_OR_UNKNOWN_ROUTER",
+        severity: "warn",
+        title: "境界ルータが「家庭用ルータ／機種不明」で申告されています",
+        detail: "SCS-400 4-5-1-1〜5（ステートフルFW・不要インバウンド遮断・初期PW変更・サポート期限内ファームウェア）を満たすか実機確認してください。"
       });
     }
 
@@ -3418,6 +3842,14 @@
     if (dateInp && !dateInp.value) {
       dateInp.value = isoDateStr();
     }
+    const affInp = document.getElementById("riss-affiliation-input");
+    if (affInp && !affInp.value) {
+      affInp.value = c.riss_affiliation === "社内" ? "社内" : "社外";
+    }
+    const invInp = document.getElementById("riss-involvement-input");
+    if (invInp && !invInp.value) {
+      invInp.value = c.riss_involvement === "関与あり" ? "関与あり" : "関与なし";
+    }
 
     const linterBox = document.getElementById("riss-linter-box");
     if (linterBox) {
@@ -3532,46 +3964,85 @@
     renderPdcaBacklogBoard();
   }
 
-  window.downloadRissSignedXlsx = function () {
-    const nameEl = document.getElementById("riss-name-input");
-    const regEl = document.getElementById("riss-regno-input");
-    const dateEl = document.getElementById("riss-date-input");
-    const rName = String((nameEl && nameEl.value) || "").trim();
-    const rReg = String((regEl && regEl.value) || "").trim();
-    const rDate = String((dateEl && dateEl.value) || isoDateStr()).trim();
+  function readRissReviewerInputs() {
+    const rName = String((document.getElementById("riss-name-input") || {}).value || "").trim();
+    const rReg = String((document.getElementById("riss-regno-input") || {}).value || "").trim();
+    const rAffRaw = String((document.getElementById("riss-affiliation-input") || {}).value || "社外").trim();
+    const rInvRaw = String((document.getElementById("riss-involvement-input") || {}).value || "関与なし").trim();
+    const rDate = String((document.getElementById("riss-date-input") || {}).value || isoDateStr()).trim();
+    const rComment = String((document.getElementById("riss-comment-input") || {}).value || "").trim();
+    return {
+      name: rName,
+      expertId: rReg,
+      affiliation: rAffRaw === "社内" ? "社内" : "社外",
+      involvement: rInvRaw === "関与あり" ? "関与あり" : "関与なし",
+      date: rDate,
+      comment: rComment
+    };
+  }
 
-    if (!rName || !rReg) {
-      notify("確認責任者の「氏名」および「資格名称・登録番号」を入力してください。");
+  window.downloadRissSignedXlsx = function () {
+    const rev = readRissReviewerInputs();
+    if (!rev.name || !rev.expertId) {
+      notify("確認責任者の「氏名」および「SCSセキュリティ専門家ID（または資格・登録番号）」を入力してください。");
       return;
     }
 
-    const target = getActiveRissState();
+    const target = JSON.parse(JSON.stringify(getActiveRissState()));
+    target.company.riss_reviewer_name = rev.name;
+    target.company.riss_expert_id = rev.expertId;
+    target.company.riss_affiliation = rev.affiliation;
+    target.company.riss_involvement = rev.involvement;
+    target.company.riss_confirm_date = rev.date;
     const bytes = buildOfficialXlsxBytes(target, {
-      name: rName,
-      expertId: rReg,
-      date: rDate
+      name: rev.name,
+      expertId: rev.expertId,
+      date: rev.date
     });
     const blob = new Blob([bytes], {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     });
     triggerBlobDownload(blob, `SCS-410AP_確認責任者記名済_${target.company.org_name || "評価対象組織"}.xlsx`);
-    notify("確認責任者記名済の公式Excel（SCS-410AP.xlsx）をローカル出力しました。");
+    notify("確認責任者記名済のアセスメントシート（.xlsx）を出力しました。続けて「記名済みの返却ファイル (.json)」も保存して企業へお送りください。");
     sendTelemetryIfConsented("RISS_REVIEW_DONE", target, false).catch(() => {});
+  };
+
+  window.exportRissSignedHandoff = async function () {
+    const rev = readRissReviewerInputs();
+    if (!rev.name || !rev.expertId) {
+      notify("確認責任者の「氏名」および「SCSセキュリティ専門家ID（または資格・登録番号）」を入力してください。");
+      return;
+    }
+    try {
+      const target = JSON.parse(JSON.stringify(getActiveRissState()));
+      target.company.riss_reviewer_name = rev.name;
+      target.company.riss_expert_id = rev.expertId;
+      target.company.riss_affiliation = rev.affiliation;
+      target.company.riss_involvement = rev.involvement;
+      target.company.riss_confirm_date = rev.date;
+      const pf = evaluateHandoffPreflightFor(target);
+      const pkgType = pf.allPassed ? "CERTIFICATION_HANDOFF" : "LOCAL_DRAFT";
+      const pkg = await buildHandoffPackageFor(target, pkgType);
+      const jsonText = JSON.stringify(pkg, null, 2);
+      const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+      triggerBlobDownload(blob, `SCS_確認責任者記名済_${target.company.org_name || "評価対象組織"}_${rev.date}.scs-handoff.json`);
+      notify("記名済みの返却ファイル（.json）を保存しました。企業様がSTEP 5で読み込むと様式-1へ自動転記されます。");
+    } catch (err) {
+      notify(err && err.message ? err.message : "返却ファイルの出力に失敗しました。");
+    }
   };
 
   window.printRissRecordPdf = function () {
     const target = getActiveRissState();
     const linter = evaluateRissPreAuditLinter(target);
     const steps = buildZoomLiveCheckSteps(target);
-    const nameEl = document.getElementById("riss-name-input");
-    const regEl = document.getElementById("riss-regno-input");
-    const dateEl = document.getElementById("riss-date-input");
-    const commentEl = document.getElementById("riss-comment-input");
+    const rev = readRissReviewerInputs();
 
-    const rName = String((nameEl && nameEl.value) || "（未記入）").trim();
-    const rReg = String((regEl && regEl.value) || "（未記入）").trim();
-    const rDate = String((dateEl && dateEl.value) || isoDateStr()).trim();
-    const rComment = String((commentEl && commentEl.value) || "特記事項なし").trim();
+    const rName = rev.name || "（未記入）";
+    const rReg = rev.expertId || "（未記入）";
+    const rDate = rev.date || isoDateStr();
+    const rDeadline = calcOneMonthLaterSlash(rDate);
+    const rComment = rev.comment || "特記事項なし";
     const c = target.company || {};
     const vars = buildTemplateVarsFor(target);
 
@@ -3584,7 +4055,7 @@
 
     const linterSummary =
       linter.items.length === 0
-        ? "プリ監査アラート 0 件（全形式チェック適合）"
+        ? "自動チェック指摘 0 件（全形式チェック適合）"
         : linter.items.map((i) => `[${xmlEscape(i.code)}] ${xmlEscape(i.title)}`).join(" ／ ");
 
     const printEl = document.getElementById("print-only-container");
@@ -3598,10 +4069,21 @@
             <tr><th>適用範囲</th><td>${xmlEscape(vars.scope_summary || "")}</td></tr>
             <tr><th>基準達成状況</th><td>適用対象 ${linter.stats.totalApplicable} 基準中 ${linter.stats.totalCleared} 基準適合（対象外 ${linter.stats.totalNa} 基準）</td></tr>
             <tr><th>確認責任者 氏名</th><td>${xmlEscape(rName)}</td></tr>
-            <tr><th>資格名称・登録番号</th><td>${xmlEscape(rReg)}（※当事者間にてIPA登録セキスペ検索サービス等で確認）</td></tr>
-            <tr><th>確認完了日</th><td>${xmlEscape(rDate)}</td></tr>
-            <tr><th>自動プリ監査結果</th><td>${linterSummary}</td></tr>
+            <tr><th>SCSセキュリティ専門家ID／資格番号</th><td>${xmlEscape(rReg)}（※当事者間にて台帳・IPA検索サービス等で確認）</td></tr>
+            <tr><th>社内／社外・関与の有無</th><td>${xmlEscape(rev.affiliation)} ／ 構築・運用への関与：${xmlEscape(rev.involvement)}</td></tr>
+            <tr><th>確認完了日</th><td>${xmlEscape(formatSlashDate(rDate))}</td></tr>
+            <tr><th>自動チェック結果</th><td>${linterSummary}</td></tr>
             <tr><th>確認所見・特記事項</th><td>${xmlEscape(rComment)}</td></tr>
+          </tbody>
+        </table>
+        <h2>企業様向け：IPA申請「様式-1 ハッシュ値報告書（★3）」転記用控え</h2>
+        <table>
+          <tbody>
+            <tr><th style="width:30%;">★３確認責任者氏名</th><td>${xmlEscape(rName)}</td></tr>
+            <tr><th>SCSセキュリティ専門家ID</th><td>${xmlEscape(rReg)}</td></tr>
+            <tr><th>社内／社外</th><td>${xmlEscape(rev.affiliation)}</td></tr>
+            <tr><th>構築・運用への関与</th><td>${xmlEscape(rev.involvement)}</td></tr>
+            <tr><th>申請期限の目安（確認日から1か月以内）</th><td>${xmlEscape(rDeadline)} まで</td></tr>
           </tbody>
         </table>
         <h2>実画面・書面確認チェックリスト実施状況</h2>
@@ -4072,21 +4554,22 @@
     return [
       `件名：【妥当性確認のご相談】SCS評価制度（★3）確認責任者業務のお願い（${c.org_name || "弊社"}）`,
       ``,
-      `〇〇先生（情報処理安全確保支援士）`,
+      `〇〇先生（SCSセキュリティ専門家／情報処理安全確保支援士）`,
       ``,
       `いつも大変お世話になっております。${c.org_name || "〇〇"}の${c.security_lead_name || "担当"}です。`,
-      `このたび経済産業省・IPA「SCS評価制度（★3）」の取得に向けて、自社の技術対策・社内規程5点・公式アセスメントシート（SCS-410AP.xlsx）の下準備を完了いたしました。`,
+      `このたび経済産業省・IPA「SCS評価制度（★3）」の取得に向けて、自社の技術対策・社内規程5点・アセスメントシート（SCS-410AP.xlsx）の下準備を完了いたしました。`,
       ``,
       `■ 現在の準備状況`,
       `・対象組織：${c.org_name || "—"}（法人番号：${c.corporate_number || "—"}）`,
       `・★3評価基準クリア状況：${stats.totalCleared} / ${stats.totalApplicable} 基準（対象外免除 ${stats.totalNa} 基準）`,
-      `・添付ファイル：① .scs-handoff.json（整合性ハッシュ付） ② SCS-410AP.xlsx（下書き済）`,
+      `・添付ファイル：① 共有ファイル（.scs-handoff.json） ② アセスメントシート（SCS-410AP.xlsx）`,
       ``,
-      `■ オンライン実査・記名の効率化について`,
-      `以下の無料オープンソース画面（登録セキスペ確認モード）へ添付の .scs-handoff.json をドロップしていただくと、自動プリ監査結果・弊社IT環境別の30分Zoom確認チェックリスト・記名済Excel出力までログイン不要でそのままご利用いただけます。`,
+      `■ ご確認・返却の簡単な手順`,
+      `下記サイトの「支援士用画面」に添付の .scs-handoff.json をドロップしていただくと、チェック結果・30分Zoom確認リスト・記名済Excelおよび返却ファイル出力まで登録不要でご利用いただけます。`,
       `${siteUrl}`,
       ``,
       `30分〜1時間程度のZoom画面共有による実画面確認と記名のお見積り・候補日程をご教示いただけますでしょうか。`,
+      `※IPA申請（様式-1）に記載する「SCSセキュリティ専門家ID」「構築・運用への関与有無」も併せてご教示いただけますと幸いです。`,
       `何卒よろしくお願い申し上げます。`
     ].join("\n");
   }
@@ -4098,15 +4581,16 @@
     const gaps = computeGapListsFor(st);
     const steps = buildZoomLiveCheckSteps(st);
     const checkedCnt = steps.filter((s) => Boolean(rissZoomChecks[s.id])).length;
-    const rName = String((document.getElementById("riss-name-input") || {}).value || "（確認責任者名）").trim();
-    const rReg = String((document.getElementById("riss-regno-input") || {}).value || "（登録番号）").trim();
-    const rDate = String((document.getElementById("riss-date-input") || {}).value || isoDateStr()).trim();
-    const rComment = String((document.getElementById("riss-comment-input") || {}).value || "特記事項なし").trim();
+    const rev = readRissReviewerInputs();
+    const rName = rev.name || "（確認責任者名）";
+    const rReg = rev.expertId || "（専門家ID／登録番号）";
+    const rDate = rev.date || isoDateStr();
+    const rComment = rev.comment || "特記事項なし";
 
     const linterLines =
       linter.items.length > 0
         ? linter.items.map((it) => `・[${it.severity === "err" ? "要是正" : "要確認"}] ${it.title}\n  ${it.detail}`).join("\n")
-        : "・自動プリ監査アラート 0 件（形式上の不整合はありません）";
+        : "・自動チェック検出事項 0 件（形式上の不整合はありません）";
 
     return [
       `【SCS評価制度（★3）妥当性確認 結果・是正依頼（差戻し）メモ】`,
@@ -4118,7 +4602,7 @@
       `・基準クリア状況：${linter.stats.pct}%（${linter.stats.totalCleared} / ${linter.stats.totalApplicable} 基準適合・対象外免除 ${linter.stats.totalNa} 基準）`,
       `・Zoom実画面チェック進捗：${checkedCnt} / ${steps.length} 項目確認済`,
       ``,
-      `2. プリ監査チェック検出事項（計 ${linter.items.length} 件）`,
+      `2. 自動チェック検出事項（計 ${linter.items.length} 件）`,
       linterLines,
       ``,
       `3. 未完了の評価基準ID一覧`,
@@ -4127,7 +4611,7 @@
       `4. 確認所見・ご対応いただきたい事項`,
       rComment,
       ``,
-      `※上記項目を是正の上、再度 .scs-handoff.json と証跡画面の共有をお願いいたします。`
+      `※上記項目を修正のうえ、改めて共有ファイル（.scs-handoff.json）をお送りください。`
     ].join("\n");
   }
 
@@ -4139,17 +4623,15 @@
       `お取引先様各位`,
       ``,
       `平素より大変お世話になっております。〇〇株式会社 調達・情報システム担当でございます。`,
-      `昨今のサプライチェーンを狙ったサイバー攻撃リスクへの備えとして、経済産業省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」への準備状況を把握させていただくこととなりました。`,
+      `経済産業省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（SCS評価制度・★3）」への準備状況を把握させていただくため、下記の無料ツールでのご回答・ファイルご提出にご協力をお願いいたします。`,
       ``,
-      `貴社のご負担および高額なコンサル費用のご負担を避けるため、下記の無料・登録不要のワークベンチをご利用ください。`,
-      `※貴社の会社名・連絡先・規程本文が外部サイトに送信・保存されることは一切ございません（端末内のみで完結します）。`,
+      `※会員登録不要・完全無料です。貴社の会社名や規程本文が外部サイトに送信・保存されることはありません（端末内のみで完結します）。`,
       ``,
       `■ ご対応手順（目安：約10〜15分）`,
-      `1. 下記URLへアクセスし「5分簡易チェック（全20問）」をご回答ください。`,
+      `1. 下記URLを開き、「STEP 1：5分診断（全20問）」をご回答ください。`,
       `   ${siteUrl}`,
-      `2. STEP 4で「途中経過・取引先提出用データ（.scs-draft.json）」または全項目完了後の「.scs-handoff.json」を保存してください。`,
-      `   （※社内規程のWord/PDFひな形や公式Excelも無料で作成いただけます）`,
-      `3. 保存した .json ファイルを、本メールへの返信（または弊社指定提出窓口）にて 20XX年XX月XX日 までにご提出ください。`,
+      `2. STEP 4の「提出・共有ファイルを保存する（.json）」ボタンからファイルを保存してください（作成途中のままでも構いません）。`,
+      `3. 保存した .json ファイルを、本メールへの返信にて 20XX年XX月XX日 までにお送りください。`,
       ``,
       `ご不明な点がございましたら、本メール宛てにお気軽にお問い合わせください。`,
       `何卒ご理解・ご協力のほどよろしくお願い申し上げます。`
@@ -4165,18 +4647,18 @@
     return [
       `件名：【ご相談・お見積り依頼】SCS評価制度（★3）「作成済シートの30分確認・記名」のお願い（${c.org_name || "弊社"}）`,
       ``,
-      `情報処理安全確保支援士 〇〇様`,
+      `SCSセキュリティ専門家（情報処理安全確保支援士）〇〇様`,
       ``,
       `突然のご連絡失礼いたします。${c.org_name || "〇〇株式会社"}（${indLabel}・従業員 ${c.employee_band || "—"}名）の${c.security_lead_name || "担当"}と申します。`,
       `このたび経済産業省・IPA「SCS評価制度（★3）」の登録に向けて、社内で以下の準備を完了いたしました。`,
       ``,
-      `・IPA公式アセスメントシート（SCS-410AP.xlsx）全108行の回答入力`,
-      `・必要な社内規程・台帳5点セット（基本方針・管理規程・緊急手順・統合台帳・点検記録簿）`,
+      `・アセスメントシート（SCS-410AP.xlsx）全108行の回答入力`,
+      `・社内規程・台帳5点セット（基本方針・管理規程・緊急手順・統合台帳・点検記録簿）`,
       `・現在のクリア状況：${stats.totalCleared} / ${stats.totalApplicable} 項目（対象外免除 ${stats.totalNa} 項目）`,
       ``,
-      `ゼロからのコンサル構築ではなく、「作成済シートの妥当性確認（約30分のZoom画面共有）と確認責任者の記名」のみをご相談したく、お見積りとご対応可否をご教示いただけますでしょうか。`,
+      `ゼロからの構築ではなく、「作成済シートの妥当性確認（約30分のZoom画面共有）と確認責任者の記名」のみをご相談したく、お見積りとご対応可否（およびSCSセキュリティ専門家ご登録の有無）をご教示いただけますでしょうか。`,
       ``,
-      `なお、下記サイト（支援士用画面）にお送りする .scs-handoff.json を読み込んでいただくと、自動チェックと確認用チェックリストがそのまま表示されます。`,
+      `なお、下記サイトの「支援士用画面」にお送りする .scs-handoff.json をドロップしていただくと、チェック結果と確認リストがそのまま表示されます。`,
       `${siteUrl}`,
       ``,
       `ご検討のほどよろしくお願い申し上げます。`,
@@ -4198,14 +4680,14 @@
       `${c.partner_1_name || "〇〇株式会社"} ご担当者様`,
       ``,
       `いつも大変お世話になっております。${c.org_name || "〇〇株式会社"}の${c.security_lead_name || "担当"}です。`,
-      `ご案内いただきました「SCS評価制度（★3）」の自己点検について、下記の通り回答ファイルを作成いたしましたのでご送付いたします。`,
+      `ご案内いただきました「SCS評価制度（★3）」の自己点検について、サイトで作成したファイルをご送付いたします。`,
       ``,
       `■ ご提出内容`,
       `・添付ファイル：${fileLabel}`,
       `・現在の達成状況：${stats.totalCleared} / ${stats.totalApplicable} 項目クリア（${stats.pct}% ／ 対象外免除 ${stats.totalNa} 項目）`,
-      `・社内規程5点セット・公式Excel：${stats.gapPolicy === 0 ? "作成済" : "作成中"}`,
+      `・社内規程5点セット：${stats.gapPolicy === 0 ? "作成済" : "作成中"}`,
       isAllReady
-        ? `※全項目の準備が完了しておりますので、正式な★3取得に向けて引き続き「登録セキスペ」による確認・記名手続きへ進む予定です。`
+        ? `※全項目の準備が完了しておりますので、正式な★3取得に向けて引き続き「SCSセキュリティ専門家」による確認・記名手続きへ進む予定です。`
         : `※未完了の残り ${stats.remainingGaps} 項目につきましては、順次対応を進めて改めてご報告いたします。`,
       ``,
       `ご確認のほどよろしくお願い申し上げます。`,
@@ -4223,19 +4705,19 @@
       `〇〇株式会社 ご担当者様`,
       ``,
       `いつも大変お世話になっております。情報処理安全確保支援士の〇〇です。`,
-      `SCS評価制度（★3）の妥当性確認・ご支援をスムーズに進めるため、お打ち合わせ前に下記の無料ツールで現状チェックと社内規程の下書き作成をお願いできますでしょうか。`,
+      `SCS評価制度（★3）の確認・ご支援をスムーズに進めるため、お打ち合わせ前に下記の無料サイトでご記入いただき、作成したファイルを返信でお送りいただけますでしょうか。`,
       ``,
-      `※貴社の会社名・規程本文・回答データが外部サーバーに送信・保存されることは一切ありません（ブラウザ内のみで完結します）。`,
-      `※パソコン設定などで分からない項目は「？ わからない」のまま進んでいただいて問題ございません。`,
+      `※会員登録不要・完全無料です。会社名や規程本文が外部サイトに送信・保存されることはありません（端末内のみで完結します）。`,
+      `※分からない項目は「？ わからない」のまま進んでいただいて問題ございません。`,
       ``,
-      `■ 事前ご準備の手順（目安：約15〜20分）`,
+      `■ 手順（目安：約15〜20分）`,
       `1. 下記URLを開き、「STEP 1：5分診断」からご回答ください。`,
       `   ${siteUrl}`,
-      `2. STEP 3「規程メーカー」で会社名等を入力し、社内規程5点セットを作成してください。`,
-      `3. STEP 4「点検・Excel出力」で保存できる確認用データ（または途中経過版）を本メールへの返信でお送りください。`,
+      `2. STEP 3「規程作成」で会社名等を入力してください。`,
+      `3. STEP 4の「提出・共有ファイルを保存する（.json）」ボタンでファイルを保存し、本メールへの返信でお送りください。`,
       ``,
-      `いただいたファイルを拝見した上で、お打ち合わせ（Zoom画面共有・約30分）にて実態確認と記名へ進めさせていただきます。`,
-      `ご不明な点がございましたら、いつでもご連絡ください。よろしくお願いいたします。`
+      `お送りいただいたファイルを拝見した上で、Zoom画面共有（約30分）にて実態確認と記名へ進めさせていただきます。`,
+      `よろしくお願いいたします。`
     ].join("\n");
   }
 
@@ -4249,36 +4731,35 @@
       `いつも大変お世話になっております。〇〇株式会社 調達・情報システム担当でございます。`,
       `先日はSCS評価制度（★3）自己点検ファイルをご提出いただき、誠にありがとうございました。`,
       ``,
-      `内容を拝見いたしましたところ、まだ一部に未完了・要確認の項目が見受けられましたので、お手数ですが下記の手順にて引き続きご対応をご検討いただけますでしょうか。`,
+      `内容を拝見いたしましたところ、一部に未完了・要確認の項目が見受けられましたので、お手数ですが下記の手順にて引き続きご対応をお願いいたします。`,
       ``,
       `■ 残りの進め方`,
-      `1. 前回保存された .json ファイルを下記サイトの「保存データを開く」ボタンから読み込んでください。`,
+      `1. 前回の .json ファイルを下記サイトの「保存ファイルを開く」ボタンから読み込んでください。`,
       `   ${siteUrl}`,
-      `2. STEP 2「対策リスト」の案内（社内規程5点セットの作成 → PC・クラウド設定の確認／業者への質問メール作成）に沿って対応を進めてください。`,
-      `3. 更新後、改めてSTEP 4でデータを保存し、20XX年XX月XX日 目安でご返信ください。`,
+      `2. STEP 2「設定対策」とSTEP 3「規程作成」の案内に沿って更新してください。`,
+      `3. 更新後、改めてSTEP 4で共有ファイルを保存し、20XX年XX月XX日 目安でご返信ください。`,
       ``,
-      `※社内でご不明な点やスケジュールのご相談がございましたら、遠慮なくお知らせください。`,
-      `引き続きよろしくお願い申し上げます。`
+      `ご不明な点がございましたら、遠慮なくお知らせください。引き続きよろしくお願い申し上げます。`
     ].join("\n");
   }
 
   function buildBuyerBridgeToRissMailText() {
     const siteUrl = getPublicSiteUrl();
     return [
-      `件名：【次のステップのご案内】SCS評価制度（★3）「登録セキスペ」による確認・記名手続きについて`,
+      `件名：【次のステップのご案内】SCS評価制度（★3）「SCSセキュリティ専門家」による確認・記名手続きについて`,
       ``,
       `〇〇株式会社 ご担当者様`,
       ``,
       `いつも大変お世話になっております。〇〇株式会社 調達・情報システム担当でございます。`,
-      `先日はSCS評価制度（★3）のチェックおよび必要書類のご準備・ご提出をいただき、誠にありがとうございました。`,
+      `先日はSCS評価制度（★3）のファイルをご提出いただき、誠にありがとうございました。`,
       `拝見いたしましたところ、貴社の準備項目がひと通り整っていることを確認いたしました。`,
       ``,
-      `■ 正式な★3取得に向けた次のステップ（登録セキスペ確認）`,
+      `■ 正式な★3取得に向けた次のステップ`,
       `SCS評価制度のルール上、発注元である弊社では正式な「確認責任者としての記名（認定）」を行うことができません。`,
-      `つきましては、ご準備いただいた「.scs-handoff.json」と「公式Excel（SCS-410AP.xlsx）」を、「情報処理安全確保支援士（登録セキスペ）」へお見せいただき、約30分の実態確認・記名をお受けいただいた上で、IPAへの登録申請へお進みいただけますでしょうか。`,
+      `つきましては、ご準備いただいた「.scs-handoff.json」と「アセスメントシート（SCS-410AP.xlsx）」を、SCSセキュリティ専門家（指定研修・登録済の情報処理安全確保支援士等）へお見せいただき、約30分の確認・記名を受けたうえで、IPA提出用「様式-1 ハッシュ値報告書」で申請へお進みいただけますでしょうか。`,
       ``,
-      `※登録セキスペのご心当たりがない場合は、商工会議所・顧問税理士・お付き合いのIT会社へのご相談のほか、IPA公式「情報処理安全確保支援士 検索サービス（ https://riss.ipa.go.jp/ ）」でも探せます。`,
-      `※下記サイトのSTEP 5「専門家確認・★3申請」に、初めて相談する登録セキスペ向けの確認依頼メールひな形もご用意しています。`,
+      `※探される際はIPA公式「情報処理安全確保支援士 検索サービス（ https://riss.ipa.go.jp/ ）」等もご利用いただけます。`,
+      `※下記サイトのSTEP 5に、依頼メールのひな形とIPA提出用「様式-1」作成機能をご用意しています。`,
       `  ${siteUrl}`,
       ``,
       `引き続き、サプライチェーン全体のセキュリティ向上にご協力のほどよろしくお願い申し上げます。`
@@ -4326,6 +4807,50 @@
     setTimeout(() => window.print(), 120);
   }
 
+  function renderApplyPage() {
+    document.querySelectorAll("#page-apply [data-cfield]").forEach((inp) => {
+      const k = inp.dataset.cfield;
+      if (document.activeElement !== inp) {
+        if (k === "riss_affiliation") inp.value = state.company[k] === "社内" ? "社内" : "社外";
+        else if (k === "riss_involvement") inp.value = state.company[k] === "関与あり" ? "関与あり" : "関与なし";
+        else inp.value = state.company[k] || "";
+      }
+    });
+    const shaVal = String(state.company.hash_target_sha256 || "").replace(/\s+/g, "");
+    const shaBadge = document.getElementById("val-sha256-len");
+    if (shaBadge) {
+      if (!shaVal) {
+        shaBadge.className = "val-pill";
+        shaBadge.textContent = "PDF選択で自動入力";
+      } else if (/^[0-9a-fA-F]{64}$/.test(shaVal)) {
+        shaBadge.className = "val-pill ok";
+        shaBadge.textContent = "✓ 64文字OK";
+      } else {
+        shaBadge.className = "val-pill err";
+        shaBadge.textContent = `△ 64文字必要（${shaVal.length}文字）`;
+      }
+    }
+    const syncBanner = document.getElementById("apply-riss-sync-banner");
+    const finalBtn = document.getElementById("btn-download-final-declared-xlsx");
+    const rName = String(state.company.riss_reviewer_name || "").trim();
+    const rId = String(state.company.riss_expert_id || "").trim();
+    const rDate = String(state.company.riss_confirm_date || "").trim();
+    if (syncBanner) {
+      if (rName && rId) {
+        const deadline = rDate ? calcOneMonthLaterSlash(rDate) : "確認日から原則1か月以内";
+        syncBanner.innerHTML =
+          `<strong>✓ 確認責任者の記名情報を読み込み済：</strong>${xmlEscape(rName)}（ID：${xmlEscape(rId)} ／ ${xmlEscape(state.company.riss_affiliation || "社外")} ／ 構築・運用：${xmlEscape(state.company.riss_involvement || "関与なし")}）` +
+          (rDate ? ` — 申請期限目安：<strong>${xmlEscape(deadline)} まで</strong>` : "");
+      } else {
+        syncBanner.innerHTML =
+          `<strong>支援士の確認が済んだら：</strong>返却された記名済ファイル（.json）を読み込むと、下の「様式-1」と最終Excelに確認責任者情報が自動反映されます（手入力も可）。`;
+      }
+    }
+    if (finalBtn) {
+      finalBtn.disabled = !(rName && rId);
+    }
+  }
+
   function renderAll() {
     ensureInitialized();
     normalizeCompanyTelemetryAttrs(state.company);
@@ -4339,7 +4864,10 @@
       renderExportPage(stats);
       renderBenchmarkBoxes();
     }
-    if (state.page === "apply") renderBenchmarkBoxes();
+    if (state.page === "apply") {
+      renderApplyPage();
+      renderBenchmarkBoxes();
+    }
     if (state.page === "riss") renderRissPage();
     if (state.page === "buyer") renderBuyerPage();
   }
@@ -4625,11 +5153,26 @@
       case "export-star3-csv":
         window.exportStar3SheetCsv();
         break;
+      case "export-smart-package":
+        window.exportSmartPackage();
+        break;
       case "export-cert-handoff":
         window.exportCertificationHandoff();
         break;
       case "export-local-draft":
         window.exportLocalDraft();
+        break;
+      case "export-riss-signed-handoff":
+        window.exportRissSignedHandoff();
+        break;
+      case "download-final-declared-xlsx":
+        window.downloadFinalDeclaredXlsx();
+        break;
+      case "download-hash-report-xlsx":
+        window.downloadHashReportXlsx();
+        break;
+      case "print-hash-report-pdf":
+        window.printHashReportPdf();
         break;
       case "trigger-handoff-import": {
         const inp = document.getElementById("handoff-import-input");
@@ -4644,8 +5187,8 @@
         const blurb = [
           "【経産省SCS評価制度（★3）無料ワークベンチ：SCS評価ドットコム】",
           "・5分簡易チェック（20問）で不足対策と対象外項目を自動仕分け",
-          "・標準5大規程・台帳（Word/PDF）、公式Excel（SCS-410AP.xlsx）、適用範囲図を自動作成",
-          "・登録セキスペ確認コックピット（プリ監査・30分Zoom実査カンペ・記名出力）＆発注元一括集計内蔵",
+          "・標準5大規程・台帳（Word/PDF）、アセスメントシート（.xlsx）、IPA提出用「様式-1 ハッシュ値報告書」を作成",
+          "・登録セキスペ確認・発注元一括集計の共有ファイル受け渡し内蔵",
           "・登録不要・完全無料・社名/証跡の外部送信ゼロ（情報処理安全確保支援士 第029779号 監修OSS）",
           siteUrl
         ].join("\n");
@@ -4683,6 +5226,10 @@
     },
     renderAll,
     buildOfficialXlsxBytes,
+    buildOfficialHashReportXlsxBytes,
+    printHashReportPdf: () => window.printHashReportPdf(),
+    exportSmartPackage: () => window.exportSmartPackage(),
+    exportRissSignedHandoff: () => window.exportRissSignedHandoff(),
     buildHandoffPackageFor,
     parseAndValidateHandoffJson,
     evaluateHandoffPreflightFor,
@@ -4736,16 +5283,21 @@
       const stats = computeStatsFor(mergedState);
       mergedState.isSampleData = false;
       if (!state.offlineMode) mergedState.telemetryConsent = true;
-      mergedState.page = stats.remainingGaps === 0 ? "export" : "gaps";
+      const stayOnApply =
+        (state.page === "apply" || Boolean(mergedState.company.riss_reviewer_name)) &&
+        stats.remainingGaps === 0;
+      mergedState.page = stayOnApply ? "apply" : stats.remainingGaps === 0 ? "export" : "gaps";
       state = mergedState;
       clearDirty();
       saveSessionState();
       renderAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
       notify(
-        doc.readyForCertification
-          ? "引き継ぎパッケージ（.scs-handoff.json）を検証・復元しました。"
-          : "作業途中データ（.scs-draft.json）を検証・復元しました。"
+        mergedState.company.riss_reviewer_name
+          ? "確認責任者記名済の共有ファイルを読み込みました。STEP 5で最終Excelと様式-1を作成できます。"
+          : doc.readyForCertification
+          ? "共有ファイル（完成版 .scs-handoff.json）を検証・復元しました。"
+          : "共有ファイル（途中経過版 .scs-draft.json）を検証・復元しました。"
       );
     } catch (err) {
       notify(err && err.message ? err.message : "保存ファイルの検証に失敗しました。");
@@ -4907,7 +5459,24 @@
         if (state.page === "export") {
           const diagEl = document.getElementById("scope-diagram-container");
           if (diagEl) diagEl.innerHTML = buildScopeDiagramSvgFor(state);
-          renderHandoffPreflight(computeStats());
+          const curStats = computeStats();
+          const pfNow = evaluateHandoffPreflightFor(state);
+          const smartLine = document.getElementById("smart-package-status-line");
+          const smartBtn = document.getElementById("btn-export-smart-package");
+          if (smartLine) {
+            smartLine.innerHTML = pfNow.allPassed
+              ? `<span class="status-chip is-ready">確認提出OK（完成版）</span>全6項目クリア。このファイル1つで<strong>登録セキスペの確認・記名</strong>と<strong>取引先提出</strong>の両方に使えます。`
+              : `<span class="status-chip is-draft">途中経過版（未完了 ${pfNow.checks.filter((ch) => !ch.ok).length}項目）</span>今のままでも<strong>取引先への現状報告</strong>や<strong>後日の再開用</strong>として保存できます（完成版は下の6項目クリアで解放）。`;
+          }
+          if (smartBtn) {
+            smartBtn.textContent = pfNow.allPassed
+              ? "📤 提出・確認用ファイルを保存する（完成版 .json）"
+              : "📤 提出・共有ファイルを保存する（途中経過版 .json）";
+          }
+          renderHandoffPreflight(curStats);
+        }
+        if (state.page === "apply") {
+          renderApplyPage();
         }
       };
       inp.addEventListener("input", handler);
@@ -4989,10 +5558,16 @@
         const f = e.target.files && e.target.files[0];
         if (!f) return;
         const hex = await sha256HexOfBytes(new Uint8Array(await f.arrayBuffer()));
+        state.company.hash_target_pdf_name = f.name;
+        state.company.hash_target_sha256 = hex;
+        state.company.hash_calc_date = formatSlashDate(isoDateStr());
+        markDirty();
+        saveSessionState();
+        renderApplyPage();
         const out = document.getElementById("hash-output");
         out.style.display = "block";
-        out.innerHTML = `ファイル名：${xmlEscape(f.name)}<br/>SHA-256ハッシュ値：<strong>${xmlEscape(hex)}</strong>`;
-        notify("SHA-256ハッシュ値を算出しました。");
+        out.innerHTML = `ファイル名：${xmlEscape(f.name)}<br/>SHA-256ハッシュ値（64文字）：<strong>${xmlEscape(hex)}</strong>`;
+        notify("SHA-256ハッシュ値を算出し、様式-1の入力欄へ自動セットしました。");
       });
     }
 
