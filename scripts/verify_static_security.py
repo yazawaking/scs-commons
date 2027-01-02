@@ -904,6 +904,7 @@ async function run() {
     ["rissRequest", docRissReq, ".scs-handoff.json"],
     ["rissRemand", docRemand, "是正依頼"],
     ["buyerInvite", docInvite, "お取引先様各位"],
+    ["buyerInviteDomain", docInvite, "https://scs-hyoka.com/"],
     ["rissDiscovery", docRissDisc, "作成済シートの30分確認・記名"],
     ["supplierSubmit", docSupSub, "自己点検ファイル"],
     ["rissClientInvite", docRissCliInv, "事前ご準備のお願い"],
@@ -1181,15 +1182,40 @@ run().catch((err) => {
 
 def main():
     element_ids = check_static_rules()
+    cname_path = os.path.join(REPO, "web", "CNAME")
     sitemap_path = os.path.join(REPO, "web", "sitemap.xml")
     robots_path = os.path.join(REPO, "web", "robots.txt")
+    if not os.path.isfile(cname_path):
+        fail("Missing web/CNAME")
+    with open(cname_path, encoding="utf-8") as f:
+        cname_val = f.read().strip()
+    if cname_val != "scs-hyoka.com":
+        fail(f"Expected web/CNAME === 'scs-hyoka.com', got {cname_val!r}")
     if not os.path.isfile(robots_path):
         fail("Missing web/robots.txt")
     if not os.path.isfile(sitemap_path):
         fail("Missing web/sitemap.xml")
+    with open(robots_path, encoding="utf-8") as f:
+        robots_txt = f.read()
     with open(sitemap_path, encoding="utf-8") as f:
-        ET.fromstring(f.read())
-    print("[PASS] SEO: web/robots.txt present and web/sitemap.xml valid XML")
+        sitemap_txt = f.read()
+    ET.fromstring(sitemap_txt)
+    with open(INDEX_PATH, encoding="utf-8") as f:
+        index_txt = f.read()
+    with open(APP_JS_PATH, encoding="utf-8") as f:
+        app_js_txt = f.read()
+    if '<link rel="canonical" href="https://scs-hyoka.com/" />' not in index_txt:
+        fail('web/index.html missing canonical https://scs-hyoka.com/')
+    if '<meta property="og:url" content="https://scs-hyoka.com/" />' not in index_txt:
+        fail('web/index.html missing og:url https://scs-hyoka.com/')
+    if "Sitemap: https://scs-hyoka.com/sitemap.xml" not in robots_txt:
+        fail("web/robots.txt missing Sitemap: https://scs-hyoka.com/sitemap.xml")
+    if "<loc>https://scs-hyoka.com/</loc>" not in sitemap_txt:
+        fail("web/sitemap.xml missing <loc>https://scs-hyoka.com/</loc>")
+    for name, body in [("web/index.html", index_txt), ("web/app.js", app_js_txt), ("web/robots.txt", robots_txt), ("web/sitemap.xml", sitemap_txt)]:
+        if "yazawaking.github.io" in body:
+            fail(f"Stale yazawaking.github.io reference found in {name}")
+    print("[PASS] SEO: web/CNAME, canonical/og:url, robots.txt & sitemap.xml pinned to https://scs-hyoka.com/")
     check_runtime_security(element_ids)
     print("[PASS] UX: Fresh load '未診断' -> sample load '%' transition verified")
     print("=== ALL v5.3 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")

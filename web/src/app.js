@@ -4462,10 +4462,14 @@
   // v3.1: 5 Stakeholder Collaboration Documents & Modal Helpers
   // =========================================================================
   function getPublicSiteUrl() {
-    if (typeof window !== "undefined" && window.location && window.location.origin && window.location.origin !== "null") {
+    if (
+      typeof window !== "undefined" &&
+      window.location &&
+      (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+    ) {
       return `${window.location.origin}${window.location.pathname}`;
     }
-    return "https://yazawaking.github.io/scs-commons/";
+    return "https://scs-hyoka.com/";
   }
 
   function buildExecutiveBriefingText(targetState) {
