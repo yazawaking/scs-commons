@@ -20,7 +20,7 @@ flowchart LR
 ## Phase 1：Quick-Win 先行公開（完了・公開中）
 **テーマ：「今日から誰でも5分で★3の不足項目が分かり、社内規程Word/PDFがその場で手に入る状態を作る」**
 
-- **公開URL**：`https://yazawaking.github.io/scs-commons/`
+- **公開URL**：`https://scs-hyoka.com/`
 - **提供価値**：
   1. **5分簡易チェック（全20問・5分割）**：IT環境6問＋現状対策14問で、全81評価基準のうち「対象外（自動免除）項目」と「対応が必要な項目」を即座に仕分け。
   2. **環境別の具体的対策手順**：Microsoft 365 / Google Workspace / Windows 11 / Mac / 法人ルータ別に、追加費用をかけずに基準を満たす管理画面手順と保守業者への確認メール文例を提示。
