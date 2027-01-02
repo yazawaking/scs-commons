@@ -165,15 +165,22 @@ def check_static_rules():
                 fail(f"Forbidden residual token '{label}' found in {target_name}")
     print("[PASS] 4. Zero legacy Step 6/Reviewer/Redactor/ClickFix/localStorage.setItem tokens verified")
 
-    # 8. GitHub Actions SHA pinning
-    uses_lines = re.findall(r"^\s*-?\s*uses:\s*(.+?)\s*$", workflow, re.M)
-    if not uses_lines:
-        fail("No 'uses:' lines found in deploy-pages.yml")
-    for u in uses_lines:
-        u_clean = u.split("#", 1)[0].strip()
-        if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}", u_clean):
-            fail(f"GitHub Action not pinned to 40-char commit SHA: {u}")
-    print(f"[PASS] 8. All {len(uses_lines)} GitHub Actions pinned to 40-char commit SHAs")
+    # 8. GitHub Actions SHA pinning across all workflow files
+    wf_dir = os.path.join(REPO, ".github", "workflows")
+    wf_files = sorted(os.path.join(wf_dir, fn) for fn in os.listdir(wf_dir) if fn.endswith((".yml", ".yaml")))
+    total_uses = 0
+    for wf_path in wf_files:
+        with open(wf_path, encoding="utf-8") as f:
+            wf_txt = f.read()
+        uses_lines = re.findall(r"^\s*-?\s*uses:\s*(.+?)\s*$", wf_txt, re.M)
+        if not uses_lines:
+            fail(f"No 'uses:' lines found in {os.path.basename(wf_path)}")
+        for u in uses_lines:
+            u_clean = u.split("#", 1)[0].strip()
+            if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}", u_clean):
+                fail(f"GitHub Action not pinned to 40-char commit SHA in {os.path.basename(wf_path)}: {u}")
+            total_uses += 1
+    print(f"[PASS] 8. All {total_uses} GitHub Actions across {len(wf_files)} workflows pinned to 40-char commit SHAs")
 
     # 8B. Static UI integrity (CSS brace balance, DOM ID coverage, data-action handler coverage)
     css_path = os.path.join(REPO, "web", "styles.css")
@@ -1183,14 +1190,41 @@ run().catch((err) => {
 def main():
     element_ids = check_static_rules()
     cname_path = os.path.join(REPO, "web", "CNAME")
+    headers_path = os.path.join(REPO, "web", "_headers")
     sitemap_path = os.path.join(REPO, "web", "sitemap.xml")
     robots_path = os.path.join(REPO, "web", "robots.txt")
+    readme_path = os.path.join(REPO, "README.md")
     if not os.path.isfile(cname_path):
         fail("Missing web/CNAME")
     with open(cname_path, encoding="utf-8") as f:
         cname_val = f.read().strip()
     if cname_val != "scs-hyoka.com":
         fail(f"Expected web/CNAME === 'scs-hyoka.com', got {cname_val!r}")
+    if not os.path.isfile(headers_path):
+        fail("Missing web/_headers (Cloudflare Pages HTTP security headers)")
+    with open(headers_path, encoding="utf-8") as f:
+        headers_txt = f.read()
+    required_cf_headers = [
+        "Content-Security-Policy:",
+        "default-src 'none'",
+        "script-src 'self'",
+        "connect-src https://scs-cert-portal-779828330890.asia-east1.run.app",
+        "frame-ancestors 'none'",
+        "form-action 'none'",
+        "base-uri 'none'",
+        "object-src 'none'",
+        "upgrade-insecure-requests",
+        "Strict-Transport-Security: max-age=63072000; includeSubDomains; preload",
+        "X-Frame-Options: DENY",
+        "X-Content-Type-Options: nosniff",
+        "Referrer-Policy: no-referrer",
+        "Permissions-Policy:",
+        "Cross-Origin-Opener-Policy: same-origin",
+        "Cross-Origin-Resource-Policy: same-origin",
+    ]
+    for req_h in required_cf_headers:
+        if req_h not in headers_txt:
+            fail(f"web/_headers missing required HTTP security header directive: {req_h}")
     if not os.path.isfile(robots_path):
         fail("Missing web/robots.txt")
     if not os.path.isfile(sitemap_path):
@@ -1204,6 +1238,8 @@ def main():
         index_txt = f.read()
     with open(APP_JS_PATH, encoding="utf-8") as f:
         app_js_txt = f.read()
+    with open(readme_path, encoding="utf-8") as f:
+        readme_txt = f.read()
     if '<link rel="canonical" href="https://scs-hyoka.com/" />' not in index_txt:
         fail('web/index.html missing canonical https://scs-hyoka.com/')
     if '<meta property="og:url" content="https://scs-hyoka.com/" />' not in index_txt:
@@ -1212,10 +1248,21 @@ def main():
         fail("web/robots.txt missing Sitemap: https://scs-hyoka.com/sitemap.xml")
     if "<loc>https://scs-hyoka.com/</loc>" not in sitemap_txt:
         fail("web/sitemap.xml missing <loc>https://scs-hyoka.com/</loc>")
-    for name, body in [("web/index.html", index_txt), ("web/app.js", app_js_txt), ("web/robots.txt", robots_txt), ("web/sitemap.xml", sitemap_txt)]:
-        if "yazawaking.github.io" in body:
-            fail(f"Stale yazawaking.github.io reference found in {name}")
-    print("[PASS] SEO: web/CNAME, canonical/og:url, robots.txt & sitemap.xml pinned to https://scs-hyoka.com/")
+    for name, body in [
+        ("web/index.html", index_txt),
+        ("web/app.js", app_js_txt),
+        ("web/robots.txt", robots_txt),
+        ("web/sitemap.xml", sitemap_txt),
+        ("web/_headers", headers_txt),
+    ]:
+        if ".github.io" in body:
+            fail(f"Stale .github.io reference found in {name}")
+    for name, body in [("web/index.html", index_txt), ("web/app.js", app_js_txt), ("README.md", readme_txt)]:
+        for m in re.finditer(r"github\.com/([A-Za-z0-9_.-]+)", body):
+            owner = m.group(1)
+            if owner != "scs-hyoka":
+                fail(f"Unexpected GitHub owner '{owner}' in {name} (must be 'scs-hyoka')")
+    print("[PASS] SEO & OPSEC: web/_headers (A+ HTTP headers), web/CNAME, scs-hyoka.com canonical & scs-hyoka Org allowlist verified")
     check_runtime_security(element_ids)
     print("[PASS] UX: Fresh load '未診断' -> sample load '%' transition verified")
     print("=== ALL v5.3 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
