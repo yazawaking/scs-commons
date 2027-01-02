@@ -247,7 +247,29 @@ def check_static_rules():
     for token in ['id="buyer-sec-bridge"', 'data-action="open-buyer-followup-mail"', 'data-action="open-buyer-bridge-riss-mail"']:
         if token not in buyer_html:
             fail(f"#page-buyer missing STEP 3 follow-up/bridge element: {token}")
-    print("[PASS] UI-MasterMap. v5.1 First-View 5-step pipeline, 81-criteria breakdown bar, #page-apply & zero maker jargon verified")
+
+    # 8D. v5.3 Global Anti-Maker-Jargon & Stale-Step Gate
+    global_forbidden_jargon = [
+        "ブラウザRAM",
+        "ブラウザメモリ",
+        "プリ監査",
+        "コックピット",
+        "Linter ",
+        "Linter警告",
+        "PoW計算",
+        "Mod-9",
+    ]
+    found_global_jargon = [tok for tok in global_forbidden_jargon if tok in html]
+    if found_global_jargon:
+        fail(f"web/index.html contains forbidden maker jargon: {found_global_jargon}")
+    with open(DATA_JS_PATH, encoding="utf-8") as f:
+        bundle_data_js = f.read()
+    stale_menu_tokens = ["4. 社内規程", "5. 点検・訓練記録"]
+    found_stale_menu = [tok for tok in stale_menu_tokens if tok in bundle_data_js]
+    if found_stale_menu:
+        fail(f"web/scs_bundle_data.js contains stale menu references: {found_stale_menu}")
+
+    print("[PASS] UI-MasterMap. v5.3 First-View 5-step pipeline, 81-criteria breakdown bar, #page-apply & zero maker jargon verified")
 
     return sorted(parser.element_ids)
 
@@ -950,6 +972,72 @@ async function run() {
     throw new Error("Expected HOME_OR_UNKNOWN_ROUTER linter warning for HOME_OR_UNKNOWN boundary");
   }
 
+  // ----- Check 11: v5.3 Persona UX — Zero Maker Jargon in Rendered DOM & Buyer->RISS->Buyer Return Flow -----
+  const stCleanOnline = JSON.parse(JSON.stringify(stCleanDone));
+  stCleanOnline.offlineMode = false;
+  stCleanOnline.telemetryConsent = true;
+  stCleanOnline.page = "gaps";
+  api.setState(stCleanOnline);
+  api.setCachedBenchmarks({
+    total_samples: 12,
+    avg_readiness_pct: 84,
+    top_initial_gap_criteria: [{ criterionId: "4-1-1-1", count: 7, pct: 58 }],
+    cloud_suite_share: { M365_BIZ_STANDARD: 8 },
+    industry_readiness_k_safe: {}
+  });
+  // Exercise RISS PASS message (0 linter items) as well as Buyer cohort table (with warnings)
+  api.setRissLoadedState(stCleanDone, "clean_ready.json");
+  sandbox.navigatePage("riss");
+  const rissPassHtml = doc.getElementById("riss-linter-box").innerHTML;
+  const sideRissHtml = doc.getElementById("side-riss-status").innerHTML;
+  api.openBuyerDemo();
+  const sideBuyerHtml = doc.getElementById("side-buyer-status").innerHTML;
+  const buyerTableHtml = doc.getElementById("buyer-cohort-table").innerHTML;
+  const compBenchHtml = doc.getElementById("company-benchmark-content").innerHTML;
+  const gapsBenchHtml = doc.getElementById("gaps-benchmark-banner").innerHTML;
+  const pdcaBoardHtml = doc.getElementById("pdca-backlog-board").innerHTML;
+  const dynForbiddenJargon = ["ブラウザRAM", "ブラウザメモリ", "プリ監査", "コックピット", "Linter", "Mod-9", "k&lt;5 保護中", "k≧5"];
+  for (const [elName, chunk] of [
+    ["riss-linter-box", rissPassHtml],
+    ["side-riss-status", sideRissHtml],
+    ["side-buyer-status", sideBuyerHtml],
+    ["buyer-cohort-table", buyerTableHtml],
+    ["company-benchmark-content", compBenchHtml],
+    ["gaps-benchmark-banner", gapsBenchHtml],
+    ["pdca-backlog-board", pdcaBoardHtml]
+  ]) {
+    for (const tok of dynForbiddenJargon) {
+      if (chunk.includes(tok)) {
+        throw new Error(`Rendered #${elName} contains forbidden maker jargon '${tok}'`);
+      }
+    }
+  }
+  // Test Buyer -> RISS detail -> Return to Buyer flow
+  api.inspectBuyerCohortItem(0);
+  const retBarEl = doc.getElementById("riss-buyer-return-bar");
+  if (api.getState().page !== "riss" || retBarEl.style.display !== "flex" || !retBarEl.innerHTML.includes("発注元の一括集計一覧へ戻る")) {
+    throw new Error("inspectBuyerCohortItem(0) must open page='riss' with visible #riss-buyer-return-bar return button");
+  }
+  // Test XSS escaping on #riss-buyer-return-bar
+  const stEvilBuyer = JSON.parse(JSON.stringify(stCleanDone));
+  stEvilBuyer.company.org_name = xssPayload;
+  api.upsertBuyerCohortEntry("evil_return.json", stEvilBuyer, "LOCAL_DRAFT", false);
+  const evilIdx = api.getBuyerCohortItems().length - 1;
+  api.inspectBuyerCohortItem(evilIdx);
+  if (/<img\b/i.test(retBarEl.innerHTML) || !retBarEl.innerHTML.includes("&lt;img")) {
+    throw new Error("#riss-buyer-return-bar did not properly escape XSS payload in org_name");
+  }
+  // Return to Buyer cohort table
+  api.returnToBuyerCohort();
+  if (api.getState().page !== "buyer") {
+    throw new Error("returnToBuyerCohort() must return to page='buyer'");
+  }
+  // Opening RISS directly via demo must hide the Buyer return bar
+  api.loadRissDemoCase();
+  if (retBarEl.style.display !== "none") {
+    throw new Error("#riss-buyer-return-bar must be hidden when RISS is opened directly via loadRissDemoCase()");
+  }
+
   capturedBlobs.length = 0;
   sandbox.downloadAllDocx();
   const cleanDocxBytes = capturedBlobs[0].parts[0];
@@ -1088,6 +1176,7 @@ run().catch((err) => {
     print("[PASS] 7. scs-handoff/v1 gate, round-trip, tamper, __proto__/constructor & 512KB checks verified")
     print("[PASS] 9. v5.2 CS Next-Best-Action, is-intro-landing, UNKNOWN round-trip & 10 collaboration mail builders verified")
     print("[PASS] 10. IPA SCS-610 conformity, 様式-1 .xlsx/4-field round-trip, signature timing & clean sample wipe verified")
+    print("[PASS] 11. v5.3 zero maker jargon in dynamic DOM & Buyer->RISS->Buyer return flow + XSS escaping verified")
 
 
 def main():
@@ -1103,7 +1192,7 @@ def main():
     print("[PASS] SEO: web/robots.txt present and web/sitemap.xml valid XML")
     check_runtime_security(element_ids)
     print("[PASS] UX: Fresh load '未診断' -> sample load '%' transition verified")
-    print("=== ALL v5.2 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
+    print("=== ALL v5.3 STATIC & RUNTIME SECURITY ACCEPTANCE CHECKS PASSED ===")
 
 
 if __name__ == "__main__":
