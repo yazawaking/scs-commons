@@ -62,8 +62,8 @@
           <span class="pnav-badge" id="top-badge-gaps">未診断</span>
         </button>
         <button type="button" class="pnav-step-btn" data-nav-page="policies" data-step-key="policies">3. 規程作成</button>
-        <button type="button" class="pnav-step-btn" data-nav-page="export" data-step-key="export">4. 点検・Excel</button>
-        <button type="button" class="pnav-step-btn is-goal-step" data-nav-page="apply" data-step-key="apply">🏁 5. 専門家確認・★3申請</button>
+        <button type="button" class="pnav-step-btn" data-nav-page="export" data-step-key="export">4. 点検・ファイル作成</button>
+        <button type="button" class="pnav-step-btn is-goal-step" data-nav-page="apply" data-step-key="apply">🏁 5. 見てもらう・★3申請</button>
       </div>
       <div class="product-nav-pros">
         <button type="button" class="pnav-pro-btn is-company-subtle" id="mode-btn-company" data-nav-page="intro">← 企業向けツール</button>
@@ -135,14 +135,14 @@
           <li>
             <button type="button" class="step-menu-btn" data-nav-page="export" data-step-key="export">
               <span class="step-num-dot">4</span>
-              <span class="step-label-text">点検・Excel</span>
-              <span class="step-sub-badge">.xlsx</span>
+              <span class="step-label-text">点検・ファイル作成</span>
+              <span class="step-sub-badge">.json/.xlsx</span>
             </button>
           </li>
           <li>
             <button type="button" class="step-menu-btn" data-nav-page="apply" data-step-key="apply">
               <span class="step-num-dot">5</span>
-              <span class="step-label-text">専門家確認・★3申請</span>
+              <span class="step-label-text">見てもらう・★3申請</span>
               <span class="step-sub-badge">Goal</span>
             </button>
           </li>
@@ -202,6 +202,12 @@
             <span class="master-map-eyebrow">経産省・IPA「サプライチェーン強化に向けたセキュリティ対策評価制度（★3）」無料作成ツール</span>
             <h1>★3取得までにやること全体マップ（全81基準 → 5ステップで完了）</h1>
             <p class="master-map-sub">STEP 1〜4（書類作成・設定整理・公式Excel出力）はこのサイトで無料完結。最後にSTEP 5（登録セキスペの30分確認＋IPA申請）で★3取得となります。</p>
+          </div>
+
+          <div class="exec-quick-facts" role="region" aria-label="費用・時間・安全性の要点">
+            <div class="exec-fact-item">💰 <strong>サイト利用料 0円</strong>（コンサル相場50〜150万円を圧縮。必要経費は最後の専門家30分確認の実費＋IPA申請料 割引税込1万円のみ）</div>
+            <div class="exec-fact-item">⏱️ <strong>初回診断5分・規程作成10分</strong>（全81基準の56%がこのサイトで即完成）</div>
+            <div class="exec-fact-item">🔒 <strong>登録不要・営業電話なし</strong>（会社名や書類データは端末内のみで処理）</div>
           </div>
 
           <!-- 図解A: 5ステップ全体パイプライン -->
@@ -289,9 +295,14 @@
             <button type="button" class="btn btn-sm" data-action="load-sample">サンプル（記入例）で完成書類を見る</button>
             <button type="button" class="btn btn-sm" data-action="trigger-handoff-import">保存ファイルを開く</button>
           </div>
-          <p id="intro-invited-callout" class="master-invited-line" role="note">
-            💡 支援士や取引先から「このサイトで記入して送って」と案内された方も、STEP 1〜4でファイルを作って返信できます。
-          </p>
+          <div id="intro-invited-callout" class="invited-two-path-box" role="note" aria-label="はじめての方・依頼された方別の進め方">
+            <div class="invited-path-item">
+              🏢 <strong>自社で★3取得を目指す方</strong>：STEP 1〜4で対策と書類を整え、STEP 5で専門家に見てもらって「様式-1」でIPAへ申請します。
+            </div>
+            <div class="invited-path-item is-invited">
+              📩 <strong>取引先・支援士から「記入して送って」と頼まれた方</strong>：今すぐIPA申請や費用支払いは不要です。STEP 1〜4で分かる範囲を入力し（不明は「？わからない」でOK）、共有ファイルを保存して返信するだけで完了です。
+            </div>
+          </div>
         </div>
 
         <!-- ダウンロードできる3つの完成書類（重複のない整理された補足） -->
@@ -565,7 +576,7 @@
           <div class="policy-grid mobile-mode-preview" id="policy-grid-wrap">
             <div class="policy-form-pane" style="background:var(--bg-subtle);border:1px solid var(--border);border-radius:12px;padding:0.85rem;">
               <div class="sample-helper-bar">
-                <span>入力例を表示中。書き換え・白紙入力が可能です。</span>
+                <span>最初は完成イメージ用の「記入例」が入っています。「白紙にして自社入力」を押すか、上から書き換えてください。</span>
                 <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
                   <button type="button" class="btn btn-sm" data-action="clear-sample-company-fields">白紙にして自社入力</button>
                   <button type="button" class="btn btn-sm" data-action="reset-sample-company-fields">記入例に戻す</button>
@@ -751,7 +762,7 @@
             <button type="button" class="btn" data-nav-page="gaps">← STEP 2：対策リストへ</button>
             <div class="footer-action-group">
               <button type="button" class="btn btn-primary" data-action="mark-policies-complete">✓ この5文書を採用して完了にする</button>
-              <button type="button" class="btn" data-nav-page="export">STEP 4：点検・Excel出力へ →</button>
+              <button type="button" class="btn" data-nav-page="export">STEP 4：点検・ファイル作成へ →</button>
             </div>
           </div>
         </div>
@@ -762,7 +773,7 @@
         <!-- ① 年次点検 -->
         <div class="card" id="export-card-1">
           <div class="page-head" style="margin-bottom:0.75rem;">
-            <div class="page-step-label">STEP 4 / 5｜年次点検・IPA公式Excel出力</div>
+            <div class="page-step-label">STEP 4 / 5｜年次点検・共有ファイル＆Excel作成</div>
             <h2>① 年1回の点検・緊急時の初動チェック（約15分）</h2>
             <p>★3では直近1年以内に点検・初動確認を行った記録が必要です。社内で読み合わせてチェックし、記録を確定しましょう。</p>
           </div>
@@ -855,6 +866,10 @@
               <button type="button" class="btn btn-lg" data-action="trigger-handoff-import">📂 保存したファイルを開いて再開</button>
             </div>
           </div>
+
+          <p class="json-human-note" role="note">
+            💡 保存される「.json」ファイルはパソコンで直接開く必要はありません（ダブルクリックすると英語の記号が表示されますが正常です）。そのままメールに添付して送れば、支援士や取引先がこのサイトに読み込んで確認できます。
+          </p>
 
           <details id="export-preflight-details" class="details-card" style="padding:0.65rem 0.9rem;border:1px solid var(--border);border-radius:10px;background:#ffffff;" open>
             <summary style="font-size:0.84rem;font-weight:700;cursor:pointer;">正式な専門家確認に進む前のチェック項目（6項目・会社情報の確認）</summary>
@@ -1012,9 +1027,10 @@
             <h3>様式-1：SCS評価制度 ハッシュ値報告書（★3）（2026/12/24版準拠）</h3>
 
             <div class="hash-builder-step">
-              <div class="hash-builder-step-label">手順1：記名・宣言済PDF（2シート統合版）を選んでSHA-256（64文字）を自動セット</div>
+              <div class="hash-builder-step-label">手順1：代表者が記名・宣言したExcel（全2シート）を1つのPDFに保存し、下で選んでハッシュ値を自動計算</div>
               <label class="btn btn-primary btn-sm" for="hash-file-input" style="cursor:pointer;">📄 記名・宣言済PDFを選んでハッシュ値を計算</label>
               <input type="file" id="hash-file-input" accept=".pdf,application/pdf" style="display:none;" />
+              <p class="hash-plain-note">※ハッシュ値（SHA-256）とは、PDFが1文字も書き換えられていないことを証明する64文字の「デジタル指紋」です。選択したPDFは端末内で計算されるだけで外部へ送信されません。</p>
               <div id="hash-output" style="display:none;margin-top:0.55rem;padding:0.6rem 0.8rem;background:#ffffff;border:1px solid var(--border);border-radius:6px;font-family:var(--font-mono);font-size:0.78rem;word-break:break-all;"></div>
             </div>
 
@@ -1109,6 +1125,7 @@
       <!-- ==================== プロ向け: 登録セキスペ確認画面 ==================== -->
       <section id="page-riss" class="page-section">
         <div class="card">
+          <div id="riss-buyer-return-bar" class="buyer-return-banner" style="display:none;" role="region" aria-label="発注元画面への戻り案内"></div>
           <div class="page-head" style="margin-bottom:0.65rem;">
             <div class="page-step-label">登録セキスペ・SCSセキュリティ専門家 専用ツール</div>
             <h2>企業に「このサイトで記入して送ってください」と頼み、回収→30分確認→返却まで完結</h2>
@@ -1227,7 +1244,7 @@
             <div class="role-bridge-grid" style="margin-top:0.75rem;">
               <div class="role-bridge-box is-ready">
                 <strong>✅ 実態確認OK（企業へ返却するファイルを発行）</strong>
-                <p>記名済みの公式Excelと返却ファイル（.json）を企業へ送ると、企業のSTEP 5「様式-1」へ自動転記されます。</p>
+                <p>企業へは ①記名済みの公式Excel（代表者が宣言・PDF化して1年自社保管する本番シート）と ②記名済みの返却ファイル .json（企業がSTEP 5に読み込んで様式-1を自動入力するデータ）の2点をセットでお送りください。</p>
                 <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
                   <button type="button" class="btn btn-primary btn-sm" data-action="download-riss-signed-xlsx">📊 記名済みの公式Excel (.xlsx) を発行</button>
                   <button type="button" class="btn btn-sm" data-action="export-riss-signed-handoff">📤 記名済みの返却ファイル (.json) を保存</button>

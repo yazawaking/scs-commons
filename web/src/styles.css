@@ -4880,3 +4880,129 @@ button.v5-breakdown-card .v5-breakdown-title {
     display: none;
   }
 }
+
+/* ==================== v5.3 Persona UX Polish & Mobile Dedup ==================== */
+.exec-quick-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.52rem;
+  margin: 0 0 0.85rem;
+}
+
+.exec-fact-item {
+  background: #f8fafc;
+  border: 1px solid #dbe4ee;
+  border-radius: 9px;
+  padding: 0.55rem 0.72rem;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: #1e293b;
+}
+
+.exec-fact-item strong {
+  color: #0f172a;
+}
+
+.invited-two-path-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0.75rem 0 0;
+}
+
+.invited-path-item {
+  padding: 0.62rem 0.78rem;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 0.78rem;
+  line-height: 1.52;
+  color: #1e293b;
+}
+
+.invited-path-item.is-invited {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+  color: #0c4a6e;
+}
+
+.json-human-note {
+  margin: 0 0 0.75rem;
+  padding: 0.58rem 0.78rem;
+  border-radius: 8px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: #0c4a6e;
+}
+
+.hash-plain-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.buyer-return-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.68rem 0.9rem;
+  margin: 0 0 0.85rem;
+  border-radius: 10px;
+  background: #f0f9ff;
+  border: 1px solid #7dd3fc;
+  color: #0c4a6e;
+  font-size: 0.84rem;
+  line-height: 1.48;
+}
+
+@media (max-width: 860px) {
+  .exec-quick-facts,
+  .invited-two-path-box {
+    grid-template-columns: 1fr;
+  }
+
+  .product-nav-steps {
+    display: none;
+  }
+
+  .product-nav-inner {
+    min-height: 40px;
+    padding: 0.25rem 0.65rem;
+    justify-content: stretch;
+  }
+
+  .product-nav-pros {
+    width: 100%;
+    padding: 0;
+    border-left: none;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+
+  .pnav-pro-btn.is-company-subtle {
+    display: inline-flex;
+    align-items: center;
+    margin-right: auto;
+  }
+
+  .pnav-pro-btn {
+    padding: 0.3rem 0.56rem;
+    font-size: 0.73rem;
+  }
+
+  .buyer-return-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .buyer-return-banner .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+

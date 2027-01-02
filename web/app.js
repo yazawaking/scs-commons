@@ -2210,7 +2210,9 @@
   };
 
   window.navigatePage = function (pageId) {
-    state.page = ALLOWED_PAGES.has(pageId) ? pageId : "intro";
+    const nextPage = ALLOWED_PAGES.has(pageId) ? pageId : "intro";
+    if (nextPage !== "riss") rissOpenedFromBuyer = false;
+    state.page = nextPage;
     saveSessionState();
     renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2803,7 +2805,7 @@
       `<div class="card" style="text-align:center;padding:1.5rem;">
          <h3 style="margin:0 0 0.45rem;color:var(--ok-text);">${state.gapFilter === "UNKNOWN_ONLY" ? "「わからない」を選んだ項目はありません" : "この条件に該当する未完了項目はありません"}</h3>
          <p style="margin:0 0 0.85rem;font-size:0.85rem;color:var(--text-sub);">${state.gapFilter === "UNKNOWN_ONLY" ? "タブを「未完了のみ」に戻すと、残りの進め方を確認できます。" : "すべての対策が整いました。点検記録と書類出力へ進みましょう。"}</p>
-         <button type="button" class="btn btn-primary" data-nav-page="export">STEP 4：点検・Excel出力へ進む →</button>
+         <button type="button" class="btn btn-primary" data-nav-page="export">STEP 4：点検・ファイル作成へ進む →</button>
        </div>`;
 
     listEl.querySelectorAll("[data-task-toggle]").forEach((hdr) => {
@@ -3112,6 +3114,7 @@
   let rissLoadedSourceLabel = "";
   let rissZoomChecks = {};
   let buyerCohortItems = [];
+  let rissOpenedFromBuyer = false;
 
   function renderConsentStrip() {
     const strip = document.getElementById("consent-strip");
@@ -3206,7 +3209,7 @@
       items.push({
         code: "CORP_NUM_OR_DOMAIN_WARN",
         severity: "warn",
-        title: "法人番号（13桁Mod-9）または法人独自ドメインメールが未整備",
+        title: "法人番号（13桁）または会社の独自ドメインメールが未入力・形式不一致です",
         detail: `法人番号適合:${corpOk ? "OK" : "NG"} ／ 法人ドメインメール:${emailOk ? "OK" : "NG（フリーメール等）"}`
       });
     }
@@ -3356,7 +3359,7 @@
       }
       counter += 1;
     }
-    throw new Error("PoW計算がタイムアウトしました。");
+    throw new Error("送信前のスパム防止確認がタイムアウトしました。もう一度お試しください。");
   }
 
   function renderBenchmarkBoxes() {
@@ -3430,7 +3433,7 @@
             <div class="bar-track"><div class="bar-fill" style="width:${natBarPct}%;background:#0369a1;"></div></div>
           </div>
           <div class="bench-bar-item">
-            <div class="bench-bar-head"><span>${xmlEscape(myIndLabel)} 平均</span><strong>${indBucket ? `${indBarPct}%` : "k&lt;5 保護中"}</strong></div>
+            <div class="bench-bar-head"><span>${xmlEscape(myIndLabel)} 平均</span><strong>${indBucket ? `${indBarPct}%` : "5社未満（集計中）"}</strong></div>
             <div class="bar-track"><div class="bar-fill" style="width:${indBucket ? indBarPct : 0}%;background:#475569;"></div></div>
           </div>
         </div>`;
@@ -3465,7 +3468,7 @@
                 `<span>${xmlEscape(INDUSTRY_LABELS[indKey] || indKey)}: 平均 <strong>${xmlEscape(String(info.avgReadinessPct))}%</strong> (n=${xmlEscape(String(info.sampleCount))})</span>`
             )
             .join(" ・ ")
-        : "同一業種5件（k≧5）以上のサンプルが集まり次第、業種別平均が自動公開されます。";
+        : "同じ業種で5社以上のデータが集まり次第、業種別平均が自動公開されます。";
 
     const summaryHtml = `
       <div class="stat-kpi-row">
@@ -3478,7 +3481,7 @@
           <div class="stat-kpi-lbl">全国平均達成率 (n=${xmlEscape(String(b.total_samples))})</div>
         </div>
         <div class="stat-kpi-card">
-          <div class="stat-kpi-num">${indBucket ? `${xmlEscape(String(indBucket.avgReadinessPct))}%` : "k&lt;5 保護中"}</div>
+          <div class="stat-kpi-num">${indBucket ? `${xmlEscape(String(indBucket.avgReadinessPct))}%` : "5社未満（集計中）"}</div>
           <div class="stat-kpi-lbl">${xmlEscape(myIndLabel)} 平均</div>
         </div>
       </div>
@@ -3487,7 +3490,7 @@
         <ul style="margin:0.3rem 0 0.45rem 1.2rem;padding:0;line-height:1.6;">${topGapsHtml}</ul>
         <div style="font-size:0.77rem;color:var(--text-sub);">
           <strong>クラウド基盤分布：</strong>${cloudHtml}<br/>
-          <strong>業種別平均（k≧5公開）：</strong>${indRowsHtml}
+          <strong>業種別平均（5社以上で公開）：</strong>${indRowsHtml}
         </div>
       </div>`;
 
@@ -3548,7 +3551,7 @@
     saveSessionState();
     window.closeTelemetryPreviewModal();
     renderAll();
-    notify("匿名ベンチマーク＆コモンズ集合知連携を有効化しました（社名・個人情報は送信ゼロ）。");
+    notify("業界平均との比較機能を有効にしました（会社名・個人情報は送信されません）。");
     try {
       if (state.diagnosticStarted && !state.isSampleData) {
         await sendTelemetryIfConsented("COMPANY_DIAG", state, true);
@@ -3700,14 +3703,14 @@
       ];
     } else if (t === "LINTER_RULE") {
       opts = [
-        { val: "LINTER_NA_ABUSE", lbl: "LINTER：対象外（免除）濫用・矛盾検知" },
-        { val: "LINTER_SHORT_ANS", lbl: "LINTER：回答欄の具体性不足検知" },
-        { val: "LINTER_STALE_DRILL", lbl: "LINTER：点検・訓練日の期限切れ検知" },
-        { val: "LINTER_NEW_RULE_REQ", lbl: "LINTER：新規プリ監査ルールの追加要望" }
+        { val: "LINTER_NA_ABUSE", lbl: "自動チェック：対象外（免除）濫用・矛盾検知" },
+        { val: "LINTER_SHORT_ANS", lbl: "自動チェック：回答欄の具体性不足検知" },
+        { val: "LINTER_STALE_DRILL", lbl: "自動チェック：点検・訓練日の期限切れ検知" },
+        { val: "LINTER_NEW_RULE_REQ", lbl: "自動チェック：新しい自動チェック項目の追加要望" }
       ];
     } else {
       opts = [
-        { val: "UI_RISS_COCKPIT", lbl: "UI：登録セキスペ確認コックピット全般" },
+        { val: "UI_RISS_COCKPIT", lbl: "画面：登録セキスペ確認画面全般" },
         { val: "UI_XLSX_OUTPUT", lbl: "出力：SCS-410AP.xlsx 公式Excel出力" },
         { val: "UI_DOCX_POLICY", lbl: "出力：標準5大規程・台帳 Word/PDF" },
         { val: "UI_BUYER_COHORT", lbl: "UI：発注元一括集計モード" }
@@ -3730,7 +3733,7 @@
 
     const items = cachedPdcaBacklog.priority_items || [];
     if (items.length === 0) {
-      board.innerHTML = `<div style="font-size:0.8rem;color:var(--text-sub);">現在集計されたPDCAシグナルは 0 件です。最初の現場シグナルをお寄せください！</div>`;
+      board.innerHTML = `<div style="font-size:0.8rem;color:var(--text-sub);">現在集計された改善フィードバックは 0 件です。最初の現場からの声をお寄せください！</div>`;
       return;
     }
 
@@ -3755,7 +3758,7 @@
 
     board.innerHTML = `
       <div style="font-size:0.8rem;font-weight:700;margin-bottom:0.4rem;">
-        全国PDCA改善優先バックログ（累計 ${xmlEscape(String(cachedPdcaBacklog.total_signals))} シグナル・支援士重み付け順）
+        全国の優先改善ランキング（累計 ${xmlEscape(String(cachedPdcaBacklog.total_signals))} 件・登録セキスペ優先集計）
       </div>
       <div style="overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
@@ -3816,9 +3819,10 @@
     rissLoadedState = demo;
     rissLoadedSourceLabel = "demo_yamato_parts.scs-draft.json（サンプル案件）";
     rissZoomChecks = {};
+    rissOpenedFromBuyer = false;
     rissCriteriaFilter = "ISSUES_OR_NA";
     window.navigatePage("riss");
-    notify("要確認アラート付きのサンプル案件を支援士確認コックピットに読み込みました。");
+    notify("要確認項目付きのサンプル企業データを支援士用画面に読み込みました。");
   }
 
   function renderRissPage() {
@@ -3829,11 +3833,24 @@
     const c = target.company || {};
     const indName = INDUSTRY_LABELS[c.industry] || c.industry;
 
+    const retBar = document.getElementById("riss-buyer-return-bar");
+    if (retBar) {
+      if (rissOpenedFromBuyer && buyerCohortItems.length > 0) {
+        retBar.style.display = "flex";
+        retBar.innerHTML =
+          `<span>📊 <strong>発注元の一括集計</strong>から取引先「<strong>${xmlEscape(c.org_name || "名称未設定")}</strong>」の回答詳細を表示中</span>` +
+          `<button type="button" class="btn btn-primary btn-sm" data-action="return-to-buyer">← 発注元の一括集計一覧へ戻る</button>`;
+      } else {
+        retBar.style.display = "none";
+        retBar.innerHTML = "";
+      }
+    }
+
     const sumEl = document.getElementById("riss-target-summary");
     if (sumEl) {
       const srcText = rissLoadedState
         ? `読込ファイル：${rissLoadedSourceLabel}`
-        : "このブラウザの企業モード入力データ";
+        : "現在このブラウザで入力中の企業データ";
       sumEl.innerHTML =
         `<strong>対象組織：${xmlEscape(c.org_name || "未入力")}</strong>（${xmlEscape(indName)} ／ 従業員 ${xmlEscape(c.employee_band)}名 ／ 達成率 <strong>${xmlEscape(String(stats.pct))}%</strong> [${stats.totalCleared}/${stats.totalApplicable}基準・免除${stats.totalNa}]） — <em>${xmlEscape(srcText)}</em>`;
     }
@@ -3857,7 +3874,7 @@
         linterBox.innerHTML = `
           <div style="padding:0.7rem;background:#dcfce7;border:1px solid #86efac;border-radius:6px;font-size:0.82rem;color:#166534;">
             <span class="linter-pill ok">PASS</span>
-            <strong>プリ監査アラート 0 件：</strong>全対象基準の完了・法人番号Mod-9・法人ドメイン・点検日（365日以内）・回答文具体性のすべてで形式矛盾は検出されませんでした。右の30分Zoom実画面確認へ進んでください。
+            <strong>要確認項目 0 件（すべてクリア）：</strong>全対象基準の完了・法人番号（13桁）・法人ドメイン・点検日（1年以内）・回答文具体性のすべてで形式上の不備は見つかりませんでした。右の30分Zoom画面確認へ進んでください。
           </div>`;
       } else {
         linterBox.innerHTML = linter.items
@@ -3952,9 +3969,9 @@
     const rissStatusEl = document.getElementById("side-riss-status");
     if (rissStatusEl) {
       rissStatusEl.innerHTML =
-        `<strong>🛡️ 確認コックピット</strong>` +
+        `<strong>🛡️ 登録セキスペ確認モード</strong>` +
         `対象：${xmlEscape((c && c.org_name) || "未入力")}<br/>` +
-        `達成率 <strong>${stats.pct}%</strong> ／ Linter警告 <strong>${linter.items.length}件</strong>`;
+        `達成率 <strong>${stats.pct}%</strong> ／ 要確認 <strong>${linter.items.length}件</strong>`;
     }
 
     const idSel = document.getElementById("pdca-target-id");
@@ -4131,7 +4148,7 @@
     };
 
     try {
-      if (statusEl) statusEl.textContent = "PoW計算・送信中...";
+      if (statusEl) statusEl.textContent = "スパム防止確認・送信中...";
       const canonicalJson = JSON.stringify(payload);
       const powNonce = await solvePowBrowser("pdca", canonicalJson, 12);
       const resp = await fetch(`${TELEMETRY_API_BASE}/api/v3/pdca`, {
@@ -4141,16 +4158,16 @@
       });
       const data = await resp.json();
       if (!resp.ok || !data.ok) {
-        throw new Error((data && data.message) || "PDCAシグナルの送信に失敗しました。");
+        throw new Error((data && data.message) || "改善フィードバックの送信に失敗しました。");
       }
       if (noteInp) noteInp.value = "";
       cachedPdcaBacklog = data.backlog || null;
       renderPdcaBacklogBoard();
-      if (statusEl) statusEl.textContent = "✓ 送信完了！全国PDCAランキングへ即時反映されました。";
-      notify("PDCA改善シグナルを記録しました。ご協力ありがとうございます！");
+      if (statusEl) statusEl.textContent = "✓ 送信完了！全国の改善ランキングへ即時反映されました。";
+      notify("改善フィードバックを記録しました。ご協力ありがとうございます！");
       return cachedPdcaBacklog;
     } catch (err) {
-      const m = err && err.message ? err.message : "PDCA送信エラーが発生しました。";
+      const m = err && err.message ? err.message : "改善フィードバック送信エラーが発生しました。";
       if (statusEl) statusEl.textContent = m;
       notify(m);
       return null;
@@ -4159,7 +4176,7 @@
 
   window.fetchPdcaBacklog = async function () {
     if (state.offlineMode) {
-      notify("完全オフラインモード中のため外部通信を行いません。");
+      notify("通信停止モード中のため外部通信を行いません。");
       renderPdcaBacklogBoard();
       return null;
     }
@@ -4167,7 +4184,7 @@
     const resp = await fetch(`${TELEMETRY_API_BASE}/api/v3/pdca/backlog`, { method: "GET" });
     const data = await resp.json();
     if (!resp.ok || !data.ok) {
-      throw new Error((data && data.message) || "PDCAバックログの取得に失敗しました。");
+      throw new Error((data && data.message) || "改善ランキングの取得に失敗しました。");
     }
     cachedPdcaBacklog = data.backlog || null;
     renderPdcaBacklogBoard();
@@ -4175,7 +4192,7 @@
   };
 
   // =========================================================================
-  // v3.0 Mode 3: 発注元（サプライヤー複数JSON）ブラウザRAM一括集計
+  // v3.0 Mode 3: 発注元（複数社ファイル）端末内一括集計
   // =========================================================================
   function upsertBuyerCohortEntry(fileName, mergedState, pkgType, readyFlag) {
     normalizeCompanyTelemetryAttrs(mergedState.company);
@@ -4248,7 +4265,7 @@
     upsertBuyerCohortEntry("demo_supplier_03.scs-draft.json", s3, "LOCAL_DRAFT", false);
 
     renderBuyerPage();
-    notify("3社のサンプル取引先データをブラウザメモリ上で一括集計しました（外部送信ゼロ）。");
+    notify("3社のサンプル取引先データを端末内で一括集計しました（外部送信ゼロ）。");
   };
 
   window.clearBuyerCohort = function () {
@@ -4262,6 +4279,22 @@
     window.navigatePage("buyer");
   }
 
+  function inspectBuyerCohortItem(idx) {
+    const item = buyerCohortItems[idx];
+    if (!item) return;
+    rissLoadedState = item.state;
+    rissLoadedSourceLabel = item.fileName;
+    rissZoomChecks = {};
+    rissOpenedFromBuyer = true;
+    window.navigatePage("riss");
+    notify(`「${item.state.company.org_name || "取引先"}」の回答詳細を開きました（上部のボタンから一括集計一覧へ戻れます）。`);
+  }
+
+  function returnToBuyerCohort() {
+    rissOpenedFromBuyer = false;
+    window.navigatePage("buyer");
+  }
+
   function renderBuyerPage() {
     const sumEl = document.getElementById("buyer-cohort-summary");
     const tblEl = document.getElementById("buyer-cohort-table");
@@ -4269,7 +4302,7 @@
     if (buyerStatusEl) {
       if (buyerCohortItems.length === 0) {
         buyerStatusEl.innerHTML =
-          `<strong>📊 発注元・調達モード</strong>取引先案内から複数社一括集計・全国統計比較までブラウザRAM内で完結。`;
+          `<strong>📊 発注元・調達モード</strong>取引先案内から複数社一括集計・全国統計比較まで端末内のみで完結。`;
       } else {
         const bAvg = Math.round(buyerCohortItems.reduce((a, x) => a + x.stats.pct, 0) / buyerCohortItems.length);
         const bReady = buyerCohortItems.filter((x) => x.stats.remainingGaps === 0).length;
@@ -4288,7 +4321,7 @@
       sumEl.innerHTML = "";
       tblEl.innerHTML = `
         <div style="font-size:0.82rem;color:var(--text-sub);">
-          取引先から回収した <code>.scs-handoff.json</code> / <code>.scs-draft.json</code> を一括選択するか、「3社サンプルデータで集計を試す」を押してください。
+          取引先から回収した共有ファイル（<code>.json</code>）をまとめて選択するか、「🧪 3社サンプルで集計を試す」を押してください。
         </div>`;
       return;
     }
@@ -4318,7 +4351,7 @@
         </div>
         <div class="stat-kpi-card">
           <div class="stat-kpi-num">${avgPct}%</div>
-          <div class="stat-kpi-lbl">サプライヤー平均達成率</div>
+          <div class="stat-kpi-lbl">取引先の平均達成率</div>
         </div>
         <div class="stat-kpi-card">
           <div class="stat-kpi-num">${readyCount} / ${count} 社</div>
@@ -4358,7 +4391,7 @@
               <span class="linter-pill ${item.stats.remainingGaps === 0 ? "ok" : "warn"}">
                 ${item.stats.remainingGaps === 0 ? "全基準完了" : `残 ${item.stats.remainingGaps} 基準`}
               </span>
-              ${warnCnt > 0 ? `<span class="linter-pill warn">Linter ${warnCnt}件</span>` : ""}
+              ${warnCnt > 0 ? `<span class="linter-pill warn">要確認 ${warnCnt}件</span>` : ""}
             </td>
             <td style="padding:0.45rem;border-bottom:1px solid var(--border);">
               <button type="button" class="btn btn-sm" data-buyer-inspect="${origIdx}">詳細確認</button>
@@ -4374,7 +4407,7 @@
             <th style="padding:0.45rem;">取引先法人名（端末内のみ）</th>
             <th style="padding:0.45rem;">業種・規模</th>
             <th style="padding:0.45rem;">★3達成率</th>
-            <th style="padding:0.45rem;">状態・プリ監査</th>
+            <th style="padding:0.45rem;">進捗・要確認事項</th>
             <th style="padding:0.45rem;">詳細確認</th>
           </tr>
         </thead>
@@ -4383,14 +4416,7 @@
 
     tblEl.querySelectorAll("[data-buyer-inspect]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = parseInt(btn.dataset.buyerInspect, 10);
-        const item = buyerCohortItems[idx];
-        if (!item) return;
-        rissLoadedState = item.state;
-        rissLoadedSourceLabel = item.fileName;
-        rissZoomChecks = {};
-        window.navigatePage("riss");
-        notify(`「${item.state.company.org_name}」を支援士確認コックピットに読み込みました。`);
+        inspectBuyerCohortItem(parseInt(btn.dataset.buyerInspect, 10));
       });
     });
   }
@@ -4402,7 +4428,7 @@
     }
     const header = [
       "法人名", "法人番号", "業種区分", "従業員規模帯", "SC階層", "達成率(%)",
-      "完了基準数", "適用基準数", "対象外基準数", "残ギャップ数", "点検実施日", "プリ監査フラグ", "未達基準ID"
+      "完了基準数", "適用基準数", "対象外基準数", "残ギャップ数", "点検実施日", "要確認フラグ", "未達基準ID"
     ];
     const rows = [header.map(csvCell).join(",")];
     buyerCohortItems.forEach((item) => {
@@ -4945,14 +4971,14 @@
       case "open-riss-request-mail":
         openCollabDocModal(
           "情報処理安全確保支援士（登録セキスペ）宛て 妥当性確認依頼メール",
-          "出力した .scs-handoff.json と SCS-410AP.xlsx を添付して、顧問セキスペや商工会議所紹介の専門家へ送る依頼メールひな形です。",
+          "STEP 4で保存した共有ファイル（.json）とアセスメントシート（.xlsx）を添付して、顧問セキスペや商工会議所紹介の専門家へ送る依頼メールひな形です。",
           buildRissRequestMailText(state)
         );
         break;
       case "open-riss-remand-memo":
         openCollabDocModal(
           "評価対象企業向け 妥当性確認結果・是正依頼（差戻し）メモ",
-          "プリ監査Linterの検出事項・未完了基準・確認所見を整理したフィードバック文です。企業担当者への是正連絡にそのまま使えます。",
+          "自動チェックの要確認事項・未完了基準・確認所見を整理したフィードバック文です。企業担当者への是正連絡にそのまま使えます。",
           buildRissRemandMemoText(getActiveRissState())
         );
         break;
@@ -4973,7 +4999,7 @@
       case "open-supplier-submit-mail":
         openCollabDocModal(
           "発注元（親会社・取引先）宛て 自己点検ファイル提出メール",
-          "出力した .scs-draft.json または .scs-handoff.json を添付してご担当者へ送る返信メールひな形です。",
+          "STEP 4で保存した共有ファイル（.json）を添付してご担当者へ送る返信メールひな形です。",
           buildSupplierSubmitToBuyerMailText(state)
         );
         break;
@@ -4997,6 +5023,9 @@
           "発注元では認定（記名）ができないため、準備完了した取引先を登録セキスペの確認手続きへ案内するメールです。",
           buildBuyerBridgeToRissMailText()
         );
+        break;
+      case "return-to-buyer":
+        returnToBuyerCohort();
         break;
       case "close-collab-doc":
         closeCollabDocModal();
@@ -5035,8 +5064,9 @@
         rissLoadedState = null;
         rissLoadedSourceLabel = "";
         rissZoomChecks = {};
+        rissOpenedFromBuyer = false;
         window.navigatePage("riss");
-        notify("現在の企業モード入力データを登録セキスペ確認コックピットに反映しました。");
+        notify("現在の入力データを支援士用画面に反映しました。");
         break;
       case "trigger-riss-import": {
         const rInp = document.getElementById("riss-file-input");
@@ -5058,9 +5088,9 @@
       case "refresh-pdca-backlog":
         window.fetchPdcaBacklog()
           .then((b) => {
-            if (b) notify("全国PDCA優先バックログを更新しました。");
+            if (b) notify("全国の改善ランキングを更新しました。");
           })
-          .catch((err) => notify(err && err.message ? err.message : "PDCAランキング取得に失敗しました。"));
+          .catch((err) => notify(err && err.message ? err.message : "改善ランキング取得に失敗しました。"));
         break;
       case "trigger-buyer-import": {
         const bInp = document.getElementById("buyer-files-input");
@@ -5265,6 +5295,8 @@
     copyRepToExec,
     loadRissDemoCase,
     openBuyerDemo,
+    inspectBuyerCohortItem,
+    returnToBuyerCohort,
     openCollabDocModal,
     printCollabDoc,
     sanitizeSpreadsheetCell,
@@ -5296,8 +5328,8 @@
         mergedState.company.riss_reviewer_name
           ? "確認責任者記名済の共有ファイルを読み込みました。STEP 5で最終Excelと様式-1を作成できます。"
           : doc.readyForCertification
-          ? "共有ファイル（完成版 .scs-handoff.json）を検証・復元しました。"
-          : "共有ファイル（途中経過版 .scs-draft.json）を検証・復元しました。"
+          ? "共有ファイル（完成版）を検証・復元しました。"
+          : "共有ファイル（途中経過版）を検証・復元しました。"
       );
     } catch (err) {
       notify(err && err.message ? err.message : "保存ファイルの検証に失敗しました。");
@@ -5318,10 +5350,11 @@
       rissLoadedState = mergedState;
       rissLoadedSourceLabel = f.name;
       rissZoomChecks = {};
+      rissOpenedFromBuyer = false;
       state.page = "riss";
       saveSessionState();
       renderAll();
-      notify(`評価対象ファイル「${f.name}」をブラウザRAM上で検証・展開しました。`);
+      notify(`評価対象ファイル「${f.name}」を端末内で検証・展開しました。`);
     } catch (err) {
       notify(err && err.message ? err.message : "評価対象ファイルの検証に失敗しました。");
     }
@@ -5358,7 +5391,7 @@
     }
     notify(
       errCount === 0
-        ? `${okCount} 社分のファイルをブラウザメモリ上で一括集計しました。`
+        ? `${okCount} 社分のファイルを端末内で一括集計しました。`
         : `${okCount} 社読込成功（${errCount} 件は形式不正またはサイズ超過で除外）。`
     );
   }
